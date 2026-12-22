@@ -25,9 +25,11 @@ html {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 body {
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.43;
   padding-bottom: var(--dock-h);
+  background: var(--background);
+  color: var(--text-primary);
 }
 .font-mono,
 code,
@@ -189,4 +191,114 @@ pre {
   font-size: 12.5px;
   letter-spacing: normal;
   text-transform: none;
+}
+
+
+/* ══ Site redo (docs/DESIGN.md): Geist's scale and behaviour in Alethia's grayscale ══════════ */
+
+/* Type, named after Geist's scale. */
+.t-title { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.t-heading { font-size: 15px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.t-copy { font-size: 15px; line-height: 24px; }
+.t-body { font-size: 14px; line-height: 20px; }
+.t-label { font-size: 13px; line-height: 18px; }
+.t-meta { font-size: 12px; line-height: 16px; }
+.t-figure { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 24px; line-height: 28px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.t-figure-lg { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 32px; line-height: 36px; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) { .t-figure-lg { font-size: 40px; line-height: 44px; } }
+
+/* Focus: one ring for everything (3:1 against the page). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid color-mix(in oklch, var(--ring) 60%, transparent);
+  outline-offset: 2px;
+}
+:where(input, select, textarea):focus-visible { outline-offset: 0; }
+
+/* Controls: 32 px (Geist small/medium), squared (brand radius). */
+.ui-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 32px; padding: 0 10px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-primary);
+  font-size: 13px; line-height: 1; font-weight: 500; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+.ui-btn:hover { background: var(--surface-muted); border-color: var(--border-strong); }
+.ui-btn:active { translate: 0 0.5px; }
+.ui-btn--primary { background: var(--ink); border-color: var(--ink); color: var(--ink-foreground); }
+.ui-btn--primary:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
+.ui-btn--ghost { border-color: transparent; background: transparent; color: var(--text-secondary); }
+.ui-btn--ghost:hover { color: var(--text-primary); background: var(--surface-muted); border-color: transparent; }
+.ui-btn--lg { height: 40px; padding: 0 14px; font-size: 14px; }
+.ui-btn[aria-disabled="true"], .ui-btn:disabled { color: var(--text-disabled); pointer-events: none; }
+
+.ui-input {
+  height: 32px; padding: 0 10px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-primary);
+  font-size: 13px; transition: border-color var(--dur-1) var(--ease);
+}
+.ui-input::placeholder { color: var(--text-tertiary); }
+.ui-input:hover { border-color: var(--border-strong); }
+.ui-input:focus { border-color: var(--text-secondary); outline: none; }
+.ui-input--lg { height: 44px; font-size: 15px; padding: 0 14px; }
+
+/* A chip: a chosen filter value, removed by its ×. */
+.ui-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 4px 0 8px;
+  border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface);
+  font-size: 12px; line-height: 1; color: var(--text-primary); white-space: nowrap;
+}
+.ui-chip > span:first-child { color: var(--text-secondary); }
+.ui-chip a { display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; border-radius: 2px; color: var(--text-tertiary); }
+.ui-chip a:hover { background: var(--surface-muted); color: var(--text-primary); }
+
+/* A badge: a static label (automatic, repealed …): mono, hairline, no fill. */
+.ui-badge {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 5px; border-radius: 2px;
+  border: 1px solid var(--border); font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10.5px; line-height: 1; color: var(--text-secondary); white-space: nowrap; vertical-align: 1px;
+}
+
+kbd, .ui-kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: 2px; border: 1px solid var(--border); background: var(--surface);
+  font-size: 11px; line-height: 1; color: var(--text-tertiary);
+}
+
+/* Popover (multi-select panel, menus): raised surface, hairline, a whisper of shadow. */
+.ui-pop {
+  background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); z-index: var(--z-overlay);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-pop { animation: ui-fade var(--dur-1) var(--ease); }
+}
+@keyframes ui-fade { from { opacity: 0; translate: 0 -2px; } }
+
+/* The multi-select is a <details>: hide the native marker. */
+details.ui-ms > summary { list-style: none; }
+details.ui-ms > summary::-webkit-details-marker { display: none; }
+details.ui-ms[open] > summary { border-color: var(--border-strong); background: var(--surface-muted); }
+
+/* Tables (Geist density). */
+.ui-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.ui-table th { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--text-secondary); text-align: left; white-space: nowrap; }
+.ui-table th, .ui-table td { padding: 10px 12px; }
+.ui-table th:first-child, .ui-table td:first-child { padding-left: 0; }
+.ui-table th:last-child, .ui-table td:last-child { padding-right: 0; }
+.ui-table thead tr { border-bottom: 1px solid var(--border); }
+.ui-table tbody tr { border-bottom: 1px solid var(--border-faint); }
+.ui-table tbody tr:hover { background: var(--surface-muted); }
+.ui-table .num { text-align: right; font-family: var(--font-geist-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.ui-table .zero { color: var(--text-tertiary); }
+
+/* Tabs: links, the current one underlined. */
+.ui-tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--border); font-size: 13px; overflow-x: auto; }
+.ui-tabs a { margin-bottom: -1px; padding: 6px 0 9px; border-bottom: 1px solid transparent; color: var(--text-secondary); white-space: nowrap; }
+.ui-tabs a:hover { color: var(--text-primary); }
+.ui-tabs a[aria-current="page"] { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+
+/* Cite box. */
+.ui-cite {
+  background: var(--surface-sunken); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 12.5px; line-height: 1.6;
 }

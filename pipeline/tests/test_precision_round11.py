@@ -435,3 +435,14 @@ def test_new_alineyi_run_on_in_one_line_of_new_text() -> None:
     assert live["pzr/par-4v/al-1"] == "Ремонтите се възлагат."
     assert live["pzr/par-4v/al-3"] == "Дружеството „НЕК“ – ЕАД извършва ремонта по ал. 2."
     assert live["pzr/par-4v/al-4"] == "Средствата са от бюджета."
+
+
+def test_the_comma_before_a_word_and_the_word() -> None:
+    """ДВ бр. 70/2024, § 54 on ЗМ (1998) чл. 243, ал. 2: „запетаята пред думата „левове“ и
+    думата „левове“ се заличават“ is not a list of two quotes."""
+    st, steps = _run(
+        ["Чл. 243. (2) Сумата е 100 евро, левове или друго."],
+        ["§ 1. В чл. 243, ал. 2 запетаята пред думата „левове“ и думата „левове“ се заличават."],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-243/al-2"] == "Сумата е 100 евро или друго."

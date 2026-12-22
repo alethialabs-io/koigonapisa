@@ -2071,6 +2071,11 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             # the editor's note is no text of the law (precision round 12)
             return [AmendOp(kind="unparsed", unit=unit, raw=text, act=ctx.act, targets=[(seg,)],
                             note="annex in the issue PDF only")], ctx  # fmt: skip
+        if any(regex.match(r"^„?\(?Забележка\s+на\s+редакцията", x) for x in body):
+            # the annex cut from the issue PDF follows the note (build.with_pdf_annexes): the
+            # note goes, the text stays
+            payload = [payload[0], *(x for x in payload[1:]
+                                     if not regex.match(r"^„?\(?Забележка\s+на\s+редакцията", x))]
         return [AmendOp(kind=kind, unit=unit, raw=text, act=ctx.act, targets=[(seg,)],
                         payload=payload, note="whole annex")], ctx  # fmt: skip
     if (mw := _HEADING_RENUMBER_WHOLE_RE.match(text.strip())) is not None and payload:

@@ -324,3 +324,18 @@ def test_a_ks_ruling_on_an_article_suffixed_by_a_figure() -> None:
     assert all(o.kind == "delete-words" for o in ops)
     arts = {(o.targets[0][0].s, o.targets[0][0].sup, o.targets[0][1].n) for o in ops}
     assert arts == {(4, 0, 5), (4, 1, 1), (4, 1, 3), (4, 1, 4)}
+
+
+def test_the_editors_note_before_an_annex_from_the_pdf_goes() -> None:
+    """ДВ бр. 60/2012 on ЗДвП: the note, then the annex cut from the issue PDF: the annex has
+    its points, and not the note for its text."""
+    st, steps = _run(
+        ["Чл. 1. Текст."],
+        ["§ 1. Създава се приложение към чл. 1:", "„Приложение към чл. 1",
+         "Забележка на редакцията: виж приложението в PDF-а на броя",
+         "1. Картата е с размери 106 мм.", "2. Цветът е светлосин.“"],
+    )  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert "Забележка" not in live["pril"]
+    assert live["pril/t-2"] == "Цветът е светлосин."

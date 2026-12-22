@@ -199,3 +199,20 @@ def test_the_census_on_as_of_leaves_out_later_issues(tmp_path: Path) -> None:
 
     assert titles(None) == {"Закон за Сметната палата", "Закон за новите неща"}
     assert titles("2026-12-22") == {"Закон за Сметната палата", "Закон за горите"}
+
+
+def test_a_decree_that_names_a_curated_act_is_no_amendment(tmp_path: Path, monkeypatch) -> None:
+    """ДВ бр. 115/2026 (22.12.2026): ПМС № 355 adopts a наредба „… съгласно изискванията на
+    Закона за счетоводството“; only a law or a КС act can amend the act."""
+    toc = dv.IssueToc([
+        dv.TocMaterial("Министерски съвет", "Постановление № 355 от 17 декември 2026 г. за "
+                       "приемане на Наредба … съгласно изискванията на Закона за счетоводството",
+                       248599, 1),
+        dv.TocMaterial("Конституционен съд", "Решение № 21 … на чл. 5 от Закона за "
+                       "счетоводството", 248600, 2),
+    ])  # fmt: skip
+    monkeypatch.setattr(dv, "fetch_issue_all", lambda fx, id_obj: ([], toc))
+    fx, sent = _fetcher(tmp_path, [_TEXT])
+    zsch = watch.Tracked("zsch", "ЗСч", "Закона за счетоводството")
+    rep = watch.scan_issue(fx, 12765, "2026-12-22", [zsch])
+    assert [h.id_mat for h in rep.hits] == [248600] and not sent

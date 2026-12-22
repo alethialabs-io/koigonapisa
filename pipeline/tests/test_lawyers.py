@@ -282,3 +282,10 @@ def test_liftable() -> None:
     assert lawyerreview.liftable(f())
     assert not lawyerreview.liftable(f(range="r1"))
     assert not lawyerreview.liftable(f(kind="cycle"))
+
+
+def test_the_unreviewed_sentence_says_problem_and_the_old_wording_is_still_swapped() -> None:
+    assert lawyerreview.UNREVIEWED_BG == build._UNREVIEWED_BG
+    assert "проблемът" in lawyerreview.UNREVIEWED_BG and "находка" not in lawyerreview.UNREVIEWED_BG
+    before = lawyerreview.UNREVIEWED_BG_BEFORE
+    assert before.replace("находката", "проблемът") == lawyerreview.UNREVIEWED_BG

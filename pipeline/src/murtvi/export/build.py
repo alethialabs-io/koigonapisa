@@ -2720,7 +2720,7 @@ KIND_BG = {
 }
 
 _UNREVIEWED_BG = (
-    "Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“."
+    "Непрегледано от юрист: до първия кръг човешки преглед проблемът е най-много „Вероятно“."
 )
 _UNREVIEWED_EN = (
     "Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -4540,7 +4540,7 @@ def touched_by_failed_steps(steps: list[dict[str, Any]]) -> tuple[bool, set[str]
 AUTOMATIC_PROBABLE = False
 
 _AUTOMATIC_BG = (
-    "Препратката засяга автоматично сглобен акт, затова находката е най-много „За проверка“."
+    "Препратката засяга автоматично сглобен акт, затова проблемът е най-много „За проверка“."
 )
 _AUTOMATIC_EN = (
     "The reference involves an automatically assembled act, so this is at most a signal."

@@ -241,13 +241,14 @@ def sibling_targets(draw: st.DrawFn) -> list[Target]:
         # articles (paths._is_article_in_list)
         n = draw(sub if child_t in ("para", "item") and parent and parent[0].t == "art" else nums)
         if (
-            child_t == "para"
+            child_t in ("para", "item")
             and parent
             and parent[0].t == "art"
             and parent[0].s
             and n == parent[0].n
         ):
-            # "чл. 38г, ал. 1, 38д" lists a later lettered article (paths._is_article_in_list)
+            # "чл. 38г, ал. 1, 38д" lists a later lettered article (paths._is_article_in_list);
+            # so does "чл. 10а, ал. 1, т. 1 и 10б", in a list of точки as of алинеи
             n = n + 1 if n < 40 else n - 1
         return S(t=child_t, n=n, s=draw(suffixes), zone=z if zone is None else None)
 
@@ -321,3 +322,11 @@ def test_heading_suffix_then_title_in_capitals() -> None:
     got = parse_heading("Глава седемнадесета „а“ПРЕДОСТАВЯНЕ, ОСВОБОЖДАВАНЕ")
     assert got is not None and (got[0].n, got[0].s) == (17, 1)
     assert got[1] == "ПРЕДОСТАВЯНЕ, ОСВОБОЖДАВАНЕ"
+
+
+def test_a_lettered_article_after_a_list_of_points() -> None:
+    """„чл. 10а, ал. 1, т. 1 и 10б“: 10б after a lettered чл. 10а is the next article, as
+    „чл. 38г, ал. 1, 38д“ is, not a т. 10б (the case the round trip above once drew)."""
+    cm = parse_citation("чл. 10а, ал. 1, т. 1 и 10б")
+    assert cm is not None
+    assert [path_slug(t.start) for t in cm.targets] == ["chl-10a/al-1/t-1", "chl-10b"]

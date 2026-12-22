@@ -802,7 +802,9 @@ def names_entry(name: str, e: dict[str, Any]) -> bool:
     if not want or not (
         got == want
         or (
-            re.match(r"\s*[–—;]|\s+(?:в\s+частта|от\s+него)\b", got[len(want) :])
+            re.match(
+                r"\s*[–—;]|\s+(?:в\s+частта|от\s+него|на\s+министерств\w*)\b", got[len(want) :]
+            )
             and got.startswith(want)
         )
     ):
@@ -884,6 +886,8 @@ def index_entry(
             add(r, "correction")
         elif (
             m
+            # a correction of a decree (one that amends the act); not of another act
+            and re.match(r"Поправк[аи]\s+(?:\S+\s+){0,6}?(?:към|в|на)\s+Постановление", t)
             and (fixed := (int(m.group(1)), int(m.group(2))))
             and (
                 fixed == base_issue

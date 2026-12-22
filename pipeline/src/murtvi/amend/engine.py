@@ -1866,6 +1866,18 @@ class ActState:
                     op = replace(op, old=spaced)
                 else:
                     op = replace(op, anchor=spaced)
+        if not hits and not op.heading and (got := _spaced_otherwise(scope, needle, op)):
+            # "в занаятчийско предприятие" in "… изучават занаят взанаятчийско предприятие"
+            # (ЗЗ (2001) чл. 45, ал. 1, a scan, ДВ бр. 28/2011, § 34), "Резолюция A.974(24)"
+            # in "Резолюция A.974 (24)" (КТК, бр. 108/2020, § 17): the words with their
+            # spaces set otherwise, once in the unit
+            step.warnings.append(f"„{needle}“ read as „{got}“ (spaced otherwise)")
+            hits = self._occurrences(scope, got, op)
+            needle = got
+            if op.kind == "insert-words" or to_end:
+                op = replace(op, anchor=got)
+            else:
+                op = replace(op, old=got)
         if not hits:
             raise StepError(f"text not found: „{needle}“")
         if op.kind == "insert-words" and len(hits) > 1:
@@ -2022,6 +2034,14 @@ class ActState:
                 own = re.search(r"[.;:,!?]\s*$", text[j : sp[1]])
                 mark = op.new or (own.group(0).strip() if own else ".")
                 return text[:j] + mark + " " + text[sp[1] :].lstrip()
+            if re.search(r"(?:докрая|до\s+края)\s+на\s+изречението", op.raw) and (
+                nxt := re.search(r"[.;!?](?=\s+[А-ЯA-Z„(])", text[j:])
+            ):
+                # "след думите „ал. 1“ се поставя точка, а думите до края на изречението се
+                # заличават" (ДВ бр. 9/2011 on ЗЛОД): the sentence the words are in ends;
+                # the next ones stay
+                end = j + nxt.end()
+                return text[:j] + (op.new or nxt.group(0)) + text[end:]
             own = re.search(r"[.;:,]\s*$", text[j:])
             return text[:j] + (op.new or (own.group(0).strip() if own else ""))
         if op.kind == "delete-words" and text[i - 1 : i] == "/" and text[j : j + 1] == "/":
@@ -3583,6 +3603,29 @@ _IN_ACT_TITLE_RE = re.compile(
 
 #: A designator that opens an item of a list ("глава осма", "раздел III", "чл. 220").
 _DESIG_RE = re.compile(r"(?:глава|глави|раздел|раздели|чл\.|ал\.|т\.|§)\s")
+
+
+def _spaced_otherwise(scope: list[Node], needle: str, op: AmendOp) -> str | None:
+    """The words of ``needle`` where the text sets its spaces otherwise: a scan that ran two
+    words together ("взанаятчийско предприятие") or a text that spaces what the quote does
+    not ("A.974 (24)", "125/ 255"). Only a quote of some length, found once in the unit, and
+    not cut out of a longer word or number; the text's own spelling is returned."""
+    bare = re.sub(r"\s+", "", _fold(needle))
+    if op.sentence or op.everywhere or len(bare) < 8:
+        return None
+    pat = re.compile(r"\s*".join(re.escape(c) for c in bare))
+    found: list[str] = []
+    for n in scope:
+        text = _fold(n.text)
+        for m in pat.finditer(text):
+            if (m.start() > 0 and text[m.start() - 1].isalnum() and bare[0].isalnum()) or (
+                m.end() < len(text) and text[m.end()].isalnum() and bare[-1].isalnum()
+            ):
+                continue
+            found.append(n.text[m.start() : m.end()])
+    if len(found) != 1 or found[0] == needle:
+        return None
+    return found[0]
 
 
 def _comma_to_conj(text: str, i: int, needle: str, op: AmendOp) -> bool:

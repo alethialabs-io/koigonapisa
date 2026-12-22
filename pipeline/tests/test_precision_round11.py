@@ -492,3 +492,32 @@ def test_the_word_after_the_anchor_gives_way() -> None:
     assert live["chl-17/al-1/t-2"] == ("след допитване до населението чрез референдум или "
                                        "подписка на населението в района.")  # fmt: skip
     assert live["chl-20"] == "Лицата подават заявление."
+
+
+def test_chapters_that_run_on_through_parts_stay_flat() -> None:
+    """КЗ: its chapters run on through its parts (some read nested): „В част трета се създава
+    глава тридесет и първа „а“ …“ makes glava-31a, as before, not chast-3/glava-31a."""
+    st, steps = _run(
+        ["ОБЩА ЧАСТ", "Глава първа", "ПРЕДМЕТ", "Чл. 1. Едно.",
+         "Част трета", "РАЗПРОСТРАНЕНИЕ", "Глава тридесет и първа", "АГЕНТИ", "Чл. 31. Агенти.",
+         "Глава тридесет и втора", "ПРАВО", "Чл. 32. Право."],
+        ["§ 1. В част трета след чл. 31 се създава глава тридесет и първа „а“ с чл. 31а:",
+         "„Глава тридесет и първа „а“", "ПОСРЕДНИЦИ", "Чл. 31а. Посредници.“"],
+    )  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert "chast-1/glava-1" in live  # a named part's chapters are nested (НК, КЗ)
+    assert "glava-31a" in live and "chast-3/glava-31a" not in live
+
+
+def test_a_conjunction_added_at_the_end_after_a_comma() -> None:
+    """ДВ бр. 105/2014 on ЗКПО чл. 182, ал. 1, т. 3: „В т. 3 накрая се поставя запетая и се
+    добавя съюзът „или““ — „… в затруднено положение, или“ (the first batch of this round
+    read „…, или.“)."""
+    st, steps = _run(
+        ["Чл. 182. (1) Помощ не се предоставя:", "1. на едни;",
+         "3. на предприятия в затруднено положение."],
+        ["§ 1. В чл. 182, ал. 1, т. 3 накрая се поставя запетая и се добавя съюзът „или“."],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-182/al-1/t-3"] == "на предприятия в затруднено положение, или"

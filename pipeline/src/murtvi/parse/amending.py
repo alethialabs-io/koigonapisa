@@ -1259,7 +1259,7 @@ _PUNCT_REWRITES: list[tuple[regex.Pattern[str], Any]] = [
         # on ЗДПУ чл. 20, т. 8, as it did)
         regex.compile(r"(?:думите|думата)\s+„(?P<x>[^„“]*„[^„“]*)“\s+и\s+"
                       r"запетаята\s+пред\s+и\s+след\s+(?:тях|нея|него)\s+се\s+заличава(?:т)?"),
-        lambda m: "думите „, " + m["x"] + "“,“ се заличават",
+        lambda m: "думите „" + m["x"] + "““ и запетаята пред и след тях се заличават",
     ),
     # "думите„чл. 24б …“" (ДВ бр. 9/2011 on ЗЧРБ): the space before the quote left out
     (regex.compile(r"\b(думите|думата)„"), r"\1 „"),

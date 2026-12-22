@@ -1044,10 +1044,15 @@ class ActState:
         Част втора“, ДВ бр. 70/2008, § 37; „В част втора, глава първа наименованието на раздел
         II“, бр. 100/2010, § 33) is read in the part and chapter the instruction names
         (precision round 11)."""
-        if not op.targets or not any(
-            len(n.path) > 1 and n.path[0].t == "part" and n.path[1].t == "chapter"
-            for n in self.nodes.values()
-        ):
+        if not op.targets:
+            return op
+        # only an act whose parts number their chapters anew: one chapter number under two
+        # parts (not КЗ, whose chapters run on through its parts, some of them nested)
+        seen: dict[tuple[int, int], set[int]] = {}
+        for n in self.nodes.values():
+            if len(n.path) == 2 and n.path[0].t == "part" and n.path[1].t == "chapter":
+                seen.setdefault((n.path[1].n, n.path[1].s), set()).add(n.path[0].n)
+        if not any(len(v) > 1 for v in seen.values()):
             return op
         part = chap = None
         if (mp := _PART_NAMED_RE.search(op.raw)) is not None:
@@ -2321,6 +2326,11 @@ class ActState:
                 trail = m.group(0) if m else ""
                 core = seg[: -len(trail)] if trail else seg
                 sep = ", " if re.search(r"поставя\s+запетая", op.raw) else " "
+                if sep == ", " and re.fullmatch(r"и|или|както\s+и", new):
+                    # "В т. 3 накрая се поставя запетая и се добавя съюзът „или“" (ДВ бр.
+                    # 105/2014 on ЗКПО чл. 182, ал. 1): the list goes on after the
+                    # conjunction; the point's final mark goes (precision round 11)
+                    trail = ""
                 out = core + sep + new + ("" if re.search(r"[.;:,]$", new) else trail)
                 if (
                     re.search(r"добавя\s+следният\s+текст", op.raw)

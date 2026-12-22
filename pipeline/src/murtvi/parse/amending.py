@@ -2068,6 +2068,13 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     """Classify one § / точка / буква of an amending act."""
     payload = payload or []
     text = _UNITS_STRUCK_RE.sub(r"\g<u> се отменя\g<t>", text)
+    # "В чл. 49д се създава заглавие: „Съхраняване на документацията …“" (ДВ бр. 92/2018 on
+    # ЗПОО), "Създава се заглавие: „Правомощия на кметовете на общини“." (бр. 47/2019 on
+    # ЗАПСМП, under „В чл. 94р:“): an article's heading, put where it had none
+    text = regex.sub(r"^(?P<a>(?:В|Във)\s+чл\.\s*\d+[а-я]*\s+)?(?:се\s+създава|[Сс]ъздава\s+се)\s+"
+                     r"заглавие\s*:?\s*(?=„(?![^“]*разпоредб))",
+                     lambda m: f"{m['a'] or ''}заглавието се изменя така: "
+                     if m["a"] else "Заглавието се изменя така: ", text)
     # "В чл. 190г, т. 1 се създава буква „o“:" (ДВ бр. 23/2021 on ЗЗП), "Буква „e“ се изменя
     # така:" (бр. 102/2015 on ЗЗВВХВС): a Latin look-alike for the Cyrillic letter
     text = regex.sub(r"(?<=\b[Бб]укв[аи]\s+„)[aeopcxyk](?=“)",

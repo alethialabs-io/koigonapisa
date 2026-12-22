@@ -2055,6 +2055,20 @@ class ActState:
             chosen: list[tuple[Node, int]] = []
             for t in op.targets:
                 mine = [(n, i) for n, i in hits if is_prefix(t, n.path)]
+                if (
+                    len(mine) > 1
+                    and op.kind == "delete-words"
+                    and op.near is None
+                    and re.fullmatch(r"(?:и|или|на|в|във|за|с|със|от|по|а|но)", needle)
+                ):
+                    # "В т. 4 преди думите „чл. 51б“ съюзът „и“ се заличава …" (ДВ бр.
+                    # 101/2016, § 5 on ЗТТСТИ чл. 52, ал. 1, т. 4) read without its place: a
+                    # bare conjunction or preposition, there several times, is never struck
+                    # out everywhere (precision round 12)
+                    raise StepError(
+                        f"{len(mine)} occurrences of „{needle}“ in {path_slug(t)}; which is meant"
+                        " is not said"
+                    )
                 if len(mine) > 1:
                     # "след думите „X“ съюзът „или“ се заличава": the one after X
                     first = op.kind == "replace-words" or (

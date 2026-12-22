@@ -206,3 +206,23 @@ def test_an_unnumbered_annex_created() -> None:
     )  # fmt: skip
     _ok(steps)
     assert _live(st)["pril"] == "към чл. 1, ал. 2"
+
+
+def test_the_conjunction_before_words_gives_way_to_a_comma() -> None:
+    """ДВ бр. 101/2016, § 5 on ЗТТСТИ чл. 52, ал. 1, т. 4: „преди думите „чл. 51б“ съюзът „и“
+    се заличава и се поставя запетая“. Main struck out every „и“ of the point („ал. 1 2, чл.
+    26в чл. 51б …“): false text."""
+    st, steps = _run(
+        ["Чл. 1. По чл. 26а, ал. 1 и 2, чл. 26в и чл. 51б относно чл. 43а, ал. 1, 2 и 6."],
+        ["§ 1. В чл. 1 преди думите „чл. 51б“ съюзът „и“ се заличава и се поставя запетая."],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-1"] == "По чл. 26а, ал. 1 и 2, чл. 26в, чл. 51б относно чл. 43а, ал. 1, 2 и 6."
+
+
+def test_a_bare_conjunction_there_several_times_is_not_struck_everywhere() -> None:
+    _, steps = _run(
+        ["Чл. 1. По чл. 26а, ал. 1 и 2 и чл. 51б."],
+        ["§ 1. В чл. 1 съюзът „и“ се заличава."],
+    )  # fmt: skip
+    assert not steps[0].ok

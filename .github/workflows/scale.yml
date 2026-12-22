@@ -273,6 +273,8 @@ jobs:
         run: |
           mkdir -p "$W/diag"
           sel=(--held); [ -n "$ACTS" ] && sel=(--slugs "$(echo "$ACTS" | tr ' ' ',')")
+          # acts=automatic: every automatic act with a failed step, ranked (precision round 11)
+          [ "$ACTS" = "automatic" ] && sel=(--automatic)
           [ -n "${{ needs.params.outputs.unit }}" ] && sel+=(--unit "${{ needs.params.outputs.unit }}")
           uv run python ../scripts/failed-steps.py --prep "$W/prep" "${sel[@]}" --raw > "$W/diag/failed-steps.md"
           cat "$W/diag/failed-steps.md"

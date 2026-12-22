@@ -309,7 +309,7 @@ RE_INSERT_WORDS = _rx(
     # "се добавя текстът „за срок от 3 години“" (ДВ бр. 123/1997, § 9, ЗННД)
     # "след думите „Чужди държави“ се добавя съюзът „и“" (ДВ бр. 98/1997, § 2, ЗСПЗЗ чл. 3)
     + r"се\s+добавя(?:т)?\s+(?:(?:думите|думата|текстът|текста|съюзът|съюза|предлогът|"
-    r"предлога)\s+)?(?P<new>" + _Q + ")"
+    r"предлога|цифрата|числото|изразът)\s+)?(?P<new>" + _Q + ")"
 )
 #: Fallback for collapsed nested quotes ("след думите „управление „Банково“ се …").
 RE_INSERT_WORDS_LOOSE = _rx(
@@ -368,7 +368,7 @@ _TRUNC_TAIL = (
     r"(?:с[еа]\s+заличава(?:т)?|се\s+заличават)"
 )
 RE_TRUNCATE = _rx(
-    r"(?:(?<!запетаята\s)след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+" + _TRUNC_TAIL
+    r"(?:(?<!запетаята\s)след\s+(?:думите|думата|цифрата|числото)\s+(?P<anchor>" + _Q + r")\s+" + _TRUNC_TAIL
     + r"|запетаята\s+след\s+(?:думите|думата)\s+(?P<anchor2>" + _Q + r")\s+се\s+заменя\s+"
     r"(?:с|със)\s+(?P<p3>" + _MARK + r")\s*,?\s+(?:и|а)\s+(?:текстът|думите|изразът)\s+"
     r"(?:(?:докрая|до\s+края)(?P<sent2>\s+на\s+изречението)?\s+)?се\s+заличава(?:т)?)"
@@ -380,6 +380,7 @@ _MARK_OF = {"точката": ".", "точката и запетаята": ";", 
 RE_FINAL_MARK = _rx(
     r"накрая\s+(?P<old>точката\s+и\s+запетаята|точката|запетаята|двоеточието)\s+се\s+"
     r"заменя(?:т)?\s+(?:с|със)\s+(?P<new>точка\s+и\s+запетая|точка|запетая|двоеточие)\b"
+    r"(?:\s+и\s+се\s+добавя\s+съюзът\s+„(?P<conj>и|или|както\s+и)“)?"
 )
 #: "В ал. 1 изречение второ се заличава" (a whole sentence, no quoted words).
 RE_DELETE_SENTENCE = _rx(
@@ -1203,6 +1204,23 @@ _PUNCT_REWRITES: list[tuple[regex.Pattern[str], Any]] = [
                       r"създават|отменя|отменят|изменя)\b)"),
         "се",
     ),
+    # "след думата „глоба“ се добавя „ - за физическите лица …“ и се поставя запетая" (ДВ бр.
+    # 92/2002 on ЗМ (1998) чл. 235, ал. 1): the comma after the words added
+    (
+        regex.compile(r"(?P<h>(?:след|пред|преди)\s+(?:думите|думата)\s+„[^„“]+“\s+се\s+добавя(?:т)?"
+                      r"\s+(?:\w+\s+)?[„“][^„“]+)“\s+и\s+(?:след\s+(?:тях|него|нея)\s+)?се\s+поставя"
+                      r"\s+запетая"),
+        r"\g<h>,“",
+    ),
+    # "В чл. 40 първото изречение се заличава." (ДВ бр. 69/2003 on ЗМСМА)
+    (
+        regex.compile(r"\b(първото|второто|третото|четвъртото|петото|последното)\s+изречение\b"),
+        lambda m: "изречение " + m[1][:-2],
+    ),
+    # "се добавя “ - за физическите лица …“" (ДВ бр. 92/2002 on ЗМ (1998)), "се заменя
+    # със“Sabanejewia“": a closing quote opens the words
+    (regex.compile(r"(се\s+(?:добавя|добавят|заменя|заменят)\s+(?:със?\s*)?)“(?=\s*[-–\w])"),
+     r"\1„"),
     # "думите„чл. 24б …“" (ДВ бр. 9/2011 on ЗЧРБ): the space before the quote left out
     (regex.compile(r"\b(думите|думата)„"), r"\1 „"),
     # "след думите „ал. 1“ се добавя и „и 2“" (ДВ бр. 99/2002 on ЗЛОД): "and also" — the words
@@ -1242,7 +1260,7 @@ _PUNCT_REWRITES: list[tuple[regex.Pattern[str], Any]] = [
                       r"(?P<o>точката\s+и\s+запетаята|точката|запетаята)\s+се\s+заменя(?:т)?\s+"
                       r"със?\s+(?P<n>запетая|точка\s+и\s+запетая)\s+и\s+се\s+добавя\s+"
                       r"(?:съюзът\s+|думите\s+|думата\s+)?„(?P<y>и|или|както\s+и)“"),
-        r"накрая \g<o> се заменя с \g<n>, а накрая се добавя „\g<y>“",
+        r"накрая \g<o> се заменя с \g<n> и се добавя съюзът „\g<y>“",
     ),
     # "запетаята след думата „преподавателски“ се заличава" (ДВ бр. 101/2010, § 51, ЗОВСРБ
     # чл. 97, ал. 4): the comma only, not the word
@@ -2030,10 +2048,19 @@ def _words_then_points(
     return [*ops, points], out
 
 
+#: "В чл. 8, ал. 2 т. 1 и 3 се заличават." (ЗАРПОДМ), "Буква „б“ се заличава." (ЗБСППМН), "В
+#: приложение № 2 т. 18, 25 и 28 се заличават." (ЗМПВВППРБ): units struck out are repealed
+#: (precision round 11)
+_UNITS_STRUCK_RE = regex.compile(r"(?<![„\w])(?P<u>(?:[Тт]\.|[Тт]очки|[Тт]очка|[Бб]уква|[Бб]укви|[Аа]л\.|"
+                      r"[Аа]линея|[Аа]линеи)\s*(?:„[а-я]“|\d+[а-я]?)(?:\s*(?:,|и)\s*"
+                      r"(?:„[а-я]“|\d+[а-я]?))*)\s+се\s+заличава(?P<t>т)?\b(?!\s+(?:думите|думата))")
+
+
 def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                    in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
     payload = payload or []
+    text = _UNITS_STRUCK_RE.sub(r"\g<u> се отменя\g<t>", text)
     row_name = ctx.row  # a row of an annex's table named by its words above this point
     if (
         len(payload) == 1
@@ -2196,6 +2223,9 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         consumed.append(m.span())
         marks = {"old": _MARK_OF[" ".join(m.group("old").split())],
                  "new": _TRUNCATE_MARK[" ".join(m.group("new").split())]}  # fmt: skip
+        if m.group("conj"):
+            # "т. 1 точката и запетаята се заменят със запетая и се добавя съюзът „и“"
+            marks["new"] += f" {m.group('conj')}"
         found.append((m.start(), m.end(), "replace-words", {**marks, "note": "final mark"}))
     for m in RE_CONJ_COMMA.finditer(rest):
         if not free(m):

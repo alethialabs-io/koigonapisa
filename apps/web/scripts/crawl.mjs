@@ -10,7 +10,7 @@
  *   CONC=1 DELAY=500 node scripts/crawl.mjs https://…        # the live site, gently
  *
  * MAX (pages to fetch, default 3000), CONC (parallel requests, default 6), DELAY (ms after each
- * request, per worker, default 0), LIMIT (requests in all, default none). Exits 1 if a link is broken. Prints Markdown.
+ * request, per worker, default 0), LIMIT (requests in all, default none), TIME (seconds, default none). Exits 1 if a link is broken. Prints Markdown.
  */
 
 const site = (process.argv[2] ?? "http://localhost:3020").replace(/\/$/, "");
@@ -19,6 +19,9 @@ const CONC = Number(process.env.CONC ?? 6);
 const DELAY = Number(process.env.DELAY ?? 0);
 /** Stop after this many requests in all (for a gentle pass over the live site). */
 const LIMIT = Number(process.env.LIMIT ?? Infinity);
+/** And after this many seconds. */
+const DEADLINE = Date.now() + Number(process.env.TIME ?? Infinity) * 1000;
+const done = () => fetched >= LIMIT || Date.now() > DEADLINE;
 const UNITS_PER_ACT = 4;
 const VARIANTS_PER_PATH = 4;
 
@@ -110,7 +113,7 @@ async function visit(path) {
 
 async function worker() {
   for (;;) {
-    if (fetched >= LIMIT) return;
+    if (done()) return;
     const path = queue.shift();
     if (path === undefined) return;
     await visit(path);
@@ -120,12 +123,12 @@ async function worker() {
 
 for (const s of SEEDS) add(s, "(seed)", true);
 // Workers end when the queue is momentarily empty; restart them until it stays empty.
-while (queue.length && fetched < LIMIT) await Promise.all(Array.from({ length: CONC }, worker));
+while (queue.length && !done()) await Promise.all(Array.from({ length: CONC }, worker));
 
 const broken = [...seen].filter(([, e]) => e.status !== undefined && (e.status === 0 || e.status >= 400));
 const redirected = [...seen].filter(([, e]) => e.status >= 300 && e.status < 400 && e.from !== "(seed)");
 console.log(`### Link check: ${site}\n`);
-console.log(`${seen.size} links found, ${fetched} requests; ${broken.length} broken, ${redirected.length} internal links that redirect.\n`);
+console.log(`${seen.size} links found, ${fetched} requests${queue.length ? ` (stopped with ${queue.length} unchecked)` : ""}; ${broken.length} broken, ${redirected.length} internal links that redirect.\n`);
 if (broken.length) {
   console.log("| status | link | linked from |\n|---|---|---|");
   for (const [p, e] of broken) console.log(`| ${e.status || e.error} | \`${p}\` | \`${e.from}\` |`);

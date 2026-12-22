@@ -215,7 +215,7 @@ jobs:
       - name: Link check (internal links, provisions sampled)
         continue-on-error: true
         run: |
-          if [ -f apps/web/scripts/crawl.mjs ]; then node apps/web/scripts/crawl.mjs http://localhost:3020 | tee -a "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f apps/web/scripts/crawl.mjs ]; then LIMIT=8000 TIME=600 node apps/web/scripts/crawl.mjs http://localhost:3020 | tee -a "$GITHUB_STEP_SUMMARY"; fi
       - name: Lighthouse (mobile)
         run: |
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3020/ && break; sleep 2; done

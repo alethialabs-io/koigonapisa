@@ -1989,8 +1989,10 @@ the voided law of бр. 87/1995 had retitled.
   amendment step failed for the citing or the cited unit or a parent of either, no fact of
   the finding is partial, and the automatic act's history has no unresolved issue (an issue
   its ДВ history note names that the generator could not match to an amending law); a failed
-  step that names no unit counts against every unit of its act. Never „Потвърдено от
-  юрист“; AI review never promotes.
+  step that names no unit counts against every unit of its act. A `holds` verdict of the AI
+  review against ДВ lifts such a finding to „Вероятно“ (`export/aireview.py`), unless it is a
+  range member (a signal by design) or rests on an AI-applied step; a `false` verdict moves it
+  to the act's `rejected` list. Nothing reaches „Потвърдено от юрист“ without a lawyer.
 - **Held back.** An automatic act with more than 10 % of its amendment steps not applied, or
   that fails to build, is not published and not judged against (no published act's
   reference is judged against it). It is listed in `index.heldBack` with the reason, with the

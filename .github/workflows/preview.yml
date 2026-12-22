@@ -89,6 +89,12 @@ jobs:
             ["25-acts-empty", "/aktove?q=%D0%BD%D1%8F%D0%BC%D0%B0%D1%82%D0%B0%D0%BA%D1%8A%D0%B2"],
             ["26-provision", `/akt/zzd/chl-45`],
             ["27-check", "/proveri"],
+            ["28-og-act", "/akt/zsv/opengraph-image"],
+            ["29-og-finding", `/nahodka/${f}/opengraph-image`],
+            ["30-og-home", "/opengraph-image"],
+            ["31-data", "/danni"],
+            ["32-join", "/vklyuchete-se"],
+            ["33-palette-api", "/api/v1/findings?problemi=veroyatno&limit=3"],
           ];
           const sizes = [["desktop", { width: 1440, height: 900 }, 1], ["phone", { width: 390, height: 844 }, 2]];
           const browser = await chromium.launch();

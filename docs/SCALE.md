@@ -2461,7 +2461,7 @@ export-2026-12-19-51041086629. The 9 findings the preview blamed on бр. 115:
   in force 10.3.2026, and § 149 of бр. 27/2026 creates another from 1.1.2027.
 
 None of these comes from бр. 115. бр. 115 brings five new ЗЗО findings (batch 51141767666,
-compare 51164310676):
+compare 51164310676; both ЗЗО false findings are gone in batch 51165924373, compare 51188434926):
 
 - ЗЗО чл. 45, ал. 2 → „ал. 1, ал. 1а“ and „ал. 1, ал. 1г“ (×2): false, an extractor slip. The
   new text reads „по ал. 1, с изключение на т. 11, 12, 15 и 16 и ал. 1а – 1г“, and ал. 1 was put

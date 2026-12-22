@@ -2056,11 +2056,29 @@ _UNITS_STRUCK_RE = regex.compile(r"(?<![„\w])(?P<u>(?:[Тт]\.|[Тт]очки|
                       r"(?:„[а-я]“|\d+[а-я]?))*)\s+се\s+заличава(?P<t>т)?\b(?!\s+(?:думите|думата))")
 
 
+_COMMAS_QUOTE_RE = regex.compile(r"(?<=^|[\s:]),,(?=[(\w§])")
+_NAMED_HEADING_RE = regex.compile(
+    r"^(?P<pre>.*?)се\s+създава\s+(?:нов\s+|нова\s+)?(?P<k>раздел|глава)\s+"
+    r"(?P<n>[IVXLІ]+[а-я]?|[а-я]+(?:\s+„[а-я]“)?)\s+(?:с\s+наименование\s+)?„(?P<name>.+)“\s*\.?\s*$"
+)
+
+
 def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                    in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
     payload = payload or []
     text = _UNITS_STRUCK_RE.sub(r"\g<u> се отменя\g<t>", text)
+    # "Създава се нова ал. 3: ,,(3) В срока по ал. 1 …“" (ДВ бр. 24/2018 on ЗБЛД, бр. 97/2017
+    # on ЗТМТМ): two commas typed for the opening quote
+    text = _COMMAS_QUOTE_RE.sub("„", text)
+    payload = [_COMMAS_QUOTE_RE.sub("„", x) for x in payload]
+    if not payload and (mh := _NAMED_HEADING_RE.match(text)) is not None:
+        # "След чл. 107з се създава раздел II с наименование „Административни наказания“."
+        # (ДВ бр. 95/2009 on ЗАДС), "След чл. 112 се създава нов раздел IV „Изграждане на нови
+        # пристанища …“." (ДВ бр. 24/2004 on ЗМПВВППРБ): the heading's new text is its name
+        kind_ = mh["k"].lower()
+        text = f"{mh['pre']}се създава {kind_} {mh['n']}:"
+        payload = [f"„{kind_.capitalize()} {mh['n']}", f"{mh['name']}“"]
     row_name = ctx.row  # a row of an annex's table named by its words above this point
     if (
         len(payload) == 1
@@ -2573,7 +2591,11 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             # the clause places it by ("След чл. 187", "преди чл. 307")
             place = regex.search(r"(?:след|преди)\s+чл\.\s*(\d+[а-я]?)", rest[: mi.start()],
                                  regex.I)  # fmt: skip
-            if named is not None and paths and paths[0][0].t == "section" and place is not None:
+            # (precision round 11: also "След чл. 107з се създава раздел II …", ЗАДС)
+            alone = bool(headings) and len(paths) == len(headings)  # no articles with it
+            if (named is not None or alone) and paths and paths[0][0].t == "section" and (
+                place is not None
+            ):
                 kw["anchor"] = f"чл. {place.group(1)}"
             if paths:
                 kw["targets"] = paths

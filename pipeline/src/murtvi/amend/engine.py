@@ -3093,6 +3093,8 @@ class ActState:
         n = self.live(art)
         head = parse_slug(n.parent) if n is not None and n.parent else ()
         if not head or head[0].t != "chapter":
+            if n is not None and not head:
+                return section  # an act of раздели with no глави: the раздел stands alone
             raise StepError(f"раздел placed by {article}: its глава is not known")
         return (head[0], *section)
 

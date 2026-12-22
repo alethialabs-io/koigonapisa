@@ -179,3 +179,30 @@ def test_a_new_lead_in_keeps_the_points() -> None:
     assert live["chl-2"] == "Опасни вещества и препарати са тези от категориите:"
     assert live["chl-2/t-1"] == "експлозивни;" and live["chl-2/t-2"] == "лесно запалими;"
     assert live["chl-2/t-3"] == "корозивни."
+
+
+def test_a_section_created_by_its_name_alone() -> None:
+    """ДВ бр. 95/2009, § 67 on ЗАДС: „След чл. 107з се създава раздел II с наименование
+    „Административни наказания“.“; ДВ бр. 24/2004, § 45 on ЗМПВВППРБ: „След чл. 115 се създава
+    раздел VI „Национална компания „Пристанища“.“ — no new text below: the name is the heading,
+    and the раздел is of the глава of the article it follows."""
+    st, steps = _run(
+        ["Глава първа", "ОБЩИ", "Чл. 1. Едно.", "Раздел I", "Общи", "Чл. 2. Две.", "Чл. 3. Три.",
+         "Глава втора", "ДРУГИ", "Чл. 4. Четири."],
+        ["§ 1. След чл. 2 се създава раздел II с наименование „Административни наказания“.",
+         "§ 2. След чл. 3 се създава нов раздел III „Национална компания „Пристанища“."],
+    )  # fmt: skip
+    _ok(steps)
+    assert st.nodes["glava-1/razdel-2"].heading == "Административни наказания"
+    assert st.nodes["glava-1/razdel-3"].heading == "Национална компания „Пристанища“"
+    assert st.nodes["chl-3"].parent == "glava-1/razdel-2"
+
+
+def test_two_commas_for_an_opening_quote() -> None:
+    """ДВ бр. 24/2018, § 48 on ЗБЛД: „Създава се нова ал. 3: ,,(3) В срока по ал. 1 …“.“"""
+    st, steps = _run(
+        ["Чл. 1. (1) Едно.", "(2) Две."],
+        ["§ 1. В чл. 1 се създава ал. 3: ,,(3) Три.“"],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-1/al-3"] == "Три."

@@ -274,14 +274,14 @@ def test_the_conjunction_after_words_gives_way_to_a_comma() -> None:
 def test_an_annex_left_to_the_pdf_is_not_made_of_the_editors_note() -> None:
     """„Създава се приложение към чл. 99а, ал. 1: „Приложение към чл. 99а, ал. 1 / Забележка
     на редакцията: виж приложението в PDF-а на броя““ (ДВ бр. 60/2012 on ЗДвП): no annex with
-    the note for its text."""
+    the note for its text: the annex with its heading alone, which a later law may repeal."""
     st, steps = _run(
         ["Чл. 1. Текст."],
         ["§ 1. Създава се приложение към чл. 1:", "„Приложение към чл. 1",
          "Забележка на редакцията: виж приложението в PDF-а на броя“"],
     )  # fmt: skip
-    assert not steps[0].ok
-    assert "pril" not in _live(st)
+    _ok(steps)
+    assert "Забележка" not in _live(st)["pril"]
 
 
 def test_a_comma_put_and_the_conjunction_struck_with_a_comma_between() -> None:

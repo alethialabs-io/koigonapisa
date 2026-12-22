@@ -293,3 +293,16 @@ def test_a_section_renumbered_by_its_name() -> None:
     h = {n.slug: n.heading for n in st.ordered() if n.status == "live"}
     assert h["glava-1/razdel-4"] == "В" and h["glava-1/razdel-3"] == "Бб"
     assert st.nodes["chl-2"].parent == "glava-1/razdel-3"
+
+
+def test_a_sentence_after_a_semicolon() -> None:
+    """ДВ бр. 17/2018 on ЗФ: „В чл. 55е, т. 6 изречение второ се заличава.“ in „директното
+    влагане … на животните; в случаите, когато … се допуска директно влагане на ВМП ….“ — ДВ
+    counts the part after the semicolon as the second sentence."""
+    st, steps = _run(
+        ["Чл. 1. Забранява се:", "1. продажбата;",
+         "2. влагането във фуражите; в случаите, когато има дозатор, се допуска влагане."],
+        ["§ 1. В чл. 1, т. 2 изречение второ се заличава."],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-1/t-2"] == "влагането във фуражите."

@@ -491,6 +491,21 @@ _SPLIT_RE = re.compile(
 )
 
 
+def _last_clause(text: str, which: str) -> tuple[int, int, str] | None:
+    """The last sentence of ``text`` as ДВ may count it, the part after a semicolon („…
+    животните; в случаите, когато … .“), when ``which`` is one past the sentences the text
+    has: (where the semicolon is, where the text ends, its final mark)."""
+    starts = [0, *(m.end() for m in _SPLIT_RE.finditer(text))]
+    k = _SENTENCE_ORD.get(which, 0)
+    if k != len(starts) + 1:
+        return None
+    semis = [m.start() for m in re.finditer(r";\s+(?=\S)", text) if m.start() > starts[-1]]
+    if len(semis) != 1:
+        return None
+    mark = re.search(r"[.;:]\s*$", text)
+    return semis[0], len(text), mark.group(0).strip() if mark else ""
+
+
 def _sentence_span(text: str, which: str) -> tuple[int, int] | None:
     starts = [0, *(m.end() for m in _SPLIT_RE.finditer(text))]
     spans = [
@@ -2712,6 +2727,14 @@ class ActState:
             raise StepError(f"target {path_slug(op.targets[0])} does not exist")
         assert op.sentence is not None
         span = _sentence_span(n.text, op.sentence)
+        if span is None and (cl := _last_clause(n.text, op.sentence)) is not None:
+            # "В чл. 55е, т. 6 изречение второ се заличава." (ДВ бр. 17/2018 on ЗФ) in "…
+            # животните; в случаите, когато …": ДВ counts the part after the semicolon as a
+            # sentence; the unit keeps its own final mark (precision round 11)
+            step.warnings.append(f"sentence {op.sentence} read as the part after „;“")
+            n.text = _tidy(n.text[: cl[0]] + cl[2])
+            self._touch(n, change, step)
+            return
         if span is None:
             raise StepError(f"sentence '{op.sentence}' not found in {n.slug}")
         lo, hi = span

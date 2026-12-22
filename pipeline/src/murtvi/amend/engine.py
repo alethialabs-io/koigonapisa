@@ -4030,10 +4030,12 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     # leva, promulgated after 5 July 1999): the quoted amounts of new leva, in the old leva
     # the text still prints (ДВ бр. 20/1999, чл. 2); the new words are the law's own
     # (precision round 12)
-    if (m_old := re.fullmatch(
-        r"(от\s+)?([1-9]\d{0,2})(\s+до\s+)([1-9]\d{0,2})(\s+лв\.)|([1-9]\d{0,2})(\s+лв\.)",
-        needle.strip(),
-    )) is not None:
+    if (
+        m_old := re.fullmatch(
+            r"(от\s+)?([1-9]\d{0,2})(\s+до\s+)([1-9]\d{0,2})(\s+лв\.)|([1-9]\d{0,2})(\s+лв\.)",
+            needle.strip(),
+        )
+    ) is not None:
         if m_old[2]:
             old_lv = f"{m_old[1] or ''}{m_old[2]} 000{m_old[3]}{m_old[4]} 000{m_old[5]}"
         else:

@@ -2070,13 +2070,20 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             # PDF-а на броя“" (ДВ бр. 60/2012 on ЗДвП): the annex is in the issue's PDF only;
             # it is made with its heading, the editor's note being no text of the law
             # (precision round 12)
+            heading_only = [payload[0].rstrip("“") + "“"]
             return [AmendOp(kind=kind, unit=unit, raw=text, act=ctx.act, targets=[(seg,)],
-                            payload=[payload[0].rstrip("“") + "“"], note="whole annex")], ctx  # fmt: skip
+                            payload=heading_only, note="whole annex")], ctx  # fmt: skip
         if any(regex.match(r"^„?\(?Забележка\s+на\s+редакцията", x) for x in body):
             # the annex cut from the issue PDF follows the note (build.with_pdf_annexes): the
             # note goes, the text stays
-            payload = [payload[0], *(x for x in payload[1:]
-                                     if not regex.match(r"^„?\(?Забележка\s+на\s+редакцията", x))]
+            payload = [
+                payload[0],
+                *(
+                    x
+                    for x in payload[1:]
+                    if not regex.match(r"^„?\(?Забележка\s+на\s+редакцията", x)
+                ),
+            ]
         return [AmendOp(kind=kind, unit=unit, raw=text, act=ctx.act, targets=[(seg,)],
                         payload=payload, note="whole annex")], ctx  # fmt: skip
     if (mw := _HEADING_RENUMBER_WHOLE_RE.match(text.strip())) is not None and payload:

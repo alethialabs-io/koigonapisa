@@ -133,8 +133,10 @@ def test_a_superscript_suffix_after_the_article_dot() -> None:
     superscript after the dot is the article's suffix."""
     from murtvi.sources.dv import parse_material
 
-    page = ('<html><body><div style="width: 100%"><p>3. Създава се чл. 251г<sup>1</sup>:</p>'
-            '<p>„Чл. 251г.<sup>1</sup> (1) Текст.</p><p>(2) Друг.“</p></div></body></html>')
+    page = (
+        '<html><body><div style="width: 100%"><p>3. Създава се чл. 251г<sup>1</sup>:</p>'
+        "<p>„Чл. 251г.<sup>1</sup> (1) Текст.</p><p>(2) Друг.“</p></div></body></html>"
+    )
     lines = parse_material(page).lines
     assert lines[1] == "„Чл. 251г1. (1) Текст."
 
@@ -217,7 +219,10 @@ def test_the_conjunction_before_words_gives_way_to_a_comma() -> None:
         ["§ 1. В чл. 1 преди думите „чл. 51б“ съюзът „и“ се заличава и се поставя запетая."],
     )  # fmt: skip
     _ok(steps)
-    assert _live(st)["chl-1"] == "По чл. 26а, ал. 1 и 2, чл. 26в, чл. 51б относно чл. 43а, ал. 1, 2 и 6."
+    assert (
+        _live(st)["chl-1"]
+        == "По чл. 26а, ал. 1 и 2, чл. 26в, чл. 51б относно чл. 43а, ал. 1, 2 и 6."
+    )
 
 
 def test_a_bare_conjunction_there_several_times_is_not_struck_everywhere() -> None:
@@ -240,8 +245,10 @@ def test_words_after_words_give_way_to_a_comma() -> None:
          "разследващ митнически инспектор“."],
     )  # fmt: skip
     _ok(steps)
-    assert _live(st)["dr/par-1/t-1"] == ("„Разследващ“ е служител на Министерството на вътрешните "
-                                          "работи, следовател или разследващ митнически инспектор.")
+    assert _live(st)["dr/par-1/t-1"] == (
+        "„Разследващ“ е служител на Министерството на вътрешните "
+        "работи, следовател или разследващ митнически инспектор."
+    )
 
 
 def test_the_conjunction_after_words_gives_way_to_a_comma() -> None:
@@ -264,10 +271,13 @@ def test_the_conjunction_after_words_gives_way_to_a_comma() -> None:
     )  # fmt: skip
     _ok(steps)
     live = _live(st)
-    assert live["chl-1"] == ("Разрешителното по чл. 46, ал. 1, т. 7, разрешителното по т. 5 и 8 "
-                             "съдържат и:")
-    assert live["chl-2"] == ("Продажба или учредяване - частна държавна, частна общинска "
-                             "собственост, по пазарни или по-ниски цени.")
+    assert live["chl-1"] == (
+        "Разрешителното по чл. 46, ал. 1, т. 7, разрешителното по т. 5 и 8 съдържат и:"
+    )
+    assert live["chl-2"] == (
+        "Продажба или учредяване - частна държавна, частна общинска "
+        "собственост, по пазарни или по-ниски цени."
+    )
     assert live["chl-3/t-2"] == "означението и регистровия номер;"
 
 
@@ -293,8 +303,9 @@ def test_a_comma_put_and_the_conjunction_struck_with_a_comma_between() -> None:
          "съюзът „и“ се заличава, а след думата „агенцията“ се добавя „и пътищата“."],
     )  # fmt: skip
     _ok(steps)
-    assert _live(st)["chl-1"] == ("Министерството на вътрешните работи, агенцията и пътищата "
-                                  "обменят данни и за прегледите.")
+    assert _live(st)["chl-1"] == (
+        "Министерството на вътрешните работи, агенцията и пътищата обменят данни и за прегледите."
+    )
 
 
 def test_a_conjunction_gives_way_to_a_comma_and_words() -> None:
@@ -306,8 +317,9 @@ def test_a_conjunction_gives_way_to_a_comma_and_words() -> None:
          "заличава и се добавя „основен ремонт и основно“."],
     )  # fmt: skip
     _ok(steps)
-    assert _live(st)["chl-6/t-9"] == ("„Обновяване“ е преустройство, основен ремонт и основно "
-                                       "обновяване и други.")
+    assert _live(st)["chl-6/t-9"] == (
+        "„Обновяване“ е преустройство, основен ремонт и основно обновяване и други."
+    )
 
 
 def test_a_ks_ruling_on_an_article_suffixed_by_a_figure() -> None:
@@ -317,9 +329,11 @@ def test_a_ks_ruling_on_an_article_suffixed_by_a_figure() -> None:
     it)."""
     from murtvi.parse.ks import ks_ops
 
-    text = ("Р Е Ш И : Обявява за противоконституционни чл. 251г, ал. 5 относно думите „и в "
-            "случаите по чл. 251б“ и чл. 251г1, ал. 1, изречение второ, ал. 3 и 4 относно думите "
-            "„и чл. 251в, ал. 2“ от Закона за електронните съобщения (обн., ДВ, бр. 41 от 2007 г.).")
+    text = (
+        "Р Е Ш И : Обявява за противоконституционни чл. 251г, ал. 5 относно думите „и в "
+        "случаите по чл. 251б“ и чл. 251г1, ал. 1, изречение второ, ал. 3 и 4 относно думите "
+        "„и чл. 251в, ал. 2“ от Закона за електронните съобщения (обн., ДВ, бр. 41 от 2007 г.)."
+    )
     ops = ks_ops([text], ["Закона за електронните съобщения"])
     assert all(o.kind == "delete-words" for o in ops)
     arts = {(o.targets[0][0].s, o.targets[0][0].sup, o.targets[0][1].n) for o in ops}

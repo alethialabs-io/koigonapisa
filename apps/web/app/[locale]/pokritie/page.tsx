@@ -90,7 +90,7 @@ export default async function CoveragePage({ params, searchParams }: { params: P
       <>
         <div className="overflow-x-auto">
           <table className="ui-table min-w-[720px]">
-            <thead className="sticky top-12 z-[var(--z-sticky-head)] bg-background">
+            <thead>
               <tr>
                 {(["act", "source", "complete", "steps", "findings"] as const).map((h) => (
                   <th key={h} scope="col" className={h === "steps" || h === "findings" ? "!text-right" : ""}>
@@ -153,7 +153,7 @@ export default async function CoveragePage({ params, searchParams }: { params: P
       <>
         <div className="overflow-x-auto">
           <table className="ui-table min-w-[880px] !text-[13px]" data-denominators>
-            <thead className="sticky top-12 z-[var(--z-sticky-head)] bg-background">
+            <thead>
               <tr>
                 {DCOLS.map((h) => (
                   <th key={h} scope="col" className={h === "act" ? "" : "!text-right"}>{t(`dcol.${h}`)}</th>
@@ -265,8 +265,14 @@ export default async function CoveragePage({ params, searchParams }: { params: P
         ))}
       </nav>
 
-      <FilterForm key={JSON.stringify(query)} action={path} label={tl("filters")} className="mt-3">
-        <FilterText name="q" label={tl("name")} value={filter.q} placeholder={tl("namePlaceholder")} />
+      <FilterForm
+        key={JSON.stringify(query)}
+        action={path}
+        label={tl("filters")}
+        className="mt-3"
+        lead={<FilterText name="q" label={tl("name")} value={filter.q} placeholder={tl("namePlaceholder")} />}
+        toggle={{ label: tl("filters"), count: ui.chips.filter((c) => c.key !== "q").length }}
+      >
         {ui.facets.map((x) => (
           <FilterMulti key={x.name} name={x.name} label={x.label} options={x.options} selected={x.selected} />
         ))}

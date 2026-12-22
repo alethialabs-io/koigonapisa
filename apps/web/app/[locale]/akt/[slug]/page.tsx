@@ -127,14 +127,14 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
 
         <section aria-labelledby="health-h" className="mt-6">
           <h2 id="health-h" className="sr-only">{t("numbers")}</h2>
-          <dl className="grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
+          <dl className={`grid max-w-4xl gap-px overflow-hidden rounded-lg border border-border bg-border ${index.totals.proven ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
             {(index.totals.proven ? (["proven", "probable", "signal"] as const) : (["probable", "signal"] as const)).map((tier) => (
-              <div key={tier} className="flex flex-col-reverse bg-surface p-3.5">
+              <div key={tier} className="flex flex-col-reverse justify-end bg-surface p-3.5">
                 <dt className="mt-1"><TierMark tier={tier} label={tt(tier)} /></dt>
                 <dd className="t-figure">{tier === "signal" ? head.signals : h.findings[tier]}</dd>
               </div>
             ))}
-            <div className="flex flex-col-reverse bg-surface p-3.5">
+            <div className="flex flex-col-reverse justify-end bg-surface p-3.5">
               <dt className="mt-1 t-label text-text-secondary">{t("referencesLabel")}</dt>
               <dd className="t-figure">{h.references.toLocaleString("bg-BG")}</dd>
             </div>

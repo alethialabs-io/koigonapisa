@@ -56,7 +56,7 @@ export async function Leaderboard({
   return (
     <div className="overflow-x-auto">
       <table className="ui-table min-w-[760px]">
-        <thead className="sticky top-12 z-[var(--z-sticky-head)] bg-background">
+        <thead>
           <tr className="border-b border-border">
             {cols.map((c) => {
               const active = sort.col === c;

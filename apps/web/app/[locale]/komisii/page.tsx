@@ -97,7 +97,7 @@ export default async function CommitteesPage({ params, searchParams }: { params:
       <HashToQuery rules={[{ hash: "k-", param: "komisia" }]} path={path} />
       <ListTitle count={matched.length === all.length ? all.length : `${matched.length} / ${all.length}`}>{chosen ? chosen.name : t("title")}</ListTitle>
 
-      <FilterForm key={JSON.stringify(query)} action={path} label={tl("filters")} className="mt-3">
+      <FilterForm key={JSON.stringify(query)} action={path} label={tl("filters")} className="mt-3" toggle={{ label: tl("filters"), count: chips.length }}>
         {facets.map((x) => (
           <FilterMulti key={x.name} name={x.name} label={x.label} options={x.options} selected={x.selected} />
         ))}
@@ -143,7 +143,7 @@ export default async function CommitteesPage({ params, searchParams }: { params:
 
       <div className="mt-4 overflow-x-auto">
         <table className="ui-table min-w-[760px]">
-          <thead className="sticky top-12 z-[var(--z-sticky-head)] bg-background">
+          <thead>
             <tr>
               {(["reference", "kind", "tier", "since", "dv", ...(chosen ? [] : ["committee"])] as const).map((c) => (
                 <th key={c} scope="col">{t(`col.${c}`)}</th>

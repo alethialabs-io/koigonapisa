@@ -79,9 +79,9 @@ export async function FilterYears({ label, years, ot, to }: { label: string; yea
 
 export function FilterText({ name, label, value, placeholder }: { name: string; label: string; value: string; placeholder: string }) {
   return (
-    <label className="inline-flex">
+    <label className="flex min-w-0 flex-1 sm:flex-none">
       <span className="sr-only">{label}</span>
-      <input type="search" name={name} defaultValue={value} placeholder={placeholder} maxLength={200} className="ui-input w-56" />
+      <input type="search" name={name} defaultValue={value} placeholder={placeholder} maxLength={200} className="ui-input w-full sm:w-56" />
     </label>
   );
 }

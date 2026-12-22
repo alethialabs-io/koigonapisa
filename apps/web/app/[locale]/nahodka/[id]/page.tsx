@@ -74,7 +74,9 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
   const opinions = opinionsFor(f.id);
   const reviewHref = `/pregled?target=${encodeURIComponent(f.id)}`;
   const dvAnchor = f.anchors.find((a) => a.source === "dv");
-  const theorem = f.proof?.theorem ?? ref?.kernel?.theorem;
+  const rawTheorem = f.proof?.theorem ?? ref?.kernel?.theorem;
+  // The theorem's name, qualified once by its module.
+  const theorem = rawTheorem && f.proof?.module && !rawTheorem.startsWith(`${f.proof.module}.`) ? `${f.proof.module}.${rawTheorem}` : rawTheorem;
   const citeLines = [
     { label: t("citeReference"), value: `${f.src.label} → ${f.tgt.label}` },
     { label: t("citeTier"), value: `${TIER_LABEL[f.tier].bg} · ${tk(f.kind)}` },
@@ -82,7 +84,7 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
       ? [{ label: t("citeBroken"), value: `${formatDate(f.brokenSince.date, lang)}${f.brokenSince.cause?.dv ? `, ${formatDv(f.brokenSince.cause.dv, lang)}` : ""}` }]
       : []),
     ...(dvAnchor ? [{ label: t("citeDv"), value: dvAnchor.url, href: dvAnchor.url }] : []),
-    ...(theorem ? [{ label: t("citeLean"), value: `${f.proof?.module ? `${f.proof.module}.` : ""}${theorem}` }] : []),
+    ...(theorem ? [{ label: t("citeLean"), value: theorem }] : []),
     { label: t("citeAsOf"), value: formatDate(f.asOf, lang) },
     { label: t("citeUrl"), value: findingUrl(lang, f.id) },
   ];
@@ -90,7 +92,7 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
     `„${f.src.label} → ${f.tgt.label}“ – ${TIER_LABEL[f.tier].bg}: ${tk(f.kind).toLowerCase()}.`,
     f.brokenSince ? `${t("citeBroken")}: ${formatDate(f.brokenSince.date, lang)}${f.brokenSince.cause?.dv ? `, ${formatDv(f.brokenSince.cause.dv, lang)}` : ""}.` : null,
     dvAnchor ? `${t("citeDv")}: ${dvAnchor.url}` : null,
-    theorem ? `${t("citeLean")}: ${f.proof?.module ? `${f.proof.module}.` : ""}${theorem}` : null,
+    theorem ? `${t("citeLean")}: ${theorem}` : null,
     `${SITE_NAME}, ${t("citeAsOf").toLowerCase()} ${formatDate(f.asOf, lang)}: ${findingUrl(lang, f.id)}`,
   ]
     .filter(Boolean)

@@ -93,7 +93,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       <dl className="mt-8 grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
         {figures.map(([v, l, href]) => (
-          <div key={l} className="flex flex-col-reverse bg-surface p-4">
+          <div key={l} className="flex flex-col-reverse justify-end bg-surface p-4">
             <dt className="mt-1.5 t-label text-text-secondary">{l}</dt>
             <dd className="t-figure-lg">
               {href ? <Link href={href} className="hover:underline decoration-1 underline-offset-4">{v}</Link> : v}

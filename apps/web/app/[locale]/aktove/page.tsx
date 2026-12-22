@@ -54,8 +54,14 @@ export default async function ActsPage({ params, searchParams }: { params: Param
   return (
     <Container className="pt-4 pb-16 md:pt-6">
       <ListTitle count={matched.length === all.length ? all.length : `${matched.length} / ${all.length}`}>{t("title")}</ListTitle>
-      <FilterForm key={JSON.stringify(query)} action={path} label={tl("filters")} className="mt-3">
-        <FilterText name="q" label={tl("name")} value={filter.q} placeholder={tl("namePlaceholder")} />
+      <FilterForm
+        key={JSON.stringify(query)}
+        action={path}
+        label={tl("filters")}
+        className="mt-3"
+        lead={<FilterText name="q" label={tl("name")} value={filter.q} placeholder={tl("namePlaceholder")} />}
+        toggle={{ label: tl("filters"), count: ui.chips.filter((c) => c.key !== "q").length }}
+      >
         {ui.facets.map((x) => (
           <FilterMulti key={x.name} name={x.name} label={x.label} options={x.options} selected={x.selected} />
         ))}

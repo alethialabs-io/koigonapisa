@@ -583,6 +583,36 @@ def regs_census(
     typer.echo(f"{len(acts)} acts, {sum(a.in_force for a in acts)} in force; {len(rd)} texts read")
 
 
+@app.command("regs-wave1")
+def regs_wave1(
+    *,
+    contents: Annotated[Path, typer.Option()],
+    reads: Annotated[Path, typer.Option()],
+    laws: Annotated[Path, typer.Option()] = Path("../data/bulk/in-force.jsonl"),
+    registry: Annotated[Path, typer.Option()] = Path("../data/registry/acts.yaml"),
+    out: Annotated[Path, typer.Option()] = Path("../data/bulk/regs-wave1.jsonl"),
+) -> None:
+    """Wave 1: the правилници за прилагане in force of the laws in the census."""
+    from murtvi.bulk import regs  # noqa: PLC0415
+
+    rows = [json.loads(x) for x in contents.read_text(encoding="utf-8").splitlines() if x]
+    rd = {
+        (d := json.loads(x))["id_mat"]: d
+        for x in reads.read_text(encoding="utf-8").splitlines()
+        if x
+    }
+    lw = [json.loads(x) for x in laws.read_text(encoding="utf-8").splitlines() if x]
+    reg = yaml.safe_load(registry.read_text("utf-8"))["acts"]
+    cur = {regs._law_key(a["title"]): a["slug"] for a in reg if a.get("kind") == "pravilnik"}
+    entries = regs.wave1(regs.census(rows, rd), lw, rd, cur)
+    with out.open("w", encoding="utf-8") as fh:
+        for e in entries:
+            fh.write(json.dumps(e, ensure_ascii=False) + "\n")
+    html = sum(1 for e in entries if e["base"]["html"])
+    typer.echo(f"{len(entries)} правилници за прилагане in force; base in ДВ HTML: {html}; "
+               f"curated: {sorted(e['curated'] for e in entries if e['curated'])}")  # fmt: skip
+
+
 def _curated_keys(reg: list[dict[str, Any]]) -> set[str]:
     keys = {scan_mod.name_key(a["title"]) for a in reg}
     for a in reg:

@@ -40,6 +40,7 @@ from typing import Any
 from murtvi.bulk.issues import Issue
 from murtvi.parse.normalize import normalize_inline
 from murtvi.sources import dv
+from murtvi.sources.discover import acronym
 from murtvi.sources.fetcher import Fetcher
 
 _MONTHS = "януари|февруари|март|април|май|юни|юли|август|септември|октомври|ноември|декември"
@@ -118,15 +119,15 @@ def issuer_group(issuer: str) -> str:
 
 
 def subject(name: str) -> str:
-    """The act's subject, lowercased, its first 8 words: „Наредба № 5 от 2005 г. за
-    условията и реда …, приета с …“ → „условията и реда …“."""
+    """The act's subject, lowercased, „Наредба № 5 от 2005 г. за
+    условията и реда …, приета с …“ → „условията и реда …“ (its first 12 words)."""
     s = re.sub(r"[„“\"”]", "", name.lower())
     s = re.sub(_ADOPTED_BY.pattern.lower(), "", s)
     s = re.sub(r",?\s*(?:приет[аио]?|утвърден[аио]?|издаден[аио]?)\s+с\s+.*$", "", s, flags=re.S)
     s = re.sub(r"\s*\(.*$", "", s, flags=re.S)
     m = re.search(r"\bза\s+(.*)", s, re.S)
     s = m.group(1) if m else s
-    return " ".join(s.strip(" .,").split()[:8])
+    return " ".join(s.strip(" .,").split()[:12])
 
 
 def act_key(group: str, kind: str, name: str) -> tuple[str, ...]:
@@ -399,7 +400,9 @@ def census(rows: list[dict[str, Any]], reads: dict[int, dict[str, Any]]) -> list
     for r in sorted(rows, key=lambda r: r["date"]):
         rd = reads.get(r["id_mat"], {})
         if r["op"] == "base":
-            add_base(r, _tuple(r["key"]) or ("mat", str(r["id_mat"])), r["kind"], r["title"])
+            # a decree's base: the act it adopts, named after „за приемане на“
+            name = re.sub(r"^Постановление\s.*?\bза\s+приемане\s+на\s+", "", r["title"], flags=re.S)
+            add_base(r, _tuple(r["key"]) or ("mat", str(r["id_mat"])), r["kind"], name)
         elif r["op"] in ("omnibus", "other") and rd.get("adopted"):
             for i, name in enumerate(rd["adopted"]):
                 k = kind_of(name) or "постановление"
@@ -480,6 +483,114 @@ def counts(acts: list[RegAct]) -> Counter[tuple[str, str, str, str]]:
     return c
 
 
+# --------------------------------------------------------------------------- wave 1
+
+_PPZ_OF = re.compile(
+    r"[Пп]равилник(?:а|ът)?\s+за\s+прилагане(?:то)?\s+(?:на|за)\s+(.*?)"
+    r"(?:,\s*(?:при[ен]т|утвърден|издаден)|\s*\(|$)",
+    re.S,
+)
+_LAW_HEAD = re.compile(r"^(Закона|Кодекса)\b")
+
+
+def _law_key(name: str) -> str:
+    s = re.sub(r"[„“\"”]", "", normalize_inline(name).lower()).strip(" .,")
+    return re.sub(r"^(закона|кодекса)\b", lambda m: m.group(1)[:-1], s)
+
+
+def ppz_law(name: str) -> str | None:
+    """The law a правилник за прилагане applies, as named in its title, in the nominative
+    and lowercased: „Правилника за прилагане на Закона за горите, приет с …“ → „закон за
+    горите“."""
+    m = _PPZ_OF.search(name)
+    return _law_key(m.group(1)) if m else None
+
+
+def _note_base(lines: list[str]) -> tuple[int, int] | None:
+    m = _NOTE.search(" ".join(lines))
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def wave1(
+    acts: list[RegAct],
+    laws: list[dict[str, Any]],
+    reads: dict[int, dict[str, Any]],
+    curated: dict[str, str],
+) -> list[dict[str, Any]]:
+    """The census entries of wave 1: each правилник за прилагане in force of a law in the
+    census (``laws``: data/bulk/in-force.jsonl), with its ДВ base and its amendments.
+    ``curated``: the curated правилници by title key (slug)."""
+    by_name: dict[str, dict[str, Any]] = {}
+    for law in laws:
+        names = [law["title"], *law.get("names", [])]
+        names += [f["title"] if isinstance(f, dict) else f for f in law.get("former", [])]
+        for n in names:
+            by_name.setdefault(_law_key(n), law)
+    out: list[dict[str, Any]] = []
+    for a in acts:
+        if a.kind != "правилник за прилагане" or not a.in_force:
+            continue
+        name = a.title or ""
+        if not name and a.amendments:
+            name = a.amendments[-1]["title"]
+        lk = ppz_law(name)
+        found = by_name.get(lk or "")
+        if found is None:
+            continue
+        law = found
+        written = _PPZ_OF.search(name)
+        title = "Правилник за прилагане на " + normalize_inline(
+            written.group(1) if written else law["title"]
+        ).strip(" ,.")
+        ams = sorted(a.amendments, key=lambda x: x["date"])
+        if a.base:
+            b = a.base
+            base = {"year": b["year"], "number": b["number"], "idMat": b["id_mat"],
+                    "idObj": b["id_obj"], "date": b["date"], "html": True}  # fmt: skip
+        else:
+            heads = [reads.get(x["id_mat"], {}).get("heading", []) for x in reversed(ams)]
+            nb = next((nb for h in heads if (nb := _note_base(h))), None)
+            base = {"year": nb[1] if nb else (int(a.key[2]) if a.key[0] == "pms" else None),
+                    "number": nb[0] if nb else None, "idMat": None, "idObj": None,
+                    "date": None, "html": False}  # fmt: skip
+        adopted_by = f"ПМС № {a.key[1]}/{a.key[2]}" if a.key[0] == "pms" else None
+        key = f"{base['year']}-{base['number']}:{title.lower()}"
+        out.append(
+            {
+                "id": key,
+                "title": title,
+                "short": "ПП" + (law.get("short") or acronym(law["title"])),
+                "kind": "pravilnik",
+                "basis": law["id"],
+                "basisShort": law.get("short"),
+                "curated": curated.get(_law_key(title)),
+                "issuer": a.issuer,
+                "adoptedBy": adopted_by,
+                "base": base,
+                "amendments": [
+                    {
+                        "idMat": x["id_mat"],
+                        "idObj": x["id_obj"],
+                        "number": x["number"],
+                        "year": x["year"],
+                        "date": x["date"],
+                        "title": x["title"],
+                    }
+                    for x in ams
+                ],
+                "basisProvision": [list(b) for b in a.basis],
+                "evidence": (
+                    "ДВ issue contents (materiali.faces): its base material"
+                    if a.base
+                    else "promulgated before 2003: seen through its amendments in ДВ since 2003"
+                )
+                + f"; {len(ams)} amending materials by title; no repeal found by title or text",
+            }
+        )
+    out.sort(key=lambda e: e["title"])
+    return out
+
+
 __all__ = [
     "KINDS",
     "READ_OPS",
@@ -493,7 +604,9 @@ __all__ = [
     "counts",
     "issuer_group",
     "kind_of",
+    "ppz_law",
     "read_material",
     "scan",
     "subject",
+    "wave1",
 ]

@@ -439,9 +439,32 @@ _SPACED_LETTER_ART_RE = re.compile(r"^(„?(?:Чл\.|Член)\s*\d{1,3}) ([а-�
 _POINT_RUN_ON_RE = re.compile(r"^(?P<n>\d+)\.\s.*?;\s*(?P<m>\d+)\.\s?[а-я]")
 
 
+#: "(1) Енергийните предприятия … енергийната ефективност. (2) За разходи по ал. 1 се приемат:
+#: 1. …" (ДВ бр. 107/2003, ЗЕ чл. 35): the next алинея run into the line of the one before
+_PARA_RUN_ON_RE = re.compile(
+    r"^(?P<head>(?:Чл\.\s*\d+[а-я]?\.\s*)?\((?P<n>\d+)\)\s.*?[.;])\s+(?P<rest>\((?P<m>\d+)\)\s+[А-Я].*)$"
+)
+
+
+def _split_paras_run_on(lines: list[str]) -> list[str]:
+    out: list[str] = []
+    for line in lines:
+        while (
+            "„" not in line
+            and "“" not in line
+            and (m := _PARA_RUN_ON_RE.match(line)) is not None
+            and int(m["m"]) == int(m["n"]) + 1
+        ):
+            out.append(m["head"])
+            line = m["rest"]
+        out.append(line)
+    return out
+
+
 def _split_run_ins(lines: list[str]) -> list[str]:
     """Put an article heading and a first point that the HTML runs into the line before
     on lines of their own."""
+    lines = _split_paras_run_on(lines)
     out: list[str] = []
     for k, raw in enumerate(lines):
         line = _STACKED_DOT_RE.sub(r"\1\2", raw)

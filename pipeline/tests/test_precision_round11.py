@@ -141,3 +141,21 @@ def test_a_comma_then_words_keeps_the_final_mark() -> None:
     _ok(steps)
     assert _live(st)["chl-1"] == ("Плаща се процент от брутния приход на продуцента, "
                                   "реализиран от използването на произведението.")  # fmt: skip
+
+
+def test_an_alineya_run_into_the_line_before() -> None:
+    """ДВ бр. 107/2003, ЗЕ чл. 35: „(1) … енергийната ефективност. (2) За разходи по ал. 1 се
+    приемат: 1. произтичащи …;“ on one line, „2.“ … below. Before, ал. 2 was lost and its
+    points went under ал. 1, so every later step on чл. 35, ал. 2 failed (ДВ бр. 49/2007,
+    54/2010, 35/2011, 54/2012, …)."""
+    from murtvi.parse.structure import parse_structure
+
+    act = parse_structure([
+        "ЗАКОН", "за енергетиката",
+        "Чл. 35. (1) Предприятията имат право на компенсиране. (2) За разходи по ал. 1 се "
+        "приемат: 1. от изкупуване;",
+        "2. от производство;", "3. други.", "(3) Комисията определя обема.",
+    ])[0]  # fmt: skip
+    slugs = [u.slug for u in act.units]
+    assert slugs == ["chl-35", "chl-35/al-1", "chl-35/al-2", "chl-35/al-2/t-1",
+                     "chl-35/al-2/t-2", "chl-35/al-2/t-3", "chl-35/al-3"]  # fmt: skip

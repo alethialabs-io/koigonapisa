@@ -412,6 +412,10 @@ def batch(
                         law_slugs[a.id] = s
                         break
         entries = [json.loads(x) for x in regs_file.read_text("utf-8").splitlines() if x]
+        # the правилници held back after review against ДВ, by short name, with the reason
+        holds_path = regs_file.parent / "regs-holds.yaml"
+        holds = yaml.safe_load(holds_path.read_text("utf-8")) or {} if holds_path.exists() else {}
+        entries = [{**e, "hold": holds.get(e["id"]) or holds.get(e["short"])} for e in entries]
         regs_added, regs_passed = dr.add_regs(work, entries, law_slugs=law_slugs, as_of=as_of)
     order.write_text(
         "\n".join([*curated, *(a["slug"] for a in added), *(a["slug"] for a in regs_added)]) + "\n",

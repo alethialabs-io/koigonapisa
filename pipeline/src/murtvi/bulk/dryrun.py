@@ -324,6 +324,9 @@ def add_regs(
         why = None
         if e.get("curated"):
             why = f"curated ({e['curated']})"
+        elif e.get("hold"):
+            # held back after review against ДВ (data/bulk/regs-holds.yaml)
+            why = f"held back after review: {e['hold']}"
         elif not e["base"].get("html"):
             why = (f"promulgated in ДВ бр. {e['base']['number']}/{e['base']['year']}, before ДВ "
                    "HTML: needs the issue PDF")  # fmt: skip

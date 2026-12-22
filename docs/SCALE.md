@@ -2200,7 +2200,7 @@ The engine:
 - **A sentence after a semicolon**, as ДВ counts it: „В чл. 55е, т. 6 изречение второ се
   заличава.“ in „… на животните; в случаите, когато …“ (ЗФ; ЗОИК чл. 5, т. 5; ЗМСМА).
 
-**Final batch** on main 0fa41a04 (scale run 51041086629, `RELEASE`, as of 19.12.2026,
+**Final batch** on main 0fa41a04 (scale run 51041086629, `export-2026-12-19-51041086629`, as of 19.12.2026,
 compared with main's `export-2026-12-19-50956072191`): **340 published, held back 1** (ЗДЛ), as
 main. **Failed steps of the automatic acts 1474 → 1292** (−182, −12.3 %; not superseded 1268 →
 1130), in 56 acts, none worse: ЗЗВВХВС 48 → 17, ЗЕ 29 → 16, ЗСПЗЗ 27 → 18, ЗПУ 35 → 27, ЗПБ 44 →

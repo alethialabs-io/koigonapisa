@@ -375,3 +375,15 @@ def test_words_with_the_commas_before_and_after() -> None:
     )  # fmt: skip
     _ok(steps)
     assert _live(st)["chl-3"] == "Решението е прието."
+
+
+def test_a_list_of_quotes_each_with_its_words() -> None:
+    """ДВ бр. 25/2001 on ЗОСОИ: „думите „…“, думите „…“ и думите „…“ се заличават“: one list;
+    „думите „А“ се заменят с „Б“, думите „В“ се заменят с „Г““ stays two edits."""
+    st, steps = _run(
+        ["Чл. 1. Едно А, после Б и В край."],
+        ["§ 1. В чл. 1 думите „ А“, думите „, после Б“ и думите „ и В“ се заличават.",
+         "§ 2. В чл. 1 думите „Едно“ се заменят с „Две“, думите „край“ се заменят с „конец“."],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-1"] == "Две конец."

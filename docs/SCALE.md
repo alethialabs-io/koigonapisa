@@ -1978,6 +1978,111 @@ text does not have) and т. 9, колона 6, whose words ДВ quotes as „и�
 12 of 37): бр. 51/1996, § 3 „Досегашният § 2 става § 5“, the § standing in the closing zone
 the voided law of бр. 87/1995 had retitled.
 
+## Engine round 5 (`scale-engine-5`)
+
+ЗМДТ under the 10 % bar (precision round 10 left it held back at 158 of 799 steps, 19.8 %),
+and precision round 10's leftovers. Each rule is general and tested
+(`pipeline/tests/test_engine_round5.py`), each read against ДВ; the laws named are where it
+was found. Diagnose run 50909859026 (`failed-steps.py` over batch 50881489132's pickles: ЗМДТ,
+ЗС, ЗТТСТИ), then local rebuilds of the ЗМДТ from its recipe.
+
+**ДВ бр. 109/2001 was a missing amending law.** The census left бр. 109/2001 unresolved („a
+scan without a text layer“; the seeds' pre2003 run had no OCR). Its ЗИД на ЗМДТ (pp. 10 – 15,
+§§ 1 – 55: the пътен данък, the new amounts of 2002 for чл. 74 – 113, приложение № 1
+repealed) is what бр. 119/2002 quotes: „от 0,1 до 0,2 лв. на 1 куб.м“ in чл. 101, „1,15 лв.“
+in чл. 110, „в размер от 5 до 20 лв.“ in чл. 91 are its numbers, not the denomination's. Read
+from the page images and checked word by word against them
+(`data/dvpdf/hand/2001-109-zid-zmdt.txt`, sources.json records what was set otherwise: ДВ's
+“к“, „цифрата „3 ““, the table of § 50 row by row; the new приложение № 3, printed after the
+chair's line with no § to put it in, left out). Cut again with OCR for the issue's other acts
+(scale runs 50913092950, 50914613294): ЗМДТ 12 amending acts of 1998 – 2002, бр. 109/2000
+(a misprint of 109/2001 in one note) the one unresolved.
+
+Rules:
+
+- **Points listed under a буква** (ДВ бр. 153/1998, § 32, т. 6 on ЗМДТ чл. 24): „6. В чл. 24
+  се правят следните изменения и допълнения: / а) в ал. 1: / 1. в т. 1 накрая … / … / 8.
+  Създава се т. 17: … / б) алинея 2 се изменя така: … / 7. В чл. 26 …“. The точки 1 – 8 were
+  read as the §'s own, with no article (12 failed steps); a list that opens at 1 under a
+  буква ending with a colon runs on while its numbers do, and the next буква of the точка
+  closes it.
+- **An annex's unit named after a comma** (бр. 153/1998, § 32, т. 31): „В приложение № 1, чл.
+  3, ал. 3, т. 2 се правят следните изменения: / а) в буква „а“ …“ — the article of the
+  annex was lost (`pril-1/b-a`).
+- **Annexes made of articles** (ЗМДТ, ДВ бр. 117/1997, приложения № 1 и 2 „Норми за данъчна
+  оценка на недвижимите имоти“): „Приложение № 1 Норми за …“ after the chair's line was read
+  as closing words (designator and title on one line), and an annex written as a law (раздели
+  „I.“, „II.“ with their titles below, членове, алинеи, точки, букви) as one unit. Both are
+  read now: `pril-2/chl-6/al-1/t-1` as бр. 100/2005, § 16 and бр. 98/2018, § 39 name it (48
+  failed steps on the annexes); a number a table set out in lines repeats is the table's
+  words.
+- **„Глава първа се изменя така: “ Г л а в а п ъ р в а“** (бр. 119/2002, § 1): a chapter
+  replaced, its heading letter-spaced on the instruction's line after a misread opening quote,
+  as „Създава се глава …: “ Г л а в а …“ already was; the new глава първа (чл. 1 – 9в) is
+  read.
+- **Units repealed beside a renumbering** (ЗТТИ, ДВ бр. 33/2000, § 17, т. 5): „Досегашните ал.
+  4, 5 и 6 се отменят, а досегашната ал. 7 става чл. 19а, ал. 3.“ was one renumbering of ал.
+  4 – 7 („cannot pair 4 old with 1 new numbers“), so the §'s new ал. 2 – 11 found ал. 4 taken.
+  A renumbering's old units do not run across „се отменя(т)“.
+- **A bare number of old leva** (бр. 153/1998, § 32, т. 13 and 29): „числото „50 000“ се заменя
+  със „100 000““ in „данък 50 000 лв.“, read in new leva as „данък 50 лв.“: the old and the new
+  number in thousands, as amounts („ 50 лв.“, „от 50 до “).
+- **ЗС's two failed steps** (ДВ бр. 81/2005, § 11 and бр. 88/2005, § 64 on чл. 14, ал. 2,
+  superseded since бр. 98/2008 rewrote the алинея; so the text of 2005 – 2008 was wrong): бр.
+  81/2005 quotes „16 членове - представители на: …, Министерството на транспорта и
+  съобщенията,“. Two causes. ДВ бр. 42/2001, § 6, т. 1 („думите „…аграрната реформа“ се
+  заменят с „…“, „Министерството на транспорта“ – с „Министерството на транспорта и
+  съобщенията“, а думите …“) lost its middle pair, which has neither „а“ nor „думите“ before
+  it: such a pair is read now. And the quote types the text's dash as a hyphen: a quote's
+  „ - “ is also looked for as „ – “.
+- **„точката става запетая и се добавят думите …“** without „накрая“ (бр. 109/2001, § 2): the
+  unit's final full stop, as „накрая точката става запетая …“ reads.
+- **A point run into the line before** (ЗМДТ чл. 107, ДВ бр. 117/1997, cut from the PDF): „2.
+  … – от 5000 до 10 000 лв.; 3.за презаверяване на скици …“ with „4. …“ below: т. 3 on a line
+  of its own.
+- **An article of an annex made of articles cites the annex's own article** (ЗМДТ, приложение
+  № 2, чл. 14, ал. 4 и 5, ДВ бр. 105/2005: „… с изключение на населените места, посочени в чл.
+  6, ал. 5“): чл. 6, ал. 5 of the annex, which lists them. The first batch read it as the
+  law's чл. 6, ал. 5 (2 false „dangling“ findings); fixed before the final batch.
+- **A unit of volume quoted together, written apart** (бр. 119/2002, § 33 on ЗМДТ чл. 101, т.
+  1): „думите „от 0,1 до 0,2 лв. на 1 куб.м“ се заличават“ in „… на 1 куб. м;“.
+
+**ЗАПСМП чл. 57** (precision round 10: the scan reads „т. 1, 2 иЗ от чл. 50“ where ДВ бр.
+56/1993, p. 9 prints „т. 1, 2 и 3 от чл. 56“): corrected through the hand texts of the scans
+(`data/dvpdf/hand/1993-056-zapsmp.txt`: the OCR's cut, with чл. 57 read from the page image;
+sources.json says so), cut again in scale run 50913092950 (`dvpdf/auto/1993-056-6.txt`, one
+line differs). The text on the site reads „чл. 56“; the three false findings → чл. 50 go.
+
+**`test_citation_roundtrip`** (hypothesis): it drew „чл. 10а, ал. 1, т. 1 и 10б“, which the
+parser reads as чл. 10а, ал. 1, т. 1 and чл. 10б — a lettered article after one of the same
+number, as „чл. 38г, ал. 1, 38д“; the reading is right, so the generator keeps such a number
+out of lists of точки as it did of алинеи; the case is a test of its own.
+
+**Final batch** on main 2b8f20a8 (scale run 50956072191, `export-2026-12-19-50956072191`, as of
+19.12.2026; compare run 51012507349 against main's `export-2026-12-19-50881489132`): **340
+published, held back 1** (ЗДЛ: no base on dv.parliament.bg); main 339 and 2. **ЗМДТ is
+published: 30 of 949 steps not applied (3.2 %; 15 more superseded)**, 0 findings; its 539
+references all resolve. Curated **190 „Вероятно“ and 106 „За проверка“, as main**; no curated
+finding new, healed or changed. Automatic „Вероятно“ 369 → 371, „За проверка“ 116 → 114: ЗУЗСО
+ПЗР § 7, ал. 3 and ЗВСВОНИ ДР § 2, ал. 1 lifted by AI review round 10's holds; no finding new or
+healed. ЗАПСМП's three rejected findings → чл. 50 are gone (the text reads чл. 56). Failed
+steps (not superseded) of the automatic acts 1437 → 1474 (+30 ЗМДТ, now counted; ЗТТСТИ 36 →
+32, ЗС 0 of 222 even counting superseded, was 2 of 221). Texts changed with no finding
+changed: ЗТТСТИ чл. 19 (25 provisions, бр. 33/2000, § 17), ЗАПСМП чл. 57, ТЗ, ЗПРПМ, ЗСН, ЗСП,
+ЗЗ (2001) (a provision or three each: the rules above). The first try (scale run 50916175826)
+failed in certify (elan's download, 502) and showed ЗМДТ's two false findings on its annex,
+fixed before the final batch. No new automatic finding, so no AI review this round.
+
+Precision sample (seed 20261240, sample run 51012550101, 40 of the finer pool's 111 and 20 of
+the 382 signals): **40 of 40 and 20 of 20 carry a current „holds“ verdict** (rounds 5 – 10). In
+acts this round changed: ЗС ПЗР § 3, ал. 2 → чл. 32, т. 8 and § 7 → чл. 42, ал. 3 (both
+repealed with раздели II и III of глава седма by ДВ бр. 39/2005, § 9, т. 3; ЗС's text this
+round changed is чл. 14, ал. 2 only), read again: hold.
+
+Left: ЗМДТ's 30 (бр. 103/1999, § 10, a list of units under one replacement not read; бр. 109/2001,
+§ 23, „текстът до края се заменя с“; бр. 56/2002, § 6, a раздел of a глава replaced; бр.
+94/2005 and later, words of the 2003 – 2005 tourism rules); ЗДЛ.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

@@ -1222,6 +1222,14 @@ _PUNCT_REWRITES: list[tuple[regex.Pattern[str], Any]] = [
     # със“Sabanejewia“": a closing quote opens the words
     (regex.compile(r"(се\s+(?:добавя|добавят|заменя|заменят)\s+(?:със?\s*)?)“(?=\s*[-–\w])"),
      r"\1„"),
+    # "думите „наричано по-нататък „Решение за приемане на еврото“ и запетаята пред и след тях
+    # се заличават" (ДВ бр. 48/2025 on ЗВЕРБ чл. 3): the words with both their commas
+    (
+        regex.compile(r"(?:думите|думата)\s+„(?P<x>(?:[^„“]|„[^„“]*“)+?|[^„“]*„[^„“]*)“\s+и\s+"
+                      r"запетаята\s+пред\s+и\s+след\s+(?:тях|нея|него)\s+се\s+заличава(?:т)?"),
+        lambda m: "думите „, " + m["x"] + ("“" if m["x"].count("„") > m["x"].count("“") else "")
+        + ",“ се заличават",
+    ),
     # "думите„чл. 24б …“" (ДВ бр. 9/2011 on ЗЧРБ): the space before the quote left out
     (regex.compile(r"\b(думите|думата)„"), r"\1 „"),
     # "след думите „ал. 1“ се добавя и „и 2“" (ДВ бр. 99/2002 on ЗЛОД): "and also" — the words

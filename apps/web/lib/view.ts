@@ -60,6 +60,18 @@ export function allStops(): Stop[] {
   return scrubberStops(getActsLight().map(stopSource), getIndex().asOf);
 }
 
+/**
+ * The scrubber stops of an act's pages (its own and its related acts' changes). One pass over every
+ * version of the act, so kept per parsed act: the act's pages render per request, and the stops
+ * change only with the export.
+ */
+const actStops = new WeakMap<Act, Stop[]>();
+export function stopsForAct(act: Act): Stop[] {
+  let stops = actStops.get(act);
+  if (!stops) actStops.set(act, (stops = stopsForActs(relatedActs(act))));
+  return stops;
+}
+
 /** Acts whose units a set of references and findings cite, so their changes become stops too. */
 export function relatedActs(act: Act): StopSource[] {
   const slugs = new Set([act.summary.slug, ...act.references.map((r) => r.tgt.act)]);

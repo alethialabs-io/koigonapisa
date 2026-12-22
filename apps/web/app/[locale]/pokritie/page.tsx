@@ -34,16 +34,8 @@ type Params = Promise<{ locale: string }>;
 const VIEWS = ["izvor", "znamenateli", "umishleni"] as const;
 type View = (typeof VIEWS)[number];
 
-/** Applied steps per act, read once per process: the export changes only with a deploy. */
-const STEPS = new Map<string, number>();
-function stepsOf(slug: string): number {
-  let n = STEPS.get(slug);
-  if (n === undefined) {
-    n = getConsolidation(slug)?.steps?.length ?? 0;
-    STEPS.set(slug, n);
-  }
-  return n;
-}
+/** Applied steps per act (the store's catalog keeps the count). */
+const stepsOf = (slug: string) => getConsolidation(slug)?.steps ?? 0;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;

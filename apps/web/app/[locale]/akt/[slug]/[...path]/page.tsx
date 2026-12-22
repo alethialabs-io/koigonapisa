@@ -16,7 +16,7 @@ import { SITE_URL, localePath } from "@/lib/format";
 import { versionAt } from "@/lib/legal/timeline";
 import { slugAlias } from "@/lib/slug-alias";
 import type { Lang } from "@/lib/trust";
-import { actTitle, findingsUnder, refsUnder, relatedActs, scrubberLabels, stopsForActs, targetHrefs, targetsFor, unitsUnder } from "@/lib/view";
+import { actTitle, findingsUnder, refsUnder, scrubberLabels, stopsForAct, targetHrefs, targetsFor, unitsUnder } from "@/lib/view";
 
 /**
  * Unit pages render per request and are cached by the CDN (proxy.ts sets CDN-Cache-Control),
@@ -68,7 +68,7 @@ export default async function ProvisionPage({ params }: { params: Params }) {
   const cited = [...references, ...findings];
   const current = versionAt(unit, index.asOf);
   const parent = unit.parent ? act.units.find((u) => u.slug === unit.parent) : undefined;
-  const stops = stopsForActs(relatedActs(act));
+  const stops = stopsForAct(act);
 
   const jsonLd = {
     "@context": "https://schema.org",

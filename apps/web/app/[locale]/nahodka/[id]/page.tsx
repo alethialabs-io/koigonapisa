@@ -9,6 +9,7 @@ import { DayLink, DayScope } from "@/components/day";
 import { FindingDayNote } from "@/components/finding-day";
 import { FindingOpinionsSection } from "@/components/finding-opinions";
 import { FindingPanel } from "@/components/inspector";
+import { FindingLawyers } from "@/components/lawyer/finding-lawyers";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
@@ -20,7 +21,7 @@ import { findingMarkdown, findingUrl } from "@/lib/markdown";
 import { opinionsFor } from "@/lib/opinions";
 import { plainFinding } from "@/lib/plain";
 import { TIER_LABEL, kernelVerdictWord, type Lang } from "@/lib/trust";
-import { relatedActs, scrubberLabels, stopsForActs, targetHrefs, targetsFor } from "@/lib/view";
+import { scrubberLabels, stopsForAct, targetHrefs, targetsFor } from "@/lib/view";
 
 export function generateStaticParams() {
   return prerenderedFindings(getAllFindings()).map((f) => ({ id: f.id }));
@@ -118,6 +119,9 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
           </Link>
           <CopyButton text={citation} label={t("copyCitation")} done={t("copied")} failed={t("copyFailed")} />
         </div>
+        <div className="mt-3">
+          <FindingLawyers f={f} />
+        </div>
 
         <h2 className="mt-12 text-xl tracking-tight">{t("details")}</h2>
         <p className="mt-2 font-mono text-[13px] text-text-secondary">
@@ -214,7 +218,7 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
           }}
         />
       </Container>
-      <Scrubber stops={stopsForActs(relatedActs(act))} lang={lang} labels={scrubberLabels(ts)} />
+      <Scrubber stops={stopsForAct(act)} lang={lang} labels={scrubberLabels(ts)} />
     </DayScope>
   );
 }

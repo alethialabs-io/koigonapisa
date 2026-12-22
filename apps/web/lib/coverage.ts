@@ -24,6 +24,27 @@ export interface ConsolidationFile {
   steps?: (StepLogEntry | unknown)[];
 }
 
+/**
+ * What the site reads of `consolidation/<act>.json`, the step log reduced to its length: kept in
+ * the store's catalog (lib/data.ts), so no page reads a whole step log per request.
+ */
+export interface ConsolidationSummary extends Omit<ConsolidationFile, "steps"> {
+  steps: number;
+}
+
+export function summarizeConsolidation(c: ConsolidationFile): ConsolidationSummary {
+  return {
+    act: c.act,
+    asOf: c.asOf,
+    ...(c.complete ? { complete: c.complete } : {}),
+    ...(c.seed ? { seed: c.seed } : {}),
+    ...(c.baseInForce ? { baseInForce: c.baseInForce } : {}),
+    ...(c.unknownBase ? { unknownBase: c.unknownBase } : {}),
+    ...(c.annexes ? { annexes: c.annexes } : {}),
+    steps: c.steps?.length ?? 0,
+  };
+}
+
 export interface CoveredRow {
   slug: string;
   short: string;
@@ -43,7 +64,7 @@ export interface CoveredRow {
   findings: number;
 }
 
-export function coveredRow(s: ActSummary, c: ConsolidationFile | undefined): CoveredRow {
+export function coveredRow(s: ActSummary, c: ConsolidationSummary | undefined): CoveredRow {
   const f = s.health?.findings;
   return {
     slug: s.slug,
@@ -55,7 +76,7 @@ export function coveredRow(s: ActSummary, c: ConsolidationFile | undefined): Cov
     ...(c?.seed ? { seed: { publisher: c.seed.publisher, through: c.seed.through, url: c.seed.original ?? c.seed.url } } : {}),
     ...(c?.complete?.through ? { completeThrough: c.complete.through } : {}),
     ...(c?.annexes === "not-modelled" ? { annexesNotModelled: true } : {}),
-    steps: c?.steps?.length ?? 0,
+    steps: c?.steps ?? 0,
     findings: f ? f.proven + f.probable + f.signal : 0,
   };
 }

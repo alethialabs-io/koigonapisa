@@ -1,0 +1,21 @@
+{
+  "lawyers": {
+    "verified": 0,
+    "answering": 0
+  },
+  "verdicts": 0,
+  "findings": {
+    "open": 0,
+    "confirmed": 0,
+    "contested": 0,
+    "disputed": 0
+  },
+  "classifications": {},
+  "kinds": {},
+  "agreement": {
+    "pairs": 0,
+    "raw": null,
+    "kappa": null,
+    "kappaByKind": {}
+  }
+}

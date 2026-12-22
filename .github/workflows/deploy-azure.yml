@@ -49,10 +49,14 @@ jobs:
         run: |
           docker run -d --name site -p 3000:3000 "$IMAGE:${{ github.sha }}"
           for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 2; done
-          for p in / /akt/zdvp /akt/zdvp/chl-189z /api/v1/index.json /opengraph-image /vklyuchete-se /join.txt /prinos /podkrepa; do
+          for p in / /akt/zdvp /akt/zdvp/chl-189z /api/v1/index.json /opengraph-image /vklyuchete-se /join.txt /prinos /podkrepa /za-yuristi; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:3000$p"); echo "$code $p"
             [ "$code" = 200 ] || { docker logs site | tail -50; exit 1; }
           done
+          # The image ships the store's cache (Dockerfile): serving pages must not have built another.
+          caches=$(docker exec site sh -c 'ls /app/.store-cache' | grep -cE '^[0-9a-f]{64}$')
+          echo "store caches: $caches"
+          [ "$caches" = 1 ] || { docker exec site ls -la /app/.store-cache; exit 1; }
       - uses: azure/login@v2
         if: ${{ vars.AZURE_DEPLOY == 'on' }}
         with:

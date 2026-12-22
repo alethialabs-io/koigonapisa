@@ -178,3 +178,32 @@ def test_files_round_trip(tmp_path: Path) -> None:
     ]}), encoding="utf-8")  # fmt: skip
     s = lawyerreview.load(tmp_path)
     assert set(s.registry) == set(REG) and [x.issue for x in s.verdicts["f1"]] == [1]
+
+
+CASES = json.loads((Path(__file__).parent / "fixtures" / "lawyers" / "cases.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("case", CASES["decide"], ids=lambda c: c["name"])
+def test_shared_cases_decide(case: dict[str, Any]) -> None:
+    """The same cases apps/web/tests/lawyer.test.ts runs against the port in lib/lawyer.ts."""
+    assert decide([Verdict.from_json(x) for x in case["lines"]]).status == case["status"]
+
+
+def test_shared_cases_fingerprint() -> None:
+    from murtvi.export.aireview import fingerprint
+
+    for c in CASES["fingerprints"]:
+        assert fingerprint(c["finding"], c["src"], c["tgt"]) == c["fingerprint"]
+
+
+def test_liftable() -> None:
+    from types import SimpleNamespace as NS
+
+    def f(**kw: Any) -> NS:
+        base = {"proof": None, "kind": "repealed", "range": None,
+                "explanation": NS(bg="", en="")}  # fmt: skip
+        return NS(**{**base, **kw})
+
+    assert lawyerreview.liftable(f())
+    assert not lawyerreview.liftable(f(range="r1"))
+    assert not lawyerreview.liftable(f(kind="cycle"))

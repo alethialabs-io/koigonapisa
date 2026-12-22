@@ -10,7 +10,6 @@ import { getAct } from "@/lib/data";
 import { formatDate, formatDv } from "@/lib/format";
 import { issueCounts, issueKey } from "@/lib/legal/changes";
 import type { Lang } from "@/lib/trust";
-import { actTitle } from "@/lib/view";
 import { RangeForm } from "./range-form";
 import { pageMeta } from "@/lib/meta";
 
@@ -41,14 +40,13 @@ export default async function ChangesList({ params }: { params: Params }) {
   const rows = issueCounts(act);
   return (
     <Container className="pt-4 pb-16 md:pt-6">
-      <p className="vx-eyebrow">
-        <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> · {t("eyebrow")}
-      </p>
-      <h1 className="mt-2 t-title">{t("listTitle", { act: act.summary.short })}</h1>
-      <p className="mt-3 max-w-2xl text-text-secondary">{t("listLede", { title: actTitle(act, lang) })}</p>
-      <h2 className="mt-8 text-[15px] font-medium">{t("betweenHeading")}</h2>
+      <nav aria-label={t("eyebrow")} className="t-label text-text-secondary">
+        <Link href={`/akt/${slug}`} className="hover:text-text-primary">{act.summary.short}</Link> <span aria-hidden="true">/</span> {t("eyebrow")}
+      </nav>
+      <h1 className="mt-1 t-title">{t("listTitle", { act: act.summary.short })}</h1>
+      <h2 className="mt-6 t-heading">{t("betweenHeading")}</h2>
       <RangeForm lang={lang} slug={slug} />
-      <ol className="mt-10 max-w-4xl divide-y divide-border border-y border-border">
+      <ol className="mt-8 max-w-4xl divide-y divide-border-faint border-y border-border">
         {rows.map((r) => (
           <li key={issueKey(r.dv)} className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr_auto] sm:items-baseline sm:gap-4">
             <span>

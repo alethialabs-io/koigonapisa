@@ -46,11 +46,11 @@ export default async function ChangesBetween({ params, searchParams }: { params:
   const changes = changesBetween(act, from, to);
   return (
     <Container className="pt-4 pb-16 md:pt-6">
-      <p className="vx-eyebrow">
-        <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> ·{" "}
-        <Link href={`/akt/${slug}/izmenenia`} className="mc-link">{t("eyebrow")}</Link>
-      </p>
-      <h1 className="mt-2 t-title">
+      <nav aria-label={t("eyebrow")} className="t-label text-text-secondary">
+        <Link href={`/akt/${slug}`} className="hover:text-text-primary">{act.summary.short}</Link> <span aria-hidden="true">/</span>{" "}
+        <Link href={`/akt/${slug}/izmenenia`} className="hover:text-text-primary">{t("eyebrow")}</Link>
+      </nav>
+      <h1 className="mt-1 t-title">
         {t("betweenTitle", { act: act.summary.short, from: formatDate(from, lang), to: formatDate(to, lang) })}
       </h1>
       <RangeForm lang={lang} slug={slug} from={from} to={to} />

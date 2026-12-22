@@ -53,12 +53,12 @@ export default async function IssueChanges({ params }: { params: Params }) {
   const url = dvIssueUrl(changes.dv);
   return (
     <Container className="pt-4 pb-16 md:pt-6">
-      <p className="vx-eyebrow">
-        <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> ·{" "}
-        <Link href={`/akt/${slug}/izmenenia`} className="mc-link">{t("eyebrow")}</Link>
-      </p>
-      <h1 className="mt-2 t-title">{t("issueTitle", { dv: formatDv(changes.dv, lang), act: act.summary.short })}</h1>
-      {changes.change ? <p className="mt-3 max-w-2xl text-text-secondary">{changes.change}</p> : null}
+      <nav aria-label={t("eyebrow")} className="t-label text-text-secondary">
+        <Link href={`/akt/${slug}`} className="hover:text-text-primary">{act.summary.short}</Link> <span aria-hidden="true">/</span>{" "}
+        <Link href={`/akt/${slug}/izmenenia`} className="hover:text-text-primary">{t("eyebrow")}</Link>
+      </nav>
+      <h1 className="mt-1 t-title">{t("issueTitle", { dv: formatDv(changes.dv, lang), act: act.summary.short })}</h1>
+      {changes.change ? <p className="mt-1 max-w-3xl t-label text-text-secondary">{changes.change}</p> : null}
       <p className="mt-2 text-[13px] text-text-secondary">
         {formatDate(changes.dv.date, lang)} ·{" "}
         {url ? <a href={url} className="mc-link" rel="noopener nofollow">{t("source")}</a> : t("source")} · {t("count", { count: changes.changes.length })}

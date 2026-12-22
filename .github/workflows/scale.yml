@@ -605,7 +605,8 @@ jobs:
           uv run python -m murtvi.bulk batch --index "$W/index/laws.jsonl" --census "$W/in-force.jsonl" \
             --work "$W/data" --repo-data ../data --exclude "${{ needs.params.outputs.exclude }}" \
             --shorts "$W/shorts.json" --limit "${{ needs.params.outputs.limit }}" \
-            --out "$W/batch.json" --order "$W/order.txt" --as-of "$AS_OF" | tee -a "$W/shorts.log"
+            --out "$W/batch.json" --order "$W/order.txt" --as-of "$AS_OF" \
+            --regs ../data/bulk/regs-wave1.jsonl | tee -a "$W/shorts.log"
           cp "$W/batch.json" "$W/shorts.json" "$W/in-force.jsonl" "$W/data/"
           { echo '```'; cat "$W/shorts.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Act list

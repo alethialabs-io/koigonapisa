@@ -310,6 +310,8 @@ def read_material(lines: list[str]) -> Read:
 #: wave 0b, every amendment, budget decree, correction and ВАС ruling too)
 READ_OPS = ("base", "repeal", "omnibus", "other")
 INDEX_OPS = (*READ_OPS, "amend", "budget", "correction", "vas")
+#: the reader's version: a text read by an older one is read again from the stored bytes
+READER_VERSION = 2
 
 
 def read_priority(r: dict[str, Any]) -> tuple[int, str]:
@@ -334,6 +336,14 @@ _REG_BAD = re.compile(
     r"[;:()\n]|(?<![гГ№])\.\s|\s—\s|(?<![\w-])(?:се|е|са|отменя|отменят|влиза|влизат|изменя|"
     r"допълва|прилага|прилагат)(?![\w-])"
 )
+_INNER_AMEND = re.compile(
+    r"^\S+(?:\s+№\s*\S+\s+от\s+[^„“]*?\d{4}\s*г\.)?\s+"
+    + _AMEND
+    + r"("
+    + _REG_STARTER.pattern
+    + r".*)$",
+    re.S,
+)
 _REG_GLUED = re.compile(r"(?<=[\s.])В(?=(?:Правилника|Наредба|Тарифата|Инструкция|Постановление))")
 _AMEND_LEAD = re.compile(
     r"^\s*(?:§\s*\d+[а-я]*\.|Параграф\s+единствен\.|Член\s+единствен\.|Чл\.\s*\d+[а-я]*\.|"
@@ -357,8 +367,15 @@ def reg_mentions(lines: list[str]) -> list[dict[str, Any]]:
     се изменя“), ``repeal``, ``heading`` (the act's own amending title) or ``ref``."""
     from murtvi.bulk.scan import Note, _join_notes  # noqa: PLC0415
 
+    # a note broken over lines („(обн., ДВ, бр. 98 от 2000 г.; изм. …,“ / „бр. 13 … г.)“): one line
+    joined: list[str] = []
+    for x in _join_notes(lines):
+        if joined and joined[-1].count("(") > joined[-1].count(")") and len(joined[-1]) < 4000:
+            joined[-1] = f"{joined[-1]} {x}"
+        else:
+            joined.append(x)
     out: list[dict[str, Any]] = []
-    for i, ln in enumerate(_REG_GLUED.sub("В ", x) for x in _join_notes(lines)):
+    for i, ln in enumerate(_REG_GLUED.sub("В ", x) for x in joined):
         for nm in _REG_NOTE.finditer(ln):
             got = _reg_name_before(ln, nm.start())
             if got is None:
@@ -366,15 +383,20 @@ def reg_mentions(lines: list[str]) -> list[dict[str, Any]]:
             start, name = got
             prefix, after = ln[:start], ln[nm.end() : nm.end() + 80]
             role = "ref"
-            if re.match(r"^\s*за\s+(?:изменение|допълнение|изменения|отмяна|отменяне)\b", prefix):
+            # „Правилник за изменение и допълнение на Правилника за прилагане на …“: a
+            # ministry's amending act, its title naming the act it amends
+            if inner := _INNER_AMEND.match(name):
+                name, role = inner.group(1), "heading"
+            elif re.match(r"^\s*за\s+(?:изменение|допълнение|изменения|отмяна|отменяне)\b", prefix):
                 role = "repeal" if "отм" in prefix else "heading"
             elif re.search(r"[Оо]тменя", prefix) or re.match(r"^\s*се\s+отменя", after):
                 role = "repeal"
-            elif re.search(r"(?:^|[\s.])(?:В|Във|в|във)\s+(?:[^„“]*?\s(?:от|на)\s)?$", prefix) and (
-                _AMEND_LEAD.match(ln)
+            elif (
+                re.search(r"(?:^|[\s.])(?:В|Във|в|във)\s+(?:[^„“]*?\s(?:от|на)\s)?$", prefix)
+                and (_AMEND_LEAD.match(ln))
+            ) or re.match(
+                r"^\s*(?:се\s+(?:изменя|допълва|правят)|[,:]?\s*(?:чл\.|§|ал\.|т\.))", after
             ):
-                role = "amend"
-            elif re.match(r"^\s*(?:се\s+(?:изменя|допълва|правят)|[,:]?\s*(?:чл\.|§|ал\.|т\.))", after):
                 role = "amend"
             note = Note(nm.group(0))
             out.append({"name": normalize_inline(name), "role": role, "note": nm.group(0)[:600],
@@ -424,7 +446,9 @@ def scan(
         recs = [json.loads(x) for x in out.read_text(encoding="utf-8").splitlines() if x]
         # the regs index needs each text's mentions: one read before without them is read
         # again (from the stored bytes; the later line wins)
-        done = {d["id_mat"] for d in recs if set(ops) <= set(READ_OPS) or "mentions" in d}
+        done = {
+            d["id_mat"] for d in recs if set(ops) <= set(READ_OPS) or d.get("v") == READER_VERSION
+        }
     stats = {"read": 0, "skipped": 0, "errors": 0}
     with out.open("a", encoding="utf-8") as fh:
         for r in rows:
@@ -445,6 +469,7 @@ def scan(
             rd = read_material(mat.lines)
             rec = {
                 "id_mat": r["id_mat"],
+                "v": READER_VERSION,
                 "sha256": f.sha256,
                 "lines": len(mat.lines),
                 "heading": mat.lines[:6],
@@ -736,6 +761,146 @@ def wave1(
     return sorted(merged.values(), key=lambda e: e["title"])
 
 
+# --------------------------------------------------------------------------- wave 0b
+
+
+def material_short(title: str) -> str:
+    """How a recipe names an amending material: „ПМС 251/2017“, „Решение № 10037 на ВАС“."""
+    t = normalize_inline(title)
+    if m := _PMS_TITLE.match(t):
+        return f"ПМС {m.group(1)}/{m.group(2)}"
+    if m := re.match(r"^Решение\s+№\s*(\d+)", t):
+        return f"Решение № {m.group(1)} на ВАС"
+    if t.startswith("Поправка"):
+        return "Поправка"
+    return acronym(t)[:24]
+
+
+_ADOPTED_IN = re.compile(rf"(?:приет|утвърден|издаден)\w*\s+с\s+(?:Постановление|ПМС)\s+№\s*(\d+)"
+                         rf"\s+(?:на\s+Министерския\s+съвет\s+)?от\s+{_DATE}(\d{{4}})")  # fmt: skip
+_CORRECTED_ISSUE = re.compile(r"\(\s*ДВ,?\s*бр\.\s*(\d+)\s+от\s+(?:\d{1,2}\.\d{1,2}\.)?(\d{4})")
+
+
+def names_entry(name: str, e: dict[str, Any]) -> bool:
+    """Does an act's name, as a text writes it, name wave-1 entry ``e``: its law, and its
+    adopting decree when the name gives one (an older правилник of the same law was adopted
+    by another)?"""
+    if ppz_law(name) != ppz_law(e["title"]):
+        return False
+    m = _ADOPTED_IN.search(name)
+    if m and e.get("adoptedBy"):
+        return bool(f"ПМС № {m.group(1)}/{m.group(2)}" == e["adoptedBy"])
+    return True
+
+
+def index_entry(
+    e: dict[str, Any],
+    rows: list[dict[str, Any]],
+    reads: dict[int, dict[str, Any]],
+    *,
+    by_issue: dict[tuple[int, int], list[dict[str, Any]]] | None = None,
+) -> dict[str, Any]:
+    """Wave 0b for one правилник за прилагане: every ДВ material since its base that amends
+    it (its own amending materials by title; a § of another decree that opens „В Правилника
+    … (обн., ДВ, …)“; a correction of either; a ВАС ruling that annuls a provision), the
+    issues of its history notes no material explains (``unresolved``) and any repeal."""
+    base = e["base"]
+    base_issue = (base["number"], base["year"])
+    since = base.get("date") or ""
+    if by_issue is None:
+        by_issue = defaultdict(list)
+        for r in rows:
+            by_issue[(r["number"], r["year"])].append(r)
+    found: dict[int, dict[str, Any]] = {}
+
+    def add(r: dict[str, Any], via: str) -> None:
+        if r["id_mat"] == base.get("idMat") or r["date"] < since:
+            return
+        x = found.setdefault(r["id_mat"], {
+            "idMat": r["id_mat"], "idObj": r["id_obj"], "number": r["number"],
+            "year": r["year"], "date": r["date"], "title": r["title"],
+            "short": material_short(r["title"]), "via": [],
+        })  # fmt: skip
+        if via not in x["via"]:
+            x["via"].append(via)
+
+    by_id = {r["id_mat"]: r for r in rows}
+    for a in e["amendments"]:  # by title (the census)
+        if a["idMat"] in by_id:
+            add(by_id[a["idMat"]], "title")
+    notes: set[tuple[int, int]] = set()
+    repeals: list[dict[str, Any]] = []
+    for r in rows:
+        rd = reads.get(r["id_mat"])
+        if not rd or r["date"] < since:
+            continue
+        if r["op"] == "vas":
+            ops = [o for o in rd.get("ruling") or [] if _PPZ_OF.search(o) and names_entry(o, e)]
+            if ops:
+                add(r, "vas")
+                found[r["id_mat"]]["ks"] = True
+                found[r["id_mat"]]["ruling"] = ops
+            continue
+        for m in rd.get("mentions") or []:
+            if not names_entry(m["name"], e):
+                continue
+            iss = [tuple(i) for i in m.get("issues") or []]
+            # a note of another act of the same name: its promulgation is another issue
+            if iss and m["note"].lstrip("( ").startswith("обн") and iss[0] != base_issue:
+                continue
+            notes.update(iss)
+            if m["role"] in ("amend", "heading"):
+                add(r, "text" if m["role"] == "amend" else "title")
+            elif m["role"] == "repeal" and r["id_mat"] != base.get("idMat"):
+                repeals.append({"idMat": r["id_mat"], "date": r["date"], "title": r["title"],
+                                "text": m["text"]})  # fmt: skip
+    # corrections of the act or of a material that amends it, read by the issue they correct
+    for r in rows:
+        if r["op"] != "correction" or r["date"] < since:
+            continue
+        t = r["title"]
+        m = _CORRECTED_ISSUE.search(t)
+        if _PPZ_OF.search(t) and names_entry(t, e):
+            add(r, "correction")
+        elif (
+            m
+            and (fixed := (int(m.group(1)), int(m.group(2))))
+            and (
+                fixed == base_issue
+                or any((x["number"], x["year"]) == fixed for x in found.values())
+            )
+        ):
+            corrected = [x for x in found.values() if (x["number"], x["year"]) == fixed]
+            pm = re.search(r"Постановление\s+№\s*(\d+)", t)
+            if (
+                fixed == base_issue
+                and e.get("adoptedBy")
+                and pm
+                and (f"ПМС № {pm.group(1)}/" in e["adoptedBy"])
+            ) or (pm and any(x["short"].startswith(f"ПМС {pm.group(1)}/") for x in corrected)):
+                add(r, "correction")
+    have = {(x["number"], x["year"]) for x in found.values()} | {base_issue}
+    unresolved = sorted(
+        i for i in notes - have if i[1] >= 2003 and (not since or i[1] >= base["year"])
+    )
+    # an issue of the history note that no material above explains: a material of that issue
+    # that names the act at all (without a note: „В чл. 5 от Правилника за прилагане …“)
+    for i in list(unresolved):
+        for r in by_issue.get(i, []):
+            rd = reads.get(r["id_mat"]) or {}
+            text = " ".join(h for h in rd.get("heading") or [])
+            if any(names_entry(m["name"], e) for m in rd.get("mentions") or []) or (
+                _PPZ_OF.search(text) and names_entry(text, e)
+            ):
+                add(r, "issue")
+                unresolved.remove(i)
+                break
+    ams = sorted(found.values(), key=lambda x: (x["date"], x["idMat"]))
+    return {**e, "amendments": ams, "noteIssues": sorted(notes, key=lambda i: (i[1], i[0])),
+            "unresolved": [f"{n}/{y}" for n, y in sorted(unresolved, key=lambda i: (i[1], i[0]))],
+            "repeals": repeals}  # fmt: skip
+
+
 __all__ = [
     "KINDS",
     "READ_OPS",
@@ -747,8 +912,11 @@ __all__ = [
     "classify",
     "contents",
     "counts",
+    "index_entry",
     "issuer_group",
     "kind_of",
+    "material_short",
+    "names_entry",
     "ppz_law",
     "read_material",
     "scan",

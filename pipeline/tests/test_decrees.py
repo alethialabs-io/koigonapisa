@@ -101,6 +101,17 @@ def test_base_is_the_adopted_act_dated_by_the_decree() -> None:
     assert c.history.base_in_force == "2016-04-15"
 
 
+def test_base_title_written_otherwise_is_still_the_adopted_act() -> None:
+    # the census writes the title with other quotes or words than the act's heading: the
+    # decree's act of the recipe's kind, never the decree
+    c = consolidate_sources(
+        slug="pp", short="ПП", title="Правилник за прилагане на Закона за „примерите“",
+        kind="pravilnik", base=(_src(28, 2016, "2016-04-08"), DECREE), amendments=[],
+        genitive=GEN,
+    )  # fmt: skip
+    assert c.base_act.title == TITLE
+
+
 def test_amendment_in_another_decrees_closing_provisions() -> None:
     # ДВ бр. 91/2017, ПМС № 251, § 1: the act named with the decree that adopted it
     st = _base()

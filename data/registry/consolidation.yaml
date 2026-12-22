@@ -1684,6 +1684,8 @@ acts:
       # бр. 104/2026
       - {idMat: 247341, idObj: 12743, parliament: null, short: ЗИД на ЗППЦК,
          act: "Закон за изменение и допълнение на Закона за публичното предлагане на ценни книжа"}
+      # ДВ idObj 12765 (2026-12-22): added by the ДВ watcher on 2026-12-22; check before merging
+      - {idMat: 248405, idObj: 12765, parliament: null, short: "ЗБДООГ", act: "Закон за бюджета на държавното обществено осигуряване за 2027 г."}
     complete:
       through: "2026-12-11"
       evidence: >-
@@ -1811,6 +1813,8 @@ acts:
       # бр. 115/2025
       - {idMat: 240237, idObj: 12225, parliament: 166330, short: ЗИД на СК,
          act: "Закон за изменение и допълнение на Семейния кодекс"}
+      # ДВ idObj 12765 (2026-12-22): added by the ДВ watcher on 2026-12-22; check before merging
+      - {idMat: 248496, idObj: 12765, parliament: null, short: "ЗДБРБГ", act: "Закон за държавния бюджет на Република България за 2027 г."}
     complete:
       through: "2026-12-11"
       evidence: >-
@@ -3009,6 +3013,8 @@ acts:
       # бр. 110/2026
       - {idMat: 248034, idObj: 12761, parliament: null, short: ЗИД на ЗМДТ,
          act: "Закон за изменение и допълнение на Закона за местните данъци и такси"}
+      # ДВ idObj 12765 (2026-12-22): added by the ДВ watcher on 2026-12-22; check before merging
+      - {idMat: 248404, idObj: 12765, parliament: null, short: "ЗИД на ЗХ", act: "Закон за изменение и допълнение на Закона за хазарта"}
     complete:
       through: "2026-12-11"
       evidence: >-
@@ -7364,6 +7370,8 @@ acts:
       # бр. 108/2026
       - {idMat: 247729, idObj: 12759, parliament: null, short: ЗИД на ЗЧРБ,
          act: "Закон за изменение и допълнение на Закона за чужденците в Република България"}
+      # ДВ idObj 12765 (2026-12-22): added by the ДВ watcher on 2026-12-22; check before merging
+      - {idMat: 248406, idObj: 12765, parliament: null, short: "ЗБНЗКГ", act: "Закон за бюджета на Националната здравноосигурителна каса за 2027 г."}
     complete:
       through: "2026-12-16"
       evidence: >-
@@ -8328,6 +8336,8 @@ acts:
       # бр. 114/2026: обявява за противоконституционен чл. 113а (#170)
       - {idMat: 248301, idObj: 12764, parliament: null, ks: true, short: Решение № 21 на КС,
          act: "Решение № 21 от 8 декември 2026 г. по конституционно дело № 17 от 2026 г."}
+      # ДВ idObj 12765 (2026-12-22): added by the ДВ watcher on 2026-12-22; check before merging
+      - {idMat: 248406, idObj: 12765, parliament: null, short: "ЗБНЗКГ", act: "Закон за бюджета на Националната здравноосигурителна каса за 2027 г."}
     complete:
       through: "2026-12-18"
       evidence: >-

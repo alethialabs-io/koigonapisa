@@ -192,3 +192,17 @@ def test_a_point_run_into_its_paragraph_number() -> None:
     )  # fmt: skip
     _ok(steps)
     assert _live(st)["chl-18/al-3/t-3"] == "вв."
+
+
+def test_an_unnumbered_annex_created() -> None:
+    """„Създава се приложение към чл. 13, ал. 3:“ / „„Приложение към чл. 13, ал. 3 /
+    ДЕКЛАРАЦИЯ ЗА ПРАВАТА НА ЗАДЪРЖАНО ЛИЦЕ …“ (ДВ бр. 18/2025 on ЗВП (2011), ЗООРПСМ and
+    others): the act's one annex, as „Създава се приложение № 2 към …“ makes a numbered one;
+    read as the article cited, „new text has no designator“."""
+    st, steps = _run(
+        ["Чл. 1. (1) Едно.", "(2) Декларацията е по приложението."],
+        ["§ 1. Създава се приложение към чл. 1, ал. 2:",
+         "„Приложение към чл. 1, ал. 2", "ДЕКЛАРАЦИЯ", "Текст на декларацията.“"],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["pril"] == "към чл. 1, ал. 2"

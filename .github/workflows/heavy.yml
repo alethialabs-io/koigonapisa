@@ -11,6 +11,9 @@
 #            (cold=true: without the cached kernel build, to measure a cold build)
 # web      — production build, then Lighthouse (mobile) on the main pages; report as an artifact
 # pipeline — the full pipeline suite with the kernel round-trip
+# lockfile — regenerate pnpm-lock.yaml from the package.json files on <ref> (`pnpm install
+#            --lockfile-only`, nothing installed) and push it back to <ref>; a laptop never runs pnpm
+#   gh workflow run heavy.yml --ref <branch> -f ref=<branch> -f job=lockfile
 # probe    — run <run> (bash, from pipeline/, `uv run` available) with the raw store restored
 #            and the certified export fetched; whatever it writes to $OUT is uploaded as the
 #            artifact "probe". For ДВ reading that would not fit on a laptop (discover, an
@@ -28,7 +31,7 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [export, certify, web, pipeline, probe, all]
+        options: [export, certify, web, pipeline, probe, lockfile, all]
       acts:
         description: "export: act slugs, space-separated, in corpus order (required)"
         required: false
@@ -194,18 +197,36 @@ jobs:
       - run: pnpm --filter web test
       - name: Production build
         run: pnpm --filter web build
-      - name: Lighthouse (mobile)
+      - name: Server time (first hit and median of five warm hits, on localhost)
         run: |
           (pnpm --filter web start > /tmp/next.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3020/robots.txt && break; sleep 2; done
+          mkdir -p lighthouse
+          echo "| page | status | first (s) | warm median (s) | bytes |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          for p in / /aktove "/aktove?problemi=da&str=2" /komisii "/komisii?komisia=3621" /pokritie "/pokritie?izgled=znamenateli" "/pokritie?izgled=umishleni&q=%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD" \
+                   /akt/zsv "/akt/zsv?den=2020-01-01" /akt/zsv/tekst "/akt/zsv/tekst?den=2015-01-01" /akt/zsv/izmenenia /akt/zsv/chl-201 \
+                   /nahodka/zsv-chl-201-al-2--r1 "/tarsene?q=%D1%81%D1%80%D0%BE%D0%BA" /proveri/np /metodologia /sitemap.xml; do
+            first=$(curl -s -o /dev/null -w "%{http_code} %{time_starttransfer} %{size_download}" "http://localhost:3020$p")
+            warm=$(for i in 1 2 3 4 5; do curl -s -o /dev/null -w "%{time_starttransfer}\n" "http://localhost:3020$p"; done | sort -n | sed -n 3p)
+            set -- $first
+            echo "| \`$p\` | $1 | $2 | $warm | $3 |" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Link check (internal links, provisions sampled)
+        continue-on-error: true
+        run: |
+          if [ -f apps/web/scripts/crawl.mjs ]; then LIMIT=8000 TIME=600 node apps/web/scripts/crawl.mjs http://localhost:3020 | tee -a "$GITHUB_STEP_SUMMARY"; fi
+      - name: Lighthouse (mobile)
+        run: |
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3020/ && break; sleep 2; done
           mkdir -p lighthouse
           # Warm up: compile caches and the first-run Chrome cost would otherwise land on the
           # first page measured.
-          for p in / /aktove /komisii /proveri/np /akt/zdvp /akt/gpk/tekst /pokritie /podkrepa /prinos /pregled /za-ai; do curl -s -o /dev/null "http://localhost:3020$p"; done
+          for p in / /aktove /komisii /proveri/np /akt/zdvp /akt/gpk/tekst /pokritie /podkrepa /prinos /pregled /akt/zsv /danni; do curl -s -o /dev/null "http://localhost:3020$p"; done
           npx -y lighthouse http://localhost:3020/ --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=/tmp/warmup.json || true
           echo "| page | performance | accessibility | best practices | SEO |" >> "$GITHUB_STEP_SUMMARY"
           echo "|---|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
-          for p in / /aktove /komisii /proveri/np /akt/zdvp /akt/gpk/tekst /pokritie /podkrepa /prinos /pregled /za-ai; do
+          for p in / /aktove /komisii /proveri/np /akt/zdvp /akt/gpk/tekst /pokritie /podkrepa /prinos /pregled /akt/zsv /danni; do
             f="lighthouse/$(echo "$p" | tr '/' '_' | sed 's/^_//;s/^$/home/').json"
             npx -y lighthouse "http://localhost:3020$p" --quiet --chrome-flags="--headless=new --no-sandbox" \
               --output=json --output-path="$f" || continue
@@ -215,6 +236,31 @@ jobs:
         with:
           name: lighthouse
           path: lighthouse/
+
+  lockfile:
+    if: inputs.job == 'lockfile'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Regenerate the lockfile
+        run: pnpm install --lockfile-only
+      - name: Push it back
+        run: |
+          git add pnpm-lock.yaml
+          if git diff --cached --quiet; then echo "lockfile unchanged"; exit 0; fi
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "lockfile: regenerated on Actions (run ${GITHUB_RUN_ID})"
+          git pull --rebase origin "${{ inputs.ref }}"
+          git push origin "HEAD:${{ inputs.ref }}"
 
   pipeline:
     if: inputs.job == 'pipeline' || inputs.job == 'all'

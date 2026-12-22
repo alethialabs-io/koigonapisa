@@ -73,7 +73,7 @@ describe("opinions", () => {
     expect(html).toContain("Сигнал №15");
     expect(html).toContain("магистрат");
     expect(html).toContain("деклариран конфликт");
-    expect(html).toContain("„Потвърдено от юрист“ само чрез измерения преглед по протокола");
+    expect(html).toContain("„Потвърдено от юрист“ само чрез прегледа по протокола");
     expect(html).not.toContain("Все още няма мнения.");
   });
 });

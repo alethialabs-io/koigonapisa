@@ -357,6 +357,34 @@ def _dotless_points(body: list[str]) -> list[str]:
     return out
 
 
+_PARA_OPENS_RE = re.compile(r"^(?:(?:Чл\.|§)\s*\d+[а-я]?\.\s*)?\((\d+)\)\s")
+_PARA_NEXT_RE = re.compile(r"(?<=[.;])\s+\((\d+)\)\s+(?=[А-Я„])")
+
+
+def _paras_run_on(body: list[str]) -> list[str]:
+    """„§ 4в. (1) Ремонтите … определено от Министерския съвет. (2) Министерският съвет …
+    (3) … (4) …“ (ДВ бр. 55/2018, § 26 on ЗВ): the new text's алинеи run on in one line;
+    each goes on a line of its own, at a place outside any quote (precision round 11)."""
+    out: list[str] = []
+    for line in body:
+        m = _PARA_OPENS_RE.match(line)
+        if m is None:
+            out.append(line)
+            continue
+        want, pos = int(m.group(1)) + 1, 0
+        for x in _PARA_NEXT_RE.finditer(line):
+            if int(x.group(1)) != want:
+                continue
+            head = line[pos : x.start()]
+            if line[: x.start()].count("„") != line[: x.start()].count("“"):
+                continue
+            out.append(head.strip())
+            pos = x.start()
+            want += 1
+        out.append(line[pos:].strip())
+    return out
+
+
 def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> list[PNode]:
     """Parse quoted new text into units placed under ``anchor``.
 
@@ -364,7 +392,7 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
     Text without a leading designator becomes a node with an empty path: the new
     wording of the target itself.
     """
-    body = _dotless_points(_drop_subsections(strip_outer_quotes(lines)))
+    body = _paras_run_on(_dotless_points(_drop_subsections(strip_outer_quotes(lines))))
     # "„Правомощия на председателя на Държавната агенция за закрила на детето Чл. 17а. …"
     # (ДВ бр. 36/2003, § 12, ЗЗДет): the new article's heading and its first line run into
     # one paragraph in the material; the heading goes on a line of its own

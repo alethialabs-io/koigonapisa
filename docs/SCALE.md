@@ -2240,6 +2240,114 @@ text not read), ЗОИК бр. 81/2025, § 64 („Създават се т. 69 �
 text; the annex's points 1.1 – 4.12), ЗБР's and ЗЛОД's annex lists of species, the annexes no automatic
 act models, КС rulings „в частта …“ on words, and the acts whose earliest text is not held.
 
+## Precision round 12 (`scale-precision-12`)
+
+The automatic laws' failed amendment steps after round 11: 1292 in `export-2026-12-19-51041086629`
+(291 automatic acts), ranked with `job=diagnose acts=automatic` (run 51088124162). By cause: 345
+„text not found“, 195 „unparsed“, 193 a target that does not exist (mostly a cascade of one
+miss), 189 „the words … before the earliest text held are unknown“ (КТК, ЗОСИ, ЗБСППМН, ЗДТ, ЗА
+(1988): nothing to apply them to). Each rule below is general and tested
+(`pipeline/tests/test_precision_round12.py`), each read against ДВ; the laws named are where it
+was found. ЗМДТ, ЗДЛ and the curated recipes were left alone.
+
+Wordings and the source text:
+
+- **New points with no opening quote**: „и) създават се т. 35 - 53:“ / „35. „повторно нарушение“
+  е …“ … „53. … запаси.“ (ДВ бр. 70/2008, § 83 on ЗПБ ДР § 1): read as instructions, the 19
+  definitions were lost and the 10 steps on them since (ЗПБ 38 → 4). The points named are taken,
+  their букви after a lead-in, until the quote closes or the numbers stop.
+- **A term whose opening quote ДВ left out**: „3. Създават се т. 8 – 11: „8. Данни за проверка на
+  подписа“ са …“ (ДВ бр. 100/2010, § 39 on ЗЕДЕУУ ДР § 1): the points named go on.
+- **A context item after new text left open**: „и) създават се т. 69 – 86: … 82. „Цена на
+  суровия нефт тип „Брент“ … 86. … контрол.“ / 2. В § 2:“ (ДВ бр. 81/2025, § 64 on ЗОИК ДР):
+  „2. В § 2:“ was read into the new text and § 2's points went to § 1.
+- **A Latin „B“** for the preposition (ДВ бр. 54/2025, § 24 on ЗТТСТИ ДР; бр. 100/2019 on ЗАДС)
+  and **a Latin letter in a new designator** („(1a)“, ДВ бр. 22/2024 on ЗОБВВПИ).
+- **The points of a sole ДР §** named in a context: „В допълнителната разпоредба се правят
+  следните изменения …: 2. В т. 5 думите …“ (ДВ бр. 87/2009, § 108 on ЗПУ), as „Точка 16 се
+  отменя.“ of the same § already read.
+- **A point run into its алинея**: „в чл. 18, ал. 3т. 2 и 3 се изменят така:“ (ДВ бр. 24/2018 on
+  ЗНЗ).
+- **New text opened with a closing quote** on its own line: „се създава изречение второ:“ /
+  „“ Наредбата не се прилага за превоз на:“ / „1. пътници …“ (ДВ бр. 102/2005, § 2 on ЗАП чл. 12б).
+- **A superscript after the article's dot**: „Чл. 251г.<sup>1</sup> (1) …“ (ДВ бр. 103/2016, § 10
+  on ЗЕС) is „Чл. 251г1.“; and a КС ruling on it, „… чл. 251г1, ал. 1, изречение второ, ал. 3 и 4
+  относно думите …“ (Решение № 15/2020, ДВ бр. 101/2020), voids a sentence and words, not the
+  article (read as „чл. 251г“ and a whole „чл. 251г1“ before).
+- **An unnumbered annex created**: „Създава се приложение към чл. 13, ал. 3:“ (ЗВП (2011),
+  ЗООРПСМ, ЗДАНС, ЗКИ, ЗПФИ, …) as „Създава се приложение № 2 към …“. The editor's note
+  („Забележка на редакцията: виж приложението в PDF-а на броя“, ДВ бр. 60/2012 on ЗДвП; бр.
+  79/2005 on ЗКВНВП) is no text of the law: an annex left to the issue's PDF is made with its
+  heading alone, and one cut from the PDF has its points without the note.
+- **New leva quoted against a text of old leva**: „думите „от 50 до 300 лв.“ се заменят с „от 100
+  до 500 лв.““ (ДВ бр. 39/2011, § 73 on ЗГР чл. 116) in „глоба от 50 000 до 300 000 лв.“ (ДВ бр.
+  67/1999, set in old leva after 5 July 1999).
+- **Conjunctions**: „преди думите „чл. 51б“ съюзът „и“ се заличава и се поставя запетая“ (ДВ бр.
+  101/2016 on ЗТТСТИ чл. 52, ал. 1, т. 4), „след думите „X“ се поставя/добавя запетая [и|,]
+  съюзът „и“ се заличава“ (ЗВ чл. 56, ал. 3; ЗЕ чл. 36ж, ал. 3; ЗНИ чл. 2, т. 2; ЗДвП чл. 143,
+  ал. 16), „… се заличава и се добавя „…““ (ЗУЕС чл. 6, ал. 1, т. 9 and 12), „запетаята и съюзът
+  „и“ се заличават и се поставя точка и запетая“ (ЗМГО чл. 98, ал. 2, т. 3), „след думите „X“
+  думите „или е“ се заменят със запетая“ (ЗА, ЗППК). Read without their place, main struck out
+  every „и“ or „или“ of the unit: **false text**, e.g. ЗТТСТИ чл. 52, ал. 1, т. 4 „чл. 26а, ал. 1
+  2, чл. 26в чл. 51б“, ЗНИ чл. 2, т. 2 „без търг конкурс по пазарни по-ниски цени“, ЗВ чл. 56, ал.
+  3 „… съдържат:“, and in the curated ЗКИ чл. 103, ал. 14 – 15, ЗООС ДР § 1, т. 39, ЗППЦК чл. 71,
+  ал. 2 and ЗПУПС чл. 184, ал. 1. A bare conjunction or preposition that is there several times
+  is never struck out everywhere now: the step fails instead (ЗЕС чл. 157, ал. 4 „…, а съюзът
+  „и“ се заличава“, which „и“ not said).
+
+The AI step applier (docs/AI-STEPS.md): the 168 pending step dossiers of batch 51041086629 (ЗМДТ
+left out) were read: 55 proposals accepted by the gate, 113 declined (an earlier amendment
+missing from the text, a КС ruling, an annex, a structure change, numbers that differ); two the
+gate accepted were declined on reading (ЗМПВВППРБ чл. 92, ал. 5, т. 9, ЗРТ чл. 126, ал. 1, which
+would have dropped a comma).
+
+Read against the text, not only the counts: every curated unit whose text differed from main's
+and every automatic unit that lost words (56 units; batches 51112202537 and 51143367499 against
+main's export, the final one against 51143367499 for what main's ДВ бр. 115 work changed).
+Curated, from this round: КСО чл. 6, ал. 5а, т. 2 read „В чл. 33:“ on main — ДВ бр. 68/2026
+(ЗБДОО 2026, idMat 244982), „1. В чл. 6: … б) създава се ал. 5а: „(5а) … 1. от 1 август 2026 г.:
+… 2. от 1 януари 2027 г.: …“ / 2. В чл. 33:“, the context item was taken into the new ал. 5а, and
+чл. 6, ал. 9 had чл. 33, ал. 9's new text; now ал. 5а, т. 2 is „от 1 януари 2027 г.:“ and чл. 33,
+ал. 5, т. 11 and ал. 9 have their texts of бр. 68/2026. The conjunction texts above (ЗКИ, ЗООС,
+ЗППЦК, ЗПУПС, ЗДвП чл. 143, ал. 16 „… и за периодичните им технически прегледи“, which main had
+lost); new annexes of ЗПФИ (professional clients), ЗКИ (the depositors' bulletin), ЗДАНС and ЗКФН,
+from the ДВ text. The automatic units that lost words: ДР points repealed or replaced now that
+the step applies (ЗЕДЕУУ ДР § 1, т. 2 – 11 by ДВ бр. 85/2017; ЗОИК ДР § 2, ал. 2 by бр. 81/2025;
+ЗТТСТИ ДР § 1 by бр. 54/2025), the steps the AI proposals applied (ЗЛОД, ЗСН, ЗЗ (2001), ЗКИР …), each
+as its instruction says.
+
+**Final batch** on main 16d4a167 (scale run 51189951676, `export-2026-12-19-51189951676`, as of
+19.12.2026, compared with main's `export-2026-12-19-51041086629`): **340 published**, as main.
+**Failed steps of the automatic acts 1292 → 1115** (−177, −13.7 %; not superseded 1130 → 973),
+in 39 acts, none worse: ЗПБ 38 → 4, ЗТТСТИ 35 → 15, ЗЕС 35 → 21, ЗПУ 27 → 14, ЗАПСМП 35 → 24,
+ЗЕДЕУУ 14 → 5, ЗЛОД 30 → 22, ЗАП 16 → 8, ЗОИК 22 → 15, ЗГР 8 → 2, ЗЧАВ 9 → 4, ЗАДС 12 → 8 …; of
+the curated acts 952 → 936. The target of 1100 was not reached. The largest left: КТК 94 (78 on
+text not held), ЗБР 55, ЗБСППМН 50, ЗОСИ 45, ЗМДТ 42, ЗМПВВППРБ 41, ЗДТ 30, ЗПСК 26, ЗА (1988) 25,
+ЗАПСМП 24. Curated: **190 „Вероятно“ and 106 „За проверка“, as main**. Automatic: „Вероятно“ 368 →
+374, „За проверка“ 117 → 113: the verdicts of round 11 lifted (ЗПУ чл. 74, ЗЗП ПЗР § 34, ЗЗР чл.
+115 hold; ЗСПЗЗ ПЗР § 3, ал. 3 false), and this round's (below); ЗЕС чл. 251г1, ал. 1 → НК чл.
+320, ал. 2 new, „За проверка“ (чл. 251г1 is read now).
+
+AI verdicts (`data/review/ai`), read against ДВ: **3 hold, 1 unsettled**. Hold: ЗВЕРБ чл. 43 →
+ЗКПО ДР § 1, т. 36 (repealed by ДВ бр. 26/2025, § 27, т. 50, б. „в“, idMat 233694; the dossier of
+run 51168406001, pool automatic); ЗМДВИПОРНСМГПП приложение, раздел II, т. 6 → ЗТРРЮЛНЦ чл. 19,
+ал. 6 and ал. 5 (ДВ бр. 82/2024, § 30: „досегашните ал. 5 и 6 стават съответно ал. 6 и 7“; the
+annex of 2020 now points at other texts). Unsettled: ЗЕС чл. 251г1, ал. 1 → НК чл. 320, ал. 2, as
+чл. 251г, ал. 3 (the repeal by ДВ бр. 84/2023 rests on the Ministry of Justice's note; the
+material was not found on dv.parliament.bg). The final batch has no unreviewed finding (dossiers
+run 51206854697).
+
+Precision sample (seed 20261251, sample run 51206867594, 40 of the finer pool's 111, 20 of the
+384 signals): **40 of 40 and 20 of 20 carry a current „holds“ verdict.**
+
+Left for the next round: the acts whose earliest text is not held (КТК, ЗОСИ, ЗБСППМН, ЗДТ, ЗА
+(1988)); annex species lists (ЗБР, ЗЛОД) and annexes no automatic act models (ЗПСК, ЗОИК
+приложение № 1, т. 1.1 – 4.12); amendments whose ДВ page is empty (ДВ бр. 11/2005 on ЗМПВВППРБ,
+idMat 14797, and on ЗЧРБ, idMat 14778: in the issue PDF only, a cascade of 14 steps in ЗМПВВППРБ ДР §
+2); „Алинея 1 става чл. 19а“ (ЗСПЗЗ); „нови ал. 2 и 3“ with no renumbering said (ЗМСМА чл. 52, ЗЗЛЗНП
+чл. 13); КС rulings on words; ДВ бр. 48/2006, § 44 on ЗНЗ, whose lines ДВ prints out of order; ЗЗО бр. 107/2002, § 43 (a curated
+recipe, left to its lane).
+
 ## as_of move (runbook)
 
 Every export judges on one day, `asOf` (scale.yml `as_of`, `murtvi export --as-of`). It is

@@ -33,10 +33,16 @@ top-10 report needs two lawyer confirmations per item).
 
    A lawyer with a conflict of interest (drafted the provision, litigates under it now, or advises
    the body that proposed it) ticks the box; the answer is kept and never counted.
-4. **First time only:** name, register, register number and email, consent to the privacy note,
-   and, if they like, „Покажете името ми на сайта“. We email a link (valid 24 hours). The link
-   opens a page with one button (a POST, so mail scanners that open links change nothing). The
-   button signs them in for 180 days and files the answer that was waiting.
+4. **First time only:** name, register, register number, consent to the privacy note, and, if
+   they like, „Покажете името ми на сайта“. Then one of two proofs:
+   - **КЕП (default).** The site shows a short statement with a fresh code (as PDF and as text).
+     The lawyer signs it with their qualified electronic signature (the one they use for ЕПЕП:
+     token, card or the Evrotrust / B-Trust app) and uploads the signed file. The site checks it
+     (§3) and signs them in for 180 days at once, filing the answer that was waiting. No email
+     is sent to the lawyer; an email address is optional.
+   - **Email (fallback).** We email a link (valid 24 hours). The link opens a page with one
+     button (a POST, so mail scanners that open links change nothing). The button signs them in
+     for 180 days and files the answer that was waiting.
 5. From then on an answer is one click: it is filed at once.
 
 ## 2. When a finding is „Потвърдено от юрист“
@@ -73,12 +79,48 @@ cases (`pipeline/tests/fixtures/lawyers/cases.json`).
 
 A lawyer gives a register and the number it lists them under:
 
-| route | register | check |
-|---|---|---|
-| `advocate` | Единен регистър на адвокатите, Висш адвокатски съвет (bar-register.bg) | CI or maintainer |
-| `magistrate` | Висш съдебен съвет | maintainer |
-| `notary` | Нотариална камара | maintainer |
-| `academic` | Регистър на академичния състав, НАЦИД | maintainer |
+| route | register | check with a КЕП | check with email |
+|---|---|---|---|
+| `advocate` | Единен регистър на адвокатите, Висш адвокатски съвет (bar-register.bg) | site, at sign-in | CI or maintainer |
+| `magistrate` | Висш съдебен съвет | maintainer | maintainer |
+| `notary` | Нотариална камара (notary-chamber.bg) | site, at sign-in | maintainer |
+| `academic` | Регистър на академичния състав, НАЦИД | maintainer | maintainer |
+
+- **КЕП check** (`apps/web/lib/lawyer-kep.ts`, in memory, nothing logged or kept). The upload is
+  accepted only if all of this holds, else it is refused with the reason:
+  1. at most 5 MB; a CMS signature (.p7s: attached or detached; DER, PEM or base64) over the
+     statement, or the statement's PDF signed in place (PAdES: one signature, an incremental
+     update after our exact bytes);
+  2. the signed content is **exactly** the statement for this sign-in: its code, name, register,
+     number and expiry come from a token sealed with `LAWYER_SECRET` (30 minutes), and the code
+     is bound to the browser that asked for it (a sealed cookie); a code signs in once (a replay
+     is refused);
+  3. the CMS signature verifies, signed attributes and message digest included;
+  4. the signer's certificate chains, signature by signature (intermediates only from the
+     file), to a CA that the **Bulgarian Trusted List** lists as a granted „CA/QC“ service for
+     e-signatures. The list is `apps/web/data/kep-trusted-list.json`, written weekly by
+     `.github/workflows/trusted-list.yml` (`scripts/update-trusted-list.py`): it checks the EU
+     LOTL's XML signature against the Commission certificates pinned in
+     `scripts/data/lotl-signers.pem`, then the Bulgarian list's signature against the
+     certificates the LOTL names for it;
+  5. every certificate in the chain is valid now, the signer's also at the claimed signing time,
+     and that time falls inside the sign-in's window;
+  6. the signer's key usage allows signatures (digitalSignature or nonRepudiation), and it is
+     not a CA;
+  7. the certificate is qualified for e-signatures: QC statements QcCompliance and QcType esign
+     (a qualified seal is refused);
+  8. it is not revoked: the CA's OCSP responder says „good“, in an answer signed by the CA or its
+     delegated responder, about this certificate, and fresh. No answer refuses the sign-in.
+
+  From the certificate the site reads only the holder's name (givenName and surname, or CN);
+  never the serialNumber, which carries the ЕГН (`PNOBG-…`). The name typed in the form must be
+  the КЕП's (Cyrillic and Latin are compared by the official transliteration, `lib/lawyer-names.ts`).
+  Then **one register lookup** (`lib/lawyer-register.ts`): for advocates one search on
+  bar-register.bg by „личен номер“ (as the CI check), for notaries one search on
+  notary-chamber.bg by number. If the register lists the КЕП's name under that number, the
+  site files a public `lawyer-registry` issue with `by: kep`: the pseudonym, the route and the
+  name only if opted in. A mismatch, a register that does not answer, and every other route go
+  to the **maintainer check** below, with the КЕП's name and the register's answer.
 
 - **CI check** (advocates who agreed to be named): the site files a public issue labelled
   `lawyer-registry` with the name and the number (both public already, in the register).
@@ -106,7 +148,8 @@ token (`GITHUB_REVIEW_TOKEN`, as the open review form does), and the daily
 | Verdict: finding, answer, legal reading, note, pseudonym, fingerprint | issue labelled `lawyer-verdict` → `data/reviews/lawyer-verdicts.json` | yes, CC0 |
 | Verified lawyer: pseudonym, route, date, how checked, name if opted in | issue labelled `lawyer-registry` → `data/reviews/lawyers.json` | yes, CC0 |
 | κ, per-kind precision (Wilson 95%), statuses, legal readings | `review/rounds/lawyers/score.json` (`murtvi review lawyers`) | yes, CC0 |
-| Name, register, number, email, the opt-in | the team's mailbox only (`REVIEW_NOTIFY_TO`) | no |
+| Name, register, number, email, the opt-in | the team's mailbox only (`REVIEW_NOTIFY_TO`), and only when a maintainer must check | no |
+| The signed file, the certificate, the ЕГН in it | nowhere: read in memory during the check | no |
 | Session | a sealed cookie holding the pseudonym, 180 days | no |
 
 - `collect-reviews` counts only issues whose author is the site's login (repository variable
@@ -118,9 +161,9 @@ token (`GITHUB_REVIEW_TOKEN`, as the open review form does), and the daily
 - **Fingerprint:** each verdict carries the hash the AI review uses (the citing text on the day,
   the target's versions, kind and target). When the export's reading changes, the verdict stops
   counting and the finding comes back to the queue.
-- **Tokens:** the email link, the approval link and the cookie are AES-256-GCM sealed with
-  `LAWYER_SECRET`, each with its purpose and expiry, so the personal data in an email link is
-  unreadable in logs and can't be forged.
+- **Tokens:** the email link, the approval link, the КЕП statement's token, its browser binding
+  and the session cookie are AES-256-GCM sealed with `LAWYER_SECRET`, each with its purpose and
+  expiry, so the personal data in them is unreadable in logs and can't be forged.
 
 ## 5. Owner setup
 
@@ -132,26 +175,33 @@ Nothing new on Azure beyond settings on the existing container app. Three things
    az containerapp secret set -g koigonapisa -n koigonapisa --secrets lawyer-secret="$(openssl rand -hex 32)"
    az containerapp update -g koigonapisa -n koigonapisa --set-env-vars LAWYER_SECRET=secretref:lawyer-secret
    ```
-2. **Email** through Amazon SES (the SDK the review form already uses): verify the sending
+2. **Email** (for the team's notices, and for lawyers who choose the email link) through Amazon SES (the SDK the review form already uses): verify the sending
    domain or address in SES (eu-central-1), create an IAM user limited to `ses:SendEmail`, and
    set on the container app:
    `SES_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` (as secrets), `LAWYER_MAIL_FROM`
    (e.g. `koigonapisa.bg <yuristi@koigonapisa.bg>`), `REVIEW_NOTIFY_TO` (the team mailbox that
-   receives the private details and the approval links). Ask AWS to lift the SES sandbox, or
-   lawyers' own addresses will be refused.
+   receives the private details and the approval links). In the SES sandbox, verify the team
+   mailbox: the КЕП sign-in then works fully, since it emails only the team. Lift the sandbox
+   only for the email fallback (lawyers' own addresses).
 3. **Repository variable `REVIEW_BOT_LOGIN`**: the GitHub login that owns
    `GITHUB_REVIEW_TOKEN` (today the issues of /pregled come from `bobikenobi12`, which is the
    default). The token needs Issues: read and write on this repository, as now.
 
-Until 1 and 2 are set, the form says „Проверката от юристи още не е включена“ and sends nothing.
+Until 1 is set (and the GitHub token), the form says „Проверката от юристи още не е включена“
+and sends nothing; without 2 the КЕП sign-in still works, but cases for a maintainer reach nobody.
+The trusted list refreshes itself (`trusted-list` workflow, Mondays); when the Commission rotates
+its LOTL certificates the job fails until `scripts/data/lotl-signers.pem` is updated from the
+Official Journal in a reviewed commit.
 `LAWYER_DRY_RUN=<dir>` (preview and local only, never production) writes mails and issues as
 files instead of sending them; the preview workflow walks the whole flow that way.
 
 ## 6. Privacy note (shown on /za-yuristi)
 
-Minimum data: name, register, number, email. They reach the team by email and are never
-published. The number is checked in the public register, by hand or by one automatic search for
-that lawyer. Public: the answer, the note and the pseudonym; the name only with consent. The
+Minimum data: name, register, number, and an email if given. They reach the team by email (only
+when a maintainer must check) and are never published. The number is checked in the public
+register, by hand or by one automatic search for that lawyer. With a КЕП, the signature is
+checked and only the name is taken from it; the signed file, the certificate and the ЕГН in it
+are not kept. Public: the answer, the note and the pseudonym; the name only with consent. The
 CC0 data has no personal data. The cookie holds only the sealed pseudonym. Deletion: reply to
 our email; the answers stay under the pseudonym. Controller: Alethia Labs; basis: consent
 (GDPR Art. 6(1)(a)).

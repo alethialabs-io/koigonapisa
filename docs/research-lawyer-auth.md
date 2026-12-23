@@ -126,7 +126,14 @@ which is how our CI check works today.
    accept the PID (names only) as another identity proof; when a Bar attestation exists, accept
    it as the proof of status and retire the register lookup for that route.
 
-## 4. Proposed design, mapped onto the existing code (not implemented)
+## 4. Proposed design, mapped onto the existing code
+
+Built (option A) on this branch for launch; docs/REVIEW-LAWYERS.md §3 describes what is checked.
+Differences from the sketch below: the trusted list is `apps/web/data/kep-trusted-list.json`
+(script `scripts/update-trusted-list.py`, which also verifies the LOTL and the Bulgarian list's
+XML signatures), the registry value is `by: "kep"` only (anything not auto-verified goes to the
+existing maintainer approval), and the statement step lives inside the answer form
+(`components/lawyer/kep-step.tsx`) rather than a separate page.
 
 **`apps/web/lib/lawyer.ts`**
 - `IdentityInput.email` optional when the identity is proved by КЕП (still required for the

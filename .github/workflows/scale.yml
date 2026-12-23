@@ -134,7 +134,7 @@ jobs:
             {ref: (.ref // $ref), job: .job, acts: (.acts // ""), as_of: (.as_of // ""),
              compare: (.compare // ""), from_run: (.from_run // ""), shards: (.shards // "16"),
              exclude: (.exclude // "Закон за собствеността,Закон за публичното предлагане на ценни книжа"), limit: (.limit // "0"), publish: ((.publish // false) | tostring),
-             data_run: (.data_run // ""), seed: (.seed // "20261215" | tostring), n: (.n // "40" | tostring),
+             data_run: ((.data_run // "") as $d | if $d != "" then $d else (.from_run // "") end), seed: (.seed // "20261215" | tostring), n: (.n // "40" | tostring),
              pool: ((.pool // "") as $p | if $p != "" then $p elif .job == "dossiers" then "unreviewed" else "probable" end), n_signal: (.n_signal // "0" | tostring),
              ocr: ((.ocr // false) | tostring), only: (.only // ""), probe: (.probe // "0" | tostring), unit: (.unit // ""), release: (.release // ""), show: (.show // "")}
             | to_entries[] | "\(.key)=\(.value)"' "$src" | tee -a "$GITHUB_OUTPUT"

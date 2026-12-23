@@ -7,9 +7,11 @@
  * uploads the signed file. `verifyKep` accepts it only when all of this holds:
  *
  * 1. the file is at most 5 MB and is a CMS signature (.p7s, attached or detached, DER, PEM or
- *    base64) over our statement, or our PDF signed in place (PAdES, one signature, incremental);
- * 2. the signed content is **exactly** the statement (or starts with exactly our PDF) for this
- *    challenge: its code and expiry come from a token sealed with LAWYER_SECRET;
+ *    base64) over our statement, or a PDF with one signature (PAdES) that covers the whole file;
+ * 2. the signed content is **exactly** the statement for this challenge (its code and expiry come
+ *    from a token sealed with LAWYER_SECRET): for a PDF, either our exact PDF with the signature
+ *    added after it, or, when the signing tool rewrote the file, a document whose pages show the
+ *    statement's lines, code included (pdfShowsStatement);
  * 3. the signature verifies (signed attributes and message digest included), with SHA-2;
  * 4. the signer's certificate chains, signature by signature, to a CA that the Bulgarian Trusted
  *    List lists as a granted „CA/QC“ service for e-signatures (apps/web/data/kep-trusted-list.json,
@@ -143,7 +145,7 @@ const LATIN: Record<string, string> = {
 };
 
 /** PDF's base fonts have no Cyrillic: the page shows a Latin spelling, the metadata the original. */
-function pdfAscii(s: string): string {
+function latinLine(s: string): string {
   let out = "";
   for (const ch of s) {
     const lower = ch.toLowerCase();
@@ -151,8 +153,15 @@ function pdfAscii(s: string): string {
     const v = t === undefined ? ch : ch !== lower && t.length ? t[0]!.toUpperCase() + t.slice(1) : t;
     out += v;
   }
-  return out.replace(/[^\x20-\x7e]/g, "?").replace(/([\\()])/g, "\\$1");
+  return out.replace(/[^\x20-\x7e]/g, "?");
 }
+
+/** The statement's lines as the PDF page shows them (Latin letters). */
+export function kepPageLines(c: KepChallenge): string[] {
+  return kepStatement(c).trimEnd().split("\n").map(latinLine);
+}
+
+const pdfString = (s: string) => s.replace(/([\\()])/g, "\\$1");
 
 function utf16Hex(s: string): string {
   let hex = "FEFF";
@@ -165,7 +174,7 @@ function utf16Hex(s: string): string {
  * Latin letters, the exact statement in the document's title, and the code in its keywords.
  */
 export function kepPdf(c: KepChallenge): Uint8Array {
-  const lines = kepStatement(c).trimEnd().split("\n").map(pdfAscii);
+  const lines = kepPageLines(c).map(pdfString);
   const stream = ["BT", "/F1 12 Tf", "16 TL", "56 780 Td", ...lines.map((l, i) => (i === 0 ? `(${l}) Tj` : `T* (${l}) Tj`)), "ET"].join("\n");
   const objects = [
     "<< /Type /Catalog /Pages 2 0 R >>",
@@ -243,6 +252,52 @@ function pdfSignature(file: Uint8Array): { signed: Uint8Array; firstRangeEnd: nu
   signed.set(file.subarray(0, b), 0);
   signed.set(file.subarray(c, c + d), b);
   return { signed, firstRangeEnd: b, cms };
+}
+
+const normal = (s: string) => s.normalize("NFC").replace(/\s+/g, " ").trim();
+
+/**
+ * Whether a PDF signed after a full rewrite still shows our statement: its pages' text, read by
+ * PDF.js (6.x: no eval; here no font loading, no WebAssembly decoders, 10 s at most), contains the statement's lines in order,
+ * code included. Called only for a PDF whose one signature covers the whole file (pdfSignature),
+ * so the text read is the text signed.
+ */
+export async function pdfShowsStatement(file: Uint8Array, c: KepChallenge, timeoutMs = 10_000): Promise<boolean> {
+  const want = normal(kepPageLines(c).join(" "));
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  const g = globalThis as { pdfjsWorker?: unknown };
+  // the worker in this process: PDF.js then imports nothing at run time
+  g.pdfjsWorker ??= await import("pdfjs-dist/legacy/build/pdf.worker.mjs");
+  const task = pdfjs.getDocument({
+    data: file.slice(),
+    disableFontFace: true,
+    useWasm: false,
+    isOffscreenCanvasSupported: false,
+    useSystemFonts: false,
+    enableXfa: false,
+    stopAtErrors: false,
+    verbosity: 0,
+  });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const read = (async () => {
+    const doc = await task.promise;
+    if (doc.numPages < 1 || doc.numPages > 3) return false;
+    const parts: string[] = [];
+    for (let n = 1; n <= doc.numPages; n++) {
+      const page = await doc.getPage(n);
+      const tc = await page.getTextContent();
+      for (const item of tc.items) if ("str" in item) parts.push(item.str);
+    }
+    return normal(parts.join(" ")).includes(want);
+  })();
+  try {
+    return await Promise.race([read, new Promise<boolean>((resolve) => (timer = setTimeout(() => resolve(false), timeoutMs)))]);
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+    void task.destroy();
+  }
 }
 
 const isPdf = (f: Uint8Array) => latin1(f.subarray(0, 5)) === "%PDF-";
@@ -481,7 +536,9 @@ export async function verifyKep(
     const sig = pdfSignature(file);
     if (!sig) return fail("format");
     const ours = kepPdf(challenge);
-    if (ours.length > sig.firstRangeEnd || !equalBytes(sig.signed.subarray(0, ours.length), ours)) return fail("content");
+    const inPlace = ours.length <= sig.firstRangeEnd && equalBytes(sig.signed.subarray(0, ours.length), ours);
+    // a signing tool that rewrote the file: the signed document must still show the statement
+    if (!inPlace && !(await pdfShowsStatement(file, challenge))) return fail("content");
     cmsDer = sig.cms;
     detached = sig.signed;
   } else {

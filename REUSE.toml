@@ -46,3 +46,9 @@ path = ["apps/web/tests/fixtures/kep/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Alethia Labs (test keys and certificates, made by make.py)"
 SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["apps/web/tests/fixtures/registers/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Markup of public register pages (bar-register.bg, notary-chamber.bg), cut down, people replaced by test data; 2026 Alethia Labs"
+SPDX-License-Identifier = "CC0-1.0"

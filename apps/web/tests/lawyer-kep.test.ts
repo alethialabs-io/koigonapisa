@@ -62,7 +62,7 @@ describe("the statement", () => {
 });
 
 describe("verifyKep: accepted", () => {
-  for (const n of ["good.p7s", "good-detached.p7s", "good-pem.p7s", "good.pdf", "intermediate.p7s"]) {
+  for (const n of ["good.p7s", "good-detached.p7s", "good-pem.p7s", "good.pdf", "rewrite-full.pdf", "rewrite-objstm.pdf", "intermediate.p7s"]) {
     it(n, async () => {
       const r = await check(n);
       expect(r).toEqual({ ok: true, name: "Anna Ivanova", tsp: "Test QTSP" });
@@ -82,6 +82,21 @@ describe("verifyKep: refused", () => {
   it("the right file for another challenge (code)", async () => {
     expect(await check("good.p7s", { c: { ...challenge, nonce: "00000000000000000000" } })).toEqual({ ok: false, reason: "content" });
     expect(await check("good.pdf", { c: { ...challenge, nonce: "00000000000000000000" } })).toEqual({ ok: false, reason: "content" });
+  });
+
+  it("a PDF a signing tool rewrote, for another challenge", async () => {
+    for (const n of ["rewrite-full.pdf", "rewrite-objstm.pdf"]) {
+      expect(await check(n, { c: { ...challenge, nonce: "00000000000000000000" } }), n).toEqual({ ok: false, reason: "content" });
+      expect(await check(n, { c: { ...challenge, number: "1100099999" } }), n).toEqual({ ok: false, reason: "content" });
+    }
+  });
+
+  it("a rewritten PDF with bytes after its signature", async () => {
+    const f = file("rewrite-full.pdf");
+    const longer = new Uint8Array(f.length + 3);
+    longer.set(f);
+    longer.set([0x25, 0x25, 0x0a], f.length);
+    expect(await check(longer)).toEqual({ ok: false, reason: "format" });
   });
 
   it("the right file for another person or number", async () => {

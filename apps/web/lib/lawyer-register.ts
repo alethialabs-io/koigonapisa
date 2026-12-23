@@ -15,7 +15,7 @@
  */
 
 import type { Route } from "./lawyer";
-import { namesMatch, textListsName } from "./lawyer-names";
+import { namesMatch } from "./lawyer-names";
 import { fetchSameHost, readCapped } from "./safe-fetch";
 
 export const REGISTER_UA = "koigonapisa-register-check/1 (one lookup per registration)";
@@ -51,16 +51,56 @@ export function pageText(raw: string): string {
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/&quot;/g, '"')
+    .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d)))
     .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-/** Whether the bar register's answer lists `certName` under `number` (check-bar-register.py `listed`). */
-export function barListed(text: string, number: string, certName: string): boolean {
-  if (text.includes(NO_RESULTS) || !text.includes(number)) return false;
-  return textListsName(text, certName);
+interface BarRow {
+  name: string;
+  latin: string;
+  number: string;
+  kind: string;
+  status: string;
+}
+
+/** The people a bar-register.bg results page lists (its „attorney-card“ blocks). */
+export function barRows(raw: string): BarRow[] {
+  const rows: BarRow[] = [];
+  for (const block of raw.split(/class="card mb-3 attorney-card"/).slice(1)) {
+    const card = block.split(/class="card mb-3 /)[0]!;
+    const strong = /<strong>([\s\S]*?)<\/strong>/.exec(card)?.[1] ?? "";
+    const latin = /<span>\s*\(([^)<]*)\)\s*<\/span>/.exec(card)?.[1] ?? "";
+    const right = /class="col-md-5"[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/.exec(card)?.[1] ?? "";
+    const badge = /class="badge[^"]*"[^>]*>([\s\S]*?)<\/span>/.exec(right)?.[1] ?? "";
+    const number = /№\s*(\d+)/.exec(pageText(card))?.[1] ?? "";
+    rows.push({
+      name: pageText(strong),
+      latin: pageText(latin),
+      number,
+      kind: pageText(right.replace(/<span[\s\S]*$/, "")),
+      status: pageText(badge),
+    });
+  }
+  return rows;
+}
+
+/**
+ * Whether the bar register's answer lists a practising advocate (or junior advocate) with this
+ * „личен номер“ and the certificate's name, in Cyrillic or in the Latin spelling the register
+ * gives. „Няма намерени резултати“, another number, another name or any other status is no.
+ */
+export function barListed(raw: string, number: string, certName: string): boolean {
+  if (pageText(raw).includes(NO_RESULTS)) return false;
+  return barRows(raw).some(
+    (r) =>
+      r.number === number &&
+      /^(младши )?адвокат$/i.test(r.kind) &&
+      /^практикуващ$/i.test(r.status) &&
+      (namesMatch(certName, r.name) || (r.latin !== "" && namesMatch(certName, r.latin))),
+  );
 }
 
 interface NotaryRow {
@@ -110,7 +150,7 @@ async function barLookup(number: string, certName: string, f: Fetch): Promise<Re
     f,
   );
   if (!answer) return "unavailable";
-  return barListed(pageText(answer.html), number, certName) ? "listed" : "not-listed";
+  return barListed(answer.html, number, certName) ? "listed" : "not-listed";
 }
 
 async function notaryLookup(number: string, certName: string, f: Fetch): Promise<RegisterAnswer> {

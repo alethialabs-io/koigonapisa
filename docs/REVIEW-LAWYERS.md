@@ -89,12 +89,14 @@ A lawyer gives a register and the number it lists them under:
 - **КЕП check** (`apps/web/lib/lawyer-kep.ts`, in memory, nothing logged or kept). The upload is
   accepted only if all of this holds, else it is refused with the reason:
   1. at most 5 MB; a CMS signature (.p7s: attached or detached; DER, PEM or base64) over the
-     statement, or the statement's PDF signed in place (PAdES: one signature, an incremental
-     update after our exact bytes);
+     statement, or a PDF with exactly one signature (PAdES) whose byte range covers the whole
+     file (nothing after it);
   2. the signed content is **exactly** the statement for this sign-in: its code, name, register,
      number and expiry come from a token sealed with `LAWYER_SECRET` (30 minutes), and the code
-     is bound to the browser that asked for it (a sealed cookie); a code signs in once (a replay
-     is refused);
+     is bound to the browser that asked for it (a sealed cookie). For a PDF: either our exact PDF
+     with the signature appended, or, when the signing tool re-saved the file (rewritten, object
+     streams, recompressed), a document whose pages show the statement's lines, code included,
+     read by PDF.js with scripts and fonts off and a 10 s limit (`pdfShowsStatement`);
   3. the CMS signature verifies, signed attributes and message digest included;
   4. the signer's certificate chains, signature by signature (intermediates only from the
      file), to a CA that the **Bulgarian Trusted List** lists as a granted „CA/QC“ service for
@@ -114,6 +116,12 @@ A lawyer gives a register and the number it lists them under:
      This is the only request the check makes, and only after 1–7 hold: to the http(s) URL in
      the validated certificate, on a default port, never to a private, loopback or link-local
      address (`lib/safe-fetch.ts`), no redirects, 10 s, at most 64 KB.
+
+  **Replays.** A code is refused a second time on the same server instance. Across instances no
+  shared store is needed: a replay needs the same browser's sealed cookie (deleted on success)
+  within the same 30 minutes, and it is idempotent: the same certificate and number give the
+  same pseudonym and session, a second registry issue changes nothing (the first check stands)
+  and a second verdict issue is the same lawyer's latest answer, counted once.
 
   The file goes to its own route, `POST /api/lawyer/kep` (same origin only; the body is read with
   a 5 MB + 64 KB cap before parsing), so server actions keep Next's 1 MB limit.
@@ -196,9 +204,24 @@ Nothing new on Azure beyond settings on the existing container app. Three things
 
 Until 1 is set (and the GitHub token), the form says „Проверката от юристи още не е включена“
 and sends nothing; without 2 the КЕП sign-in still works, but cases for a maintainer reach nobody.
-The trusted list refreshes itself (`trusted-list` workflow, Mondays); when the Commission rotates
-its LOTL certificates the job fails until `scripts/data/lotl-signers.pem` is updated from the
-Official Journal in a reviewed commit.
+The trusted list refreshes itself (`trusted-list` workflow, Mondays). When the Commission rotates
+its LOTL keys, the job follows the pivot LOTLs the LOTL lists, each verified with keys already
+trusted (an offline self-test of this runs on every change to the script). If the refresh fails
+anyway, the job opens an issue and the site keeps the last good list; once that list is past its
+own next-update date, the server logs a warning on each start's first КЕП sign-in. Update
+`scripts/data/lotl-signers.pem` from the Official Journal only if the pivots can't be followed.
+
+### How lawyers sign (shown on /za-yuristi, „Как да подпишете“)
+
+- USB token or card: sign the PDF in Adobe Acrobat Reader or Foxit, or sign the text file with the
+  provider's tool (e.g. B-Trust BISS), which writes a .p7s; upload that.
+- Cloud КЕП (Evrotrust, B-Trust Mobile): sign the PDF in the app, upload the signed PDF.
+- Fallback for any tool the check refuses: sign the .txt and upload the .p7s.
+
+These routes follow the formats the check accepts; they were tested with generated test
+certificates and PDFs re-saved like a signing tool would (`tests/fixtures/kep/make.py`), not yet
+with each vendor's tool and a real КЕП. The register parsers are tested on the markup the two
+registers served for one real search each (`tests/fixtures/registers`, people replaced).
 `LAWYER_DRY_RUN=<dir>` (preview and local only, never production) writes mails and issues as
 files instead of sending them; the preview workflow walks the whole flow that way.
 

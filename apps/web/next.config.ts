@@ -29,6 +29,9 @@ const nextConfig: NextConfig = {
     "/**/*": ["../../data/export/**/*.json", "../../data/demo/export/**/*.json", "./assets/og/*.ttf"],
   },
   transpilePackages: ["@murtvi/schema"],
+  // PDF.js reads a lawyer's re-saved signed PDF (lib/lawyer-kep.ts); loaded from node_modules
+  // at run time, only when such a PDF arrives.
+  serverExternalPackages: ["pdfjs-dist"],
   // An act renamed since it was published keeps its old URLs: 308 to the slug it has now
   // (the export index's formerSlugs; lib/former-slugs.ts).
   async redirects() {

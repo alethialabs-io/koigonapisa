@@ -34,6 +34,7 @@ export function transliterate(word: string): string {
 /** Spelling variants folded to one form, after transliteration. */
 function fold(latin: string): string {
   return latin
+    .replace(/dzh/g, "dj")
     .replace(/kh/g, "h")
     .replace(/tz/g, "ts")
     .replace(/ph/g, "f")
@@ -74,36 +75,4 @@ export function namesMatch(certName: string, registerName: string): boolean {
   let i = 0;
   for (const w of have) if (i < want.length && w === want[i]) i++;
   return i === want.length;
-}
-
-/**
- * Whether a register page's visible text lists `certName` close together: the certificate's
- * words in order, each within `gap` words of the previous one. For pages (like the bar
- * register's results) whose layout we read as text, not as fields.
- */
-export function textListsName(text: string, certName: string, gap = 3): boolean {
-  const want = nameKeys(certName);
-  const have = nameKeys(text);
-  if (want.length < 2) return false;
-  for (let start = 0; start < have.length; start++) {
-    if (have[start] !== want[0]) continue;
-    let at = start;
-    let ok = true;
-    for (const w of want.slice(1)) {
-      let found = -1;
-      for (let j = at + 1; j <= Math.min(have.length - 1, at + gap); j++) {
-        if (have[j] === w) {
-          found = j;
-          break;
-        }
-      }
-      if (found < 0) {
-        ok = false;
-        break;
-      }
-      at = found;
-    }
-    if (ok) return true;
-  }
-  return false;
 }

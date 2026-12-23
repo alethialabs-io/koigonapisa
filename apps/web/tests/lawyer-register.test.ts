@@ -1,9 +1,16 @@
 // SPDX-FileCopyrightText: 2026 Alethia Labs
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { nameKeys, namesMatch, textListsName, transliterate } from "@/lib/lawyer-names";
-import { REGISTER_UA, barListed, notaryListed, notaryRows, pageText, registerLookup } from "@/lib/lawyer-register";
+import { nameKeys, namesMatch, transliterate } from "@/lib/lawyer-names";
+import { REGISTER_UA, barListed, barRows, notaryListed, notaryRows, pageText, registerLookup } from "@/lib/lawyer-register";
+
+// the markup the registers served for one real search each (heavy.yml probe, 23.12.2026), with
+// the people replaced by test data: tests/fixtures/registers
+const page = (n: string) => readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "registers", n), "utf8");
 
 describe("names: Cyrillic and Latin", () => {
   it("transliterates by the streamlined system", () => {
@@ -18,6 +25,7 @@ describe("names: Cyrillic and Latin", () => {
     expect(nameKeys("Мария")).toEqual(nameKeys("Mariya"));
     expect(nameKeys("Юлиян")).toEqual(nameKeys("Julian"));
     expect(nameKeys("Цветков")).toEqual(nameKeys("Tzvetkov"));
+    expect(nameKeys("Бояджийски")).toEqual(nameKeys("Boyadjiyski"));
   });
 
   it("matches a certificate's name with the register's three names", () => {
@@ -36,24 +44,28 @@ describe("names: Cyrillic and Latin", () => {
     expect(namesMatch("Anna Petrova Ivanova Georgieva", "Анна Петрова Иванова")).toBe(false);
   });
 
-  it("finds a name in a page's text only when its words stand close together", () => {
-    expect(textListsName("Адвокати Анна Петрова Иванова Личен номер 1100012345 САК", "Anna Ivanova")).toBe(true);
-    expect(textListsName("Анна е в менюто. Още думи тук и там. Иванова е другаде", "Anna Ivanova")).toBe(false);
-  });
 });
 
-describe("the bar register's answer", () => {
-  const hit = "Резултати Адвокати Анна Петрова Иванова Личен номер 1100012345 Адвокатска колегия София";
-  it("lists the name under the number", () => {
-    expect(barListed(hit, "1100012345", "Anna Ivanova")).toBe(true);
+describe("the bar register's answer (real markup)", () => {
+  it("reads the card: name, Latin name, number, kind, status", () => {
+    expect(barRows(page("bar-found.html"))).toEqual([
+      { name: "Анна Петрова Иванова", latin: "Anna Petrova Ivanova", number: "1100012345", kind: "Адвокат", status: "Практикуващ" },
+    ]);
   });
-  it("another name, another number, or no results", () => {
-    expect(barListed(hit, "1100012345", "Boris Ivanov")).toBe(false);
-    expect(barListed(hit, "1100099999", "Anna Ivanova")).toBe(false);
-    expect(barListed("Няма намерени резултати", "1100012345", "Anna Ivanova")).toBe(false);
+  it("lists a practising advocate under the number, Cyrillic or Latin", () => {
+    expect(barListed(page("bar-found.html"), "1100012345", "Anna Ivanova")).toBe(true);
+    expect(barListed(page("bar-found.html"), "1100012345", "АННА ИВАНОВА")).toBe(true);
   });
-  it("reads a page as text", () => {
-    expect(pageText("<p>Анна&nbsp;<b>Иванова</b></p><script>x</script><select><option>Пловдив</option></select>")).toBe("Анна Иванова");
+  it("another name, another number, no results, or not practising", () => {
+    expect(barListed(page("bar-found.html"), "1100012345", "Boris Ivanov")).toBe(false);
+    expect(barListed(page("bar-found.html"), "1100099999", "Anna Ivanova")).toBe(false);
+    expect(barListed(page("bar-none.html"), "1100012345", "Anna Ivanova")).toBe(false);
+    const struck = page("bar-found.html").replace("&#x41F;&#x440;&#x430;&#x43A;&#x442;&#x438;&#x43A;&#x443;&#x432;&#x430;&#x449;", "&#x41E;&#x442;&#x43F;&#x438;&#x441;&#x430;&#x43D;");
+    expect(barListed(struck, "1100012345", "Anna Ivanova")).toBe(false);
+  });
+  it("reads a page as text, entities decoded", () => {
+    expect(pageText("<p>&#x410;нна&nbsp;<b>&#1048;ванова</b></p><script>x</script><select><option>Пловдив</option></select>")).toBe("Анна Иванова");
+    expect(pageText(page("bar-none.html"))).toContain("Няма намерени резултати");
   });
 });
 
@@ -78,6 +90,14 @@ describe("the notary chamber's answer", () => {
     expect(notaryListed(notaryPage, "42", "Anna Ivanova")).toBe(true);
     expect(notaryListed(notaryPage, "042", "Анна Иванова")).toBe(true);
   });
+  it("the chamber's real markup: the notary, not the assistant under the same number", () => {
+    expect(notaryRows(page("notary-found.html")).map((r) => [r.id, r.type])).toEqual([
+      ["001", "Нотариус"],
+      ["001", "Помощник-нотариус по заместване"],
+    ]);
+    expect(notaryListed(page("notary-found.html"), "1", "Anna Ivanova")).toBe(true);
+    expect(notaryListed(page("notary-found.html"), "1", "Boris Petrov")).toBe(false);
+  });
   it("another number, another name, or an assistant", () => {
     expect(notaryListed(notaryPage, "43", "Anna Ivanova")).toBe(false);
     expect(notaryListed(notaryPage, "42", "Boris Petrov")).toBe(false);
@@ -97,7 +117,7 @@ describe("registerLookup: one search, nothing else", () => {
   it("advocates: the form once, then one search by number", async () => {
     const calls: { url: string; init?: RequestInit }[] = [];
     const form = '<input name="__RequestVerificationToken" type="hidden" value="tok" />';
-    const answer = await registerLookup("advocate", "11000 12345", "Anna Ivanova", stub([form, `<div>Анна Петрова Иванова</div><div>1100012345</div>`], calls));
+    const answer = await registerLookup("advocate", "11000 12345", "Anna Ivanova", stub([form, page("bar-found.html")], calls));
     expect(answer).toBe("listed");
     expect(calls).toHaveLength(2);
     expect(calls[1]!.init?.method).toBe("POST");
@@ -108,7 +128,7 @@ describe("registerLookup: one search, nothing else", () => {
 
   it("advocates: a different name is not listed", async () => {
     const form = '<input name="__RequestVerificationToken" value="tok">';
-    expect(await registerLookup("advocate", "1100012345", "Boris Ivanov", stub([form, "Анна Петрова Иванова 1100012345"], []))).toBe("not-listed");
+    expect(await registerLookup("advocate", "1100012345", "Boris Ivanov", stub([form, page("bar-found.html")], []))).toBe("not-listed");
   });
 
   it("notaries: one search by number", async () => {

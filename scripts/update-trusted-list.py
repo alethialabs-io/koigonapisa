@@ -6,9 +6,14 @@
 Usage: uv run --no-project --with signxml==5.6.1 --with lxml python scripts/update-trusted-list.py \
            [--out apps/web/data/kep-trusted-list.json]
 
-1. Downloads the EU List of Trusted Lists (LOTL) and verifies its XML signature against a
-   certificate pinned in scripts/data/lotl-signers.pem (the European Commission's LOTL signing
-   certificates, as announced in the Official Journal). A LOTL signed by anyone else stops the job.
+1. Downloads the EU List of Trusted Lists (LOTL) and verifies its XML signature against the
+   Commission's LOTL signing certificates. The starting set is pinned in
+   scripts/data/lotl-signers.pem (as announced in the Official Journal). When the Commission
+   rotates its keys it publishes „pivot“ LOTLs (listed in the LOTL's SchemeInformationURI, see
+   ec.europa.eu/tools/lotl/pivot-lotl-explanation.html): each pivot is signed by keys already
+   trusted and names the next ones. The script walks the pivots oldest first and takes a pivot's
+   keys only when that pivot's signature verifies with keys it already trusts (ETSI TS 119 615),
+   so a rotation keeps working without a commit. A LOTL no trusted key signed stops the job.
 2. Takes the Bulgarian pointer from the verified LOTL: the address of the Bulgarian Trusted List
    and the certificates allowed to sign it.
 3. Downloads the Bulgarian Trusted List and verifies its XML signature against those
@@ -25,6 +30,7 @@ import argparse
 import base64
 import hashlib
 import json
+import re
 import sys
 import time
 import urllib.request
@@ -63,13 +69,13 @@ def pem_certs(path: Path) -> list[x509.Certificate]:
     return x509.load_pem_x509_certificates(path.read_bytes())
 
 
-def verify(xml: bytes, signers: list[x509.Certificate], what: str) -> etree._Element:
+def verify(xml: bytes, signers: list[x509.Certificate], what: str, refs: int = 2) -> etree._Element:
     """The signed root of ``xml``, verified against one of ``signers``; raises otherwise."""
     last: Exception | None = None
     for cert in signers:
         try:
             # a trusted list signs the whole document and its XAdES signed properties
-            results = XMLVerifier().verify(xml, x509_cert=cert.public_bytes(Encoding.PEM), expect_references=2)
+            results = XMLVerifier().verify(xml, x509_cert=cert.public_bytes(Encoding.PEM), expect_references=refs)
             signed = results[0].signed_xml
             if signed is None or etree.QName(signed).localname != "TrustServiceStatusList":
                 raise ValueError("the signature does not cover the list")
@@ -77,6 +83,37 @@ def verify(xml: bytes, signers: list[x509.Certificate], what: str) -> etree._Ele
         except Exception as e:  # noqa: BLE001 - try the next allowed signer
             last = e
     raise SystemExit(f"{what}: signature not verified ({last})")
+
+
+def self_pointer_certs(lotl: etree._Element) -> list[x509.Certificate]:
+    """The certificates a LOTL names for signing the LOTL itself (its pointer to eu-lotl.xml)."""
+    for p in lotl.iterfind(".//t:OtherTSLPointer", NS):
+        if (p.findtext("t:TSLLocation", namespaces=NS) or "").strip() == LOTL:
+            return [x509.load_der_x509_certificate(base64.b64decode(c.text.strip())) for c in p.iterfind(".//t:X509Certificate", NS)]
+    return []
+
+
+def pivots(unverified_lotl: bytes) -> list[str]:
+    """The pivot LOTLs the current LOTL lists, oldest first (their number is the sequence)."""
+    root = etree.fromstring(unverified_lotl)
+    urls = {u.text.strip() for u in root.iterfind(".//t:SchemeInformationURI/t:URI", NS) if u.text}
+    found = [u for u in urls if re.fullmatch(r"https://ec\.europa\.eu/tools/lotl/eu-lotl-pivot-(\d+)\.xml", u)]
+    return sorted(found, key=lambda u: int(re.search(r"(\d+)\.xml$", u).group(1)))
+
+
+def lotl_keys(unverified_lotl: bytes, pinned: list[x509.Certificate], get=None, refs: int = 2) -> list[x509.Certificate]:
+    """The pinned keys plus every key a pivot introduced, each pivot verified with keys already trusted."""
+    get = get or fetch
+    trusted = list(pinned)
+    for url in pivots(unverified_lotl):
+        try:
+            signed = verify(get(url), trusted, f"pivot {url}", refs)
+        except SystemExit:
+            continue  # signed by keys we never trusted: it adds nothing
+        for c in self_pointer_certs(signed):
+            if c not in trusted:
+                trusted.append(c)
+    return trusted
 
 
 def bg_pointer(lotl: etree._Element) -> tuple[str, list[x509.Certificate]]:
@@ -118,11 +155,73 @@ def services(tl: etree._Element) -> list[dict]:
     return sorted(out, key=lambda s: (s["tsp"], s["service"], s["certs"][0]))
 
 
+def self_test() -> int:
+    """Offline: a key rotation through a pivot is followed; a pivot from an unknown key is not."""
+    import datetime
+
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    from cryptography.x509.oid import NameOID
+    from signxml.xades import XAdESSigner
+
+    def key_and_cert(cn: str):
+        k = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, cn)])
+        now = datetime.datetime.now(datetime.timezone.utc)
+        c = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(k.public_key())
+             .serial_number(x509.random_serial_number()).not_valid_before(now - datetime.timedelta(days=1))
+             .not_valid_after(now + datetime.timedelta(days=30)).sign(k, hashes.SHA256()))
+        return k, c
+
+    def lotl_doc(next_keys: list[x509.Certificate], pivot_urls: list[str], signer) -> bytes:
+        t = NS["t"]
+        root = etree.Element(f"{{{t}}}TrustServiceStatusList", nsmap={None: t}, Id="lotl")
+        si = etree.SubElement(root, f"{{{t}}}SchemeInformation")
+        uris = etree.SubElement(si, f"{{{t}}}SchemeInformationURI")
+        for u in pivot_urls:
+            etree.SubElement(uris, f"{{{t}}}URI").text = u
+        ptrs = etree.SubElement(si, f"{{{t}}}PointersToOtherTSL")
+        ptr = etree.SubElement(ptrs, f"{{{t}}}OtherTSLPointer")
+        ids = etree.SubElement(ptr, f"{{{t}}}ServiceDigitalIdentities")
+        for c in next_keys:
+            d = etree.SubElement(etree.SubElement(ids, f"{{{t}}}ServiceDigitalIdentity"), f"{{{t}}}DigitalId")
+            etree.SubElement(d, f"{{{t}}}X509Certificate").text = base64.b64encode(c.public_bytes(Encoding.DER)).decode()
+        etree.SubElement(ptr, f"{{{t}}}TSLLocation").text = LOTL
+        k, c = signer
+        signed = XAdESSigner(signature_algorithm="rsa-sha256").sign(root, key=k, cert=[c])
+        return etree.tostring(signed)
+
+    old, new, rogue = key_and_cert("old"), key_and_cert("new"), key_and_cert("rogue")
+    url = "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-400.xml"
+    pivot = lotl_doc([new[1]], [], old)
+    current = lotl_doc([new[1]], [url], new)
+    keys = lotl_keys(current, [old[1]], get=lambda u: pivot, refs=3)  # signxml's XAdES adds a KeyInfo reference
+    verify(current, keys, "rotated LOTL", 3)  # raises SystemExit if not followed
+    try:
+        verify(current, lotl_keys(current, [old[1]], get=lambda u: lotl_doc([new[1]], [], rogue), refs=3), "rogue pivot", 3)
+    except SystemExit:
+        pass
+    else:
+        raise SystemExit("self-test: a pivot from an unknown key was followed")
+    try:
+        verify(current, [old[1]], "no pivot", 3)
+    except SystemExit:
+        pass
+    else:
+        raise SystemExit("self-test: a LOTL from a new key verified without a pivot")
+    print("self-test ok")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--self-test", action="store_true", help="check the pivot logic offline and exit")
     args = ap.parse_args(argv)
-    lotl = verify(fetch(LOTL), pem_certs(PINNED), "LOTL")
+    if args.self_test:
+        return self_test()
+    raw = fetch(LOTL)
+    lotl = verify(raw, lotl_keys(raw, pem_certs(PINNED)), "LOTL")
     url, signers = bg_pointer(lotl)
     tl = verify(fetch(url), signers, "BG trusted list")
     svc = services(tl)

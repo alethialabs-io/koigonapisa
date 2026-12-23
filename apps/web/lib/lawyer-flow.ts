@@ -31,7 +31,20 @@ export const kepLimiter = createRateLimiter({ limit: 5, windowMs: 60 * 60 * 1000
 const kepUploadLimiter = createRateLimiter({ limit: 20, windowMs: 60 * 60 * 1000 });
 /** Statements already used to sign in on this instance (lawyer-kep.ts). */
 const kepLedger = new NonceLedger();
-const TRUSTED = trustedList as TrustedList;
+const TRUSTED = trustedList as TrustedList & { issued?: string; nextUpdate?: string };
+
+let warnedStale = false;
+/**
+ * The trusted list is refreshed weekly (trusted-list workflow); a failed refresh opens an issue
+ * and the site keeps the last good list. Past the list's own next-update date it is stale: say so
+ * in the server log (once per process), and go on using it.
+ */
+function warnIfStale(now = Date.now()): void {
+  const next = TRUSTED.nextUpdate ? Date.parse(TRUSTED.nextUpdate) : NaN;
+  if (warnedStale || !(next < now)) return;
+  warnedStale = true;
+  console.warn(`kep: the Bulgarian Trusted List (issued ${TRUSTED.issued}) was due for an update on ${TRUSTED.nextUpdate}; check the trusted-list workflow`);
+}
 
 export async function clientIp(): Promise<string> {
   const h = await headers();
@@ -102,6 +115,7 @@ export async function submitKep(form: FormData): Promise<KepState> {
   if (!(upload instanceof File) || upload.size === 0) return { status: "refused", reason: "no-file" };
   if (upload.size > KEP_MAX_BYTES) return { status: "refused", reason: "too-large" };
 
+  warnIfStale();
   const result = await verifyKep(new Uint8Array(await upload.arrayBuffer()), challenge, { trusted: TRUSTED });
   if (!result.ok) return { status: "refused", reason: result.reason };
   // the name typed is the name the team sees and, if asked, the site shows: it must be the КЕП's

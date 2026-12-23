@@ -2,28 +2,47 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # The qualified CAs a lawyer's КЕП may chain to (docs/REVIEW-LAWYERS.md §3, lib/lawyer-kep.ts).
-# Once a week: download the EU List of Trusted Lists, check its signature against the pinned
-# Commission certificates (scripts/data/lotl-signers.pem), then the Bulgarian Trusted List's
-# signature against the certificates the LOTL names for it, and write the granted CA/QC
-# services to apps/web/data/kep-trusted-list.json. A signature that does not verify fails the
-# job and changes nothing. Committed only when the list changed; then the site redeploys.
+# Once a week: download the EU List of Trusted Lists, check its signature against the
+# Commission's keys (pinned in scripts/data/lotl-signers.pem, followed through the LOTL's
+# pivots when the Commission rotates them), then the Bulgarian Trusted List's signature against
+# the certificates the LOTL names for it, and write the granted CA/QC services to
+# apps/web/data/kep-trusted-list.json. Committed only when the list changed; then the site
+# redeploys. If a signature does not verify or a list can't be read, nothing changes (the site
+# keeps the last good list) and the job opens an issue. On a pull request that touches the
+# script it only runs the offline self-test of the pivot logic.
 name: trusted-list
 on:
   schedule:
     - cron: "41 5 * * 1"
   workflow_dispatch:
+  pull_request:
+    paths: ["scripts/update-trusted-list.py", ".github/workflows/trusted-list.yml"]
 permissions:
   contents: write
+  issues: write
   actions: write  # a push by this token starts no workflow: start the deploy by dispatch
 concurrency:
-  group: trusted-list
+  group: trusted-list-${{ github.event_name }}
 jobs:
-  refresh:
+  self-test:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      - run: uv run --no-project --with signxml==5.6.1 --with lxml python scripts/update-trusted-list.py --self-test
+  refresh:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Self-test
+        run: uv run --no-project --with signxml==5.6.1 --with lxml python scripts/update-trusted-list.py --self-test
       - name: Fetch and verify
         run: uv run --no-project --with signxml==5.6.1 --with lxml python scripts/update-trusted-list.py
       - name: Commit if changed
@@ -37,3 +56,16 @@ jobs:
           gh workflow run deploy-azure.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Open an issue when the refresh failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Trusted list refresh failed (КЕП sign-in)"
+          if gh issue list --state open --search "\"$title\" in:title" --json number -q '.[0].number' | grep -q .; then
+            echo "an issue is already open"; exit 0
+          fi
+          gh issue create --title "$title" --body "The weekly refresh of apps/web/data/kep-trusted-list.json failed: $RUN_URL
+
+          The site keeps using the last good list. If the EU LOTL's signature no longer verifies, the Commission may have rotated its keys without a pivot we can follow: check the Official Journal announcement linked from the LOTL and update scripts/data/lotl-signers.pem in a reviewed commit (docs/REVIEW-LAWYERS.md §3)."

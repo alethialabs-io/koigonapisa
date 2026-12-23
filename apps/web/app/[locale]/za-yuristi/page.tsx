@@ -27,7 +27,7 @@ export default async function ForLawyersPage({ params }: { params: Promise<{ loc
   const q = queue();
   const thanks = acknowledged();
   const confirmed = getAllFindings().filter((f) => f.tier === "proven").length;
-  const list = (key: "how" | "privacy") => (t.raw(key) as string[]).map((s, i) => <li key={i}>{s}</li>);
+  const list = (key: "how" | "privacy" | "sign") => (t.raw(key) as string[]).map((s, i) => <li key={i}>{s}</li>);
   return (
     <Container className="pt-4 pb-16 md:pt-6">
       <h1 className="t-title tracking-tight">{t("title")}</h1>
@@ -60,6 +60,10 @@ export default async function ForLawyersPage({ params }: { params: Promise<{ loc
         <section aria-labelledby="how">
           <h2 id="how" className="t-heading">{t("howTitle")}</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-text-secondary">{list("how")}</ol>
+        </section>
+        <section aria-labelledby="podpis-h" id="podpis" className="scroll-mt-20">
+          <h2 id="podpis-h" className="t-heading">{t("signTitle")}</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-text-secondary">{list("sign")}</ul>
         </section>
         <section aria-labelledby="credit">
           <h2 id="credit" className="t-heading">{t("creditTitle")}</h2>

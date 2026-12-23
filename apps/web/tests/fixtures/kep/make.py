@@ -9,7 +9,7 @@ exact bytes come from the site's own code:
 
     python3 make.py challenge        # writes challenge.json (times: now)
     KEP_FIXTURES=1 pnpm --filter web exec vitest run tests/lawyer-kep.test.ts -t "writes the statement"
-    python3 make.py sign             # keys, certificates, signatures, OCSP answers
+    uv run --no-project --with pikepdf python make.py sign   # keys, certificates, signatures, OCSP
 
 What it makes, all signing statement.txt (or statement.pdf) unless said otherwise:
 
@@ -17,6 +17,8 @@ What it makes, all signing statement.txt (or statement.pdf) unless said otherwis
     good-detached.p7s   the same, detached
     good-pem.p7s        the same, PEM
     good.pdf            statement.pdf signed in place (PAdES, incremental)
+    rewrite-full.pdf    statement.pdf re-serialised by a signing tool, signature inside
+    rewrite-objstm.pdf  statement.pdf re-serialised into object streams, then signed
     intermediate.p7s    signer under an intermediate CA, intermediate in the file
     wrong-content.p7s   signs another text
     expired.p7s         signer certificate expired in 2021
@@ -164,6 +166,64 @@ def pades(signer: str, pdf: Path, out: str) -> None:
     (HERE / out).write_bytes(bytes(doc))
 
 
+def fill(signer: str, doc: bytearray) -> bytes:
+    """Writes ByteRange and the signature into a document with a placeholder signature."""
+    import re
+    start = doc.index(b"/Contents <") + len(b"/Contents ")
+    end = doc.index(b">", start) + 1
+    m = re.search(rb"\[\s*0 9999999999 9999999999 9999999999\s*\]", doc)
+    br = f"[0 {start} {end} {len(doc) - end}]".encode()
+    doc[m.start():m.end()] = br.ljust(m.end() - m.start())
+    Path(tmp("pdf-signed.bin")).write_bytes(bytes(doc[:start] + doc[end:]))
+    der = run("cms", "-sign", "-binary", "-md", "sha256", "-signer", f"{signer}.pem", "-inkey", f"{signer}.key",
+              "-in", tmp("pdf-signed.bin"), "-outform", "DER")
+    hexsig = der.hex().encode()
+    assert len(hexsig) <= end - start - 2
+    doc[start + 1:start + 1 + len(hexsig)] = hexsig
+    return bytes(doc)
+
+
+def rewritten(signer: str, pdf: Path) -> None:
+    """What signing tools that rewrite the file produce (needs pikepdf, i.e. qpdf):
+
+    rewrite-full.pdf    re-serialised by qpdf with the signature inside (no incremental update),
+                        content stream recompressed
+    rewrite-objstm.pdf  re-serialised into object streams and an xref stream, then signed as an
+                        incremental update
+    """
+    import pikepdf
+    from pikepdf import Array, Dictionary, Name, String
+
+    def sig_dict():
+        return Dictionary(Type=Name.Sig, Filter=Name("/Adobe.PPKLite"), SubFilter=Name("/ETSI.CAdES.detached"),
+                          ByteRange=Array([0, 9999999999, 9999999999, 9999999999]), Contents=String(b"\0" * 8192))
+
+    with pikepdf.open(pdf) as doc:
+        sig = doc.make_indirect(sig_dict())
+        field = doc.make_indirect(Dictionary(FT=Name.Sig, T=String("Signature1"), V=sig, Type=Name.Annot,
+                                             Subtype=Name.Widget, Rect=Array([0, 0, 0, 0]), P=doc.pages[0].obj))
+        doc.Root.AcroForm = Dictionary(Fields=Array([field]), SigFlags=3)
+        doc.pages[0].obj.Annots = Array([field])
+        doc.save(tmp("full.pdf"), object_stream_mode=pikepdf.ObjectStreamMode.disable, compress_streams=True,
+                 stream_decode_level=pikepdf.StreamDecodeLevel.generalized, recompress_flate=True, static_id=True)
+    (HERE / "rewrite-full.pdf").write_bytes(fill(signer, bytearray(Path(tmp("full.pdf")).read_bytes())))
+
+    with pikepdf.open(pdf) as doc:
+        doc.save(tmp("objstm.pdf"), object_stream_mode=pikepdf.ObjectStreamMode.generate, compress_streams=True,
+                 recompress_flate=True, static_id=True)
+    with pikepdf.open(tmp("objstm.pdf")) as saved:
+        root = saved.Root.objgen[0]
+        size = int(saved.trailer.Size)
+    base = Path(tmp("objstm.pdf")).read_bytes()
+    prev = int(base.rsplit(b"startxref", 1)[1].split()[0])
+    obj = (f"{size} 0 obj\n<< /Type /Sig /Filter /Adobe.PPKLite /SubFilter /ETSI.CAdES.detached "
+           f"/ByteRange [0 9999999999 9999999999 9999999999] /Contents <{'0' * 16384}> >>\nendobj\n").encode()
+    xref = len(base) + len(obj)
+    tail = (f"xref\n0 1\n0000000000 65535 f \n{size} 1\n{len(base):010d} 00000 n \n"
+            f"trailer\n<< /Size {size + 1} /Root {root} 0 R /Prev {prev} >>\nstartxref\n{xref}\n%%EOF\n").encode()
+    (HERE / "rewrite-objstm.pdf").write_bytes(fill(signer, bytearray(base + obj + tail)))
+
+
 def ocsp(ca: str, leaf: str, status: str, out: str) -> None:
     serial = run("x509", "-in", f"{leaf}.pem", "-noout", "-serial").decode().strip().split("=")[1]
     subject = run("x509", "-in", f"{leaf}.pem", "-noout", "-subject", "-nameopt", "compat").decode().strip().split("=", 1)[1]
@@ -203,6 +263,7 @@ def sign() -> None:
     cms(w("signer"), txt, "good-detached.p7s", detach=True)
     cms(w("signer"), txt, "good-pem.p7s", pem=True)
     pades(w("signer"), pdf, "good.pdf")
+    rewritten(w("signer"), pdf)
     cms(w("signer2"), txt, "intermediate.p7s", chain=[w("inter")])
     cms(w("signer"), other, "wrong-content.p7s")
     cms(w("old"), txt, "expired.p7s")

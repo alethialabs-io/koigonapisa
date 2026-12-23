@@ -102,6 +102,7 @@ export function KepStep({
         </li>
         <li>
           <p>{t("step2")}</p>
+          <Link href="/za-yuristi#podpis" target="_blank" rel="noopener" className="mc-link text-[13px]">{t("howLink")}</Link>
         </li>
         <li>
           <form action={formAction} className="space-y-3" encType="multipart/form-data">

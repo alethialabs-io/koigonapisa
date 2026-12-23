@@ -131,3 +131,16 @@ describe("registerLookup: one search, nothing else", () => {
     expect(calls).toHaveLength(0);
   });
 });
+
+describe("registerLookup: fixed hosts", () => {
+  it("only bar-register.bg and notary-chamber.bg, and a redirect elsewhere is no answer", async () => {
+    const hosts: string[] = [];
+    const f = (async (url: string) => {
+      hosts.push(new URL(url).host);
+      return new Response(null, { status: 302, headers: { location: "http://10.0.0.1/" } });
+    }) as unknown as typeof fetch;
+    expect(await registerLookup("advocate", "1100012345", "Anna Ivanova", f)).toBe("unavailable");
+    expect(await registerLookup("notary", "42", "Anna Ivanova", f)).toBe("unavailable");
+    expect(hosts).toEqual(["bar-register.bg", "notary-chamber.bg"]);
+  });
+});

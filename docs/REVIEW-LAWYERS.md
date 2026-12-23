@@ -111,11 +111,18 @@ A lawyer gives a register and the number it lists them under:
      (a qualified seal is refused);
   8. it is not revoked: the CA's OCSP responder says „good“, in an answer signed by the CA or its
      delegated responder, about this certificate, and fresh. No answer refuses the sign-in.
+     This is the only request the check makes, and only after 1–7 hold: to the http(s) URL in
+     the validated certificate, on a default port, never to a private, loopback or link-local
+     address (`lib/safe-fetch.ts`), no redirects, 10 s, at most 64 KB.
+
+  The file goes to its own route, `POST /api/lawyer/kep` (same origin only; the body is read with
+  a 5 MB + 64 KB cap before parsing), so server actions keep Next's 1 MB limit.
 
   From the certificate the site reads only the holder's name (givenName and surname, or CN);
   never the serialNumber, which carries the ЕГН (`PNOBG-…`). The name typed in the form must be
   the КЕП's (Cyrillic and Latin are compared by the official transliteration, `lib/lawyer-names.ts`).
-  Then **one register lookup** (`lib/lawyer-register.ts`): for advocates one search on
+  Then **one register lookup** (`lib/lawyer-register.ts`; the two hosts are fixed in the code,
+  redirects may not leave them, pages over 2 MB are not read): for advocates one search on
   bar-register.bg by „личен номер“ (as the CI check), for notaries one search on
   notary-chamber.bg by number. If the register lists the КЕП's name under that number, the
   site files a public `lawyer-registry` issue with `by: kep`: the pseudonym, the route and the

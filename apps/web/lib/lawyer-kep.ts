@@ -19,6 +19,8 @@
  * 6. the signer's key usage allows signatures (digitalSignature or nonRepudiation);
  * 7. the certificate is qualified for e-signatures: QcCompliance and QcType esign;
  * 8. the certificate is not revoked (OCSP, answer signed by the CA or its delegated responder).
+ *    This is the only network request, made only once 1–7 hold, so a certificate no trusted CA
+ *    signed never makes us fetch anything (ocspStatus for the limits on that request).
  *
  * Anything else is refused. From the certificate it returns only the holder's name (givenName
  * and surname, or CN): never the serialNumber (which carries the ЕГН as `PNOBG-…`), never the
@@ -27,12 +29,13 @@
 
 import * as asn1js from "asn1js";
 import * as pkijs from "pkijs";
-import { ROUTE_REGISTER_BG, type Route } from "./lawyer";
+import { KEP_MAX_BYTES, ROUTE_REGISTER_BG, type Route } from "./lawyer";
+import { publicUrl, readCapped, type Resolve } from "./safe-fetch";
 
 /** SHA-256, -384, -512: a SHA-1 or MD5 digest is refused. */
 const STRONG_DIGESTS = new Set(["2.16.840.1.101.3.4.2.1", "2.16.840.1.101.3.4.2.2", "2.16.840.1.101.3.4.2.3"]);
 
-export const KEP_MAX_BYTES = 5 * 1024 * 1024;
+export { KEP_MAX_BYTES };
 /** How long a statement can be signed and uploaded. */
 export const KEP_TTL = 30 * 60 * 1000;
 /** Clock skew allowed between us and the signer's device. */
@@ -368,28 +371,43 @@ function ocspUrl(cert: pkijs.Certificate): string | undefined {
   const aia = ext(cert, OID.aia)?.parsedValue as pkijs.InfoAccess | undefined;
   const d = aia?.accessDescriptions.find((x) => x.accessMethod === OID.ocsp && x.accessLocation.type === 6);
   const url = d ? String(d.accessLocation.value) : undefined;
-  return url && /^https?:\/\//.test(url) ? url : undefined;
+  return url && /^https?:\/\//i.test(url) ? url : undefined;
 }
 
+/** OCSP answers are a few kilobytes; anything over this is not one. */
+export const OCSP_MAX_BYTES = 64 * 1024;
+const OCSP_TIMEOUT = 10_000;
+
 /**
- * The certificate's status from its CA's OCSP responder. The answer counts only when it is
- * signed by the CA or a responder the CA delegated (`id-kp-OCSPSigning`), is about this
- * certificate, and is fresh. Anything else is `unknown`, which refuses the sign-in.
+ * The certificate's status from its CA's OCSP responder. Called only after the chain has been
+ * validated to a trusted-list CA (verifyKep), so the URL comes from a certificate a qualified CA
+ * signed; even so it must be http(s) on a default port to a public address (never private,
+ * loopback or link-local: safe-fetch.ts), no redirects, 10 s, at most 64 KB. The answer counts
+ * only when it is signed by the CA or a responder the CA delegated (`id-kp-OCSPSigning`), is
+ * about this certificate, and is fresh. Anything else is `unknown`, which refuses the sign-in.
  */
-export async function ocspStatus(cert: pkijs.Certificate, issuer: pkijs.Certificate, now: Date, f: typeof fetch = fetch): Promise<RevocationStatus> {
-  const url = ocspUrl(cert);
+export async function ocspStatus(
+  cert: pkijs.Certificate,
+  issuer: pkijs.Certificate,
+  now: Date,
+  deps: { fetch?: typeof fetch; resolve?: Resolve } = {},
+): Promise<RevocationStatus> {
+  const raw = ocspUrl(cert);
+  const url = raw ? await publicUrl(raw, deps.resolve) : undefined;
   if (!url) return "unknown";
   try {
     const req = new pkijs.OCSPRequest();
     await req.createForCertificate(cert, { hashAlgorithm: "SHA-1", issuerCertificate: issuer });
-    const res = await f(url, {
+    const res = await (deps.fetch ?? fetch)(url.toString(), {
       method: "POST",
       headers: { "Content-Type": "application/ocsp-request", "User-Agent": "koigonapisa-kep/1" },
       body: new Uint8Array(req.toSchema(true).toBER(false)),
-      signal: AbortSignal.timeout(15_000),
+      redirect: "error",
+      signal: AbortSignal.timeout(OCSP_TIMEOUT),
     });
     if (!res.ok) return "unknown";
-    return await ocspAnswer(new Uint8Array(await res.arrayBuffer()), cert, issuer, now);
+    const body = await readCapped(res, OCSP_MAX_BYTES);
+    return body ? await ocspAnswer(body, cert, issuer, now) : "unknown";
   } catch {
     return "unknown";
   }

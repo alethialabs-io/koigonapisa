@@ -8,13 +8,12 @@ import { Label } from "@alethialabs/ui/label";
 import { Textarea } from "@alethialabs/ui/textarea";
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
-import type { KepState, VerdictState } from "@/app/[locale]/za-yuristi/actions";
+import type { VerdictState } from "@/app/[locale]/za-yuristi/actions";
 import { Link } from "@/i18n/navigation";
 import { CLASSIFICATIONS, LAWYER_LIMITS, LAWYER_VERDICTS, ROUTES } from "@/lib/lawyer";
 import { KepStep } from "./kep-step";
 
 type Action = (prev: VerdictState, form: FormData) => Promise<VerdictState>;
-type KepAction = (prev: KepState, form: FormData) => Promise<KepState>;
 
 const hint = "mt-1 text-[12.5px] text-text-tertiary";
 const choice =
@@ -30,13 +29,11 @@ const BUTTON =
  */
 export function LawyerVerifyForm({
   action,
-  kepAction,
   finding,
   signedIn,
   nextHref,
 }: {
   action: Action;
-  kepAction: KepAction;
   finding: string;
   /** The pseudonym of the signed-in lawyer, and whether the register check is done. */
   signedIn?: { id: string; verified: boolean };
@@ -66,7 +63,7 @@ export function LawyerVerifyForm({
     );
   }
   if (state.status === "kep") {
-    return <KepStep action={kepAction} token={state.token} statement={state.statement} pdf={state.pdf} code={state.code} nextHref={nextHref} />;
+    return <KepStep token={state.token} statement={state.statement} pdf={state.pdf} code={state.code} nextHref={nextHref} />;
   }
   if (state.status === "check-email") {
     return (

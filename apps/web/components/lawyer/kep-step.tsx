@@ -8,8 +8,20 @@ import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import type { KepState } from "@/app/[locale]/za-yuristi/actions";
 import { Link } from "@/i18n/navigation";
+import { KEP_MAX_BYTES } from "@/lib/lawyer";
 
-type Action = (prev: KepState, form: FormData) => Promise<KepState>;
+/** Sends the signed file to the upload route (app/api/lawyer/kep/route.ts). */
+async function upload(_prev: KepState, form: FormData): Promise<KepState> {
+  const file = form.get("file");
+  if (!(file instanceof File) || file.size === 0) return { status: "refused", reason: "no-file" };
+  if (file.size > KEP_MAX_BYTES) return { status: "refused", reason: "too-large" };
+  try {
+    const res = await fetch("/api/lawyer/kep", { method: "POST", body: form, credentials: "same-origin" });
+    return (await res.json()) as KepState;
+  } catch {
+    return { status: "upstream-error" };
+  }
+}
 
 const BUTTON = "ui-btn ui-btn--primary ui-btn--lg disabled:opacity-50";
 const SECONDARY = "ui-btn ui-btn--secondary";
@@ -31,14 +43,12 @@ const fromBase64 = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCode
  * answer that was waiting.
  */
 export function KepStep({
-  action,
   token,
   statement,
   pdf,
   code,
   nextHref,
 }: {
-  action: Action;
   token: string;
   statement: string;
   pdf: string;
@@ -46,7 +56,7 @@ export function KepStep({
   nextHref?: string;
 }) {
   const t = useTranslations("lawyers.kep");
-  const [state, formAction, pending] = useActionState(action, { status: "idle" } as KepState);
+  const [state, formAction, pending] = useActionState(upload, { status: "idle" } as KepState);
 
   if (state.status === "filed") {
     return (

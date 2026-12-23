@@ -9,11 +9,13 @@ import { describe, expect, it } from "vitest";
 import {
   KEP_MAX_BYTES,
   NonceLedger,
+  OCSP_MAX_BYTES,
   holderName,
   kepCode,
   kepPdf,
   kepStatement,
   ocspAnswer,
+  ocspStatus,
   verifyKep,
   type KepChallenge,
   type RevocationCheck,
@@ -168,5 +170,48 @@ describe("replays", () => {
     expect(l.use("b", 1000, 10)).toBe(true);
     // forgotten after expiry; by then the sealed token has expired too
     expect(l.use("a", 3000, 2000)).toBe(true);
+  });
+});
+
+describe("the only network request: OCSP, after the chain, to a public address", () => {
+  const publicIp = async () => ["93.184.216.34"];
+  const okFetch = (calls: string[], body: Uint8Array) =>
+    (async (url: string, init?: RequestInit) => {
+      calls.push(url);
+      expect(init?.redirect).toBe("error");
+      expect(init?.signal).toBeDefined();
+      return new Response(new Blob([body.slice()]), { status: 200 });
+    }) as unknown as typeof fetch;
+
+  it("asks the URL in the validated certificate and reads the answer", async () => {
+    const calls: string[] = [];
+    expect(await ocspStatus(pem("signer.pem"), pem("ca.pem"), now, { fetch: okFetch(calls, file("ocsp-good.der")), resolve: publicIp })).toBe("good");
+    expect(calls).toEqual(["http://ocsp.test.invalid/"]);
+  });
+
+  it("never to a private, loopback or link-local address", async () => {
+    for (const ip of ["127.0.0.1", "10.1.2.3", "192.168.0.1", "169.254.169.254", "172.20.0.1", "::1", "fd00::1", "::ffff:127.0.0.1"]) {
+      const calls: string[] = [];
+      expect(await ocspStatus(pem("signer.pem"), pem("ca.pem"), now, { fetch: okFetch(calls, file("ocsp-good.der")), resolve: async () => [ip] })).toBe("unknown");
+      expect(calls).toHaveLength(0);
+    }
+  });
+
+  it("refuses an answer over 64 KB", async () => {
+    expect(await ocspStatus(pem("signer.pem"), pem("ca.pem"), now, { fetch: okFetch([], new Uint8Array(OCSP_MAX_BYTES + 1)), resolve: publicIp })).toBe("unknown");
+  });
+
+  it("is not made for a certificate that failed an earlier check", async () => {
+    let asked = 0;
+    const spy: RevocationCheck = async () => {
+      asked++;
+      return "good";
+    };
+    for (const n of ["untrusted.p7s", "expired.p7s", "not-qualified.p7s", "wrong-content.p7s", "no-keyusage.p7s", "weak-digest.p7s"]) {
+      expect((await check(n, { revocation: spy })).ok).toBe(false);
+    }
+    expect(asked).toBe(0);
+    expect((await check("good.p7s", { revocation: spy })).ok).toBe(true);
+    expect(asked).toBe(1);
   });
 });

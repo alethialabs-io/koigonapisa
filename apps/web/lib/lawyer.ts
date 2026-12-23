@@ -16,6 +16,9 @@ import type { Finding, Unit } from "@murtvi/schema";
 
 export const LAWYER_LIMITS = { name: 120, number: 40, email: 254, note: 1500 } as const;
 
+/** The largest КЕП-signed file the site takes (lawyer-kep.ts, the upload route). */
+export const KEP_MAX_BYTES = 5 * 1024 * 1024;
+
 /** The public registers a lawyer can be checked against. */
 export const ROUTES = ["advocate", "magistrate", "notary", "academic"] as const;
 export type Route = (typeof ROUTES)[number];

@@ -10,16 +10,28 @@
  * - advocates: bar-register.bg (Висш адвокатски съвет), search by „личен номер“;
  * - notaries: notary-chamber.bg, search by the notary's number.
  *
- * Other routes have no public lookup by number: a maintainer checks them.
+ * Other routes have no public lookup by number: a maintainer checks them. The hosts are fixed
+ * here and never come from input; redirects may not leave them (safe-fetch.ts).
  */
 
 import type { Route } from "./lawyer";
 import { namesMatch, textListsName } from "./lawyer-names";
+import { fetchSameHost, readCapped } from "./safe-fetch";
 
 export const REGISTER_UA = "koigonapisa-register-check/1 (one lookup per registration)";
 const BAR_SEARCH = "https://bar-register.bg/search";
 const NOTARY_SEARCH = "https://notary-chamber.bg/bg/notaries";
 const NO_RESULTS = "Няма намерени резултати";
+/** A results page is tens of kilobytes; refuse to read more than this. */
+const PAGE_MAX_BYTES = 2 * 1024 * 1024;
+
+/** The page's text, read from the register's own host only, at most PAGE_MAX_BYTES. */
+async function page(url: string, init: RequestInit, f: Fetch): Promise<{ res: Response; html: string } | undefined> {
+  const res = await fetchSameHost(url, init, f);
+  if (!res.ok) return undefined;
+  const body = await readCapped(res, PAGE_MAX_BYTES);
+  return body ? { res, html: new TextDecoder().decode(body) } : undefined;
+}
 
 /** `listed`: the name is under the number; `not-listed`: it is not; `unavailable`: no answer. */
 export type RegisterAnswer = "listed" | "not-listed" | "unavailable";
@@ -82,28 +94,31 @@ function cookiesOf(res: Response): string {
 }
 
 async function barLookup(number: string, certName: string, f: Fetch): Promise<RegisterAnswer> {
-  const form = await f(BAR_SEARCH, { headers: { "User-Agent": REGISTER_UA }, signal: AbortSignal.timeout(30_000) });
-  if (!form.ok) return "unavailable";
-  const html = await form.text();
+  const got = await page(BAR_SEARCH, { headers: { "User-Agent": REGISTER_UA } }, f);
+  if (!got) return "unavailable";
+  const { res: form, html } = got;
   const token =
     /name="__RequestVerificationToken"[^>]*value="([^"]+)"/.exec(html)?.[1] ?? /value="([^"]+)"[^>]*name="__RequestVerificationToken"/.exec(html)?.[1];
   if (!token) return "unavailable";
-  const res = await f(BAR_SEARCH, {
-    method: "POST",
-    headers: { "User-Agent": REGISTER_UA, "Content-Type": "application/x-www-form-urlencoded", Cookie: cookiesOf(form) },
-    body: new URLSearchParams({ __RequestVerificationToken: token, IdentityNumber: number, Name: "", Page: "1" }).toString(),
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!res.ok) return "unavailable";
-  return barListed(pageText(await res.text()), number, certName) ? "listed" : "not-listed";
+  const answer = await page(
+    BAR_SEARCH,
+    {
+      method: "POST",
+      headers: { "User-Agent": REGISTER_UA, "Content-Type": "application/x-www-form-urlencoded", Cookie: cookiesOf(form) },
+      body: new URLSearchParams({ __RequestVerificationToken: token, IdentityNumber: number, Name: "", Page: "1" }).toString(),
+    },
+    f,
+  );
+  if (!answer) return "unavailable";
+  return barListed(pageText(answer.html), number, certName) ? "listed" : "not-listed";
 }
 
 async function notaryLookup(number: string, certName: string, f: Fetch): Promise<RegisterAnswer> {
   // the chamber lists numbers with three digits: 001, 002, …
   const url = `${NOTARY_SEARCH}?${new URLSearchParams({ field_notary_id_value: number.padStart(3, "0") })}`;
-  const res = await f(url, { headers: { "User-Agent": REGISTER_UA }, signal: AbortSignal.timeout(30_000) });
-  if (!res.ok) return "unavailable";
-  return notaryListed(await res.text(), number, certName) ? "listed" : "not-listed";
+  const got = await page(url, { headers: { "User-Agent": REGISTER_UA } }, f);
+  if (!got) return "unavailable";
+  return notaryListed(got.html, number, certName) ? "listed" : "not-listed";
 }
 
 /**

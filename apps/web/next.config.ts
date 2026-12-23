@@ -19,8 +19,7 @@ const nextConfig: NextConfig = {
   // where every day of every act and every unit would pile up. Build-time pages are still read
   // from the image.
   cacheMaxMemorySize: (Number(process.env.MURTVI_PAGE_CACHE_MB) || 160) * 2 ** 20,
-  // Server actions take up to 6 MB: a lawyer's КЕП-signed PDF (≤ 5 MB, lib/lawyer-kep.ts).
-  experimental: { agentUpgrade: false, isrFlushToDisk: false, serverActions: { bodySizeLimit: "6mb" } },
+  experimental: { agentUpgrade: false, isrFlushToDisk: false },
   // The static export lives in <repo>/data; trace from the repo root so the MCP and API route
   // handlers (which read it at request time) ship with it.
   outputFileTracingRoot: path.join(import.meta.dirname, "../../"),

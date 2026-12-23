@@ -99,7 +99,7 @@ def test_census_repeal_by_text_and_amendments() -> None:
                               "на регистъра")  # fmt: skip
     rep = _row(3, 9, 2010, MC, "Постановление № 9 от 1 януари 2010 г. за приемане на нормативни "
                                "актове на Министерския съвет")  # fmt: skip
-    reads = {
+    reads: dict[int, dict[str, Any]] = {
         3: {
             "adopted": ["Наредба за регистъра"],
             "repealed": [["Наредба № 3 от 2004 г. за реда за водене на регистъра", 3, 2004]],
@@ -279,7 +279,7 @@ def test_index_entry_finds_other_decrees_and_rulings() -> None:
         ),
     ]
     note = "(обн., ДВ, бр. 28 от 2016 г.; изм. и доп., бр. 17 от 2019 г.)"
-    reads = {
+    reads: dict[int, dict[str, Any]] = {
         200: {
             "mentions": [
                 {

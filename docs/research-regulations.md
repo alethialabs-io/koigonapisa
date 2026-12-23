@@ -320,3 +320,49 @@ cd pipeline
 uv run python -m murtvi.bulk regs-census --contents contents.jsonl --reads reads.jsonl --out census.jsonl
 uv run python -m murtvi.bulk regs-wave1 --contents contents.jsonl --reads reads.jsonl
 ```
+
+## Waves 0b and 1: results (23.12.2026)
+
+**Wave 0b, the regs index.** Two `bulk.yml job=regs-index` runs (51089108304, 51161885841)
+read all 18,592 materials of the census with no errors: every amending, omnibus, budget and
+other decree, the corrections and the 437 ВАС rulings. Each is read for the подзаконови
+актове it names with a history note (`regs.reg_mentions`: a § that opens on the act or a unit
+of it, a heading, a repeal) and, for a ВАС ruling, its annulling sentences. `bulk regs-index`
+then gives each wave-1 правилник its full list:
+
+- 452 amending materials, against 278 by title alone: other decrees' ПЗР, corrections, ВАС
+  rulings;
+- it reproduces the curated recipes: ППЗДДС's 30 materials exactly, and ППЗОП's 6, plus бр.
+  25/2023, which the curated recipe leaves out because it changes no unit;
+- an issue of a history note that no material explains holds the act back (ППЗДАНС бр.
+  17/2009, ППЗДФИ бр. 60/2014, ППЗОВСРБ бр. 48/2014: ДВ has no material of those issues that
+  names them).
+
+**Wave 1.** `bulk batch --regs` adds each правилник as `kind: pravilnik`, `basis` its law,
+`curation: automatic` (slug `pp` + the law's slug). Of the 43:
+
+| | |
+|---|---:|
+| published, automatic, capped „За проверка“ | 16 |
+| held back, more than 10 % of the steps not applied (or a § outside any zone) | 6 |
+| held back after review against ДВ (`data/bulk/regs-holds.yaml`) | 7 |
+| held back, a history-note issue unexplained | 3 |
+| promulgated before 2003 (base only in the issue PDF) | 9 |
+| curated (ППЗДДС, ППЗОП) | 2 |
+
+**Precision sample** (batch 51208514370, seed 20261215, `acts=kind:pravilnik`): 31 of 40
+„Вероятно“ under the finer rule and 27 of 40 of the rest confirmed against ДВ. The false ones
+sat in 6 acts (ППЗФИ 8 of 8, ППЗРР 5 of 6, ППЗФВС 3 of 3, ППЗМСИП 3 of 7, ППЗНИ 2 of 7,
+ППЗЕКПСОИТДУ 1 of 1), held back, as is ППЗЧРБ (neither of its 2 findings confirmed); without
+them 50 of 50 hold. 43 confirmed findings carry an AI verdict (`holds`) in `data/review/ai`,
+which lifts them to „Вероятно“; none is „Потвърдено от юрист“.
+
+**Published** in export-2026-12-19-51279880278: 16 правилници with 115 findings (36
+„Вероятно“ by verdict, 79 „За проверка“). Against main (export-2026-12-19-51189951676) the
+curated headline is unchanged (proven 0, probable 190, signal 106, 49 acts, 62,542
+references); only inScope +5, outside −4 and wholeAct −1 move, from curated laws' references
+into the new acts, and no act's findings change.
+
+**Not done.** The 9 pre-2003 правилници need the decree cutter for issue PDFs (their PDFs
+need the issue list's postback, some are scans). Their amendments since 2003 are in the
+index.

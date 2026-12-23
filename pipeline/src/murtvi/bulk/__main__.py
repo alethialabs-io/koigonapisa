@@ -298,9 +298,23 @@ def shorts(
     census_file: Annotated[Path, typer.Option("--census")],
     data: Data,
     out: Annotated[Path, typer.Option()],
+    regs: Annotated[
+        Path | None, typer.Option(help="regs-wave1.jsonl: its materials are not read.")
+    ] = None,
 ) -> None:
     """Each law in force's short name as official texts write it (bulk.shorts)."""
     from murtvi.bulk import shorts as sh  # noqa: PLC0415
+
+    skip: set[str] | None = None
+    if regs is not None and regs.exists():
+        skip, keep_ids = set(), set[str]()
+        for x in regs.read_text("utf-8").splitlines():
+            if x:
+                e = json.loads(x)
+                ids = {str(a["idMat"]) for a in [e["base"], *e["amendments"]] if a.get("idMat")}
+                # a curated правилник's materials were read before the regs index
+                (keep_ids if e.get("curated") else skip).update(ids)
+        skip -= keep_ids
 
     keep = [
         census_mod.InForce(**json.loads(x))
@@ -308,7 +322,7 @@ def shorts(
         if x
     ]
     t0 = time.monotonic()
-    found = sh.mine(sh.stored_materials(data), keep)
+    found = sh.mine(sh.stored_materials(data, skip), keep)
     chosen = sh.choose(keep, found)
     out.write_text(json.dumps(chosen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     src = Counter(str(v["from"]) for v in chosen.values())
@@ -342,6 +356,10 @@ def batch(
         typer.Option(
             "--as-of", help="The index as it stood that day (ISO): later issues left out."
         ),
+    ] = None,
+    regs_file: Annotated[
+        Path | None,
+        typer.Option("--regs", help="The правилници of the regs index (regs-wave1.jsonl)."),
     ] = None,
 ) -> None:
     """Every law in force with a ДВ HTML base that is not curated: a registry entry
@@ -392,12 +410,41 @@ def batch(
                         curation="automatic", shorts=names, pdf=pdf,
                         seeds=seeds)  # fmt: skip
     curated = curated_order(repo_data, [a["slug"] for a in reg])
-    order.write_text("\n".join([*curated, *(a["slug"] for a in added)]) + "\n", "utf-8")
-    doc = {"added": added, "notBuilt": passed, "curated": curated}
+    regs_added: list[dict[str, Any]] = []
+    regs_passed: list[dict[str, Any]] = []
+    if regs_file:
+        # each law's slug by its census id: the laws just added, and the curated ones by title
+        law_slugs = {a["id"]: a["slug"] for a in added}
+        cur_by_key: dict[str, str] = {}
+        for a in reg:
+            for t in [a["title"], *(a.get("forms") or [])]:
+                cur_by_key.setdefault(scan_mod.name_key(t), a["slug"])
+        for a in keep:
+            if a.id not in law_slugs:
+                for t in [a.title, *a.names]:
+                    if (s := cur_by_key.get(scan_mod.name_key(t))) is not None:
+                        law_slugs[a.id] = s
+                        break
+        entries = [json.loads(x) for x in regs_file.read_text("utf-8").splitlines() if x]
+        # the правилници held back after review against ДВ, by short name, with the reason
+        holds_path = regs_file.parent / "regs-holds.yaml"
+        holds = yaml.safe_load(holds_path.read_text("utf-8")) or {} if holds_path.exists() else {}
+        entries = [{**e, "hold": holds.get(e["id"]) or holds.get(e["short"])} for e in entries]
+        regs_added, regs_passed = dr.add_regs(work, entries, law_slugs=law_slugs, as_of=as_of)
+    order.write_text(
+        "\n".join([*curated, *(a["slug"] for a in added), *(a["slug"] for a in regs_added)]) + "\n",
+        "utf-8",
+    )
+    doc = {"added": added, "notBuilt": passed, "curated": curated,
+           "regs": regs_added, "regsNotBuilt": regs_passed}  # fmt: skip
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     reasons = Counter(x["reason"] for x in passed)
     typer.echo(f"{len(added)} laws added (automatic), {len(curated)} curated; "
                f"not built: {dict(reasons)}")  # fmt: skip
+    if regs_file:
+        typer.echo(f"{len(regs_added)} правилници added (automatic); not built:")
+        for x in regs_passed:
+            typer.echo(f"  {x['short']}: {x['reason']}")
 
 
 @app.command()
@@ -565,6 +612,15 @@ def regs_scan(
     wave1: Annotated[
         bool, typer.Option(help="Also read the amendments of правилници за прилагане.")
     ] = True,
+    index: Annotated[
+        bool,
+        typer.Option(
+            "--index",
+            help="The regs index (wave 0b): every amendment, budget decree, correction and ВАС "
+            "ruling too, the Council of Ministers first; a text read before without its "
+            "mentions is read again from the stored bytes.",
+        ),
+    ] = False,
 ) -> None:
     """Read the texts of the base, repeal and omnibus materials (and, with ``--wave1``, the
     amendments of the правилници за прилагане), newest first."""
@@ -573,11 +629,14 @@ def regs_scan(
     fx = _fetcher(data, interval)
     rows = [json.loads(x) for x in contents.read_text(encoding="utf-8").splitlines() if x]
     rows.sort(key=lambda r: r["date"], reverse=True)
+    if index:
+        rows.sort(key=regs.read_priority)
     also = {
         r["id_mat"] for r in rows if r["op"] == "amend" and r["kind"] == "правилник за прилагане"
     }
     t0 = time.monotonic()
     stats = regs.scan(fx, rows, out, also=also if wave1 else None, budget_s=budget_min * 60,
+                      ops=regs.INDEX_OPS if index else regs.READ_OPS,
                       log=typer.echo)  # fmt: skip
     typer.echo(f"{stats}; {fx.client.requests_sent} requests in {time.monotonic() - t0:.0f}s")
 
@@ -638,6 +697,47 @@ def regs_wave1(
     html = sum(1 for e in entries if e["base"]["html"])
     typer.echo(f"{len(entries)} правилници за прилагане in force; base in ДВ HTML: {html}; "
                f"curated: {sorted(e['curated'] for e in entries if e['curated'])}")  # fmt: skip
+
+
+@app.command("regs-index")
+def regs_index(
+    *,
+    contents: Annotated[Path, typer.Option()],
+    reads: Annotated[Path, typer.Option()],
+    wave1_file: Annotated[Path, typer.Option("--wave1")] = Path("../data/bulk/regs-wave1.jsonl"),
+    out: Annotated[Path | None, typer.Option(help="Default: --wave1, rewritten.")] = None,
+) -> None:
+    """Wave 0b: each wave-1 правилник's full amendment list from the regs index (its own
+    amending materials, other decrees' §§ that amend it, corrections, ВАС rulings), the
+    issues of its history notes left unexplained, and any repeal."""
+    from collections import defaultdict  # noqa: PLC0415
+
+    from murtvi.bulk import regs  # noqa: PLC0415
+
+    rows = [json.loads(x) for x in contents.read_text(encoding="utf-8").splitlines() if x]
+    rd = {
+        (d := json.loads(x))["id_mat"]: d
+        for x in reads.read_text(encoding="utf-8").splitlines()
+        if x
+    }
+    by_issue: dict[tuple[int, int], list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        by_issue[(r["number"], r["year"])].append(r)
+    entries = [json.loads(x) for x in wave1_file.read_text(encoding="utf-8").splitlines() if x]
+    done = []
+    for e in entries:
+        x = regs.index_entry(e, rows, rd, by_issue=by_issue)
+        done.append(x)
+        via = Counter(v for a in x["amendments"] for v in a["via"])
+        rep = f"; REPEAL? {[r['idMat'] for r in x['repeals']]}" if x["repeals"] else ""
+        typer.echo(f"{x['short']:14} {len(e['amendments']):3} by title -> "
+                   f"{len(x['amendments']):3} {dict(via)}; unresolved "
+                   f"{x['unresolved'] or '-'}{rep}")  # fmt: skip
+    with (out or wave1_file).open("w", encoding="utf-8") as fh:
+        for x in done:
+            fh.write(json.dumps(x, ensure_ascii=False) + "\n")
+    typer.echo(f"{len(rd)} texts read; {sum(len(x['amendments']) for x in done)} amending "
+               f"materials of {len(done)} правилници")  # fmt: skip
 
 
 def _curated_keys(reg: list[dict[str, Any]]) -> set[str]:

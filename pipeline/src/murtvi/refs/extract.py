@@ -53,6 +53,12 @@ _KW_START = re.compile(
     r"|(?<=[а-я]в)чл\.(?=\s*\d)",
     re.IGNORECASE,
 )
+#: „30 – 36 точки 33 – 40 точки“ (ППЗНСО чл. 78, ал. 1, a table of scores): „точки“ after a bare
+#: number is a quantity, not a designator — unless that number follows one („чл. 5 точки 1 и 2“)
+_QUANTITY_RE = re.compile(
+    r"(?<!чл\.)(?<!ал\.)(?<!т\.)(?<!§)(?<![\w.])(?<!\.\s)(?<!чл\.\s)(?<!ал\.\s)(?<!т\.\s)(?<!§\s)"
+    r"\d+\s+$"
+)
 _SELF_RE = re.compile(
     r"(?:този|тази|това|настоящия|настоящият|настоящата|настоящото)\s+"
     r"(?:закон|кодекс|правилник|наредба|наредбата|постановление|устав|акт)\b",
@@ -88,6 +94,9 @@ _UNKNOWN_ACT_RE = re.compile(
     # act named before, never the citing one
     r"посочени(?:я|ят)\s+(?:регламент|закон|кодекс)|посочената\s+(?:директива|конвенция)|"
     r"Закона|Кодекса|Правилника|Наредбата|Наредба|Регламент|Регламента|Директива|"
+    # „по чл. 10, ал. 3 от Тарифа № 4 за таксите, които се събират в системата на МВР“ (ППЗЧРБ
+    # чл. 28): a tariff or an instruction, never the citing act
+    r"Тарифа|Тарифата|Инструкция|Инструкцията|Методика|Методиката|"
     # "декларацията по чл. 62а, ал. 2, т. 2 от наредбата по чл. 31" (ЗТРРЮЛНЦ чл. 13, ал.
     # 10): a наредба named by the article it is issued under, never the citing act
     r"наредбата(?=\s+по\s+(?:чл\.|член|ал\.|алинея)|\s*,\s*(?:издадена|приета|утвърдена))|"
@@ -904,6 +913,10 @@ def extract_refs(
         if (
             cm is None
             or _LONE_LETTER_RE.match(text, k.start())
+            or (
+                _QUANTITY_RE.search(text, max(0, k.start() - 24), k.start())
+                and text.startswith("точки", k.start())
+            )
             or (
                 is_subletter(cm.targets[0].start[0])
                 and not any(s.t == "letter" and not is_subletter(s) for s in src)

@@ -20,6 +20,10 @@
 #            the base, repeal and omnibus materials at the crawl's rate, and count those in
 #            force. Continue with regs_run=<run id of an earlier regs job>.
 #   gh workflow run bulk.yml -f ref=regs-census -f job=regs -f from_run=<crawl run id>
+# regs-index — the regs index (wave 0b): as regs, and also every amending material, budget
+#            decree, correction and ВАС ruling, the Council of Ministers first, each read for
+#            the подзаконови актове it names with a history note. Continue with regs_run.
+#   gh workflow run bulk.yml -f ref=regs-wave1 -f job=regs-index -f from_run=<crawl> -f regs_run=<regs run>
 #
 # workflow_dispatch needs the file on the default branch. Until it is merged, a run on the
 # bulk-ingest branch is requested by committing .github/bulk-request.json there, with the
@@ -40,7 +44,7 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [crawl, analyse, dryrun, regs]
+        options: [crawl, analyse, dryrun, regs, regs-index]
       from_run:
         description: "Run id whose bulk-index and bulk-raw artifacts to start from"
         required: false
@@ -183,7 +187,7 @@ jobs:
 
   regs:
     needs: params
-    if: needs.params.outputs.job == 'regs'
+    if: needs.params.outputs.job == 'regs' || needs.params.outputs.job == 'regs-index'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     concurrency:
@@ -238,7 +242,8 @@ jobs:
             --data "$W/data" --interval "${{ needs.params.outputs.interval }}" 2>&1 | tail -5 | tee -a "$W/regs/regs.log"
           uv run python -m murtvi.bulk regs-scan --contents "$W/regs/contents.jsonl" --out "$W/regs/reads.jsonl" \
             --data "$W/data" --budget-min "${{ needs.params.outputs.budget }}" \
-            --interval "${{ needs.params.outputs.interval }}" 2>&1 | tee -a "$W/regs/regs.log"
+            --interval "${{ needs.params.outputs.interval }}" \
+            $([ "${{ needs.params.outputs.job }}" = regs-index ] && echo --index) 2>&1 | tee -a "$W/regs/regs.log"
           uv run python -m murtvi.bulk regs-census --contents "$W/regs/contents.jsonl" --reads "$W/regs/reads.jsonl" \
             --out "$W/regs/census.jsonl" 2>&1 | tee "$W/regs/census.log"
           { echo '```'; tail -3 "$W/regs/regs.log"; cat "$W/regs/census.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

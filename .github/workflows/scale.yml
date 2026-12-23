@@ -8,7 +8,7 @@
 # export  — export <acts> (in corpus order) sharded by act, then certify it, sharded
 # compare — the certified export of scale run <from_run> against <compare>'s export
 # sample  — a precision sample of the automatic acts' „Вероятно“ findings in the certified export
-#           of scale run <from_run> (seed, n; pool=finer: those „Вероятно“ under the finer rule
+#           of scale run <from_run> (acts: only those involving these automatic acts, or kind:pravilnik; seed, n; pool=finer: those „Вероятно“ under the finer rule
 #           even with the cap on, and n_signal of the others), with the ДВ lines on each target;
 #           <data_run> is the scale run whose scale-data (recipes, raw store) built that export
 # dossiers — one dossier per finding of export release <release> (default: data/export.json's), for
@@ -134,7 +134,7 @@ jobs:
             {ref: (.ref // $ref), job: .job, acts: (.acts // ""), as_of: (.as_of // ""),
              compare: (.compare // ""), from_run: (.from_run // ""), shards: (.shards // "16"),
              exclude: (.exclude // "Закон за собствеността,Закон за публичното предлагане на ценни книжа"), limit: (.limit // "0"), publish: ((.publish // false) | tostring),
-             data_run: (.data_run // ""), seed: (.seed // "20261215" | tostring), n: (.n // "40" | tostring),
+             data_run: ((.data_run // "") as $d | if $d != "" then $d else (.from_run // "") end), seed: (.seed // "20261215" | tostring), n: (.n // "40" | tostring),
              pool: ((.pool // "") as $p | if $p != "" then $p elif .job == "dossiers" then "unreviewed" else "probable" end), n_signal: (.n_signal // "0" | tostring),
              ocr: ((.ocr // false) | tostring), only: (.only // ""), probe: (.probe // "0" | tostring), unit: (.unit // ""), release: (.release // ""), show: (.show // "")}
             | to_entries[] | "\(.key)=\(.value)"' "$src" | tee -a "$GITHUB_OUTPUT"
@@ -209,7 +209,7 @@ jobs:
           mkdir -p "$W/sample"
           uv run python ../scripts/precision-sample.py --export "$W/export" --data "$W/data" \
             --seed "${{ needs.params.outputs.seed }}" --n "${{ needs.params.outputs.n }}" \
-            --pool "${{ needs.params.outputs.pool }}" \
+            --pool "${{ needs.params.outputs.pool }}" --acts "${{ needs.params.outputs.acts }}" \
             --out "$W/sample/sample.md" --ids "$W/sample/sample.json"
           cat "$W/sample/sample.json"
           echo "=== sample.md"; cat "$W/sample/sample.md"
@@ -217,7 +217,8 @@ jobs:
           if [ "${{ needs.params.outputs.n_signal }}" != 0 ]; then
             uv run python ../scripts/precision-sample.py --export "$W/export" --data "$W/data" \
               --seed "${{ needs.params.outputs.seed }}" --n "${{ needs.params.outputs.n_signal }}" \
-              --pool signal --out "$W/sample/signal.md" --ids "$W/sample/signal.json"
+              --pool signal --acts "${{ needs.params.outputs.acts }}" \
+              --out "$W/sample/signal.md" --ids "$W/sample/signal.json"
             cat "$W/sample/signal.json"
             echo "=== signal.md"; cat "$W/sample/signal.md"
           fi
@@ -600,12 +601,13 @@ jobs:
           echo "as_of $AS_OF" | tee -a "$GITHUB_STEP_SUMMARY"
           uv run python -m murtvi.bulk census --index "$W/index/laws.jsonl" --out "$W/in-force.jsonl" --excluded "$W/left-out.jsonl" \
             --as-of "$AS_OF"
-          uv run python -m murtvi.bulk shorts --census "$W/in-force.jsonl" --data "$W/data" \
+          uv run python -m murtvi.bulk shorts --census "$W/in-force.jsonl" --data "$W/data" --regs ../data/bulk/regs-wave1.jsonl \
             --out "$W/shorts.json" | tee "$W/shorts.log"
           uv run python -m murtvi.bulk batch --index "$W/index/laws.jsonl" --census "$W/in-force.jsonl" \
             --work "$W/data" --repo-data ../data --exclude "${{ needs.params.outputs.exclude }}" \
             --shorts "$W/shorts.json" --limit "${{ needs.params.outputs.limit }}" \
-            --out "$W/batch.json" --order "$W/order.txt" --as-of "$AS_OF" | tee -a "$W/shorts.log"
+            --out "$W/batch.json" --order "$W/order.txt" --as-of "$AS_OF" \
+            --regs ../data/bulk/regs-wave1.jsonl | tee -a "$W/shorts.log"
           cp "$W/batch.json" "$W/shorts.json" "$W/in-force.jsonl" "$W/data/"
           { echo '```'; cat "$W/shorts.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Act list

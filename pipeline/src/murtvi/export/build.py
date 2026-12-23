@@ -1510,6 +1510,10 @@ def consolidate_sources(
     # then the act, then possibly others (a Тарифа): take the act by its title.
     want = " ".join(title.lower().split())
     base_act = next((a for a in acts if " ".join(a.title.lower().split()) == want), None)
+    if base_act is None and acts and acts[0].kind == "postanovlenie" and kind != "postanovlenie":
+        # the title written otherwise than in the census (quotes, a dash): the decree's act of
+        # the recipe's kind, not the decree
+        base_act = next((a for a in acts if a.kind == kind), None)
     base_act = base_act or next(iter(acts), None)
     decree = next((a for a in acts if a.kind == "postanovlenie" and a is not base_act), None)
     if base_act is None:

@@ -1,1 +1,1 @@
-{"job": "batch", "from_run": "49656831806", "as_of": "2026-12-19", "compare": "main", "shards": "16", "publish": true, "try": 6}
+{"job": "sample", "from_run": "51189951676", "data_run": "51189951676", "seed": "20261251", "n": "40", "pool": "finer", "n_signal": "20"}

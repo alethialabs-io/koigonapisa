@@ -26,7 +26,9 @@
  *
  * Anything else is refused. From the certificate it returns only the holder's name (givenName
  * and surname, or CN): never the serialNumber (which carries the ЕГН as `PNOBG-…`), never the
- * certificate. Nothing here logs, stores or writes to disk.
+ * certificate. With `opts.person` it also returns a keyed hash of the serialNumber and the name
+ * (to recognise the same person later); the number never leaves this function. Nothing here
+ * logs, stores or writes to disk.
  */
 
 import { createHash } from "node:crypto";
@@ -64,6 +66,7 @@ const OID = {
   givenName: "2.5.4.42",
   surname: "2.5.4.4",
   pseudonym: "2.5.4.65",
+  serialNumber: "2.5.4.5",
 } as const;
 
 /** What the lawyer is about to sign, sealed in the page as a token (lawyer-crypto.ts `seal`). */
@@ -107,7 +110,11 @@ export type KepFailure =
   | "revocation-unavailable"
   | "name";
 
-export type KepResult = { ok: true; name: string; tsp: string } | { ok: false; reason: KepFailure };
+/**
+ * `person`: the caller's keyed hash of the certificate's personal number and name (opts.person,
+ * lawyer-crypto.ts personKey), when the certificate has a serialNumber. Never the number itself.
+ */
+export type KepResult = { ok: true; name: string; tsp: string; person?: string } | { ok: false; reason: KepFailure };
 
 // --------------------------------------------------------------------------- the statement
 
@@ -385,6 +392,13 @@ export function holderName(cert: pkijs.Certificate): string | undefined {
   return name.length >= 3 && name.length <= 200 ? name : undefined;
 }
 
+/** The subject's serialNumber (2.5.4.5): only for keying the person, in memory (verifyKep). */
+function subjectSerial(cert: pkijs.Certificate): string | undefined {
+  const tv = cert.subject.typesAndValues.find((x) => x.type === OID.serialNumber);
+  const v = tv ? String((tv.value as { valueBlock: { value: unknown } }).valueBlock.value ?? "").trim() : "";
+  return v || undefined;
+}
+
 /** Whether the certificate names a pseudonym (2.5.4.65) instead of, or beside, the holder. */
 export function hasPseudonym(cert: pkijs.Certificate): boolean {
   return cert.subject.typesAndValues.some((tv) => tv.type === OID.pseudonym);
@@ -577,6 +591,8 @@ export async function verifyKep(
     trusted: TrustedList;
     now?: Date;
     revocation?: RevocationCheck;
+    /** Keys the person from the certificate's serialNumber and name (never returned in clear). */
+    person?: (serialNumber: string, name: string) => string;
     /** For the tests: what reads a re-saved PDF's text (pdfShowsStatement). */
     pdfText?: (file: Uint8Array, c: KepChallenge) => Promise<boolean>;
   },
@@ -672,5 +688,7 @@ export async function verifyKep(
   const status = await (opts.revocation ?? ((c, i, t) => ocspStatus(c, i, t)))(signer, path.issuer, now);
   if (status === "revoked") return fail("revoked");
   if (status !== "good") return fail("revocation-unavailable");
-  return { ok: true, name, tsp: path.anchor.service.tsp };
+  const serial = subjectSerial(signer);
+  const person = serial && opts.person ? opts.person(serial, name) : undefined;
+  return { ok: true, name, tsp: path.anchor.service.tsp, ...(person ? { person } : {}) };
 }

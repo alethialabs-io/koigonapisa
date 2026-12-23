@@ -181,7 +181,7 @@ export interface RegistryRecord {
   name?: string;
   /** Only for `register`, which needs it, and only when the lawyer opted in. */
   number?: string;
-  /** Keyed hash of the КЕП holder's name (lawyer-crypto.ts holderKey): who may sign in as `id`. */
+  /** Keyed hash of the КЕП's personal number and name (lawyer-crypto.ts personKey): who may sign in as `id`. */
   holder?: string;
 }
 
@@ -190,19 +190,20 @@ export const VERIFIED_BY = ["kep", "maintainer", "register"] as const;
 /**
  * Who may act as lawyer `id` after a valid КЕП (docs/REVIEW-LAWYERS.md §3). Only two answers open
  * a session under the register number's pseudonym:
- * - `returning`: a maintainer or the register already verified this id for the holder of this
- *   very name (the registry keeps a keyed hash of it, `holder`);
+ * - `returning`: a maintainer or the register already verified this id for this very person:
+ *   the registry keeps `holder`, a keyed hash of the certificate's personal number and name
+ *   (lawyer-crypto.ts personKey), and both must match;
  * - `listed`: the register lists exactly this full name under the number, now.
  * Anything else is `pending` (also a revoked id): no session, the answer waits in the
  * maintainer's approval link.
  */
 export function kepSignIn(
   stored: Pick<StoredLawyer, "holder" | "revoked"> | undefined,
-  holder: string,
+  holder: string | undefined,
   answer: "listed" | "not-listed" | "unavailable",
 ): "returning" | "listed" | "pending" {
   if (stored?.revoked) return "pending";
-  if (stored) return stored.holder === holder ? "returning" : "pending";
+  if (stored) return holder !== undefined && stored.holder !== undefined && stored.holder === holder ? "returning" : "pending";
   return answer === "listed" ? "listed" : "pending";
 }
 export type VerifiedBy = (typeof VERIFIED_BY)[number];

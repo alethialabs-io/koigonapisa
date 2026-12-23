@@ -4,6 +4,7 @@
 "use server";
 
 import { randomBytes } from "node:crypto";
+import { z } from "zod";
 import { cookies } from "next/headers";
 import { getFinding } from "@/lib/data";
 import { SITE_URL } from "@/lib/format";
@@ -21,6 +22,7 @@ import {
   type KepToken,
 } from "@/lib/lawyer-session";
 import { fileIssue, issuesConfigured, mailConfigured, sendMail } from "@/lib/lawyer-transport";
+import { REGISTRY } from "@/lib/lawyer-data";
 import { askMaintainer, clientIp, fileVerdict, kepLimiter } from "@/lib/lawyer-flow";
 import { lookupRoute } from "@/lib/lawyer-register";
 import { createRateLimiter } from "@/lib/review";
@@ -34,6 +36,8 @@ export type VerdictState =
   | { status: "idle" }
   | { status: "filed"; url: string; number: number }
   | { status: "check-email"; email: string }
+  /** The number is already verified for someone: only a КЕП can sign in under it. */
+  | { status: "use-kep" }
   /** Step 2 of a КЕП sign-in: sign this statement and upload it. */
   | { status: "kep"; token: string; statement: string; pdf: string; code: string; expires: number }
   | { status: "invalid"; errors: LawyerErrors; values: Record<string, string> }
@@ -46,6 +50,7 @@ export type ConfirmState =
   | { status: "done"; id: string; issueUrl?: string; finding?: string }
   /** Confirmed; the team checks the number before anything counts. */
   | { status: "pending" }
+  | { status: "use-kep" }
   | { status: "expired" }
   | { status: "not-configured" }
   | { status: "upstream-error" };
@@ -115,6 +120,8 @@ export async function submitVerdict(_prev: VerdictState, form: FormData): Promis
     };
   }
   if (!mailConfigured() || !identity.email) return { status: "not-configured" };
+  // a number already verified for someone: an email can't claim it, only that person's КЕП can
+  if (REGISTRY[lawyerId(identity.route, identity.number, secret)]) return { status: "use-kep" };
   if (!mailLimiter.check(await clientIp()) || !mailLimiter.check(identity.email.toLowerCase())) return { status: "rate-limited" };
   const link = `${SITE_URL}/za-yuristi/potvardi?t=${seal({ identity, verdict: parsed.verdict } satisfies EmailToken, "email", secret, EMAIL_TTL)}`;
   try {
@@ -151,8 +158,9 @@ export async function confirmEmail(_prev: ConfirmState, form: FormData): Promise
   if (!data) return { status: "expired" };
   const { identity, verdict } = data;
   const id = lawyerId(identity.route, identity.number, secret);
+  if (REGISTRY[id]) return { status: "use-kep" };
   try {
-    await askMaintainer({ id, identity, verdict }, secret);
+    await askMaintainer({ id, identity, verdict, taken: false }, secret);
     return { status: "pending" };
   } catch {
     return { status: "upstream-error" };
@@ -172,7 +180,8 @@ export async function signInWithGrant(_prev: ConfirmState, form: FormData): Prom
 
 /**
  * The maintainer's link: the lawyer is in the register. Record it publicly by pseudonym, file the
- * answer that waited, and send the lawyer their sign-in link if they gave an email.
+ * answer that waited, and send the sign-in link to the address the maintainer entered after
+ * confirming it through the register's contact details (none entered: no link).
  */
 export async function approveLawyer(_prev: ApproveState, form: FormData): Promise<ApproveState> {
   const secret = lawyerSecret();
@@ -189,10 +198,13 @@ export async function approveLawyer(_prev: ApproveState, form: FormData): Promis
       token,
     );
     if (data.verdict) await fileVerdict(data.verdict, data.id, token);
-    if (data.email && mailConfigured()) {
+    // the sign-in link goes only to the address the maintainer confirmed through the register's
+    // contact details, never to an address someone typed into the form
+    const confirmed = z.email().max(254).safeParse(String(form.get("email") ?? "").trim());
+    if (confirmed.success && mailConfigured()) {
       const link = `${SITE_URL}/za-yuristi/potvardi?g=${seal({ id: data.id, route: data.route } satisfies GrantToken, "grant", secret, GRANT_TTL)}`;
       await sendMail({
-        to: [data.email],
+        to: [confirmed.data],
         subject: "Проверени сте – koigonapisa.bg",
         text: [
           "Здравейте,",

@@ -65,6 +65,13 @@ export function LawyerVerifyForm({
   if (state.status === "kep") {
     return <KepStep token={state.token} statement={state.statement} pdf={state.pdf} code={state.code} nextHref={nextHref} />;
   }
+  if (state.status === "use-kep") {
+    return (
+      <div role="status" className="mc-panel p-6">
+        <p>{t("useKep")}</p>
+      </div>
+    );
+  }
   if (state.status === "check-email") {
     return (
       <div role="status" className="mc-panel p-6">

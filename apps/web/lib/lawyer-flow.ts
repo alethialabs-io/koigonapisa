@@ -18,7 +18,7 @@ import {
   type VerdictInput,
   type VerdictRecord,
 } from "./lawyer";
-import { findingFingerprint, holderKey, lawyerId, lawyerSecret, seal, unseal } from "./lawyer-crypto";
+import { findingFingerprint, lawyerId, personKey, lawyerSecret, seal, unseal } from "./lawyer-crypto";
 import { REGISTRY, decisionFor } from "./lawyer-data";
 import { KEP_MAX_BYTES, NonceLedger, verifyKep, type KepFailure, type TrustedList } from "./lawyer-kep";
 import { namesMatch } from "./lawyer-names";
@@ -112,7 +112,7 @@ const REGISTER_ANSWER_BG: Record<RegisterAnswer, string> = {
 
 /**
  * The team's private notice with the approval link. The link carries what waits for the
- * approval (the answer, the email for the lawyer's sign-in link, the КЕП holder's key), sealed.
+ * approval (the answer, the КЕП holder's key), sealed; the typed email is in the notice only.
  */
 export async function askMaintainer(
   c: {
@@ -135,7 +135,6 @@ export async function askMaintainer(
       id,
       route: identity.route,
       ...(identity.publicName ? { name: identity.name } : {}),
-      ...(identity.email ? { email: identity.email } : {}),
       ...(c.holder ? { holder: c.holder } : {}),
       ...(c.verdict ? { verdict: c.verdict } : {}),
     } satisfies ApproveToken,
@@ -147,7 +146,7 @@ export async function askMaintainer(
   await sendMail({
     to: team,
     ...(identity.email ? { replyTo: identity.email } : {}),
-    subject: `${kep ? "Юрист с КЕП" : "Юрист"} за проверка: ${id}`,
+    subject: `${c.taken ? "[ЗАЕТ НОМЕР] " : ""}${kep ? "Юрист с КЕП" : "Юрист"} за проверка: ${id}`,
     text: [
       "Лични данни, само за екипа. Не ги публикувайте.",
       "",
@@ -156,7 +155,7 @@ export async function askMaintainer(
       `Регистър: ${ROUTE_REGISTER_BG[identity.route]}`,
       `Номер: ${identity.number}`,
       ...(c.answer ? [`Автоматична справка: ${REGISTER_ANSWER_BG[c.answer]}`] : []),
-      ...(c.taken ? ["ВНИМАНИЕ: този номер вече е одобрен за друг притежател на КЕП."] : []),
+      ...(c.taken ? ["", "!!! ВНИМАНИЕ: ТОЗИ НОМЕР ВЕЧЕ Е ОДОБРЕН ЗА ДРУГ ЧОВЕК. Одобрете само ако сте сигурни, че е същият.", ""] : []),
       `Имейл: ${identity.email ?? "не е посочен"}`,
       `Да бъде посочен публично: ${identity.publicName ? "да" : "не"}`,
       `Псевдоним: ${id}`,
@@ -166,7 +165,8 @@ export async function askMaintainer(
         : "Имейлът доказва само достъп до пощата. Проверете в регистъра, че номерът е на това име, и потвърдете с юриста през данните за контакт от регистъра, не през този имейл.",
       ...(ROUTE_REGISTER_URL[identity.route] ? [ROUTE_REGISTER_URL[identity.route]!] : []),
       "",
-      "Одобрете едва след това (отговорът му се публикува тогава):",
+      "Одобрете едва след това (отговорът му се публикува тогава). На страницата за одобрение",
+      "впишете имейла, потвърден през регистъра: само там отива връзката за вход.",
       approve,
     ].join("\n"),
   });
@@ -192,7 +192,10 @@ export async function submitKep(form: FormData): Promise<KepState> {
   if (upload.size > KEP_MAX_BYTES) return { status: "refused", reason: "too-large" };
 
   warnIfStale();
-  const result = await verifyKep(new Uint8Array(await upload.arrayBuffer()), challenge, { trusted: TRUSTED });
+  const result = await verifyKep(new Uint8Array(await upload.arrayBuffer()), challenge, {
+    trusted: TRUSTED,
+    person: (serial, name) => personKey(serial, name, secret),
+  });
   if (!result.ok) return { status: "refused", reason: result.reason };
   // the name typed is the name the team sees and, if asked, the site shows: it must be the КЕП's
   if (!namesMatch(result.name, identity.name) && !namesMatch(identity.name, result.name)) return { status: "refused", reason: "name-mismatch" };
@@ -200,7 +203,8 @@ export async function submitKep(form: FormData): Promise<KepState> {
   await unbindKep();
 
   const id = lawyerId(identity.route, identity.number, secret);
-  const holder = holderKey(result.name, secret);
+  // the person (certificate's personal number and name, keyed): undefined if it has none
+  const holder = result.person;
   const stored = REGISTRY[id];
   const answer: RegisterAnswer =
     stored || !lookupRoute(identity.route) ? "unavailable" : await registerLookup(identity.route, identity.number, result.name);
@@ -213,7 +217,10 @@ export async function submitKep(form: FormData): Promise<KepState> {
     }
     await startSession({ id, route: identity.route }, secret);
     if (outcome === "listed") {
-      await fileIssue(registryIssue({ v: 1, id, route: identity.route, by: "kep", holder, ...(identity.publicName ? { name: identity.name } : {}) }, SITE_URL), token);
+      await fileIssue(
+        registryIssue({ v: 1, id, route: identity.route, by: "kep", ...(holder ? { holder } : {}), ...(identity.publicName ? { name: identity.name } : {}) }, SITE_URL),
+        token,
+      );
     }
     const issue = verdict ? await fileVerdict(verdict, id, token) : undefined;
     return { status: "filed", id, verified: true, ...(issue ? { url: issue.url, number: issue.number } : {}) };

@@ -66,12 +66,18 @@ export function lawyerId(route: Route, number: string, secret: string): string {
 }
 
 /**
- * Who holds a КЕП, as the registry may keep it: `H-` and sixteen hex digits of an HMAC of the
- * holder's name in the form lawyer-names.ts compares it. No ЕГН, no certificate; nobody can read
- * the name back from it without LAWYER_SECRET.
+ * The person behind a КЕП, as the registry may keep it: `H-` and sixteen hex digits of an HMAC
+ * (its own key, derived from LAWYER_SECRET) of the certificate's personal number (the subject's
+ * serialNumber, `PNOBG-<ЕГН>`) together with the holder's name as lawyer-names.ts compares it.
+ * Computed in memory during the check; the number itself is never logged, stored or returned,
+ * and nobody can test a guessed ЕГН against the hash without the secret. Two people who share a
+ * name get different keys; one person keeps the key across certificates with the same number.
  */
-export function holderKey(name: string, secret: string): string {
-  return `H-${createHmac("sha256", key(secret, "holder")).update(nameKeys(name).join(" ")).digest("hex").slice(0, 16)}`;
+export function personKey(serialNumber: string, name: string, secret: string): string {
+  const mac = createHmac("sha256", key(secret, "person"))
+    .update(`${serialNumber.trim().toUpperCase()}\n${nameKeys(name).join(" ")}`)
+    .digest("hex");
+  return `H-${mac.slice(0, 16)}`;
 }
 
 /** Constant-time string equality. */

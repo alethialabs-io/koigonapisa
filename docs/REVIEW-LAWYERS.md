@@ -143,8 +143,12 @@ A lawyer gives a register and the number it lists them under:
 
   **Who may then act under the number** (`kepSignIn` in `lib/lawyer.ts`). The pseudonym is the
   register number's, so a session under it is opened only when:
-  - the number is already verified for the holder of this very name: the registry keeps
-    `holder`, an HMAC of the holder's name under `LAWYER_SECRET` (`holderKey`), or
+  - the number is already verified for this very person: the registry keeps `holder`, a keyed
+    HMAC (its own key derived from `LAWYER_SECRET`, `personKey`) of the certificate's personal
+    number (subject serialNumber, `PNOBG-…`) and the holder's name. It is computed in memory
+    during the check; the ЕГН itself is never logged, stored or returned, and nobody can test a
+    guessed ЕГН against the hash without the secret. A namesake has another number, so another
+    key; a certificate without a serialNumber is never „the same person“. Or
   - **one register lookup** (`lib/lawyer-register.ts`; two hosts fixed in the code, redirects
     may not leave them, pages over 2 MB are not read) lists exactly this full name, all three
     names in order, under the number, as a practising advocate (bar-register.bg, by „личен
@@ -158,12 +162,16 @@ A lawyer gives a register and the number it lists them under:
   sealed in the approval link.
 
 - **Maintainer check** (the email path, and every КЕП sign-in the register did not confirm):
-  the team gets a private email with the details and an approval link. The maintainer looks the
-  person up in the public register and, on the email path, confirms with the lawyer through the
-  contact details the register lists (never only the address typed in the form), then presses
-  „Да, вписан е“. The site then files the public `lawyer-registry` issue (`by: maintainer`, the
-  pseudonym, the route, `holder` for a КЕП, the name if opted in), files the answer that
-  waited, and emails the lawyer a sign-in link if they gave an address.
+  the team gets a private email with the details and an approval link; a number already
+  verified for someone else is flagged in the subject and the text. The maintainer looks the
+  person up in the public register and confirms with the lawyer through the contact details the
+  register lists, then opens the link, enters the address they confirmed that way (optional)
+  and presses „Да, вписан е“. The site files the public `lawyer-registry` issue (`by:
+  maintainer`, the pseudonym, the route, `holder` for a КЕП, the name if opted in), files the
+  answer that waited, and sends the sign-in link only to the address the maintainer entered,
+  never to the one typed in the form.
+- **The email path can't claim a verified number.** For a number already in the registry the
+  form and the email link answer „Влезте с КЕП“ and send nothing.
 - **No CI check counts.** `by: register` (a typed name and number that CI found in the register)
   proves nobody's identity: the site no longer files it, and `collect-reviews` counts only
   `by: maintainer` and `by: kep`. A verdict counts only for an id in that registry.
@@ -254,7 +262,8 @@ Minimum data: name, register, number, and an email if given. They reach the team
 when a maintainer must check) and are never published. The number is checked in the public
 register, by hand or by one automatic search for that lawyer. With a КЕП, the signature is
 checked and only the name is taken from it; the signed file, the certificate and the ЕГН in it
-are not kept. Public: the answer, the note and the pseudonym; the name only with consent. The
+are not kept. To recognise the same person next time we keep only a keyed hash of the personal
+number in the certificate (and the name), never the number itself. Public: the answer, the note and the pseudonym; the name only with consent. The
 CC0 data has no personal data. The cookie holds only the sealed pseudonym. Deletion: reply to
 our email; the answers stay under the pseudonym. Controller: Alethia Labs; basis: consent
 (GDPR Art. 6(1)(a)).

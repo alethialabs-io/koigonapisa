@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as pkijs from "pkijs";
+import { personKey } from "@/lib/lawyer-crypto";
 import { describe, expect, it } from "vitest";
 import {
   KEP_MAX_BYTES,
@@ -71,6 +72,22 @@ describe("verifyKep: accepted", () => {
       expect(JSON.stringify(r)).not.toContain("1234567890");
     });
   }
+
+  it("keys the person from the certificate's personal number, which never comes back in clear", async () => {
+    const seen: string[] = [];
+    const r = await verifyKep(file("good.p7s"), challenge, {
+      trusted,
+      now,
+      revocation: good,
+      person: (serial, name) => {
+        seen.push(serial);
+        return personKey(serial, name, "a-secret-a-secret-a-secret-a-secret!");
+      },
+    });
+    expect(seen).toEqual(["PNOBG-1234567890"]);
+    expect(r.ok && r.person).toMatch(/^H-[0-9a-f]{16}$/);
+    expect(JSON.stringify(r)).not.toContain("1234567890");
+  });
 
   it("a base64 text of the signature", async () => {
     expect((await check(new TextEncoder().encode(Buffer.from(file("good.p7s")).toString("base64")))).ok).toBe(true);

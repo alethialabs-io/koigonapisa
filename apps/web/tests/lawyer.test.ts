@@ -26,7 +26,7 @@ import {
   type StoredVerdict,
   type VerdictRecord,
 } from "@/lib/lawyer";
-import { fingerprint, lawyerId, seal, unseal } from "@/lib/lawyer-crypto";
+import { fingerprint, lawyerId, personKey, seal, unseal } from "@/lib/lawyer-crypto";
 import { REPO, readJson } from "./helpers";
 
 const SECRET = "x".repeat(40);
@@ -155,6 +155,21 @@ describe("who may act under a register number after a КЕП (kepSignIn)", () =>
     expect(kepSignIn({ holder: "H-a", revoked: true }, "H-a", "listed")).toBe("pending");
     expect(kepSignIn({ holder: "H-a", revoked: true }, "H-a", "not-listed")).toBe("pending");
     expect(kepSignIn({}, "H-a", "listed")).toBe("pending");
+    // a certificate without a personal number is never „the same person“
+    expect(kepSignIn({}, undefined, "unavailable")).toBe("pending");
+    expect(kepSignIn({ holder: "H-a" }, undefined, "listed")).toBe("pending");
+  });
+  it("a namesake is not the same person: the key covers the personal number, not just the name", () => {
+    const S = "a-secret-a-secret-a-secret-a-secret!";
+    const anna1 = personKey("PNOBG-1111111111", "Anna Ivanova", S);
+    const anna2 = personKey("PNOBG-2222222222", "Anna Ivanova", S);
+    expect(anna1).not.toBe(anna2);
+    expect(personKey("pnobg-1111111111 ", "АННА ИВАНОВА", S)).toBe(anna1);
+    expect(personKey("PNOBG-1111111111", "Boris Ivanov", S)).not.toBe(anna1);
+    expect(personKey("PNOBG-1111111111", "Anna Ivanova", `${S}x`)).not.toBe(anna1);
+    expect(anna1).not.toContain("1111111111");
+    expect(kepSignIn({ holder: anna1 }, anna2, "unavailable")).toBe("pending");
+    expect(kepSignIn({ holder: anna1 }, anna1, "unavailable")).toBe("returning");
   });
 });
 

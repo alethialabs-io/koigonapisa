@@ -55,14 +55,13 @@ export async function unbindKep(): Promise<void> {
 
 /**
  * The maintainer's approval link: the pseudonym, the route, a name only if the lawyer opted in,
- * and what waits for the approval: the answer, the lawyer's email for their sign-in link, the
- * КЕП holder's key.
+ * and what waits for the approval: the answer and the КЕП holder's key. No email: the sign-in
+ * link goes to the address the maintainer confirms (actions.ts approveLawyer).
  */
 export interface ApproveToken {
   id: string;
   route: Route;
   name?: string;
-  email?: string;
   holder?: string;
   verdict?: VerdictInput;
 }

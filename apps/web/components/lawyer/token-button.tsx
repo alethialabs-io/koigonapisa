@@ -35,6 +35,13 @@ export function TokenButton({
       </div>
     );
   }
+  if (state.status === "use-kep") {
+    return (
+      <div role="status" className="mc-panel p-6">
+        <p>{t("useKep")}</p>
+      </div>
+    );
+  }
   if (state.status === "pending") {
     return (
       <div role="status" className="mc-panel p-6">
@@ -66,6 +73,21 @@ export function TokenButton({
       {state.status === "not-configured" ? <p role="alert">{t("errorNotConfigured")}</p> : null}
       {state.status === "upstream-error" ? <p role="alert">{t("errorUpstream")}</p> : null}
       <input type="hidden" name="t" value={token} />
+      {kind === "approve" ? (
+        <div>
+          <label htmlFor="approve-email" className="text-[14px] font-medium">{t("approveEmail")}</label>
+          <input
+            id="approve-email"
+            name="email"
+            type="email"
+            autoComplete="off"
+            maxLength={254}
+            aria-describedby="approve-email-hint"
+            className="mt-1.5 h-9 w-full rounded-md border border-input bg-transparent px-3 text-[14px]"
+          />
+          <p id="approve-email-hint" className="mt-1 text-[12.5px] text-text-tertiary">{t("approveEmailHint")}</p>
+        </div>
+      ) : null}
       <button
         type="submit"
         disabled={pending}

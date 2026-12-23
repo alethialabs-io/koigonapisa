@@ -31,7 +31,7 @@ export default async function ApprovePage({
   setRequestLocale(locale);
   const t = await getTranslations("lawyers");
   const sp = await searchParams;
-  const token = typeof sp.t === "string" ? sp.t.slice(0, 4000) : "";
+  const token = typeof sp.t === "string" ? sp.t.slice(0, 12000) : "";
   const peek = token ? peekApproveToken(token) : undefined;
   return (
     <Container className="pt-4 pb-16 md:pt-6">

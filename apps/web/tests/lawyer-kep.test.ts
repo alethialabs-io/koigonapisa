@@ -30,6 +30,9 @@ const now = new Date(challenge.issued + 2 * 60_000);
 const good: RevocationCheck = async () => "good";
 const check = (n: string | Uint8Array, opts: { c?: KepChallenge; at?: Date; revocation?: RevocationCheck; tl?: TrustedList } = {}) =>
   verifyKep(typeof n === "string" ? file(n) : n, opts.c ?? challenge, { trusted: opts.tl ?? trusted, now: opts.at ?? now, revocation: opts.revocation ?? good });
+const flip = (b: Uint8Array, i: number) => {
+  b[i] = b[i]! ^ 0x01;
+};
 const pem = (n: string) => {
   const b64 = readFileSync(path.join(dir, n), "utf8").replace(/-----[A-Z ]+-----/g, "").replace(/\s+/g, "");
   return pkijs.Certificate.fromBER(Buffer.from(b64, "base64"));
@@ -95,6 +98,7 @@ describe("verifyKep: refused", () => {
     expect(await check("good.p7s", { tl })).toEqual({ ok: false, reason: "untrusted" });
   });
 
+  it("a SHA-1 digest", async () => expect(await check("weak-digest.p7s")).toEqual({ ok: false, reason: "signature" }));
   it("a key that may not sign documents", async () => expect(await check("no-keyusage.p7s")).toEqual({ ok: false, reason: "key-usage" }));
   it("a file over 5 MB", async () => expect(await check(new Uint8Array(KEP_MAX_BYTES + 1))).toEqual({ ok: false, reason: "too-large" }));
   it("an empty file or garbage", async () => {
@@ -113,17 +117,17 @@ describe("verifyKep: refused", () => {
 
   it("a signature that was changed", async () => {
     const f = file("good.p7s");
-    f[f.length - 5] ^= 0x01;
+    flip(f, f.length - 5);
     expect((await check(f)).ok).toBe(false);
   });
 
   it("a signed PDF changed inside the signed bytes, or with another first part", async () => {
     const pdf = file("good.pdf");
     const changed = pdf.slice();
-    changed[pdf.length - 10] ^= 0x01;
+    flip(changed, pdf.length - 10);
     expect(await check(changed)).toEqual({ ok: false, reason: "signature" });
     const other = pdf.slice();
-    other[20] ^= 0x01;
+    flip(other, 20);
     expect((await check(other)).ok).toBe(false);
   });
 

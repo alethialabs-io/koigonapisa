@@ -10,7 +10,7 @@
  *    base64) over our statement, or our PDF signed in place (PAdES, one signature, incremental);
  * 2. the signed content is **exactly** the statement (or starts with exactly our PDF) for this
  *    challenge: its code and expiry come from a token sealed with LAWYER_SECRET;
- * 3. the signature verifies (signed attributes and message digest included);
+ * 3. the signature verifies (signed attributes and message digest included), with SHA-2;
  * 4. the signer's certificate chains, signature by signature, to a CA that the Bulgarian Trusted
  *    List lists as a granted „CA/QC“ service for e-signatures (apps/web/data/kep-trusted-list.json,
  *    refreshed by scripts/update-trusted-list.py after checking the list's signature);
@@ -28,6 +28,9 @@
 import * as asn1js from "asn1js";
 import * as pkijs from "pkijs";
 import { ROUTE_REGISTER_BG, type Route } from "./lawyer";
+
+/** SHA-256, -384, -512: a SHA-1 or MD5 digest is refused. */
+const STRONG_DIGESTS = new Set(["2.16.840.1.101.3.4.2.1", "2.16.840.1.101.3.4.2.2", "2.16.840.1.101.3.4.2.3"]);
 
 export const KEP_MAX_BYTES = 5 * 1024 * 1024;
 /** How long a statement can be signed and uploaded. */
@@ -402,9 +405,9 @@ const HASHES: Record<string, string> = {
 /** Reads an OCSP response (ocspStatus). */
 export async function ocspAnswer(der: Uint8Array, cert: pkijs.Certificate, issuer: pkijs.Certificate, now: Date): Promise<RevocationStatus> {
   try {
-    const resp = pkijs.OCSPResponse.fromBER(der);
+    const resp = pkijs.OCSPResponse.fromBER(der.slice().buffer);
     if (resp.responseStatus.valueBlock.valueDec !== 0 || !resp.responseBytes) return "unknown";
-    const basic = pkijs.BasicOCSPResponse.fromBER(resp.responseBytes.response.valueBlock.valueHexView);
+    const basic = pkijs.BasicOCSPResponse.fromBER(resp.responseBytes.response.valueBlock.valueHexView.slice().buffer);
     if (!(await basic.verify({ trustedCerts: [issuer], issuerCerts: [issuer] }))) return "unknown";
     const mine: pkijs.SingleResponse[] = [];
     for (const r of basic.tbsResponseData.responses) {
@@ -480,6 +483,7 @@ export async function verifyKep(
     return fail("format");
   }
   if (sd.signerInfos.length !== 1) return fail("format");
+  if (!STRONG_DIGESTS.has(sd.signerInfos[0]!.digestAlgorithm.algorithmId)) return fail("signature");
   if (sd.encapContentInfo.eContentType !== OID.data) return fail("content");
   const embedded = sd.encapContentInfo.eContent ? new Uint8Array(sd.encapContentInfo.eContent.getValue()) : undefined;
   if (detached) {

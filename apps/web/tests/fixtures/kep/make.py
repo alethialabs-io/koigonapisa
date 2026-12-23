@@ -24,6 +24,7 @@ What it makes, all signing statement.txt (or statement.pdf) unless said otherwis
     seal.p7s            QcType eseal, not esign
     untrusted.p7s       qualified, but from a CA no trusted list names
     no-keyusage.p7s     key usage keyCertSign only
+    weak-digest.p7s     the good signer, but SHA-1
     ocsp-good.der / ocsp-revoked.der   answers about the good signer, signed by the test CA
 """
 
@@ -121,8 +122,8 @@ def person(cn="Anna Ivanova", gn="Anna", sn="Ivanova") -> str:
     return f"/C=BG/CN={cn}/GN={gn}/SN={sn}/serialNumber=PNOBG-1234567890"
 
 
-def cms(signer: str, content: Path, out: str, *, detach=False, pem=False, chain: list[str] = ()) -> None:
-    args = ["cms", "-sign", "-binary", "-md", "sha256", "-signer", f"{signer}.pem", "-inkey", f"{signer}.key",
+def cms(signer: str, content: Path, out: str, *, detach=False, pem=False, chain: list[str] = (), md="sha256") -> None:
+    args = ["cms", "-sign", "-binary", "-md", md, "-signer", f"{signer}.pem", "-inkey", f"{signer}.key",
             "-in", str(content), "-outform", "PEM" if pem else "DER", "-out", str(HERE / out)]
     if not detach:
         args.append("-nodetach")
@@ -209,6 +210,7 @@ def sign() -> None:
     cms(w("seal"), txt, "seal.p7s")
     cms(w("rogue-signer"), txt, "untrusted.p7s")
     cms(w("noku"), txt, "no-keyusage.p7s")
+    cms(w("signer"), txt, "weak-digest.p7s", md="sha1")
     ocsp(w("ca"), w("signer"), "good", "ocsp-good.der")
     ocsp(w("ca"), w("signer"), "revoked", "ocsp-revoked.der")
 

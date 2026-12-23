@@ -118,13 +118,17 @@ def choose(acts: list[InForce], found: dict[str, Found]) -> dict[str, dict[str, 
     return out
 
 
-def stored_materials(data: Path) -> Iterator[tuple[str, list[str]]]:
-    """Every ДВ material page in a raw store, as (idMat, lines)."""
+def stored_materials(data: Path, skip: set[str] | None = None) -> Iterator[tuple[str, list[str]]]:
+    """Every ДВ material page in a raw store, as (idMat, lines); ``skip``: idMats not read (the
+    правилници's materials of the regs index: ППЗМСИП, ДВ бр. 3/2019, writes „ЗМФТ“ and would
+    rename a law already published under its own short name)."""
     store = RawStore(data / "raw")
     seen: set[str] = set()
     for e in Manifest(data / "manifests" / "dv.jsonl").entries():
         m = re.search(r"[?&]idMat=(\d+)", e.url)
         if not m or m.group(1) in seen or not store.has(e.sha256):
+            continue
+        if skip is not None and m.group(1) in skip:
             continue
         seen.add(m.group(1))
         try:

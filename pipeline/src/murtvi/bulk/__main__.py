@@ -298,9 +298,23 @@ def shorts(
     census_file: Annotated[Path, typer.Option("--census")],
     data: Data,
     out: Annotated[Path, typer.Option()],
+    regs: Annotated[
+        Path | None, typer.Option(help="regs-wave1.jsonl: its materials are not read.")
+    ] = None,
 ) -> None:
     """Each law in force's short name as official texts write it (bulk.shorts)."""
     from murtvi.bulk import shorts as sh  # noqa: PLC0415
+
+    skip: set[str] | None = None
+    if regs is not None and regs.exists():
+        skip, keep_ids = set(), set[str]()
+        for x in regs.read_text("utf-8").splitlines():
+            if x:
+                e = json.loads(x)
+                ids = {str(a["idMat"]) for a in [e["base"], *e["amendments"]] if a.get("idMat")}
+                # a curated правилник's materials were read before the regs index
+                (keep_ids if e.get("curated") else skip).update(ids)
+        skip -= keep_ids
 
     keep = [
         census_mod.InForce(**json.loads(x))
@@ -308,7 +322,7 @@ def shorts(
         if x
     ]
     t0 = time.monotonic()
-    found = sh.mine(sh.stored_materials(data), keep)
+    found = sh.mine(sh.stored_materials(data, skip), keep)
     chosen = sh.choose(keep, found)
     out.write_text(json.dumps(chosen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     src = Counter(str(v["from"]) for v in chosen.values())

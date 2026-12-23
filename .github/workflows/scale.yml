@@ -601,7 +601,7 @@ jobs:
           echo "as_of $AS_OF" | tee -a "$GITHUB_STEP_SUMMARY"
           uv run python -m murtvi.bulk census --index "$W/index/laws.jsonl" --out "$W/in-force.jsonl" --excluded "$W/left-out.jsonl" \
             --as-of "$AS_OF"
-          uv run python -m murtvi.bulk shorts --census "$W/in-force.jsonl" --data "$W/data" \
+          uv run python -m murtvi.bulk shorts --census "$W/in-force.jsonl" --data "$W/data" --regs ../data/bulk/regs-wave1.jsonl \
             --out "$W/shorts.json" | tee "$W/shorts.log"
           uv run python -m murtvi.bulk batch --index "$W/index/laws.jsonl" --census "$W/in-force.jsonl" \
             --work "$W/data" --repo-data ../data --exclude "${{ needs.params.outputs.exclude }}" \

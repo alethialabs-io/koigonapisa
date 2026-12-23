@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: CC0-1.0
+#
+# Правилници за прилагане of wave 1 held back after review against ДВ (batch 51208514370,
+# precision samples 51234661167 / 51234678684, seed 20261215; docs/research-regulations.md).
+# Key: the census short name (or census id); value: why. bulk batch --regs leaves them out.
+ППЗФИ: "8 of 8 sampled findings false: citations of ЗФИ units the rebuild of ЗФИ lacks (чл. 33б, чл. 8, ал. 1, б. „б“) and of the act's own points after its renumbering by ДВ бр. 2/2024"
+ППЗРР: "5 of 6 sampled findings false: an annex's own points („по т. 4, буква „а““) read as the law's; „ал. 13, т. 6 – 11 от ЗРР“ written without its article in ДВ"
+ППЗФВС: "3 of 3 sampled findings false: „по чл. 24, т. 1 – 3 и … по чл. 23, ал. 1 от Закона за търговския регистър“, the law's name read as of both citations"
+ППЗЕКПСОИТДУ: "its only findings (чл. 5, ал. 1 и 2 от закона) not confirmed: the law's чл. 5 as rebuilt has no алинеи; 1 of 1 sampled false"
+ППЗМИП: "3 of 7 sampled findings false: a declaration form's field „т. 2“ resolved to the Търговски закон (annexes № 2 and 3)"

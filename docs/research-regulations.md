@@ -343,18 +343,25 @@ then gives each wave-1 правилник its full list:
 
 | | |
 |---|---:|
-| published, automatic, capped „За проверка“ | 18 |
+| published, automatic, capped „За проверка“ | 16 |
 | held back, more than 10 % of the steps not applied (or a § outside any zone) | 6 |
-| held back after review against ДВ (`data/bulk/regs-holds.yaml`) | 5 |
+| held back after review against ДВ (`data/bulk/regs-holds.yaml`) | 7 |
 | held back, a history-note issue unexplained | 3 |
 | promulgated before 2003 (base only in the issue PDF) | 9 |
 | curated (ППЗДДС, ППЗОП) | 2 |
 
 **Precision sample** (batch 51208514370, seed 20261215, `acts=kind:pravilnik`): 31 of 40
 „Вероятно“ under the finer rule and 27 of 40 of the rest confirmed against ДВ. The false ones
-sat in 5 acts (ППЗФИ 8 of 8, ППЗРР 5 of 6, ППЗФВС 3 of 3, ППЗМСИП 3 of 7, ППЗЕКПСОИТДУ 1 of 1),
-held back; without them 55 of 57 hold. 46 confirmed findings carry an AI verdict (`holds`) in
-`data/review/ai`, which lifts them to „Вероятно“; none is „Потвърдено от юрист“.
+sat in 6 acts (ППЗФИ 8 of 8, ППЗРР 5 of 6, ППЗФВС 3 of 3, ППЗМСИП 3 of 7, ППЗНИ 2 of 7,
+ППЗЕКПСОИТДУ 1 of 1), held back, as is ППЗЧРБ (neither of its 2 findings confirmed); without
+them 50 of 50 hold. 43 confirmed findings carry an AI verdict (`holds`) in `data/review/ai`,
+which lifts them to „Вероятно“; none is „Потвърдено от юрист“.
+
+**Published** in export-2026-12-19-51279880278: 16 правилници with 115 findings (36
+„Вероятно“ by verdict, 79 „За проверка“). Against main (export-2026-12-19-51189951676) the
+curated headline is unchanged (proven 0, probable 190, signal 106, 49 acts, 62,542
+references); only inScope +5, outside −4 and wholeAct −1 move, from curated laws' references
+into the new acts, and no act's findings change.
 
 **Not done.** The 9 pre-2003 правилници need the decree cutter for issue PDFs (their PDFs
 need the issue list's postback, some are scans). Their amendments since 2003 are in the

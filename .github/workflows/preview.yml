@@ -139,7 +139,24 @@ jobs:
             }
             await ctx.close();
           }
-          // The lawyer's path, step by step, at desktop size (dry run: nothing is sent)
+          // The КЕП sign-in's second step: the statement to sign and the upload (nothing is sent)
+          {
+            const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: process.env.THEME, locale: "bg-BG" });
+            const page = await ctx.newPage();
+            await page.goto(`${site}/za-yuristi/proverka/${f}`, { waitUntil: "networkidle" });
+            await page.getByLabel("Вярно", { exact: true }).check();
+            await page.fill("#name", "Анна Иванова");
+            await page.selectOption("#route", "advocate");
+            await page.fill("#number", "1100012345");
+            await page.check("input[name=consent]");
+            await page.getByRole("button", { name: "Изпратете" }).click();
+            await page.getByText("Подпишете с КЕП").waitFor();
+            await page.waitForTimeout(800);
+            await page.screenshot({ path: "23-lawyer-kep-desktop.png", fullPage: true });
+            console.log("lawyer flow", "23-lawyer-kep");
+            await ctx.close();
+          }
+          // The lawyer's path by email, step by step, at desktop size (dry run: nothing is sent)
           {
             const fs = await import("node:fs");
             const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: process.env.THEME, locale: "bg-BG" });
@@ -154,6 +171,7 @@ jobs:
             await page.fill("#name", "Анна Иванова");
             await page.selectOption("#route", "advocate");
             await page.fill("#number", "1100012345");
+            await page.check("input[name=how][value=email]");
             await page.fill("#email", "anna@example.invalid");
             await page.check("input[name=publicName]");
             await page.check("input[name=consent]");

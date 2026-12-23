@@ -29,10 +29,15 @@
  * certificate. Nothing here logs, stores or writes to disk.
  */
 
+import { createHash } from "node:crypto";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import * as asn1js from "asn1js";
+import { Worker } from "node:worker_threads";
 import * as pkijs from "pkijs";
 import { KEP_MAX_BYTES, ROUTE_REGISTER_BG, type Route } from "./lawyer";
-import { publicUrl, readCapped, type Resolve } from "./safe-fetch";
+import { pinnedRequest, publicTarget, type Resolve } from "./safe-fetch";
 
 /** SHA-256, -384, -512: a SHA-1 or MD5 digest is refused. */
 const STRONG_DIGESTS = new Set(["2.16.840.1.101.3.4.2.1", "2.16.840.1.101.3.4.2.2", "2.16.840.1.101.3.4.2.3"]);
@@ -58,6 +63,7 @@ const OID = {
   cn: "2.5.4.3",
   givenName: "2.5.4.42",
   surname: "2.5.4.4",
+  pseudonym: "2.5.4.65",
 } as const;
 
 /** What the lawyer is about to sign, sealed in the page as a token (lawyer-crypto.ts `seal`). */
@@ -256,48 +262,63 @@ function pdfSignature(file: Uint8Array): { signed: Uint8Array; firstRangeEnd: nu
 
 const normal = (s: string) => s.normalize("NFC").replace(/\s+/g, " ").trim();
 
+/** What the worker does: PDF.js reads the pages' text; the main thread compares it. */
+const PDF_WORKER = `
+const { parentPort, workerData } = require("node:worker_threads");
+(async () => {
+  const pdfjs = await import(workerData.pdf);
+  globalThis.pdfjsWorker = await import(workerData.worker);
+  const task = pdfjs.getDocument({ data: workerData.data, disableFontFace: true, useSystemFonts: false, useWasm: false,
+    isOffscreenCanvasSupported: false, enableXfa: false, stopAtErrors: false, verbosity: 0 });
+  const doc = await task.promise;
+  if (doc.numPages < 1 || doc.numPages > 3) return parentPort.postMessage(null);
+  const parts = [];
+  for (let n = 1; n <= doc.numPages; n++) {
+    const tc = await (await doc.getPage(n)).getTextContent();
+    for (const item of tc.items) if ("str" in item) parts.push(item.str);
+  }
+  parentPort.postMessage(parts.join(" "));
+})().catch(() => parentPort.postMessage(null));
+`;
+
 /**
- * Whether a PDF signed after a full rewrite still shows our statement: its pages' text, read by
- * PDF.js (6.x has no eval; here no font loading, no WebAssembly decoders, 10 s at most),
- * contains the statement's lines in order, code included. Called only for a PDF whose one signature covers the whole file (pdfSignature),
- * so the text read is the text signed.
+ * Whether a PDF signed after a full rewrite still shows our statement: its pages' text contains
+ * the statement's lines in order, code included. Called only after the signature, the
+ * certificate and its chain have passed, for a PDF whose one signature covers the whole file, so
+ * the text read is the text signed. PDF.js (6.x, no eval; no fonts, no WebAssembly) runs in a
+ * worker thread with a 128 MB heap and is terminated after 10 s; any failure is a refusal.
  */
 export async function pdfShowsStatement(file: Uint8Array, c: KepChallenge, timeoutMs = 10_000): Promise<boolean> {
   const want = normal(kepPageLines(c).join(" "));
-  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-  const g = globalThis as { pdfjsWorker?: unknown };
-  // the worker in this process: PDF.js then imports nothing at run time
-  g.pdfjsWorker ??= await import("pdfjs-dist/legacy/build/pdf.worker.mjs");
-  const task = pdfjs.getDocument({
-    data: file.slice(),
-    disableFontFace: true,
-    useWasm: false,
-    isOffscreenCanvasSupported: false,
-    useSystemFonts: false,
-    enableXfa: false,
-    stopAtErrors: false,
-    verbosity: 0,
-  });
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const read = (async () => {
-    const doc = await task.promise;
-    if (doc.numPages < 1 || doc.numPages > 3) return false;
-    const parts: string[] = [];
-    for (let n = 1; n <= doc.numPages; n++) {
-      const page = await doc.getPage(n);
-      const tc = await page.getTextContent();
-      for (const item of tc.items) if ("str" in item) parts.push(item.str);
-    }
-    return normal(parts.join(" ")).includes(want);
-  })();
+  let worker: Worker;
   try {
-    return await Promise.race([read, new Promise<boolean>((resolve) => (timer = setTimeout(() => resolve(false), timeoutMs)))]);
+    // resolved at run time from the server's directory (the image copies PDF.js there: Dockerfile)
+    const fromCwd = createRequire(path.join(process.cwd(), "package.json"));
+    worker = new Worker(PDF_WORKER, {
+      eval: true,
+      workerData: {
+        data: file.slice(),
+        pdf: pathToFileURL(fromCwd.resolve("pdfjs-dist/legacy/build/pdf.mjs")).href,
+        worker: pathToFileURL(fromCwd.resolve("pdfjs-dist/legacy/build/pdf.worker.mjs")).href,
+      },
+      resourceLimits: { maxOldGenerationSizeMb: 128, maxYoungGenerationSizeMb: 32, stackSizeMb: 4 },
+      stdout: true,
+      stderr: true,
+    });
   } catch {
     return false;
-  } finally {
-    clearTimeout(timer);
-    void task.destroy();
   }
+  return new Promise<boolean>((resolve) => {
+    const done = (ok: boolean) => {
+      clearTimeout(timer);
+      void worker.terminate();
+      resolve(ok);
+    };
+    const timer = setTimeout(() => done(false), timeoutMs);
+    worker.once("message", (text: string | null) => done(typeof text === "string" && normal(text).includes(want)));
+    worker.once("error", () => done(false));
+    worker.once("exit", () => done(false));
+  });
 }
 
 const isPdf = (f: Uint8Array) => latin1(f.subarray(0, 5)) === "%PDF-";
@@ -345,7 +366,7 @@ function qualifiedForESig(cert: pkijs.Certificate): boolean {
   return compliance && esign;
 }
 
-/** The holder's name: givenName and surname, else CN. Reads no other attribute. */
+/** The holder's name: the fuller of givenName + surname and CN. Reads no other attribute. */
 export function holderName(cert: pkijs.Certificate): string | undefined {
   const pick = (oid: string) =>
     cert.subject.typesAndValues
@@ -353,11 +374,20 @@ export function holderName(cert: pkijs.Certificate): string | undefined {
       .map((tv) => String((tv.value as { valueBlock: { value: unknown } }).valueBlock.value ?? "").trim())
       .filter(Boolean)
       .join(" ");
+  const words = (s: string) => s.replace(/\s+/g, " ").trim();
   const given = pick(OID.givenName);
   const surname = pick(OID.surname);
-  const name = given && surname ? `${given} ${surname}` : pick(OID.cn);
-  const clean = name.replace(/\s+/g, " ").trim();
-  return clean.length >= 3 && clean.length <= 200 ? clean : undefined;
+  const parts = given && surname ? words(`${given} ${surname}`) : "";
+  const cn = words(pick(OID.cn));
+  // the fuller of the two: a CN often carries the middle name that givenName leaves out
+  const count = (s: string) => (s ? s.split(" ").length : 0);
+  const name = count(cn) > count(parts) ? cn : parts || cn;
+  return name.length >= 3 && name.length <= 200 ? name : undefined;
+}
+
+/** Whether the certificate names a pseudonym (2.5.4.65) instead of, or beside, the holder. */
+export function hasPseudonym(cert: pkijs.Certificate): boolean {
+  return cert.subject.typesAndValues.some((tv) => tv.type === OID.pseudonym);
 }
 
 interface Anchor {
@@ -437,7 +467,8 @@ const OCSP_TIMEOUT = 10_000;
  * The certificate's status from its CA's OCSP responder. Called only after the chain has been
  * validated to a trusted-list CA (verifyKep), so the URL comes from a certificate a qualified CA
  * signed; even so it must be http(s) on a default port to a public address (never private,
- * loopback or link-local: safe-fetch.ts), no redirects, 10 s, at most 64 KB. The answer counts
+ * loopback or link-local: safe-fetch.ts), sent to the very address checked (no second DNS
+ * answer), no redirects, 10 s, at most 64 KB. The answer counts
  * only when it is signed by the CA or a responder the CA delegated (`id-kp-OCSPSigning`), is
  * about this certificate, and is fresh. Anything else is `unknown`, which refuses the sign-in.
  */
@@ -445,24 +476,27 @@ export async function ocspStatus(
   cert: pkijs.Certificate,
   issuer: pkijs.Certificate,
   now: Date,
-  deps: { fetch?: typeof fetch; resolve?: Resolve } = {},
+  deps: { request?: typeof pinnedRequest; resolve?: Resolve } = {},
 ): Promise<RevocationStatus> {
   const raw = ocspUrl(cert);
-  const url = raw ? await publicUrl(raw, deps.resolve) : undefined;
-  if (!url) return "unknown";
+  const target = raw ? await publicTarget(raw, deps.resolve) : undefined;
+  if (!target) return "unknown";
   try {
     const req = new pkijs.OCSPRequest();
     await req.createForCertificate(cert, { hashAlgorithm: "SHA-1", issuerCertificate: issuer });
-    const res = await (deps.fetch ?? fetch)(url.toString(), {
-      method: "POST",
-      headers: { "Content-Type": "application/ocsp-request", "User-Agent": "koigonapisa-kep/1" },
-      body: new Uint8Array(req.toSchema(true).toBER(false)),
-      redirect: "error",
-      signal: AbortSignal.timeout(OCSP_TIMEOUT),
-    });
-    if (!res.ok) return "unknown";
-    const body = await readCapped(res, OCSP_MAX_BYTES);
-    return body ? await ocspAnswer(body, cert, issuer, now) : "unknown";
+    const res = await (deps.request ?? pinnedRequest)(
+      target.url,
+      target.address,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/ocsp-request", "User-Agent": "koigonapisa-kep/1" },
+        body: new Uint8Array(req.toSchema(true).toBER(false)),
+      },
+      OCSP_MAX_BYTES,
+      OCSP_TIMEOUT,
+    );
+    if (res.status !== 200 || !res.body) return "unknown";
+    return await ocspAnswer(res.body, cert, issuer, now);
   } catch {
     return "unknown";
   }
@@ -475,13 +509,32 @@ const HASHES: Record<string, string> = {
   "2.16.840.1.101.3.4.2.3": "SHA-512",
 };
 
+/**
+ * Whether the answer is signed for `issuer`: by the CA itself (named by name or key, with or
+ * without its certificate attached), or by a responder the CA delegated (pkijs checks that the
+ * attached responder certificate chains to the CA and carries id-kp-OCSPSigning).
+ */
+async function ocspSignedFor(basic: pkijs.BasicOCSPResponse, issuer: pkijs.Certificate): Promise<boolean> {
+  if (basic.certs && basic.certs.length) return basic.verify({ trustedCerts: [issuer], issuerCerts: [issuer] });
+  // no certificates attached (allowed by RFC 6960): only the CA's own key can have signed it
+  const rid: unknown = basic.tbsResponseData.responderID;
+  const issuerKey = issuer.subjectPublicKeyInfo.subjectPublicKey.valueBlock.valueHexView;
+  const byName = rid instanceof pkijs.RelativeDistinguishedNames && rid.isEqual(issuer.subject);
+  const byKey =
+    rid instanceof asn1js.OctetString && Buffer.from(rid.valueBlock.valueHexView).equals(createHash("sha1").update(issuerKey).digest());
+  if (!byName && !byKey) return false;
+  return pkijs
+    .getCrypto(true)
+    .verifyWithPublicKey(basic.tbsResponseData.tbsView.slice(), basic.signature, issuer.subjectPublicKeyInfo, basic.signatureAlgorithm);
+}
+
 /** Reads an OCSP response (ocspStatus). */
 export async function ocspAnswer(der: Uint8Array, cert: pkijs.Certificate, issuer: pkijs.Certificate, now: Date): Promise<RevocationStatus> {
   try {
     const resp = pkijs.OCSPResponse.fromBER(der.slice().buffer);
     if (resp.responseStatus.valueBlock.valueDec !== 0 || !resp.responseBytes) return "unknown";
     const basic = pkijs.BasicOCSPResponse.fromBER(resp.responseBytes.response.valueBlock.valueHexView.slice().buffer);
-    if (!(await basic.verify({ trustedCerts: [issuer], issuerCerts: [issuer] }))) return "unknown";
+    if (!(await ocspSignedFor(basic, issuer))) return "unknown";
     const mine: pkijs.SingleResponse[] = [];
     for (const r of basic.tbsResponseData.responses) {
       const hash = HASHES[r.certID.hashAlgorithm.algorithmId];
@@ -520,7 +573,13 @@ function signingTimeOf(sd: pkijs.SignedData): Date | undefined | null {
 export async function verifyKep(
   file: Uint8Array,
   challenge: KepChallenge,
-  opts: { trusted: TrustedList; now?: Date; revocation?: RevocationCheck },
+  opts: {
+    trusted: TrustedList;
+    now?: Date;
+    revocation?: RevocationCheck;
+    /** For the tests: what reads a re-saved PDF's text (pdfShowsStatement). */
+    pdfText?: (file: Uint8Array, c: KepChallenge) => Promise<boolean>;
+  },
 ): Promise<KepResult> {
   const fail = (reason: KepFailure): KepResult => ({ ok: false, reason });
   const now = opts.now ?? new Date();
@@ -532,13 +591,14 @@ export async function verifyKep(
   let cmsDer: Uint8Array | undefined;
   let detached: Uint8Array | undefined;
   let mustEmbed: Uint8Array | undefined;
+  let rewritten = false;
   if (isPdf(file)) {
     const sig = pdfSignature(file);
     if (!sig) return fail("format");
     const ours = kepPdf(challenge);
-    const inPlace = ours.length <= sig.firstRangeEnd && equalBytes(sig.signed.subarray(0, ours.length), ours);
-    // a signing tool that rewrote the file: the signed document must still show the statement
-    if (!inPlace && !(await pdfShowsStatement(file, challenge))) return fail("content");
+    // our exact PDF with the signature appended; else a signing tool re-saved it, and the text is
+    // read below, only once the signature, the certificate and its chain have passed
+    rewritten = !(ours.length <= sig.firstRangeEnd && equalBytes(sig.signed.subarray(0, ours.length), ours));
     cmsDer = sig.cms;
     detached = sig.signed;
   } else {
@@ -600,12 +660,17 @@ export async function verifyKep(
   const path = await chain(signer, pool, anchorsOf(opts.trusted), now);
   if (typeof path === "string") return fail(path);
 
+  // the holder: a pseudonym certificate names nobody
+  if (hasPseudonym(signer)) return fail("name");
+  const name = holderName(signer);
+  if (!name) return fail("name");
+
+  // 2, for a re-saved PDF: its pages must show the statement (PDF.js, in a worker with limits)
+  if (rewritten && !(await (opts.pdfText ?? pdfShowsStatement)(file, challenge))) return fail("content");
+
   // 8. not revoked
   const status = await (opts.revocation ?? ((c, i, t) => ocspStatus(c, i, t)))(signer, path.issuer, now);
   if (status === "revoked") return fail("revoked");
   if (status !== "good") return fail("revocation-unavailable");
-
-  const name = holderName(signer);
-  if (!name) return fail("name");
   return { ok: true, name, tsp: path.anchor.service.tsp };
 }

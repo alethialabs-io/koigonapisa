@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -175,9 +176,11 @@ def _trusted(issue: dict, trusted: set[str]) -> bool:
 def collect_lawyers(issues: list[dict], trusted: set[str]) -> tuple[list[dict], dict[str, dict]]:
     """(verdicts, registry) from the site's lawyer issues (module doc).
 
-    A registry entry counts once a maintainer approved it (``by: maintainer``), the site checked a
-    КЕП and the register (``by: kep``) or the CI register check passed (``by: register`` and the
-    label ``register-ok``); ``revoked`` on any of the id's issues revokes it.
+    A registry entry counts only when a maintainer approved it (``by: maintainer``) or the site
+    checked a КЕП and found exactly that name under the number in the register (``by: kep``).
+    ``by: register`` (a name and number someone typed, matched by CI) proves nobody's identity
+    and never counts, ``register-ok`` or not. ``revoked`` on any of the id's issues revokes it.
+    A verdict counts only for an id in this registry (lawyers.py ``countable``).
 
     >>> bot = {"login": "bot"}
     >>> reg = lambda n, rec, labels=(): {"number": n, "url": f"u/{n}", "createdAt": "2026-12-23T10:00:00Z",
@@ -186,10 +189,10 @@ def collect_lawyers(issues: list[dict], trusted: set[str]) -> tuple[list[dict], 
     >>> _, r = collect_lawyers([reg(1, {"id": "L-a", "route": "academic", "by": "maintainer"}),
     ...     reg(2, {"id": "L-b", "route": "advocate", "by": "register", "name": "Анна", "number": "1100"}),
     ...     reg(3, {"id": "L-c", "route": "advocate", "by": "register", "number": "7"}, ["register-ok"]),
-    ...     reg(4, {"id": "L-k", "route": "notary", "by": "kep"}),
+    ...     reg(4, {"id": "L-k", "route": "notary", "by": "kep", "holder": "H-0123456789abcdef"}),
     ...     reg(5, {"id": "L-x", "route": "notary", "by": "anything"})], {"bot"})
-    >>> sorted(r), r["L-c"], r["L-k"]["by"]
-    (['L-a', 'L-c', 'L-k'], {'route': 'advocate', 'verified': '2026-12-23', 'by': 'register'}, 'kep')
+    >>> sorted(r), r["L-k"]
+    (['L-a', 'L-k'], {'route': 'notary', 'verified': '2026-12-23', 'by': 'kep', 'holder': 'H-0123456789abcdef'})
     """
     verdicts: list[dict] = []
     registry: dict[str, dict] = {}
@@ -208,14 +211,18 @@ def collect_lawyers(issues: list[dict], trusted: set[str]) -> tuple[list[dict], 
                 revoked.add(rid)
                 continue
             by = rec.get("by")
-            ok = by in ("maintainer", "kep") or (by == "register" and "register-ok" in labels)
+            ok = by in ("maintainer", "kep")
             if not ok:
                 continue
             entry = {"route": route, "verified": day, "by": by}
+            if isinstance(rec.get("holder"), str) and re.fullmatch(r"H-[0-9a-f]{16}", rec["holder"]):
+                entry["holder"] = rec["holder"]
             if isinstance(rec.get("name"), str) and rec["name"].strip():
                 entry["name"] = rec["name"].strip()
             # the first check stands; a later issue may only add or change the opted-in name
             registry.setdefault(rid, entry)
+            if "holder" in entry and "holder" not in registry[rid]:
+                registry[rid]["holder"] = entry["holder"]
             if "name" in entry:
                 registry[rid]["name"] = entry["name"]
             continue

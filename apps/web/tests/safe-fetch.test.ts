@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, it } from "vitest";
-import { fetchSameHost, internalAddress, publicUrl, readCapped } from "@/lib/safe-fetch";
+import { fetchSameHost, internalAddress, ipv6Groups, pinnedRequest, publicTarget, publicUrl, readCapped } from "@/lib/safe-fetch";
 
 describe("internal addresses", () => {
   it("private, loopback, link-local, multicast, mapped and unparseable ones", () => {
@@ -61,5 +61,49 @@ describe("fetchSameHost", () => {
   it("never off the host or to plain http", async () => {
     await expect(fetchSameHost("https://bar-register.bg/search", {}, redirecting("https://169.254.169.254/", []))).rejects.toThrow();
     await expect(fetchSameHost("https://bar-register.bg/search", {}, redirecting("http://bar-register.bg/x", []))).rejects.toThrow();
+  });
+});
+
+describe("IPv6 forms that carry IPv4", () => {
+  it("are decoded or refused", () => {
+    expect(ipv6Groups("::ffff:7f00:1")).toEqual([0, 0, 0, 0, 0, 0xffff, 0x7f00, 1]);
+    expect(ipv6Groups("::ffff:127.0.0.1")).toEqual([0, 0, 0, 0, 0, 0xffff, 0x7f00, 1]);
+    for (const ip of ["::ffff:7f00:1", "::ffff:a00:1", "::7f00:1", "::127.0.0.1", "2002:7f00:1::1", "2002:5db8:d822::1", "2001:0:4136:e378::1", "64:ff9b::808:808", "[::1]", "fe80::1%eth0"]) {
+      expect(internalAddress(ip), ip).toBe(true);
+    }
+    expect(internalAddress("::ffff:5db8:d822")).toBe(false); // mapped 93.184.216.34
+  });
+});
+
+describe("pinnedRequest: the checked address, not a second DNS answer", () => {
+  it("goes to the pinned address whatever the host name, caps the body, follows no redirect", async () => {
+    const http = await import("node:http");
+    const server = http.createServer((req, res) => {
+      if (req.url === "/big") {
+        res.end(Buffer.alloc(2048));
+        return;
+      }
+      if (req.url === "/redirect") {
+        res.writeHead(302, { location: "http://10.0.0.1/" }).end();
+        return;
+      }
+      res.end(`host=${req.headers.host}`);
+    });
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+    const port = (server.address() as { port: number }).port;
+    try {
+      // a name that resolves nowhere: only the pinned address can answer
+      const a = await pinnedRequest(new URL(`http://ocsp.pinned.invalid:${port}/`), "127.0.0.1", { method: "GET", headers: {} }, 1024, 5000);
+      expect(a.status).toBe(200);
+      expect(new TextDecoder().decode(a.body)).toBe(`host=ocsp.pinned.invalid:${port}`);
+      expect((await pinnedRequest(new URL(`http://x.invalid:${port}/big`), "127.0.0.1", { method: "GET", headers: {} }, 1024, 5000)).body).toBeUndefined();
+      expect((await pinnedRequest(new URL(`http://x.invalid:${port}/redirect`), "127.0.0.1", { method: "GET", headers: {} }, 1024, 5000)).status).toBe(302);
+    } finally {
+      server.close();
+    }
+  });
+
+  it("publicTarget returns the address it checked", async () => {
+    expect(await publicTarget("http://ocsp.example.bg/", async () => ["93.184.216.34"])).toEqual({ url: new URL("http://ocsp.example.bg/"), address: "93.184.216.34" });
   });
 });

@@ -16,6 +16,7 @@ import {
   kepStatement,
   ocspAnswer,
   ocspStatus,
+  pdfShowsStatement,
   verifyKep,
   type KepChallenge,
   type RevocationCheck,
@@ -65,7 +66,7 @@ describe("verifyKep: accepted", () => {
   for (const n of ["good.p7s", "good-detached.p7s", "good-pem.p7s", "good.pdf", "rewrite-full.pdf", "rewrite-objstm.pdf", "intermediate.p7s"]) {
     it(n, async () => {
       const r = await check(n);
-      expect(r).toEqual({ ok: true, name: "Anna Ivanova", tsp: "Test QTSP" });
+      expect(r).toEqual({ ok: true, name: "Anna Petrova Ivanova", tsp: "Test QTSP" });
       // the made-up ЕГН in the certificate's serialNumber never comes back
       expect(JSON.stringify(r)).not.toContain("1234567890");
     });
@@ -157,6 +158,12 @@ describe("verifyKep: refused", () => {
 describe("OCSP answers", () => {
   const ca = () => pem("ca.pem");
   const signer = () => pem("signer.pem");
+  it("signed by the CA with no certificate attached, by name or by key", async () => {
+    expect(await ocspAnswer(file("ocsp-nocerts.der"), signer(), ca(), now)).toBe("good");
+    expect(await ocspAnswer(file("ocsp-nocerts-keyid.der"), signer(), ca(), now)).toBe("good");
+    // the same answer checked against another „issuer“: not its signature, not its name
+    expect(await ocspAnswer(file("ocsp-nocerts.der"), signer(), signer(), now)).toBe("unknown");
+  });
   it("good and revoked, signed by the CA", async () => {
     expect(await ocspAnswer(file("ocsp-good.der"), signer(), ca(), now)).toBe("good");
     expect(await ocspAnswer(file("ocsp-revoked.der"), signer(), ca(), now)).toBe("revoked");
@@ -172,8 +179,11 @@ describe("OCSP answers", () => {
 });
 
 describe("the holder's name", () => {
-  it("given name and surname, never the serialNumber", () => {
-    expect(holderName(pem("signer.pem"))).toBe("Anna Ivanova");
+  it("the fuller of CN and givenName + surname, never the serialNumber", () => {
+    expect(holderName(pem("signer.pem"))).toBe("Anna Petrova Ivanova");
+  });
+  it("a certificate that names a pseudonym is refused", async () => {
+    expect(await check("pseudonym.p7s")).toEqual({ ok: false, reason: "name" });
   });
 });
 
@@ -188,32 +198,32 @@ describe("replays", () => {
   });
 });
 
-describe("the only network request: OCSP, after the chain, to a public address", () => {
+describe("the only network request: OCSP, after the chain, to a checked public address", () => {
   const publicIp = async () => ["93.184.216.34"];
-  const okFetch = (calls: string[], body: Uint8Array) =>
-    (async (url: string, init?: RequestInit) => {
-      calls.push(url);
-      expect(init?.redirect).toBe("error");
-      expect(init?.signal).toBeDefined();
-      return new Response(new Blob([body.slice()]), { status: 200 });
-    }) as unknown as typeof fetch;
+  type Req = NonNullable<Parameters<typeof ocspStatus>[3]>["request"];
+  const answering = (calls: { url: string; address: string }[], body: Uint8Array | undefined): Req =>
+    (async (url: URL, address: string) => {
+      calls.push({ url: url.toString(), address });
+      return { status: 200, body };
+    }) as Req;
 
-  it("asks the URL in the validated certificate and reads the answer", async () => {
-    const calls: string[] = [];
-    expect(await ocspStatus(pem("signer.pem"), pem("ca.pem"), now, { fetch: okFetch(calls, file("ocsp-good.der")), resolve: publicIp })).toBe("good");
-    expect(calls).toEqual(["http://ocsp.test.invalid/"]);
+  it("asks the URL in the validated certificate, at the address it checked", async () => {
+    const calls: { url: string; address: string }[] = [];
+    expect(await ocspStatus(pem("signer.pem"), pem("ca.pem"), now, { request: answering(calls, file("ocsp-good.der")), resolve: publicIp })).toBe("good");
+    expect(calls).toEqual([{ url: "http://ocsp.test.invalid/", address: "93.184.216.34" }]);
   });
 
-  it("never to a private, loopback or link-local address", async () => {
-    for (const ip of ["127.0.0.1", "10.1.2.3", "192.168.0.1", "169.254.169.254", "172.20.0.1", "::1", "fd00::1", "::ffff:127.0.0.1"]) {
-      const calls: string[] = [];
-      expect(await ocspStatus(pem("signer.pem"), pem("ca.pem"), now, { fetch: okFetch(calls, file("ocsp-good.der")), resolve: async () => [ip] })).toBe("unknown");
+  it("never to a private, loopback, link-local or IPv4-carrying address", async () => {
+    for (const ip of ["127.0.0.1", "10.1.2.3", "192.168.0.1", "169.254.169.254", "172.20.0.1", "::1", "fd00::1", "::ffff:127.0.0.1", "::ffff:7f00:1", "::7f00:1", "2002:7f00:1::1", "64:ff9b::a00:1"]) {
+      const calls: { url: string; address: string }[] = [];
+      expect(await ocspStatus(pem("signer.pem"), pem("ca.pem"), now, { request: answering(calls, file("ocsp-good.der")), resolve: async () => [ip] }), ip).toBe("unknown");
       expect(calls).toHaveLength(0);
     }
   });
 
-  it("refuses an answer over 64 KB", async () => {
-    expect(await ocspStatus(pem("signer.pem"), pem("ca.pem"), now, { fetch: okFetch([], new Uint8Array(OCSP_MAX_BYTES + 1)), resolve: publicIp })).toBe("unknown");
+  it("an answer over the cap (no body) is no answer", async () => {
+    expect(await ocspStatus(pem("signer.pem"), pem("ca.pem"), now, { request: answering([], undefined), resolve: publicIp })).toBe("unknown");
+    expect(OCSP_MAX_BYTES).toBe(64 * 1024);
   });
 
   it("is not made for a certificate that failed an earlier check", async () => {
@@ -222,11 +232,39 @@ describe("the only network request: OCSP, after the chain, to a public address",
       asked++;
       return "good";
     };
-    for (const n of ["untrusted.p7s", "expired.p7s", "not-qualified.p7s", "wrong-content.p7s", "no-keyusage.p7s", "weak-digest.p7s"]) {
+    for (const n of ["untrusted.p7s", "expired.p7s", "not-qualified.p7s", "wrong-content.p7s", "no-keyusage.p7s", "weak-digest.p7s", "pseudonym.p7s"]) {
       expect((await check(n, { revocation: spy })).ok).toBe(false);
     }
     expect(asked).toBe(0);
     expect((await check("good.p7s", { revocation: spy })).ok).toBe(true);
     expect(asked).toBe(1);
+  });
+});
+
+describe("PDF.js reads a re-saved PDF only after the signature and certificate have passed", () => {
+  it("not for a PDF whose signature is broken; once for a good one", async () => {
+    let reads = 0;
+    const pdfText = async () => {
+      reads++;
+      return true;
+    };
+    const broken = file("rewrite-full.pdf");
+    flip(broken, broken.length - 40);
+    const r = await verifyKep(broken, challenge, { trusted, now, revocation: good, pdfText });
+    expect(r.ok).toBe(false);
+    expect(reads).toBe(0);
+    expect((await verifyKep(file("rewrite-full.pdf"), challenge, { trusted: { services: [] }, now, revocation: good, pdfText })).ok).toBe(false);
+    expect(reads).toBe(0);
+    expect((await verifyKep(file("rewrite-full.pdf"), challenge, { trusted, now, revocation: good, pdfText })).ok).toBe(true);
+    expect(reads).toBe(1);
+    // our own PDF signed in place needs no reading at all
+    expect((await verifyKep(file("good.pdf"), challenge, { trusted, now, revocation: good, pdfText })).ok).toBe(true);
+    expect(reads).toBe(1);
+  });
+
+  it("in a worker that gives up: a timeout is a refusal", async () => {
+    expect(await pdfShowsStatement(file("rewrite-full.pdf"), challenge, 1)).toBe(false);
+    expect(await pdfShowsStatement(file("rewrite-full.pdf"), challenge)).toBe(true);
+    expect(await pdfShowsStatement(new TextEncoder().encode("%PDF-1.7 garbage"), challenge)).toBe(false);
   });
 });

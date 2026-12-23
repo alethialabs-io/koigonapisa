@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { nameKeys, namesMatch, transliterate } from "@/lib/lawyer-names";
+import { nameKeys, namesMatch, sameFullName, transliterate } from "@/lib/lawyer-names";
 import { REGISTER_UA, barListed, barRows, notaryListed, notaryRows, pageText, registerLookup } from "@/lib/lawyer-register";
 
 // the markup the registers served for one real search each (heavy.yml probe, 23.12.2026), with
@@ -36,6 +36,15 @@ describe("names: Cyrillic and Latin", () => {
     expect(namesMatch("Мария Стоянова", "Мaрия Стоянова")).toBe(true); // a Latin „a“ in the register
   });
 
+  it("the strict match for automatic checks: all names, in order", () => {
+    expect(sameFullName("Anna Petrova Ivanova", "Анна Петрова Иванова")).toBe(true);
+    expect(sameFullName("Paskal Georgiev Boyadjiyski", "Паскал Георгиев Бояджийски")).toBe(true);
+    expect(sameFullName("Anna Ivanova", "Анна Петрова Иванова")).toBe(false);
+    expect(sameFullName("Anna Ivanova Petrova", "Анна Петрова Иванова")).toBe(false);
+    expect(sameFullName("Anna Ivanova", "Анна Иванова")).toBe(true);
+    expect(sameFullName("Anna", "Анна")).toBe(false);
+  });
+
   it("refuses another person, another order, or a single name", () => {
     expect(namesMatch("Anna Ivanova", "Анна Петрова Иванчева")).toBe(false);
     expect(namesMatch("Ivanova Anna", "Анна Петрова Иванова")).toBe(false);
@@ -53,15 +62,19 @@ describe("the bar register's answer (real markup)", () => {
     ]);
   });
   it("lists a practising advocate under the number, Cyrillic or Latin", () => {
-    expect(barListed(page("bar-found.html"), "1100012345", "Anna Ivanova")).toBe(true);
-    expect(barListed(page("bar-found.html"), "1100012345", "АННА ИВАНОВА")).toBe(true);
+    expect(barListed(page("bar-found.html"), "1100012345", "Anna Petrova Ivanova")).toBe(true);
+    expect(barListed(page("bar-found.html"), "1100012345", "АННА ПЕТРОВА ИВАНОВА")).toBe(true);
+  });
+  it("never on two of the register's three names (a namesake could share them)", () => {
+    expect(barListed(page("bar-found.html"), "1100012345", "Anna Ivanova")).toBe(false);
+    expect(notaryListed(page("notary-found.html"), "1", "Anna Ivanova")).toBe(false);
   });
   it("another name, another number, no results, or not practising", () => {
     expect(barListed(page("bar-found.html"), "1100012345", "Boris Ivanov")).toBe(false);
-    expect(barListed(page("bar-found.html"), "1100099999", "Anna Ivanova")).toBe(false);
-    expect(barListed(page("bar-none.html"), "1100012345", "Anna Ivanova")).toBe(false);
+    expect(barListed(page("bar-found.html"), "1100099999", "Anna Petrova Ivanova")).toBe(false);
+    expect(barListed(page("bar-none.html"), "1100012345", "Anna Petrova Ivanova")).toBe(false);
     const struck = page("bar-found.html").replace("&#x41F;&#x440;&#x430;&#x43A;&#x442;&#x438;&#x43A;&#x443;&#x432;&#x430;&#x449;", "&#x41E;&#x442;&#x43F;&#x438;&#x441;&#x430;&#x43D;");
-    expect(barListed(struck, "1100012345", "Anna Ivanova")).toBe(false);
+    expect(barListed(struck, "1100012345", "Anna Petrova Ivanova")).toBe(false);
   });
   it("reads a page as text, entities decoded", () => {
     expect(pageText("<p>&#x410;нна&nbsp;<b>&#1048;ванова</b></p><script>x</script><select><option>Пловдив</option></select>")).toBe("Анна Иванова");
@@ -87,19 +100,19 @@ describe("the notary chamber's answer", () => {
     ]);
   });
   it("a notary with this number and name", () => {
-    expect(notaryListed(notaryPage, "42", "Anna Ivanova")).toBe(true);
-    expect(notaryListed(notaryPage, "042", "Анна Иванова")).toBe(true);
+    expect(notaryListed(notaryPage, "42", "Anna Petrova Ivanova")).toBe(true);
+    expect(notaryListed(notaryPage, "042", "Анна Петрова Иванова")).toBe(true);
   });
   it("the chamber's real markup: the notary, not the assistant under the same number", () => {
     expect(notaryRows(page("notary-found.html")).map((r) => [r.id, r.type])).toEqual([
       ["001", "Нотариус"],
       ["001", "Помощник-нотариус по заместване"],
     ]);
-    expect(notaryListed(page("notary-found.html"), "1", "Anna Ivanova")).toBe(true);
-    expect(notaryListed(page("notary-found.html"), "1", "Boris Petrov")).toBe(false);
+    expect(notaryListed(page("notary-found.html"), "1", "Anna Petrova Ivanova")).toBe(true);
+    expect(notaryListed(page("notary-found.html"), "1", "Boris Ivanov Petrov")).toBe(false);
   });
   it("another number, another name, or an assistant", () => {
-    expect(notaryListed(notaryPage, "43", "Anna Ivanova")).toBe(false);
+    expect(notaryListed(notaryPage, "43", "Anna Petrova Ivanova")).toBe(false);
     expect(notaryListed(notaryPage, "42", "Boris Petrov")).toBe(false);
     expect(notaryListed(notaryPage, "43", "Boris Petrov")).toBe(false);
   });
@@ -117,7 +130,7 @@ describe("registerLookup: one search, nothing else", () => {
   it("advocates: the form once, then one search by number", async () => {
     const calls: { url: string; init?: RequestInit }[] = [];
     const form = '<input name="__RequestVerificationToken" type="hidden" value="tok" />';
-    const answer = await registerLookup("advocate", "11000 12345", "Anna Ivanova", stub([form, page("bar-found.html")], calls));
+    const answer = await registerLookup("advocate", "11000 12345", "Anna Petrova Ivanova", stub([form, page("bar-found.html")], calls));
     expect(answer).toBe("listed");
     expect(calls).toHaveLength(2);
     expect(calls[1]!.init?.method).toBe("POST");
@@ -133,7 +146,7 @@ describe("registerLookup: one search, nothing else", () => {
 
   it("notaries: one search by number", async () => {
     const calls: { url: string; init?: RequestInit }[] = [];
-    expect(await registerLookup("notary", "42", "Anna Ivanova", stub([notaryPage], calls))).toBe("listed");
+    expect(await registerLookup("notary", "42", "Anna Petrova Ivanova", stub([notaryPage], calls))).toBe("listed");
     expect(calls).toHaveLength(1);
     expect(calls[0]!.url).toContain("field_notary_id_value=042");
   });

@@ -38,11 +38,15 @@ top-10 report needs two lawyer confirmations per item).
    - **КЕП (default).** The site shows a short statement with a fresh code (as PDF and as text).
      The lawyer signs it with their qualified electronic signature (the one they use for ЕПЕП:
      token, card or the Evrotrust / B-Trust app) and uploads the signed file. The site checks it
-     (§3) and signs them in for 180 days at once, filing the answer that was waiting. No email
-     is sent to the lawyer; an email address is optional.
+     (§3). If the register lists exactly that full name under the number, they are signed in
+     for 180 days at once and the waiting answer is filed. Otherwise nothing is filed and no
+     session opens: a maintainer checks (§3), and the answer waits in the approval link. An
+     email address is optional for advocates and notaries, required for the others.
    - **Email (fallback).** We email a link (valid 24 hours). The link opens a page with one
-     button (a POST, so mail scanners that open links change nothing). The button signs them in
-     for 180 days and files the answer that was waiting.
+     button (a POST, so mail scanners that open links change nothing). The button only tells the
+     team: an email proves access to a mailbox, not who holds a register number. A maintainer
+     checks (§3); on approval the waiting answer is filed and the lawyer gets a sign-in link
+     (7 days) that signs them in for 180 days.
 5. From then on an answer is one click: it is filed at once.
 
 ## 2. When a finding is „Потвърдено от юрист“
@@ -81,7 +85,7 @@ A lawyer gives a register and the number it lists them under:
 
 | route | register | check with a КЕП | check with email |
 |---|---|---|---|
-| `advocate` | Единен регистър на адвокатите, Висш адвокатски съвет (bar-register.bg) | site, at sign-in | CI or maintainer |
+| `advocate` | Единен регистър на адвокатите, Висш адвокатски съвет (bar-register.bg) | site, at sign-in | maintainer |
 | `magistrate` | Висш съдебен съвет | maintainer | maintainer |
 | `notary` | Нотариална камара (notary-chamber.bg) | site, at sign-in | maintainer |
 | `academic` | Регистър на академичния състав, НАЦИД | maintainer | maintainer |
@@ -114,8 +118,10 @@ A lawyer gives a register and the number it lists them under:
   8. it is not revoked: the CA's OCSP responder says „good“, in an answer signed by the CA or its
      delegated responder, about this certificate, and fresh. No answer refuses the sign-in.
      This is the only request the check makes, and only after 1–7 hold: to the http(s) URL in
-     the validated certificate, on a default port, never to a private, loopback or link-local
-     address (`lib/safe-fetch.ts`), no redirects, 10 s, at most 64 KB.
+     the validated certificate, on a default port, never to a private, loopback, link-local or
+     IPv4-carrying IPv6 address (mapped, compatible, 6to4, NAT64, Teredo; `lib/safe-fetch.ts`),
+     sent to the very address checked (no second DNS answer), no redirects, 10 s, at most 64 KB.
+     An answer signed by the CA itself with no certificate attached is checked with the CA's key.
 
   **Replays.** A code is refused a second time on the same server instance. Across instances no
   shared store is needed: a replay needs the same browser's sealed cookie (deleted on success)
@@ -124,33 +130,48 @@ A lawyer gives a register and the number it lists them under:
   and a second verdict issue is the same lawyer's latest answer, counted once.
 
   The file goes to its own route, `POST /api/lawyer/kep` (same origin only; the body is read with
-  a 5 MB + 64 KB cap before parsing), so server actions keep Next's 1 MB limit.
+  a 5 MB + 64 KB cap before parsing), so server actions keep Next's 1 MB limit. Rate limits for
+  the sign-in (КЕП and email) count by the address the Azure ingress appended to
+  X-Forwarded-For (the last entry), which a client can't forge.
 
-  From the certificate the site reads only the holder's name (givenName and surname, or CN);
-  never the serialNumber, which carries the ЕГН (`PNOBG-…`). The name typed in the form must be
-  the КЕП's (Cyrillic and Latin are compared by the official transliteration, `lib/lawyer-names.ts`).
-  Then **one register lookup** (`lib/lawyer-register.ts`; the two hosts are fixed in the code,
-  redirects may not leave them, pages over 2 MB are not read): for advocates one search on
-  bar-register.bg by „личен номер“ (as the CI check), for notaries one search on
-  notary-chamber.bg by number. If the register lists the КЕП's name under that number, the
-  site files a public `lawyer-registry` issue with `by: kep`: the pseudonym, the route and the
-  name only if opted in. A mismatch, a register that does not answer, and every other route go
-  to the **maintainer check** below, with the КЕП's name and the register's answer.
+  From the certificate the site reads only the holder's name, the fuller of CN and givenName +
+  surname; never the serialNumber, which carries the ЕГН (`PNOBG-…`). A certificate that names a
+  pseudonym (2.5.4.65) is refused. The name typed in the form must be the КЕП's (Cyrillic and
+  Latin are compared by the official transliteration, `lib/lawyer-names.ts`). A re-saved PDF's
+  text is read only now, after signature, chain, qualification and key usage have passed, by
+  PDF.js in a worker thread (128 MB heap, terminated after 10 s).
 
-- **CI check** (advocates who agreed to be named): the site files a public issue labelled
-  `lawyer-registry` with the name and the number (both public already, in the register).
-  `.github/workflows/verify-lawyers.yml` runs `scripts/check-bar-register.py` for that one entry:
-  one search on bar-register.bg for that „личен номер“, then checks that the name is listed
-  under it. It labels the issue `register-ok` or `register-mismatch` and comments. It reads
-  nothing else, never pages through the register, and keeps nothing but the label.
-- **Maintainer check** (everyone else, and any `register-mismatch`): the team gets a private
-  email with the details and an approval link. The maintainer looks the person up in the
-  public register, opens the link and presses „Да, вписан е“. The site files a public
-  `lawyer-registry` issue with the pseudonym and the route only (and the name, if they opted in).
+  **Who may then act under the number** (`kepSignIn` in `lib/lawyer.ts`). The pseudonym is the
+  register number's, so a session under it is opened only when:
+  - the number is already verified for the holder of this very name: the registry keeps
+    `holder`, an HMAC of the holder's name under `LAWYER_SECRET` (`holderKey`), or
+  - **one register lookup** (`lib/lawyer-register.ts`; two hosts fixed in the code, redirects
+    may not leave them, pages over 2 MB are not read) lists exactly this full name, all three
+    names in order, under the number, as a practising advocate (bar-register.bg, by „личен
+    номер“) or a notary (notary-chamber.bg, by number). Two of three names never pass: a
+    namesake could share them. The site files a public `lawyer-registry` issue with `by: kep`,
+    the pseudonym, the route, `holder`, and the name only if opted in.
+
+  Anything else (a mismatch, a register that does not answer, a number verified for someone
+  else, magistrates and academics) opens **no session** and files **nothing**: the team gets the
+  maintainer check below, with the КЕП's name and the register's answer, and the answer waits
+  sealed in the approval link.
+
+- **Maintainer check** (the email path, and every КЕП sign-in the register did not confirm):
+  the team gets a private email with the details and an approval link. The maintainer looks the
+  person up in the public register and, on the email path, confirms with the lawyer through the
+  contact details the register lists (never only the address typed in the form), then presses
+  „Да, вписан е“. The site then files the public `lawyer-registry` issue (`by: maintainer`, the
+  pseudonym, the route, `holder` for a КЕП, the name if opted in), files the answer that
+  waited, and emails the lawyer a sign-in link if they gave an address.
+- **No CI check counts.** `by: register` (a typed name and number that CI found in the register)
+  proves nobody's identity: the site no longer files it, and `collect-reviews` counts only
+  `by: maintainer` and `by: kep`. A verdict counts only for an id in that registry.
 - **Revoking:** add the label `revoked` to any of the lawyer's `lawyer-registry` issues. Their
   verdicts stop counting at the next collection.
 
-A lawyer who is not yet verified can answer; their answers count once they are.
+A lawyer is never signed in under a register number before that number is verified for them;
+an answer given before that is filed only on approval.
 
 ## 4. Storage
 
@@ -176,6 +197,8 @@ token (`GITHUB_REVIEW_TOKEN`, as the open review form does), and the daily
 - **Fingerprint:** each verdict carries the hash the AI review uses (the citing text on the day,
   the target's versions, kind and target). When the export's reading changes, the verdict stops
   counting and the finding comes back to the queue.
+- **Sessions** are sealed with the purpose `session-v2`: sessions opened by the email link before
+  this rule (when it signed in before any check) no longer open.
 - **Tokens:** the email link, the approval link, the КЕП statement's token, its browser binding
   and the session cookie are AES-256-GCM sealed with `LAWYER_SECRET`, each with its purpose and
   expiry, so the personal data in them is unreadable in logs and can't be forged.

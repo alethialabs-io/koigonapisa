@@ -35,6 +35,16 @@ export function TokenButton({
       </div>
     );
   }
+  if (state.status === "pending") {
+    return (
+      <div role="status" className="mc-panel p-6">
+        <p>{t("confirmPending")}</p>
+        <Link className="mc-link mt-4 inline-block" href="/za-yuristi">
+          {t("back")}
+        </Link>
+      </div>
+    );
+  }
   if (state.status === "done") {
     return (
       <div role="status" className="mc-panel p-6">

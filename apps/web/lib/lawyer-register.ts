@@ -15,7 +15,7 @@
  */
 
 import type { Route } from "./lawyer";
-import { namesMatch } from "./lawyer-names";
+import { sameFullName } from "./lawyer-names";
 import { fetchSameHost, readCapped } from "./safe-fetch";
 
 export const REGISTER_UA = "koigonapisa-register-check/1 (one lookup per registration)";
@@ -89,8 +89,8 @@ export function barRows(raw: string): BarRow[] {
 
 /**
  * Whether the bar register's answer lists a practising advocate (or junior advocate) with this
- * „личен номер“ and the certificate's name, in Cyrillic or in the Latin spelling the register
- * gives. „Няма намерени резултати“, another number, another name or any other status is no.
+ * „личен номер“ and exactly the certificate's full name (all three names, lawyer-names.ts
+ * sameFullName), in Cyrillic or in the Latin spelling the register gives. „Няма намерени резултати“, another number, another name or any other status is no.
  */
 export function barListed(raw: string, number: string, certName: string): boolean {
   if (pageText(raw).includes(NO_RESULTS)) return false;
@@ -99,7 +99,7 @@ export function barListed(raw: string, number: string, certName: string): boolea
       r.number === number &&
       /^(младши )?адвокат$/i.test(r.kind) &&
       /^практикуващ$/i.test(r.status) &&
-      (namesMatch(certName, r.name) || (r.latin !== "" && namesMatch(certName, r.latin))),
+      (sameFullName(certName, r.name) || (r.latin !== "" && sameFullName(certName, r.latin))),
   );
 }
 
@@ -125,7 +125,7 @@ export function notaryRows(raw: string): NotaryRow[] {
 /** Whether the notary chamber's answer lists a notary (not an assistant) with this number and name. */
 export function notaryListed(raw: string, number: string, certName: string): boolean {
   const want = Number(number);
-  return notaryRows(raw).some((r) => r.id !== "" && Number(r.id) === want && /^нотариус$/i.test(r.type.trim()) && namesMatch(certName, r.name));
+  return notaryRows(raw).some((r) => r.id !== "" && Number(r.id) === want && /^нотариус$/i.test(r.type.trim()) && sameFullName(certName, r.name));
 }
 
 function cookiesOf(res: Response): string {

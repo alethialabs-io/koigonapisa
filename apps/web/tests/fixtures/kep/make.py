@@ -27,7 +27,10 @@ What it makes, all signing statement.txt (or statement.pdf) unless said otherwis
     untrusted.p7s       qualified, but from a CA no trusted list names
     no-keyusage.p7s     key usage keyCertSign only
     weak-digest.p7s     the good signer, but SHA-1
+    pseudonym.p7s       a qualified certificate that names a pseudonym (2.5.4.65)
     ocsp-good.der / ocsp-revoked.der   answers about the good signer, signed by the test CA
+    ocsp-nocerts.der / ocsp-nocerts-keyid.der   „good“, signed by the CA with no certificate
+                        attached, the responder named by name / by key
 """
 
 from __future__ import annotations
@@ -119,9 +122,10 @@ def issue(name: str, subj: str, kind: str, ca: str, start="20250101000000Z", end
     return tmp(f"{name}.pem")
 
 
-def person(cn="Anna Ivanova", gn="Anna", sn="Ivanova") -> str:
-    # serialNumber carries a made-up ЕГН: the tests check it never comes back
-    return f"/C=BG/CN={cn}/GN={gn}/SN={sn}/serialNumber=PNOBG-1234567890"
+def person(cn="Anna Petrova Ivanova", gn="Anna", sn="Ivanova", extra="") -> str:
+    # serialNumber carries a made-up ЕГН: the tests check it never comes back. The CN has the
+    # middle name that givenName leaves out, as many Bulgarian certificates do.
+    return f"/C=BG/CN={cn}/GN={gn}/SN={sn}/serialNumber=PNOBG-1234567890{extra}"
 
 
 def cms(signer: str, content: Path, out: str, *, detach=False, pem=False, chain: list[str] = (), md="sha256") -> None:
@@ -224,7 +228,7 @@ def rewritten(signer: str, pdf: Path) -> None:
     (HERE / "rewrite-objstm.pdf").write_bytes(fill(signer, bytearray(base + obj + tail)))
 
 
-def ocsp(ca: str, leaf: str, status: str, out: str) -> None:
+def ocsp(ca: str, leaf: str, status: str, out: str, *extra: str) -> None:
     serial = run("x509", "-in", f"{leaf}.pem", "-noout", "-serial").decode().strip().split("=")[1]
     subject = run("x509", "-in", f"{leaf}.pem", "-noout", "-subject", "-nameopt", "compat").decode().strip().split("=", 1)[1]
     line = f"V\t400101000000Z\t\t{serial}\tunknown\t{subject}\n" if status == "good" else \
@@ -232,7 +236,7 @@ def ocsp(ca: str, leaf: str, status: str, out: str) -> None:
     Path(tmp("index.txt")).write_text(line)
     run("ocsp", "-issuer", f"{ca}.pem", "-cert", f"{leaf}.pem", "-no_nonce", "-reqout", tmp("req.der"))
     run("ocsp", "-index", tmp("index.txt"), "-rsigner", f"{ca}.pem", "-rkey", f"{ca}.key", "-CA", f"{ca}.pem",
-        "-reqin", tmp("req.der"), "-respout", str(HERE / out), "-ndays", "3650")
+        "-reqin", tmp("req.der"), "-respout", str(HERE / out), "-ndays", "3650", *extra)
 
 
 def challenge() -> None:
@@ -256,6 +260,7 @@ def sign() -> None:
     issue("seal", "/C=BG/O=Some Company/CN=Some Company Seal", "seal", w("ca"))
     issue("rogue-signer", person(), "leaf", w("rogue"))
     issue("noku", person(), "nokeyusage", w("ca"))
+    issue("pseudo", person(extra="/pseudonym=Anna2026"), "leaf", w("ca"))
     other = HERE / ".work" / "other.txt"
     other.write_text(txt.read_text(encoding="utf-8").replace("Код:", "Код: 0000"), encoding="utf-8")
 
@@ -272,8 +277,11 @@ def sign() -> None:
     cms(w("rogue-signer"), txt, "untrusted.p7s")
     cms(w("noku"), txt, "no-keyusage.p7s")
     cms(w("signer"), txt, "weak-digest.p7s", md="sha1")
+    cms(w("pseudo"), txt, "pseudonym.p7s")
     ocsp(w("ca"), w("signer"), "good", "ocsp-good.der")
     ocsp(w("ca"), w("signer"), "revoked", "ocsp-revoked.der")
+    ocsp(w("ca"), w("signer"), "good", "ocsp-nocerts.der", "-resp_no_certs")
+    ocsp(w("ca"), w("signer"), "good", "ocsp-nocerts-keyid.der", "-resp_no_certs", "-resp_key_id")
 
     der = lambda p: base64.b64encode(run("x509", "-in", f"{p}.pem", "-outform", "DER")).decode()  # noqa: E731
     tl = {"services": [{"tsp": "Test QTSP", "service": "Test Qualified CA", "forESig": True, "certs": [der(w("ca"))]}]}

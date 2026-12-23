@@ -4,8 +4,9 @@
 # A lawyer who agreed to be named and gave a „личен номер“ in the Единен регистър на адвокатите
 # gets a public issue labelled lawyer-registry with `"by": "register"` (docs/REVIEW-LAWYERS.md).
 # This job looks that one number up in the public register (one search, scripts/check-bar-register.py)
-# and labels the issue register-ok or register-mismatch. collect-reviews counts the lawyer once
-# register-ok is on. Nobody else's data is read; nothing is stored but the label and a comment.
+# and labels the issue register-ok or register-mismatch. The site no longer files such issues, and
+# collect-reviews never counts them (a typed name and number prove nobody's identity): the label is
+# a hint for a maintainer only. Nobody else's data is read; nothing is stored but the label.
 name: verify-lawyers
 on:
   issues:

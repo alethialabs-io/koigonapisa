@@ -19,6 +19,11 @@ ENV NEXT_OUTPUT=standalone NEXT_TELEMETRY_DISABLED=1 MURTVI_CACHE_DIR=/repo/.sto
 ARG NEXT_PUBLIC_SITE_URL=https://zakon.alethialabs.io
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 RUN pnpm --filter web build
+# PDF.js for the КЕП sign-in (lib/lawyer-kep.ts runs it in a worker thread, resolved from the
+# server's working directory): only the two files it loads, dereferenced from pnpm's store.
+RUN mkdir -p /repo/pdfjs/legacy/build \
+ && cp -L apps/web/node_modules/pdfjs-dist/package.json /repo/pdfjs/ \
+ && cp -L apps/web/node_modules/pdfjs-dist/legacy/build/pdf.mjs apps/web/node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs /repo/pdfjs/legacy/build/
 
 FROM mirror.gcr.io/library/node:24-bookworm-slim
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 MURTVI_CACHE_DIR=/app/.store-cache
@@ -32,6 +37,7 @@ COPY --from=build --chown=node:node /repo/apps/web/.next/static ./apps/web/.next
 COPY --from=build --chown=node:node /repo/apps/web/public ./apps/web/public
 COPY --from=build --chown=node:node /repo/data/export ./data/export
 COPY --from=build --chown=node:node /repo/.store-cache ./.store-cache
+COPY --from=build --chown=node:node /repo/pdfjs ./node_modules/pdfjs-dist
 USER node
 WORKDIR /app/apps/web
 EXPOSE 3000

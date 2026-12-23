@@ -76,3 +76,14 @@ export function namesMatch(certName: string, registerName: string): boolean {
   for (const w of have) if (i < want.length && w === want[i]) i++;
   return i === want.length;
 }
+
+/**
+ * The strict match that verifies a lawyer automatically: the same words in the same order. A
+ * register lists three names (име, презиме, фамилия): a certificate with only two of them
+ * never matches here (a namesake could share them) and goes to a maintainer.
+ */
+export function sameFullName(certName: string, registerName: string): boolean {
+  const want = nameKeys(certName);
+  const have = nameKeys(registerName);
+  return have.length >= 2 && want.length === have.length && want.every((w, i) => w === have[i]);
+}

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, it } from "vitest";
-import { clientKey, limited, RateLimiter } from "@/lib/rate-limit";
+import { clientKey, ingressClient, limited, RateLimiter } from "@/lib/rate-limit";
 
 const L = { name: "t", perMinute: 5 };
 
@@ -51,5 +51,14 @@ describe("limited", () => {
   it("keys on the first forwarded address", () => {
     expect(clientKey(req("9.9.9.9"))).toBe("9.9.9.9");
     expect(clientKey(new Request("https://x"))).toBe("unknown");
+  });
+});
+
+describe("ingressClient: the address the ingress appended", () => {
+  it("is the last X-Forwarded-For entry, which a client can't forge", () => {
+    expect(ingressClient("6.6.6.6, 9.9.9.9")).toBe("9.9.9.9");
+    expect(ingressClient(" 9.9.9.9 ")).toBe("9.9.9.9");
+    expect(ingressClient("", "8.8.8.8")).toBe("8.8.8.8");
+    expect(ingressClient(null)).toBe("unknown");
   });
 });

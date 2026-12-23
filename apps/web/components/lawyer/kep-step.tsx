@@ -62,11 +62,20 @@ export function KepStep({
     return (
       <div role="status" className="mc-panel p-6">
         <p>{t("done", { id: state.id })}</p>
-        <p className="mt-2 text-[14px] text-text-secondary">{state.verified ? t("doneVerified") : t("doneChecking")}</p>
+        <p className="mt-2 text-[14px] text-text-secondary">{t("doneVerified")}</p>
         <div className="mt-4 flex flex-wrap items-center gap-4">
           {nextHref ? <Link href={nextHref} className={BUTTON}>{t("next")}</Link> : null}
           {state.url ? <a href={state.url} className="mc-link">{t("filedLink")}</a> : null}
         </div>
+      </div>
+    );
+  }
+
+  if (state.status === "pending") {
+    return (
+      <div role="status" className="mc-panel p-6">
+        <p>{t("pending")}</p>
+        <p className="mt-2 text-[14px] text-text-secondary">{state.email ? t("pendingEmail") : t("pendingNoEmail")}</p>
       </div>
     );
   }

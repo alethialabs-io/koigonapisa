@@ -22,8 +22,9 @@
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import type { Finding, Unit } from "@murtvi/schema";
 import { nearestUnit, normalizeNumber, versionAt, type Route } from "./lawyer";
+import { nameKeys } from "./lawyer-names";
 
-export type Purpose = "email" | "session" | "approve" | "kep" | "kep-bind";
+export type Purpose = "email" | "session-v2" | "approve" | "grant" | "kep" | "kep-bind";
 
 const key = (secret: string, label: string) => createHash("sha256").update(`${label}\u0000${secret}`).digest();
 
@@ -62,6 +63,15 @@ export function unseal<T>(token: string, purpose: Purpose, secret: string, now =
 export function lawyerId(route: Route, number: string, secret: string): string {
   const mac = createHmac("sha256", key(secret, "id")).update(`${route}:${normalizeNumber(number)}`).digest("hex");
   return `L-${mac.slice(0, 10)}`;
+}
+
+/**
+ * Who holds a КЕП, as the registry may keep it: `H-` and sixteen hex digits of an HMAC of the
+ * holder's name in the form lawyer-names.ts compares it. No ЕГН, no certificate; nobody can read
+ * the name back from it without LAWYER_SECRET.
+ */
+export function holderKey(name: string, secret: string): string {
+  return `H-${createHmac("sha256", key(secret, "holder")).update(nameKeys(name).join(" ")).digest("hex").slice(0, 16)}`;
 }
 
 /** Constant-time string equality. */

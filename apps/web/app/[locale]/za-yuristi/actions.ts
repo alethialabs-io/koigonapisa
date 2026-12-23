@@ -7,15 +7,26 @@ import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { getFinding } from "@/lib/data";
 import { SITE_URL } from "@/lib/format";
-import { ROUTE_REGISTER_BG, ROUTE_REGISTER_URL, parseLawyerForm, registryIssue, type LawyerErrors } from "@/lib/lawyer";
+import { parseLawyerForm, registryIssue, type LawyerErrors } from "@/lib/lawyer";
 import { lawyerId, lawyerSecret, seal, unseal } from "@/lib/lawyer-crypto";
 import { KEP_TTL, kepCode, kepPdf, kepStatement, type KepChallenge } from "@/lib/lawyer-kep";
-import { SESSION_COOKIE, bindKep, currentSession, startSession, type ApproveToken, type EmailToken, type KepToken } from "@/lib/lawyer-session";
-import { fileIssue, issuesConfigured, mailConfigured, sendMail, teamAddresses } from "@/lib/lawyer-transport";
-import { APPROVE_TTL, clientIp, fileVerdict, kepLimiter } from "@/lib/lawyer-flow";
+import {
+  SESSION_COOKIE,
+  bindKep,
+  currentSession,
+  startSession,
+  type ApproveToken,
+  type EmailToken,
+  type GrantToken,
+  type KepToken,
+} from "@/lib/lawyer-session";
+import { fileIssue, issuesConfigured, mailConfigured, sendMail } from "@/lib/lawyer-transport";
+import { askMaintainer, clientIp, fileVerdict, kepLimiter } from "@/lib/lawyer-flow";
+import { lookupRoute } from "@/lib/lawyer-register";
 import { createRateLimiter } from "@/lib/review";
 
 const EMAIL_TTL = 24 * 60 * 60 * 1000;
+const GRANT_TTL = 7 * EMAIL_TTL;
 
 export type { KepState } from "@/lib/lawyer-flow";
 
@@ -33,6 +44,8 @@ export type VerdictState =
 export type ConfirmState =
   | { status: "idle" }
   | { status: "done"; id: string; issueUrl?: string; finding?: string }
+  /** Confirmed; the team checks the number before anything counts. */
+  | { status: "pending" }
   | { status: "expired" }
   | { status: "not-configured" }
   | { status: "upstream-error" };
@@ -77,6 +90,8 @@ export async function submitVerdict(_prev: VerdictState, form: FormData): Promis
 
   const identity = parsed.identity!;
   if (parsed.how === "kep") {
+    // no register to look the number up in: a maintainer checks, and writes to this address
+    if (!lookupRoute(identity.route) && !identity.email) return { status: "invalid", errors: { email: "too_small" }, values: echo(form) };
     if (!kepLimiter.check(await clientIp())) return { status: "rate-limited" };
     const now = Date.now();
     const challenge: KepChallenge = {
@@ -123,74 +138,75 @@ export async function submitVerdict(_prev: VerdictState, form: FormData): Promis
   return { status: "check-email", email: identity.email };
 }
 
-/** The email link's button: start the session, tell the team privately, file what was waiting. */
+/**
+ * The email link's button. An email proves only access to a mailbox, never who holds a register
+ * number: no session yet, nothing public. The team gets the details and an approval link, which
+ * carries the answer; it is filed, and the lawyer gets a sign-in link, only on approval.
+ */
 export async function confirmEmail(_prev: ConfirmState, form: FormData): Promise<ConfirmState> {
   const secret = lawyerSecret();
-  const token = process.env.GITHUB_REVIEW_TOKEN;
   if (!secret || !issuesConfigured()) return { status: "not-configured" };
   const raw = form.get("t");
   const data = typeof raw === "string" ? unseal<EmailToken>(raw, "email", secret) : undefined;
   if (!data) return { status: "expired" };
   const { identity, verdict } = data;
   const id = lawyerId(identity.route, identity.number, secret);
-  await startSession({ id, route: identity.route }, secret);
-
-  const approve = `${SITE_URL}/za-yuristi/odobri?t=${seal(
-    { id, route: identity.route, ...(identity.publicName ? { name: identity.name } : {}) } satisfies ApproveToken,
-    "approve",
-    secret,
-    APPROVE_TTL,
-  )}`;
-  const team = teamAddresses();
-  const selfCheck = identity.publicName && identity.route === "advocate";
   try {
-    if (team.length && mailConfigured()) {
-      await sendMail({
-        to: team,
-        replyTo: identity.email,
-        subject: `Юрист за проверка: ${id}`,
-        text: [
-          "Лични данни, само за екипа. Не ги публикувайте.",
-          "",
-          `Име: ${identity.name}`,
-          `Регистър: ${ROUTE_REGISTER_BG[identity.route]}`,
-          `Номер: ${identity.number}`,
-          `Имейл: ${identity.email}`,
-          `Да бъде посочен публично: ${identity.publicName ? "да" : "не"}`,
-          `Псевдоним: ${id}`,
-          "",
-          selfCheck
-            ? "Автоматичната проверка в регистъра на адвокатите ще потърси номера (verify-lawyers). Одобрете ръчно само ако тя не успее."
-            : `Проверете в регистъра${ROUTE_REGISTER_URL[identity.route] ? ` (${ROUTE_REGISTER_URL[identity.route]})` : ""}, че номерът е на това име, и одобрете:`,
-          approve,
-        ].join("\n"),
-      });
-    }
-    if (selfCheck) {
-      await fileIssue(
-        registryIssue({ v: 1, id, route: identity.route, by: "register", name: identity.name, number: identity.number }, SITE_URL),
-        token,
-      );
-    }
-    const issue = verdict ? await fileVerdict(verdict, id, token) : undefined;
-    return { status: "done", id, ...(issue ? { issueUrl: issue.url } : {}), ...(verdict ? { finding: verdict.finding } : {}) };
+    await askMaintainer({ id, identity, verdict }, secret);
+    return { status: "pending" };
   } catch {
     return { status: "upstream-error" };
   }
 }
 
-/** The maintainer's link: the lawyer is in the register; record it publicly by pseudonym. */
+/** The sign-in link a lawyer gets after the approval: start the session under their number. */
+export async function signInWithGrant(_prev: ConfirmState, form: FormData): Promise<ConfirmState> {
+  const secret = lawyerSecret();
+  if (!secret) return { status: "not-configured" };
+  const raw = form.get("t");
+  const data = typeof raw === "string" ? unseal<GrantToken>(raw, "grant", secret) : undefined;
+  if (!data) return { status: "expired" };
+  await startSession({ id: data.id, route: data.route }, secret);
+  return { status: "done", id: data.id };
+}
+
+/**
+ * The maintainer's link: the lawyer is in the register. Record it publicly by pseudonym, file the
+ * answer that waited, and send the lawyer their sign-in link if they gave an email.
+ */
 export async function approveLawyer(_prev: ApproveState, form: FormData): Promise<ApproveState> {
   const secret = lawyerSecret();
   const token = process.env.GITHUB_REVIEW_TOKEN;
   const raw = form.get("t");
   const data = secret && typeof raw === "string" ? unseal<ApproveToken>(raw, "approve", secret) : undefined;
-  if (!data || !issuesConfigured()) return { status: "expired" };
+  if (!secret || !data || !issuesConfigured()) return { status: "expired" };
   try {
     const issue = await fileIssue(
-      registryIssue({ v: 1, id: data.id, route: data.route, by: "maintainer", ...(data.name ? { name: data.name } : {}) }, SITE_URL),
+      registryIssue(
+        { v: 1, id: data.id, route: data.route, by: "maintainer", ...(data.name ? { name: data.name } : {}), ...(data.holder ? { holder: data.holder } : {}) },
+        SITE_URL,
+      ),
       token,
     );
+    if (data.verdict) await fileVerdict(data.verdict, data.id, token);
+    if (data.email && mailConfigured()) {
+      const link = `${SITE_URL}/za-yuristi/potvardi?g=${seal({ id: data.id, route: data.route } satisfies GrantToken, "grant", secret, GRANT_TTL)}`;
+      await sendMail({
+        to: [data.email],
+        subject: "Проверени сте – koigonapisa.bg",
+        text: [
+          "Здравейте,",
+          "",
+          "Проверихме номера ви в регистъра. Отговорът ви е записан.",
+          "Влезте от тази връзка, за да отговаряте с едно натискане:",
+          link,
+          "",
+          "Връзката важи 7 дни.",
+          "",
+          "koigonapisa.bg",
+        ].join("\n"),
+      });
+    }
     return { status: "approved", url: issue.url, id: data.id };
   } catch {
     return { status: "upstream-error" };

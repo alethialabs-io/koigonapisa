@@ -187,19 +187,26 @@ jobs:
             await page.getByRole("button", { name: "Потвърдете" }).click();
             await page.getByRole("status").waitFor();
             await shot("27-lawyer-confirmed");
+            // nothing counts yet: a maintainer approves, then the lawyer gets a sign-in link
+            const mails = () => fs.readdirSync(dir).filter((x) => x.endsWith("-mail.json")).sort().map((x) => JSON.parse(fs.readFileSync(`${dir}/${x}`, "utf8")));
+            const team = mails().find((m) => m.subject.startsWith("Юрист за проверка"));
+            const approve = team.text.match(/https?:\/\/\S+\/za-yuristi\/odobri\?t=\S+/)[0].replace(/^https?:\/\/[^/]+/, site);
+            await page.goto(approve, { waitUntil: "networkidle" });
+            await shot("28-maintainer-approve");
+            await page.getByRole("button", { name: "Да, вписан е" }).click();
+            await page.getByRole("status").waitFor();
+            await shot("29-maintainer-approved");
+            const grant = mails().find((m) => m.subject.startsWith("Проверени сте"));
+            const signin = grant.text.match(/https?:\/\/\S+\/za-yuristi\/potvardi\?g=\S+/)[0].replace(/^https?:\/\/[^/]+/, site);
+            await page.goto(signin, { waitUntil: "networkidle" });
+            await page.getByRole("button", { name: "Влезте" }).click();
+            await page.getByRole("status").waitFor();
+            await shot("30-lawyer-signed-in");
             await page.goto(`${site}/za-yuristi/proverka/${f}`, { waitUntil: "networkidle" });
-            await shot("28-lawyer-signed-in");
             await page.getByLabel("Вярно", { exact: true }).check();
             await page.getByRole("button", { name: "Изпратете" }).click();
             await page.getByRole("status").waitFor();
-            await shot("29-lawyer-filed");
-            const team = fs.readdirSync(dir).filter((x) => x.endsWith("-mail.json")).sort().map((x) => JSON.parse(fs.readFileSync(`${dir}/${x}`, "utf8"))).find((m) => m.subject.startsWith("Юрист за проверка"));
-            const approve = team.text.match(/https?:\/\/\S+\/za-yuristi\/odobri\?t=\S+/)[0].replace(/^https?:\/\/[^/]+/, site);
-            await page.goto(approve, { waitUntil: "networkidle" });
-            await shot("30-maintainer-approve");
-            await page.getByRole("button", { name: "Да, вписан е" }).click();
-            await page.getByRole("status").waitFor();
-            await shot("31-maintainer-approved");
+            await shot("31-lawyer-filed");
             await ctx.close();
           }
           await browser.close();

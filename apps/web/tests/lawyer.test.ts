@@ -17,6 +17,7 @@ import {
   lawyerQueue,
   nearestUnit,
   normalizeNumber,
+  kepSignIn,
   parseLawyerForm,
   registryIssue,
   verdictIssue,
@@ -93,7 +94,7 @@ describe("tokens and ids", () => {
     const tok = seal({ a: 1, name: "Анна" }, "email", SECRET, 1000, 0);
     expect(unseal(tok, "email", SECRET, 999)).toEqual({ a: 1, name: "Анна" });
     expect(unseal(tok, "email", SECRET, 1000)).toBeUndefined();
-    expect(unseal(tok, "session", SECRET, 0)).toBeUndefined();
+    expect(unseal(tok, "session-v2", SECRET, 0)).toBeUndefined();
     expect(unseal(tok, "email", "y".repeat(40), 0)).toBeUndefined();
     expect(unseal(tok.slice(0, -2) + "AA", "email", SECRET, 0)).toBeUndefined();
     expect(tok).not.toMatch(/Анна|name/);
@@ -139,6 +140,21 @@ describe("the form", () => {
     expect(parseLawyerForm(form({ ...verdict, classification: "nonsense" }), false).ok).toBe(false);
     const bad = parseLawyerForm(form({ ...verdict, name: "Ан", route: "judge", number: "<x>", email: "nope", consent: "on" }), true);
     expect(bad.ok ? [] : Object.keys(bad.errors).sort()).toEqual(["email", "name", "number", "route"]);
+  });
+});
+
+describe("who may act under a register number after a КЕП (kepSignIn)", () => {
+  it("a session only when the register lists the full name now, or for the holder already approved", () => {
+    expect(kepSignIn(undefined, "H-a", "listed")).toBe("listed");
+    expect(kepSignIn(undefined, "H-a", "not-listed")).toBe("pending");
+    expect(kepSignIn(undefined, "H-a", "unavailable")).toBe("pending");
+    expect(kepSignIn({ holder: "H-a" }, "H-a", "unavailable")).toBe("returning");
+  });
+  it("never for someone else's approved number, a revoked one, or one approved without a КЕП", () => {
+    expect(kepSignIn({ holder: "H-a" }, "H-b", "listed")).toBe("pending");
+    expect(kepSignIn({ holder: "H-a", revoked: true }, "H-a", "listed")).toBe("pending");
+    expect(kepSignIn({ holder: "H-a", revoked: true }, "H-a", "not-listed")).toBe("pending");
+    expect(kepSignIn({}, "H-a", "listed")).toBe("pending");
   });
 });
 

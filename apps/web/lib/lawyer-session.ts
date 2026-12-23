@@ -53,11 +53,29 @@ export async function unbindKep(): Promise<void> {
   (await cookies()).delete(KEP_COOKIE);
 }
 
-/** The maintainer's approval link: the pseudonym, the route, a name only if the lawyer opted in. */
+/**
+ * The maintainer's approval link: the pseudonym, the route, a name only if the lawyer opted in,
+ * and what waits for the approval: the answer, the lawyer's email for their sign-in link, the
+ * КЕП holder's key.
+ */
 export interface ApproveToken {
   id: string;
   route: Route;
   name?: string;
+  email?: string;
+  holder?: string;
+  verdict?: VerdictInput;
+}
+
+/** The sign-in link a lawyer gets once a maintainer approved them. */
+export interface GrantToken {
+  id: string;
+  route: Route;
+}
+
+export function peekGrantToken(t: string): GrantToken | undefined {
+  const secret = lawyerSecret();
+  return secret ? unseal<GrantToken>(t, "grant", secret) : undefined;
 }
 
 /** The signed-in lawyer, from the sealed session cookie. */
@@ -65,11 +83,11 @@ export async function currentSession(): Promise<Session | undefined> {
   const secret = lawyerSecret();
   if (!secret) return undefined;
   const raw = (await cookies()).get(SESSION_COOKIE)?.value;
-  return raw ? unseal<Session>(raw, "session", secret) : undefined;
+  return raw ? unseal<Session>(raw, "session-v2", secret) : undefined;
 }
 
 export async function startSession(s: Session, secret: string): Promise<void> {
-  (await cookies()).set(SESSION_COOKIE, seal(s, "session", secret, SESSION_TTL), {
+  (await cookies()).set(SESSION_COOKIE, seal(s, "session-v2", secret, SESSION_TTL), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",

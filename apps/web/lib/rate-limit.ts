@@ -78,6 +78,21 @@ export class RateLimiter {
 
 const shared = new RateLimiter();
 
+/**
+ * The client's address as the Azure ingress saw it: the ingress (Envoy) appends the address
+ * that connected to it to X-Forwarded-For, so the last entry is the one nobody upstream could
+ * write. For limits that must hold against someone sending their own X-Forwarded-For (the
+ * lawyers' sign-in): the first entry is whatever the client claims.
+ */
+export function ingressClient(forwardedFor: string | null | undefined, realIp?: string | null): string {
+  const last = (forwardedFor ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .pop();
+  return last || realIp?.trim() || "unknown";
+}
+
 /** The client's address as the platform reports it; one shared bucket when unknown. */
 export function clientKey(req: Request): string {
   const fwd = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();

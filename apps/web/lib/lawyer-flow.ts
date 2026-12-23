@@ -7,14 +7,25 @@ import type { Unit } from "@murtvi/schema";
 import trustedList from "@/data/kep-trusted-list.json";
 import { getAct, getFinding } from "./data";
 import { SITE_URL } from "./format";
-import { ROUTE_REGISTER_BG, ROUTE_REGISTER_URL, adjudicating, registryIssue, verdictIssue, type VerdictInput, type VerdictRecord } from "./lawyer";
-import { findingFingerprint, lawyerId, lawyerSecret, seal, unseal } from "./lawyer-crypto";
-import { decisionFor } from "./lawyer-data";
+import {
+  ROUTE_REGISTER_BG,
+  ROUTE_REGISTER_URL,
+  adjudicating,
+  kepSignIn,
+  registryIssue,
+  verdictIssue,
+  type IdentityInput,
+  type VerdictInput,
+  type VerdictRecord,
+} from "./lawyer";
+import { findingFingerprint, holderKey, lawyerId, lawyerSecret, seal, unseal } from "./lawyer-crypto";
+import { REGISTRY, decisionFor } from "./lawyer-data";
 import { KEP_MAX_BYTES, NonceLedger, verifyKep, type KepFailure, type TrustedList } from "./lawyer-kep";
 import { namesMatch } from "./lawyer-names";
 import { lookupRoute, registerLookup, type RegisterAnswer } from "./lawyer-register";
 import { boundKep, startSession, unbindKep, type ApproveToken, type KepToken } from "./lawyer-session";
 import { fileIssue, issuesConfigured, mailConfigured, sendMail, teamAddresses } from "./lawyer-transport";
+import { ingressClient } from "./rate-limit";
 import { createRateLimiter } from "./review";
 
 /**
@@ -46,14 +57,17 @@ function warnIfStale(now = Date.now()): void {
   console.warn(`kep: the Bulgarian Trusted List (issued ${TRUSTED.issued}) was due for an update on ${TRUSTED.nextUpdate}; check the trusted-list workflow`);
 }
 
+/** The address the ingress saw (rate-limit.ts ingressClient); the КЕП and the email path both use it. */
 export async function clientIp(): Promise<string> {
   const h = await headers();
-  return (h.get("x-forwarded-for") ?? "").split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  return ingressClient(h.get("x-forwarded-for"), h.get("x-real-ip"));
 }
 
 export type KepState =
   | { status: "idle" }
   | { status: "filed"; id: string; url?: string; number?: number; verified: boolean }
+  /** Signed, but not yet allowed to act under the number: a maintainer checks first. */
+  | { status: "pending"; email: boolean }
   | { status: "refused"; reason: KepFailure | "replay" | "name-mismatch" | "no-file" }
   | { status: "expired" }
   | { status: "rate-limited" }
@@ -97,6 +111,68 @@ const REGISTER_ANSWER_BG: Record<RegisterAnswer, string> = {
 };
 
 /**
+ * The team's private notice with the approval link. The link carries what waits for the
+ * approval (the answer, the email for the lawyer's sign-in link, the КЕП holder's key), sealed.
+ */
+export async function askMaintainer(
+  c: {
+    id: string;
+    identity: IdentityInput;
+    verdict?: VerdictInput;
+    holder?: string;
+    certName?: string;
+    tsp?: string;
+    answer?: RegisterAnswer;
+    taken?: boolean;
+  },
+  secret: string,
+): Promise<void> {
+  const team = teamAddresses();
+  if (!team.length || !mailConfigured()) return;
+  const { id, identity } = c;
+  const approve = `${SITE_URL}/za-yuristi/odobri?t=${seal(
+    {
+      id,
+      route: identity.route,
+      ...(identity.publicName ? { name: identity.name } : {}),
+      ...(identity.email ? { email: identity.email } : {}),
+      ...(c.holder ? { holder: c.holder } : {}),
+      ...(c.verdict ? { verdict: c.verdict } : {}),
+    } satisfies ApproveToken,
+    "approve",
+    secret,
+    APPROVE_TTL,
+  )}`;
+  const kep = c.certName !== undefined;
+  await sendMail({
+    to: team,
+    ...(identity.email ? { replyTo: identity.email } : {}),
+    subject: `${kep ? "Юрист с КЕП" : "Юрист"} за проверка: ${id}`,
+    text: [
+      "Лични данни, само за екипа. Не ги публикувайте.",
+      "",
+      `Име (въведено): ${identity.name}`,
+      ...(kep ? [`Име в КЕП: ${c.certName} (${c.tsp})`] : []),
+      `Регистър: ${ROUTE_REGISTER_BG[identity.route]}`,
+      `Номер: ${identity.number}`,
+      ...(c.answer ? [`Автоматична справка: ${REGISTER_ANSWER_BG[c.answer]}`] : []),
+      ...(c.taken ? ["ВНИМАНИЕ: този номер вече е одобрен за друг притежател на КЕП."] : []),
+      `Имейл: ${identity.email ?? "не е посочен"}`,
+      `Да бъде посочен публично: ${identity.publicName ? "да" : "не"}`,
+      `Псевдоним: ${id}`,
+      "",
+      kep
+        ? "Самоличността е доказана с КЕП. Проверете в регистъра, че човекът с това пълно име е вписан под номера."
+        : "Имейлът доказва само достъп до пощата. Проверете в регистъра, че номерът е на това име, и потвърдете с юриста през данните за контакт от регистъра, не през този имейл.",
+      ...(ROUTE_REGISTER_URL[identity.route] ? [ROUTE_REGISTER_URL[identity.route]!] : []),
+      "",
+      "Одобрете едва след това (отговорът му се публикува тогава):",
+      approve,
+    ].join("\n"),
+  });
+}
+
+/**
  * Step 2 of a КЕП sign-in: the signed statement. Checked in memory (lawyer-kep.ts), then one
  * register lookup; a match verifies advocates and notaries at once, anything else goes to a
  * maintainer. The file, the certificate and its serialNumber (the ЕГН) are never kept or logged.
@@ -124,46 +200,23 @@ export async function submitKep(form: FormData): Promise<KepState> {
   await unbindKep();
 
   const id = lawyerId(identity.route, identity.number, secret);
-  await startSession({ id, route: identity.route }, secret);
-  const answer: RegisterAnswer = lookupRoute(identity.route) ? await registerLookup(identity.route, identity.number, result.name) : "unavailable";
-  const verified = answer === "listed";
+  const holder = holderKey(result.name, secret);
+  const stored = REGISTRY[id];
+  const answer: RegisterAnswer =
+    stored || !lookupRoute(identity.route) ? "unavailable" : await registerLookup(identity.route, identity.number, result.name);
+  const outcome = kepSignIn(stored, holder, answer);
   try {
-    if (verified) {
-      await fileIssue(registryIssue({ v: 1, id, route: identity.route, by: "kep", ...(identity.publicName ? { name: identity.name } : {}) }, SITE_URL), token);
-    } else {
-      const team = teamAddresses();
-      if (team.length && mailConfigured()) {
-        const approve = `${SITE_URL}/za-yuristi/odobri?t=${seal(
-          { id, route: identity.route, ...(identity.publicName ? { name: identity.name } : {}) } satisfies ApproveToken,
-          "approve",
-          secret,
-          APPROVE_TTL,
-        )}`;
-        await sendMail({
-          to: team,
-          ...(identity.email ? { replyTo: identity.email } : {}),
-          subject: `Юрист с КЕП за проверка: ${id}`,
-          text: [
-            "Лични данни, само за екипа. Не ги публикувайте.",
-            "",
-            `Име (въведено): ${identity.name}`,
-            `Име в КЕП: ${result.name} (${result.tsp})`,
-            `Регистър: ${ROUTE_REGISTER_BG[identity.route]}`,
-            `Номер: ${identity.number}`,
-            `Автоматична справка: ${REGISTER_ANSWER_BG[answer]}`,
-            `Имейл: ${identity.email ?? "не е посочен"}`,
-            `Да бъде посочен публично: ${identity.publicName ? "да" : "не"}`,
-            `Псевдоним: ${id}`,
-            "",
-            "Самоличността е доказана с КЕП. Проверете в регистъра",
-            `${ROUTE_REGISTER_URL[identity.route] ? `(${ROUTE_REGISTER_URL[identity.route]}) ` : ""}дали този човек е вписан под номера, и одобрете:`,
-            approve,
-          ].join("\n"),
-        });
-      }
+    if (outcome === "pending") {
+      // no session under this number: a maintainer checks, and the answer waits in their link
+      await askMaintainer({ id, holder, identity, verdict, certName: result.name, tsp: result.tsp, answer, taken: Boolean(stored) }, secret);
+      return { status: "pending", email: Boolean(identity.email) };
+    }
+    await startSession({ id, route: identity.route }, secret);
+    if (outcome === "listed") {
+      await fileIssue(registryIssue({ v: 1, id, route: identity.route, by: "kep", holder, ...(identity.publicName ? { name: identity.name } : {}) }, SITE_URL), token);
     }
     const issue = verdict ? await fileVerdict(verdict, id, token) : undefined;
-    return { status: "filed", id, verified, ...(issue ? { url: issue.url, number: issue.number } : {}) };
+    return { status: "filed", id, verified: true, ...(issue ? { url: issue.url, number: issue.number } : {}) };
   } catch {
     return { status: "upstream-error" };
   }

@@ -36,12 +36,21 @@ _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
 #: "в ) точка 17 се отменя;" (ДВ бр. 101/2015, § 17, ЗНЗ чл. 30а): a space before the paren
 _LATIN_TO_CYR = str.maketrans("aceopxy", "асеорху")
 _LATIN_LETTER_RE = re.compile(r"^([aceopxy]{1,2})(?=\s?\)\s)")
+_LATIN_B_RE = re.compile(
+    r"^((?:§\s*\d+[а-я]?\.\s*|\d+[а-я]?\.\s*|[а-я]{1,2}\)\s*)?)B(?=\s+(?:§|[а-яА-Я]))"
+)
+_LATIN_SUFFIX_RE = re.compile(r"^(„?(?:\(\d+|\d+|Чл\.\s*\d+))([aceopxy])(\)\s|\.\s)")
 _LETTER_RE = re.compile(r"^([а-я])\s?\)\s*(\S.*)$")
 _SUBLETTER_RE = re.compile(r"^([а-я])\1\)\s*(\S.*)$")
 _ART_RE = re.compile(r"^(?:Чл\.|Член)\s*\d+(?:[а-я]\d*|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.")
 _PARA_START_RE = re.compile(r"^\(\d+[а-я]?\)\s")
 #: "Създават се ал. 8 – 11:", "Създава се нова ал. 3:"
 _NEW_PARAS_RE = re.compile(r"[Сс]ъздава(?:т)?\s+(?:се\s+)?(?:нова\s+|нови\s+)?ал\.\s*[^:]*:$")
+#: "и) създават се т. 35 - 53:", "Създава се т. 8:", "се създават т. 8 и 9:"
+_NEW_POINTS_RE = re.compile(
+    r"[Сс]ъздава(?:т)?\s+се\s+(?:нова\s+|нови\s+)?т\.\s*(\d+)(?:\s*(?:[-–—]|и)\s*(\d+))?:$"
+)
+_BARE_POINT_RE = re.compile(r"^(\d+)\.\s+\S")
 
 
 def _suffix(ch: str | None) -> int:
@@ -139,6 +148,19 @@ def _stray_close(lines: list[str], i: int, stack: list[Instruction], depth: int)
     ):
         stack[-1].payload[-1] = line[:-2].rstrip() + ";"
         return 1
+    # "3. Създават се т. 8 – 11: „8. Данни за проверка на подписа“ са … 9. „Устройство …“ е …
+    # 11. … сам на себе си.“" (ДВ бр. 100/2010, § 39 on ЗЕДЕУУ ДР § 1): the term's opening
+    # quote left out, so the first point seemed to close the new text; the points named go on
+    if (
+        depth <= 0
+        and stack
+        and (np := _NEW_POINTS_RE.search(stack[-1].text)) is not None
+        and np[2]
+        and (bm := _BARE_POINT_RE.match(nxt)) is not None
+    ):
+        nums = [int(x[1]) for p in stack[-1].payload if (x := re.match(r"„?(\d+)\.\s", p))]
+        if nums and int(bm[1]) == nums[-1] + 1 <= int(np[2]):
+            return 1
     # "§ 58. Създават се чл. 63а - 63г: „Чл. 63а. … Чл. 63в. … ал. 1.“ / Чл. 63г. (1) …"
     # (ДВ бр. 70/2008, ЗПБ): the quote closed one article early; the next article of the
     # new ones follows it
@@ -164,6 +186,23 @@ _VERB_RE = re.compile(
 )
 
 
+def _bare_point(line: str, prev: str, st: list[int]) -> list[int] | None:
+    """The state of new points set without an opening quote after ``line``, or None when
+    ``line`` is no longer one of them: the next number up to the last named, or the next
+    буква after a lead-in ending in a colon."""
+    if _SEC_RE.match(line) or _CLOSING_RE.match(line) or parse_zone(line) is not None:
+        return None
+    last, hi, letter, bal = st
+    if (pm := _BARE_POINT_RE.match(line)) is not None:
+        n = int(pm[1])
+        return [n, hi, 0, bal] if n == last + 1 and n <= hi else None
+    if (lm := _LETTER_RE.match(line)) is not None and len(lm[1]) == 1:
+        k = letter_index(lm[1])
+        if (letter == 0 and k == 1 and prev.rstrip().endswith(":")) or (letter and k == letter + 1):
+            return [last, hi, k, bal]
+    return None
+
+
 def _next_item(line: str, stack: list[Instruction]) -> bool:
     """ "1. Точки 11 – 14 се изменят така: „11. … 14. „Застраховки „Живот“ са … услуги.“ /
     2. Точки 22 и 23 се отменят." (ДВ бр. 106/2008, § 18 of the ЗИД на ЗДДФЛ): the new text
@@ -175,7 +214,17 @@ def _next_item(line: str, stack: list[Instruction]) -> bool:
     if m is None or m.group(2) or int(m.group(1)) != stack[1].path[-1].n + 1:
         return False
     nums = [int(x.group(1)) for p in stack[-1].payload if (x := re.match(r"„?(\d+)\.\s", p))]
-    return bool(nums) and nums[-1] + 1 != int(m.group(1)) and _VERB_RE.search(line) is not None
+    # "2. В § 2:" after "и) създават се т. 69 – 86: „69. … 86. … контрол.“" whose term
+    # „… „Брент“ left a quote open (ДВ бр. 81/2025, § 64 on ЗОИК ДР): a context of its own
+    return (
+        bool(nums)
+        and nums[-1] + 1 != int(m.group(1))
+        and (
+            _VERB_RE.search(line) is not None
+            or re.match(r"^\d+\.\s+В\s+(?:§|чл\.|ал\.|т\.)\s*\d+[а-я]?(?:,\s*ал\.\s*\d+)?:$", line)
+            is not None
+        )
+    )
 
 
 #: "§ 39. Създава се глава шеста „а“. „Г л а в а ш е с т а „а “" (ДВ бр. 66/2002, ЗПРПМ) and "§
@@ -317,13 +366,52 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
     # "a) в ал. 1:" with a Latin „a“ (ДВ бр. 16/2013, § 30, т. 3 on the ЗЧРБ): a letter that
     # only looks Cyrillic is the Cyrillic one
     lines = [_LATIN_LETTER_RE.sub(lambda m: m[1].translate(_LATIN_TO_CYR), x) for x in lines]
+    # "§ 24. B § 1 от допълнителните разпоредби …" (ДВ бр. 54/2025 on ЗТТСТИ), "B чл. 47, ал. 1
+    # се създава т. 12:" (ДВ бр. 100/2019 on ЗАДС): a Latin „B“ for the preposition „В“
+    lines = [_LATIN_B_RE.sub(r"\1В", x) for x in lines]
+    # "В чл. 18, ал. 3т. 2 и 3 се изменят така:" (ДВ бр. 24/2018, § 53 on ЗНЗ): „ал. 3, т. 2“
+    lines = [re.sub(r"^([^„]*?\bал\.\s*\d+)т\.(?=\s*\d)", r"\1, т.", x) for x in lines]
+    # „(1a) Разрешение …“ after "Създава се ал. 1а:" (ДВ бр. 22/2024, ЗОБВВПИ чл. 54): a
+    # designator's Latin look-alike letter is the Cyrillic one
+    lines = [
+        _LATIN_SUFFIX_RE.sub(lambda m: m[1] + m[2].translate(_LATIN_TO_CYR) + m[3], x)
+        for x in lines
+    ]
     tops: list[Instruction] = []
     stack: list[Instruction] = []  # sec, item, letter, subletter
     zone: Zone | None = None
     depth = 0
     bare = False  # an article set as new text without its opening quote (ДВ бр. 43/2002)
     bare_paras = False  # алинеи set as new text without their opening quote
+    # new points set without their opening quote: [last point, last point named, last letter,
+    # quote balance] (precision round 12)
+    bare_pts: list[int] | None = None
     for i, line in enumerate(lines):
+        if bare_pts is not None:
+            bare_pts = _bare_point(line, lines[i - 1], bare_pts)
+            if bare_pts is not None:
+                stack[-1].payload.append(line)
+                bare_pts[3] += _quote_balance(line)
+                if bare_pts[3] <= 0:
+                    bare_pts = None
+                continue
+        if (
+            stack
+            and not stack[-1].payload
+            and depth <= 0
+            and (np := _NEW_POINTS_RE.search(stack[-1].text)) is not None
+            and (bp := _BARE_POINT_RE.match(line)) is not None
+            and int(bp[1]) == int(np[1])
+        ):
+            # "и) създават се т. 35 - 53:" + "35. „повторно нарушение“ е …" … "53. … запаси.“"
+            # (ДВ бр. 70/2008, § 83 on ЗПБ ДР § 1): the new points with no opening quote,
+            # numbered on from the one named, their буквы after a lead-in, until the quote
+            # closes or the numbers stop
+            stack[-1].payload.append("„" + line)
+            bare_pts = [int(bp[1]), int(np[2] or np[1]), 0, 1 + _quote_balance(line)]
+            if bare_pts[3] <= 0:
+                bare_pts = None
+            continue
         if bare:
             if (
                 _SEC_RE.match(line)
@@ -388,6 +476,17 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
             stack = []
             zone = None
             continue
+        if (
+            depth <= 0
+            and stack
+            and not stack[-1].payload
+            and stack[-1].text.rstrip().endswith(":")
+            and re.match(r"^[“”]\s*[А-Я]", line)
+        ):
+            # "2. В чл. 12б, ал. 1 се създава изречение второ:" / "“ Наредбата не се прилага за
+            # превоз на:" / "1. пътници …" (ДВ бр. 102/2005, § 2 on ЗАП): the new text's opening
+            # quote typed the wrong way round
+            line = "„" + line[1:].lstrip()  # noqa: PLW2901
         if line.startswith("„") and stack:
             stack[-1].payload.append(line)
             depth = _stray_close(lines, i, stack, _quote_balance(line))

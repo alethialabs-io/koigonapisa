@@ -157,8 +157,11 @@ _WORDS = r"(?:думите|думата|числото|числата|цифра
 _PUNCT = r"(?:се\s+поставя\s+(?:запетая|точка\s+и\s+запетая|точка|тире|двоеточие)\s+и\s+)?"
 #: "след думите „X“ съюзът „и“ се заменя със запетая" = replace "X и" with "X,".
 RE_CONJ_COMMA = _rx(
-    r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+(?:съюзът|съюза|думата)\s+(?P<old>" + _Q
-    + r")\s+се\s+заменя\s+(?:със|с)\s+запетая"
+    # "след думите „Министерството на вътрешните работи“ думите „или е“ се заменят със
+    # запетая" (ДВ бр. 101/2018 on ЗА ДР § 1, т. 1; ЗППК ДР § 5): words, not only a conjunction
+    # (precision round 12)
+    r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+(?:съюзът|съюза|думата|думите|"
+    r"предлогът)\s+(?P<old>" + _Q + r")\s+се\s+заменя(?:т)?\s+(?:със|с)\s+запетая"
 )  # fmt: skip
 #: "след думите „X“ съюзът „или“ се заличава" (ДВ бр. 14/2020, § 13, ЗДДФЛ): delete the
 #: conjunction that follows X, not every "или" of the unit.
@@ -1084,8 +1087,21 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
     km = _KW_START.match(body)
     if km is not None and (cm := parse_citation(body, 0)) is not None and cm.targets:
         zone = cm.zone or ctx.zone
-        many = tuple(_merge(ctx.path, _apply_zone(p, zone)) for p in _expand(list(cm.targets)))
-        path = _merge(ctx.path, _apply_zone(cm.targets[-1].start, zone))
+        within = ctx.path
+        if (
+            ctx.sole
+            and not ctx.path
+            and ctx.zone is not None
+            and cm.zone is None
+            and cm.targets[-1].start
+            and cm.targets[-1].start[0].t in ("para", "item")
+        ):
+            # "§ 108. В допълнителната разпоредба се правят следните изменения …: 2. В т. 5
+            # думите …" (ДВ бр. 87/2009 on ЗПУ): the points of the sole § of that zone, as
+            # „Точка 16 се отменя.“ of the same § already reads
+            within = (Segment(t="sec", n=1, zone=ctx.zone),)
+        many = tuple(_merge(within, _apply_zone(p, zone)) for p in _expand(list(cm.targets)))
+        path = _merge(within, _apply_zone(cm.targets[-1].start, zone))
         ctx = _Ctx(ctx.act, path, zone, ctx.stacked, many if len(many) > 1 else ())
         rest = body[cm.end :].strip(" ,")
         # "В чл. 536 от Гражданския процесуален кодекс (обн., …) се създава ал. 3" (ДВ бр.
@@ -1215,6 +1231,55 @@ _PUNCT_REWRITES: list[tuple[regex.Pattern[str], Any]] = [
             r"„(?P<y>[^„“]+)“"
         ),
         r"думите „\g<x> \g<c>“ се заменят с „\g<x>, \g<y>“",
+    ),
+    # "В т. 9 след думата „преустройство“ се поставя запетая, съюзът „и“ се заличава и се
+    # добавя „основен ремонт и основно“" (ДВ бр. 26/2016, § 1 on ЗУЕС чл. 6, ал. 1, т. 9 and
+    # 12): the conjunction gives way to a comma and the words; main struck out every „и“
+    (
+        regex.compile(
+            r"след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+се\s+(?:поставя|добавя)\s+запетая\s*"
+            r"(?:,|\s+и)\s+(?:съюзът|съюза|предлогът)\s+„(?P<c>[^„“]+)“\s+се\s+заличава\s+и\s+"
+            r"се\s+добавя\s+„(?P<y>[^„“]+)“"
+        ),
+        r"думите „\g<x> \g<c>“ се заменят с „\g<x>, \g<y>“",
+    ),
+    # "след думите „чл. 46, ал. 1, т. 7“ се добавя запетая и съюзът „и“ се заличава" (ДВ бр.
+    # 86/2023, § 85 on ЗВ чл. 56, ал. 3; § 74 on ЗЕ чл. 36ж, ал. 3; ДВ бр. 43/2025 on ЗНИ чл. 2,
+    # т. 2): the conjunction after the words gives way to a comma; read without its place,
+    # every „и“ of the unit went (precision round 12)
+    (
+        regex.compile(
+            r"след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+се\s+(?:поставя|добавя)\s+запетая\s*(?:,|\s+и)\s+"
+            # "…, съюзът „и“ се заличава, а …" (ДВ бр. 64/2025 on ЗДвП чл. 143, ал. 16)
+            r"(?:съюзът|съюза|предлогът)\s+„(?P<c>[^„“]+)“\s+се\s+заличава"
+        ),
+        r"думите „\g<x> \g<c>“ се заменят с „\g<x>,“",
+    ),
+    # "В т. 3 след думите „регистровия номер“ запетаята и съюзът „и“ се заличават и се поставя
+    # точка и запетая" (ДВ бр. 24/2026, § 55 on ЗМГО чл. 98, ал. 2, т. 3)
+    (
+        regex.compile(
+            r"след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+запетаята\s+и\s+(?:съюзът|съюза)\s+"
+            r"„(?P<c>[^„“]+)“\s+се\s+заличават\s+и\s+се\s+поставя\s+точка\s+и\s+запетая"
+        ),
+        r"думите „\g<x>, \g<c>“ се заменят с „\g<x>;“",
+    ),
+    # "В т. 4 преди думите „чл. 51б“ съюзът „и“ се заличава и се поставя запетая" (ДВ бр.
+    # 101/2016, § 5 on ЗТТСТИ чл. 52, ал. 1, т. 4): the conjunction before the words gives way
+    # to a comma; read as „и“ struck out, every „и“ of the point went (precision round 12)
+    (
+        regex.compile(
+            r"преди\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+(?:съюзът|съюза|предлогът)\s+"
+            r"„(?P<c>[^„“]+)“\s+се\s+заличава\s+и\s+(?:се\s+поставя|поставя\s+се)\s+запетая"
+        ),
+        r"думите „\g<c> \g<x>“ се заменят с „, \g<x>“",
+    ),
+    (
+        regex.compile(
+            r"преди\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+(?:съюзът|съюза|предлогът)\s+"
+            r"„(?P<c>[^„“]+)“\s+се\s+заличава(?!\s+и\s+(?:се\s+поставя|поставя\s+се))"
+        ),
+        r"думите „\g<c> \g<x>“ се заменят с „\g<x>“",
     ),
     # "след думите „ограничена процедура“ запетаята се заменя със съюза „и“"
     (
@@ -1586,8 +1651,10 @@ _WHOLE_ANNEXES_RE = regex.compile(
 _WHOLE_ANNEX_RE = regex.compile(
     r"^(?:(?P<rep>[Пп]риложение(?:то)?(?:\s*№\s*(?P<n>\d+)(?P<s>[а-яa])?)?)(?:\s+към\s+[^„:]*?)?"
     r"\s+се\s+изменя\s+така"
-    r"|(?:[Сс]ъздава\s*се|[Сс]е\s+създава)\s*(?:ново\s+)?(?P<ins>приложение\s*№\s*(?P<n2>\d+)"
-    r"(?P<s2>[а-яa])?)(?:\s+към\s+[^„:]*?)?)\s*[:.]?\s*$"
+    r"|(?:[Сс]ъздава\s*се|[Сс]е\s+създава)\s*(?:ново\s+)?(?P<ins>приложение(?:\s*№\s*(?P<n2>\d+)"
+    # "Създава се приложение към чл. 13, ал. 3:" (ДВ бр. 18/2025 on ЗВП (2011)): the act's one
+    # annex, unnumbered (precision round 12)
+    r"(?P<s2>[а-яa])?|(?=\s+към\s)))(?:\s+към\s+[^„:]*?)?)\s*[:.]?\s*$"
 )
 
 
@@ -2001,6 +2068,26 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # "Приложение № 2 към чл. 6, ал. 1, т. 2 и 3 се изменя така:", "Създава се приложение
         # № 2а към чл. 35а:" (ДВ бр. 94/2007, §§ 61 – 65, ЗБР): the annex whole, with its units
         kind, seg = aw
+        body = [x for x in payload[1:] if x.strip(" „“")]
+        if body and all(regex.match(r"^„?\(?Забележка\s+на\s+редакцията", x) for x in body):
+            # "„Приложение към чл. 99а, ал. 1 / Забележка на редакцията: виж приложението в
+            # PDF-а на броя“" (ДВ бр. 60/2012 on ЗДвП): the annex is in the issue's PDF only;
+            # it is made with its heading, the editor's note being no text of the law
+            # (precision round 12)
+            heading_only = [payload[0].rstrip("“") + "“"]
+            return [AmendOp(kind=kind, unit=unit, raw=text, act=ctx.act, targets=[(seg,)],
+                            payload=heading_only, note="whole annex")], ctx  # fmt: skip
+        if any(regex.match(r"^„?\(?Забележка\s+на\s+редакцията", x) for x in body):
+            # the annex cut from the issue PDF follows the note (build.with_pdf_annexes): the
+            # note goes, the text stays
+            payload = [
+                payload[0],
+                *(
+                    x
+                    for x in payload[1:]
+                    if not regex.match(r"^„?\(?Забележка\s+на\s+редакцията", x)
+                ),
+            ]
         return [AmendOp(kind=kind, unit=unit, raw=text, act=ctx.act, targets=[(seg,)],
                         payload=payload, note="whole annex")], ctx  # fmt: skip
     if (mw := _HEADING_RENUMBER_WHOLE_RE.match(text.strip())) is not None and payload:

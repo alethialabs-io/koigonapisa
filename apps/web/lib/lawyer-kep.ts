@@ -258,8 +258,8 @@ const normal = (s: string) => s.normalize("NFC").replace(/\s+/g, " ").trim();
 
 /**
  * Whether a PDF signed after a full rewrite still shows our statement: its pages' text, read by
- * PDF.js (6.x: no eval; here no font loading, no WebAssembly decoders, 10 s at most), contains the statement's lines in order,
- * code included. Called only for a PDF whose one signature covers the whole file (pdfSignature),
+ * PDF.js (6.x has no eval; here no font loading, no WebAssembly decoders, 10 s at most),
+ * contains the statement's lines in order, code included. Called only for a PDF whose one signature covers the whole file (pdfSignature),
  * so the text read is the text signed.
  */
 export async function pdfShowsStatement(file: Uint8Array, c: KepChallenge, timeoutMs = 10_000): Promise<boolean> {

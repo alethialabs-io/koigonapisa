@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# The qualified CAs a lawyer's КЕП may chain to (docs/REVIEW-LAWYERS.md §3, lib/lawyer-kep.ts).
+# Once a week: download the EU List of Trusted Lists, check its signature against the pinned
+# Commission certificates (scripts/data/lotl-signers.pem), then the Bulgarian Trusted List's
+# signature against the certificates the LOTL names for it, and write the granted CA/QC
+# services to apps/web/data/kep-trusted-list.json. A signature that does not verify fails the
+# job and changes nothing. Committed only when the list changed; then the site redeploys.
+name: trusted-list
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write  # a push by this token starts no workflow: start the deploy by dispatch
+concurrency:
+  group: trusted-list
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Fetch and verify
+        run: uv run --no-project --with signxml==5.6.1 --with lxml python scripts/update-trusted-list.py
+      - name: Commit if changed
+        run: |
+          git add apps/web/data/kep-trusted-list.json
+          if git diff --cached --quiet; then echo "trusted list unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: Bulgarian Trusted List for КЕП sign-in (run ${GITHUB_RUN_ID})"
+          git push origin HEAD:main
+          gh workflow run deploy-azure.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

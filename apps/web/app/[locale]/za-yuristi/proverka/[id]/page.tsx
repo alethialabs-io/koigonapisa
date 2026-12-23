@@ -13,7 +13,7 @@ import { adjudicating } from "@/lib/lawyer";
 import { buildDossier } from "@/lib/lawyer-dossier";
 import { REGISTRY, decisionFor, queue, verdictsFor } from "@/lib/lawyer-data";
 import { currentSession } from "@/lib/lawyer-session";
-import { signOut, submitVerdict } from "../../actions";
+import { signOut, submitKep, submitVerdict } from "../../actions";
 
 // Per request: the form depends on the lawyer's session cookie.
 export const dynamic = "force-dynamic";
@@ -88,6 +88,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ locale:
         <h2 id="answer" className="sr-only">{t("answerTitle")}</h2>
         <LawyerVerifyForm
           action={submitVerdict}
+          kepAction={submitKep}
           finding={f.id}
           signedIn={session ? { id: session.id, verified: Boolean(REGISTRY[session.id]) } : undefined}
           nextHref={next && next.finding.id !== f.id ? `/za-yuristi/proverka/${next.finding.id}` : undefined}

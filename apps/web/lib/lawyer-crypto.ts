@@ -23,7 +23,7 @@ import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, 
 import type { Finding, Unit } from "@murtvi/schema";
 import { nearestUnit, normalizeNumber, versionAt, type Route } from "./lawyer";
 
-export type Purpose = "email" | "session" | "approve";
+export type Purpose = "email" | "session" | "approve" | "kep" | "kep-bind";
 
 const key = (secret: string, label: string) => createHash("sha256").update(`${label}\u0000${secret}`).digest();
 

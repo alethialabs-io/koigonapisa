@@ -175,8 +175,9 @@ def _trusted(issue: dict, trusted: set[str]) -> bool:
 def collect_lawyers(issues: list[dict], trusted: set[str]) -> tuple[list[dict], dict[str, dict]]:
     """(verdicts, registry) from the site's lawyer issues (module doc).
 
-    A registry entry counts once a maintainer approved it (``by: maintainer``) or the register
-    check passed (label ``register-ok``); ``revoked`` on any of the id's issues revokes it.
+    A registry entry counts once a maintainer approved it (``by: maintainer``), the site checked a
+    КЕП and the register (``by: kep``) or the CI register check passed (``by: register`` and the
+    label ``register-ok``); ``revoked`` on any of the id's issues revokes it.
 
     >>> bot = {"login": "bot"}
     >>> reg = lambda n, rec, labels=(): {"number": n, "url": f"u/{n}", "createdAt": "2026-12-23T10:00:00Z",
@@ -184,9 +185,11 @@ def collect_lawyers(issues: list[dict], trusted: set[str]) -> tuple[list[dict], 
     ...     "body": LAWYER_REGISTRY + "\\n```json\\n" + json.dumps({"v": 1, **rec}) + "\\n```"}
     >>> _, r = collect_lawyers([reg(1, {"id": "L-a", "route": "academic", "by": "maintainer"}),
     ...     reg(2, {"id": "L-b", "route": "advocate", "by": "register", "name": "Анна", "number": "1100"}),
-    ...     reg(3, {"id": "L-c", "route": "advocate", "by": "register", "number": "7"}, ["register-ok"])], {"bot"})
-    >>> sorted(r), r["L-c"]
-    (['L-a', 'L-c'], {'route': 'advocate', 'verified': '2026-12-23', 'by': 'register'})
+    ...     reg(3, {"id": "L-c", "route": "advocate", "by": "register", "number": "7"}, ["register-ok"]),
+    ...     reg(4, {"id": "L-k", "route": "notary", "by": "kep"}),
+    ...     reg(5, {"id": "L-x", "route": "notary", "by": "anything"})], {"bot"})
+    >>> sorted(r), r["L-c"], r["L-k"]["by"]
+    (['L-a', 'L-c', 'L-k'], {'route': 'advocate', 'verified': '2026-12-23', 'by': 'register'}, 'kep')
     """
     verdicts: list[dict] = []
     registry: dict[str, dict] = {}
@@ -205,7 +208,7 @@ def collect_lawyers(issues: list[dict], trusted: set[str]) -> tuple[list[dict], 
                 revoked.add(rid)
                 continue
             by = rec.get("by")
-            ok = by == "maintainer" or (by == "register" and "register-ok" in labels)
+            ok = by in ("maintainer", "kep") or (by == "register" and "register-ok" in labels)
             if not ok:
                 continue
             entry = {"route": route, "verified": day, "by": by}

@@ -4,7 +4,8 @@
 import "server-only";
 import { cookies } from "next/headers";
 import type { IdentityInput, Route, VerdictInput } from "./lawyer";
-import { lawyerSecret, seal, unseal } from "./lawyer-crypto";
+import { lawyerSecret, seal, same, unseal } from "./lawyer-crypto";
+import { KEP_TTL, type KepChallenge } from "./lawyer-kep";
 
 /** The sealed cookie that keeps a lawyer signed in after the email link (lawyer-crypto.ts). */
 export const SESSION_COOKIE = "kn_lawyer";
@@ -19,6 +20,37 @@ export interface Session {
 export interface EmailToken {
   identity: IdentityInput;
   verdict?: VerdictInput;
+}
+
+/** The КЕП statement's token: what is being signed, who says they sign it, the answer waiting. */
+export interface KepToken {
+  challenge: KepChallenge;
+  identity: IdentityInput;
+  verdict?: VerdictInput;
+}
+
+/** Binds a КЕП statement to the browser that asked for it: a signed file alone signs nobody in. */
+export const KEP_COOKIE = "kn_kep";
+
+export async function bindKep(nonce: string, secret: string): Promise<void> {
+  (await cookies()).set(KEP_COOKIE, seal({ nonce }, "kep-bind", secret, KEP_TTL), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: KEP_TTL / 1000,
+  });
+}
+
+/** Whether this browser asked for the statement with `nonce`. */
+export async function boundKep(nonce: string, secret: string): Promise<boolean> {
+  const raw = (await cookies()).get(KEP_COOKIE)?.value;
+  const data = raw ? unseal<{ nonce: string }>(raw, "kep-bind", secret) : undefined;
+  return Boolean(data && same(data.nonce, nonce));
+}
+
+export async function unbindKep(): Promise<void> {
+  (await cookies()).delete(KEP_COOKIE);
 }
 
 /** The maintainer's approval link: the pseudonym, the route, a name only if the lawyer opted in. */

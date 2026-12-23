@@ -49,16 +49,30 @@ const flag = z
   .optional()
   .transform((v) => ["on", "yes", "true", "1"].includes(v ?? ""));
 
-export const IdentityInput = z.object({
+/** How a lawyer proves who they are the first time: a КЕП-signed statement, or an email link. */
+export const PROOFS = ["kep", "email"] as const;
+export type Proof = (typeof PROOFS)[number];
+
+const identityFields = {
   name: text(LAWYER_LIMITS.name).min(3),
   route: z.enum(ROUTES),
   /** Колегия/личен номер, ЕГН-free: the number the public register lists. */
   number: text(LAWYER_LIMITS.number).min(1).regex(/^[\p{L}\p{N} ./\-№]+$/u, "number"),
-  email: text(LAWYER_LIMITS.email).pipe(z.email()),
   publicName: z.boolean(),
   consent: z.literal(true),
+};
+
+/** The email link's identity: the email is required. */
+export const IdentityInput = z.object({ ...identityFields, email: text(LAWYER_LIMITS.email).pipe(z.email()) });
+/** The КЕП's identity: no email needed (the signature proves the person). */
+export const KepIdentityInput = z.object({
+  ...identityFields,
+  email: text(LAWYER_LIMITS.email)
+    .optional()
+    .transform((v) => (v ? v : undefined))
+    .pipe(z.email().optional()),
 });
-export type IdentityInput = z.infer<typeof IdentityInput>;
+export type IdentityInput = z.infer<typeof KepIdentityInput>;
 
 export const VerdictInput = z.object({
   finding: text(200).min(1).regex(/^[a-z0-9][a-z0-9_\-/]*$/, "finding"),
@@ -91,11 +105,14 @@ function errorsOf(issues: readonly { path: PropertyKey[]; code: string; message:
   return out;
 }
 
-/** A verdict submission; with `identity`, the lawyer's details too (no session yet). */
+/**
+ * A verdict submission; with `identity`, the lawyer's details too (no session yet), checked for
+ * the chosen proof (`how`: a КЕП needs no email).
+ */
 export function parseLawyerForm(
   form: FormData,
   identity: boolean,
-): { ok: true; verdict: VerdictInput; identity?: IdentityInput } | { ok: false; errors: LawyerErrors } {
+): { ok: true; verdict: VerdictInput; identity?: IdentityInput; how: Proof } | { ok: false; errors: LawyerErrors } {
   const { get, on } = fields(form);
   const v = VerdictInput.safeParse({
     finding: get("finding"),
@@ -104,8 +121,9 @@ export function parseLawyerForm(
     note: get("note"),
     conflict: on("conflict"),
   });
+  const how: Proof = get("how") === "kep" ? "kep" : "email";
   const id = identity
-    ? IdentityInput.safeParse({
+    ? (how === "email" ? IdentityInput : KepIdentityInput).safeParse({
         name: get("name"),
         route: get("route"),
         number: get("number"),
@@ -116,7 +134,7 @@ export function parseLawyerForm(
     : undefined;
   const errors = { ...(v.success ? {} : errorsOf(v.error.issues)), ...(id && !id.success ? errorsOf(id.error.issues) : {}) };
   if (!v.success || (id && !id.success)) return { ok: false, errors };
-  return { ok: true, verdict: v.data, ...(id?.success ? { identity: id.data } : {}) };
+  return { ok: true, verdict: v.data, how, ...(id?.success ? { identity: id.data } : {}) };
 }
 
 /** Register numbers are compared without spaces, dots and the „№“ sign, in upper case. */
@@ -150,13 +168,20 @@ export interface RegistryRecord {
   v: 1;
   id: string;
   route: Route;
-  /** `maintainer`: a maintainer looked the lawyer up; `register`: the CI job will. */
-  by: "maintainer" | "register";
+  /**
+   * `kep`: signed in with a qualified signature whose name the public register lists under the
+   * number (checked by the site, lawyer-kep.ts and lawyer-register.ts); `maintainer`: a
+   * maintainer looked the lawyer up; `register`: the CI job will.
+   */
+  by: VerifiedBy;
   /** Only when the lawyer opted in. */
   name?: string;
   /** Only for `register`, which needs it, and only when the lawyer opted in. */
   number?: string;
 }
+
+export const VERIFIED_BY = ["kep", "maintainer", "register"] as const;
+export type VerifiedBy = (typeof VERIFIED_BY)[number];
 
 export const VERDICT_MARKER = "<!-- koigonapisa:lawyer-verdict v1 -->";
 export const REGISTRY_MARKER = "<!-- koigonapisa:lawyer v1 -->";
@@ -221,15 +246,17 @@ export function registryIssue(rec: RegistryRecord, siteUrl: string): IssueDraft 
     `**Юрист:** ${rec.id}`,
     `**Регистър:** ${ROUTE_REGISTER_BG[rec.route]}`,
     `**Име:** ${who}`,
-    rec.by === "maintainer"
-      ? "**Проверка:** поддържащ провери вписването в публичния регистър."
-      : "**Проверка:** очаква автоматичната проверка в Единния регистър на адвокатите (verify-lawyers).",
+    rec.by === "kep"
+      ? "**Проверка:** вход с КЕП; името от подписа е вписано под посочения номер в публичния регистър."
+      : rec.by === "maintainer"
+        ? "**Проверка:** поддържащ провери вписването в публичния регистър."
+        : "**Проверка:** очаква автоматичната проверка в Единния регистър на адвокатите (verify-lawyers).",
     "",
     block(REGISTRY_MARKER, rec),
     "",
     `Записано през ${siteUrl}/za-yuristi. Имейлът никога не се публикува.`,
   ].join("\n");
-  return { title: `[Юрист ${rec.by === "maintainer" ? "проверен" : "за проверка"}] ${rec.id}`, body, labels: ["lawyer-registry"] };
+  return { title: `[Юрист ${rec.by === "register" ? "за проверка" : "проверен"}] ${rec.id}`, body, labels: ["lawyer-registry"] };
 }
 
 export const ROUTE_REGISTER_BG: Record<Route, string> = {
@@ -240,11 +267,11 @@ export const ROUTE_REGISTER_BG: Record<Route, string> = {
 };
 
 /**
- * Where a maintainer looks a lawyer up, when we know the official address. (The notaries'
- * chamber's old domain now redirects elsewhere: look it up from the Ministry of Justice.)
+ * Where a maintainer looks a lawyer up, when we know the official address.
  */
 export const ROUTE_REGISTER_URL: Partial<Record<Route, string>> = {
   advocate: "https://bar-register.bg/search",
+  notary: "https://notary-chamber.bg/bg/notaries",
   magistrate: "https://www.vss.justice.bg",
   academic: "https://rad.nacid.bg",
 };
@@ -270,7 +297,7 @@ export interface StoredVerdict {
 export interface StoredLawyer {
   route: Route;
   verified: string;
-  by: "maintainer" | "register";
+  by: VerifiedBy;
   name?: string;
   revoked?: boolean;
 }

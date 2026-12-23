@@ -1,0 +1,168 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import * as pkijs from "pkijs";
+import { describe, expect, it } from "vitest";
+import {
+  KEP_MAX_BYTES,
+  NonceLedger,
+  holderName,
+  kepCode,
+  kepPdf,
+  kepStatement,
+  ocspAnswer,
+  verifyKep,
+  type KepChallenge,
+  type RevocationCheck,
+  type TrustedList,
+} from "@/lib/lawyer-kep";
+
+const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "kep");
+const file = (n: string) => new Uint8Array(readFileSync(path.join(dir, n)));
+const challenge = JSON.parse(readFileSync(path.join(dir, "challenge.json"), "utf8")) as KepChallenge;
+const trustedPath = path.join(dir, "trusted-list.json");
+// read lazily: make.py writes it after the statement fixtures (step 3)
+const trusted = (existsSync(trustedPath) ? JSON.parse(readFileSync(trustedPath, "utf8")) : { services: [] }) as TrustedList;
+const now = new Date(challenge.issued + 2 * 60_000);
+const good: RevocationCheck = async () => "good";
+const check = (n: string | Uint8Array, opts: { c?: KepChallenge; at?: Date; revocation?: RevocationCheck; tl?: TrustedList } = {}) =>
+  verifyKep(typeof n === "string" ? file(n) : n, opts.c ?? challenge, { trusted: opts.tl ?? trusted, now: opts.at ?? now, revocation: opts.revocation ?? good });
+const pem = (n: string) => {
+  const b64 = readFileSync(path.join(dir, n), "utf8").replace(/-----[A-Z ]+-----/g, "").replace(/\s+/g, "");
+  return pkijs.Certificate.fromBER(Buffer.from(b64, "base64"));
+};
+
+describe("the statement", () => {
+  it.runIf(process.env.KEP_FIXTURES)("writes the statement fixtures (make.py, step 2)", () => {
+    writeFileSync(path.join(dir, "statement.txt"), kepStatement(challenge));
+    writeFileSync(path.join(dir, "statement.pdf"), kepPdf(challenge));
+  });
+
+  it("is the same text and PDF every time for one challenge", () => {
+    expect(kepStatement(challenge)).toBe(readFileSync(path.join(dir, "statement.txt"), "utf8"));
+    expect(Buffer.from(kepPdf(challenge)).equals(readFileSync(path.join(dir, "statement.pdf")))).toBe(true);
+  });
+
+  it("names the person, the register, the number and the code", () => {
+    const s = kepStatement(challenge);
+    expect(s).toContain(`Име: ${challenge.name}`);
+    expect(s).toContain("Единен регистър на адвокатите");
+    expect(s).toContain(`Номер: ${challenge.number}`);
+    expect(s).toContain(`Код: ${kepCode(challenge.nonce)}`);
+    expect(kepCode("3f9a1c20b7")).toBe("3F9A-1C20-B7");
+  });
+});
+
+describe("verifyKep: accepted", () => {
+  for (const n of ["good.p7s", "good-detached.p7s", "good-pem.p7s", "good.pdf", "intermediate.p7s"]) {
+    it(n, async () => {
+      const r = await check(n);
+      expect(r).toEqual({ ok: true, name: "Anna Ivanova", tsp: "Test QTSP" });
+      // the made-up ЕГН in the certificate's serialNumber never comes back
+      expect(JSON.stringify(r)).not.toContain("1234567890");
+    });
+  }
+
+  it("a base64 text of the signature", async () => {
+    expect((await check(new TextEncoder().encode(Buffer.from(file("good.p7s")).toString("base64")))).ok).toBe(true);
+  });
+});
+
+describe("verifyKep: refused", () => {
+  it("another text", async () => expect(await check("wrong-content.p7s")).toEqual({ ok: false, reason: "content" }));
+
+  it("the right file for another challenge (code)", async () => {
+    expect(await check("good.p7s", { c: { ...challenge, nonce: "00000000000000000000" } })).toEqual({ ok: false, reason: "content" });
+    expect(await check("good.pdf", { c: { ...challenge, nonce: "00000000000000000000" } })).toEqual({ ok: false, reason: "content" });
+  });
+
+  it("the right file for another person or number", async () => {
+    expect((await check("good.p7s", { c: { ...challenge, number: "1100099999" } })).ok).toBe(false);
+    expect((await check("good-detached.p7s", { c: { ...challenge, name: "Борис Иванов" } })).ok).toBe(false);
+  });
+
+  it("a certificate that expired", async () => expect(await check("expired.p7s")).toEqual({ ok: false, reason: "expired" }));
+  it("a certificate that is not qualified", async () => expect(await check("not-qualified.p7s")).toEqual({ ok: false, reason: "not-qualified" }));
+  it("a qualified seal, not a signature", async () => expect(await check("seal.p7s")).toEqual({ ok: false, reason: "not-qualified" }));
+  it("a CA no trusted list names", async () => expect(await check("untrusted.p7s")).toEqual({ ok: false, reason: "untrusted" }));
+  it("an empty trusted list", async () => expect(await check("good.p7s", { tl: { services: [] } })).toEqual({ ok: false, reason: "untrusted" }));
+
+  it("a CA the list does not grant for e-signatures", async () => {
+    const tl = { services: trusted.services.map((s) => ({ ...s, forESig: false })) };
+    expect(await check("good.p7s", { tl })).toEqual({ ok: false, reason: "untrusted" });
+  });
+
+  it("a key that may not sign documents", async () => expect(await check("no-keyusage.p7s")).toEqual({ ok: false, reason: "key-usage" }));
+  it("a file over 5 MB", async () => expect(await check(new Uint8Array(KEP_MAX_BYTES + 1))).toEqual({ ok: false, reason: "too-large" }));
+  it("an empty file or garbage", async () => {
+    expect(await check(new Uint8Array())).toEqual({ ok: false, reason: "format" });
+    expect(await check(new TextEncoder().encode("hello"))).toEqual({ ok: false, reason: "format" });
+    expect(await check("statement.pdf")).toEqual({ ok: false, reason: "format" });
+  });
+
+  it("after the challenge expired, or before it was issued", async () => {
+    expect(await check("good.p7s", { at: new Date(challenge.expires + 1) })).toEqual({ ok: false, reason: "time" });
+    expect(await check("good.p7s", { c: { ...challenge, issued: challenge.issued + 3_600_000, expires: challenge.expires + 3_600_000 } })).toEqual({
+      ok: false,
+      reason: "time",
+    });
+  });
+
+  it("a signature that was changed", async () => {
+    const f = file("good.p7s");
+    f[f.length - 5] ^= 0x01;
+    expect((await check(f)).ok).toBe(false);
+  });
+
+  it("a signed PDF changed inside the signed bytes, or with another first part", async () => {
+    const pdf = file("good.pdf");
+    const changed = pdf.slice();
+    changed[pdf.length - 10] ^= 0x01;
+    expect(await check(changed)).toEqual({ ok: false, reason: "signature" });
+    const other = pdf.slice();
+    other[20] ^= 0x01;
+    expect((await check(other)).ok).toBe(false);
+  });
+
+  it("a revoked certificate, or no answer about it", async () => {
+    expect(await check("good.p7s", { revocation: async () => "revoked" })).toEqual({ ok: false, reason: "revoked" });
+    expect(await check("good.p7s", { revocation: async () => "unknown" })).toEqual({ ok: false, reason: "revocation-unavailable" });
+  });
+});
+
+describe("OCSP answers", () => {
+  const ca = () => pem("ca.pem");
+  const signer = () => pem("signer.pem");
+  it("good and revoked, signed by the CA", async () => {
+    expect(await ocspAnswer(file("ocsp-good.der"), signer(), ca(), now)).toBe("good");
+    expect(await ocspAnswer(file("ocsp-revoked.der"), signer(), ca(), now)).toBe("revoked");
+  });
+  it("about another certificate, stale, or garbage: unknown", async () => {
+    expect(await ocspAnswer(file("ocsp-good.der"), ca(), ca(), now)).toBe("unknown");
+    expect(await ocspAnswer(file("ocsp-good.der"), signer(), ca(), new Date(Date.UTC(2040, 0, 1)))).toBe("unknown");
+    expect(await ocspAnswer(new Uint8Array([1, 2, 3]), signer(), ca(), now)).toBe("unknown");
+  });
+  it("signed by someone other than the CA: unknown", async () => {
+    expect(await ocspAnswer(file("ocsp-good.der"), signer(), signer(), now)).toBe("unknown");
+  });
+});
+
+describe("the holder's name", () => {
+  it("given name and surname, never the serialNumber", () => {
+    expect(holderName(pem("signer.pem"))).toBe("Anna Ivanova");
+  });
+});
+
+describe("replays", () => {
+  it("a code works once until it expires", () => {
+    const l = new NonceLedger();
+    expect(l.use("a", 1000, 0)).toBe(true);
+    expect(l.use("a", 1000, 10)).toBe(false);
+    expect(l.use("b", 1000, 10)).toBe(true);
+    // forgotten after expiry; by then the sealed token has expired too
+    expect(l.use("a", 3000, 2000)).toBe(true);
+  });
+});

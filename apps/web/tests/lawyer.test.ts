@@ -124,6 +124,16 @@ describe("the form", () => {
     expect(r.ok && r.identity).toEqual({ ...id, publicName: true, consent: true });
   });
 
+  it("with a КЕП the email is optional, and still checked when given", () => {
+    const id = { name: "Анна Иванова", route: "advocate", number: "1100012345", consent: "on" };
+    const r = parseLawyerForm(form({ ...verdict, ...id, how: "kep" }), true);
+    expect(r.ok && r.how).toBe("kep");
+    expect(r.ok && r.identity?.email).toBeUndefined();
+    expect(parseLawyerForm(form({ ...verdict, ...id, how: "kep", email: "nope" }), true).ok).toBe(false);
+    // without a КЕП the email link needs an address
+    expect(parseLawyerForm(form({ ...verdict, ...id, how: "email" }), true)).toMatchObject({ ok: false, errors: { email: expect.any(String) } });
+  });
+
   it("rejects an unknown answer, classification or route", () => {
     expect(parseLawyerForm(form({ ...verdict, verdict: "maybe" }), false).ok).toBe(false);
     expect(parseLawyerForm(form({ ...verdict, classification: "nonsense" }), false).ok).toBe(false);
@@ -155,6 +165,14 @@ describe("public issues", () => {
     const named = registryIssue({ v: 1, id: "L-1", route: "advocate", by: "register", name: "Анна", number: "1100" }, "https://x");
     expect(named.body).toContain("Анна");
     expect(named.labels).toEqual(["lawyer-registry"]);
+  });
+
+  it("a lawyer checked by КЕП and register: no number, the name only if asked", () => {
+    const kep = registryIssue({ v: 1, id: "L-2", route: "notary", by: "kep" }, "https://x");
+    expect(kep.title).toBe("[Юрист проверен] L-2");
+    expect(kep.body).toContain("вход с КЕП");
+    expect(kep.body).toContain('"by": "kep"');
+    expect(kep.body).not.toContain("number");
   });
 });
 

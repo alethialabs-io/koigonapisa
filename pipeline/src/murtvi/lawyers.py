@@ -9,7 +9,7 @@ GitHub issues:
 
 ``data/reviews/lawyers.json``
     ``{"lawyers": {"L-…": {"route": "advocate", "verified": "2026-12-23",
-    "by": "maintainer|register", "name": "…"}}}``. Only pseudonymous ids: ``name`` is there only
+    "by": "kep|maintainer|register", "name": "…"}}}``. Only pseudonymous ids: ``name`` is there only
     when the lawyer opted in. Ids not in it (not yet checked against a public register) never
     count.
 

@@ -8,11 +8,13 @@ import { Label } from "@alethialabs/ui/label";
 import { Textarea } from "@alethialabs/ui/textarea";
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
-import type { VerdictState } from "@/app/[locale]/za-yuristi/actions";
+import type { KepState, VerdictState } from "@/app/[locale]/za-yuristi/actions";
 import { Link } from "@/i18n/navigation";
 import { CLASSIFICATIONS, LAWYER_LIMITS, LAWYER_VERDICTS, ROUTES } from "@/lib/lawyer";
+import { KepStep } from "./kep-step";
 
 type Action = (prev: VerdictState, form: FormData) => Promise<VerdictState>;
+type KepAction = (prev: KepState, form: FormData) => Promise<KepState>;
 
 const hint = "mt-1 text-[12.5px] text-text-tertiary";
 const choice =
@@ -22,17 +24,19 @@ const BUTTON =
 
 /**
  * „Вярно / Невярно / Не мога да преценя“ with an optional note and legal reading. Without a
- * session (`signedIn` unset) it also asks who the lawyer is; the answer then waits for the
- * email link. Validation is repeated on the server, which also decides whether the answer is
- * a third reviewer's.
+ * session (`signedIn` unset) it also asks who the lawyer is and how they prove it: a КЕП-signed
+ * statement (step 2, KepStep) or the email link; the answer waits for either. Validation is
+ * repeated on the server, which also decides whether the answer is a third reviewer's.
  */
 export function LawyerVerifyForm({
   action,
+  kepAction,
   finding,
   signedIn,
   nextHref,
 }: {
   action: Action;
+  kepAction: KepAction;
   finding: string;
   /** The pseudonym of the signed-in lawyer, and whether the register check is done. */
   signedIn?: { id: string; verified: boolean };
@@ -60,6 +64,9 @@ export function LawyerVerifyForm({
         </div>
       </div>
     );
+  }
+  if (state.status === "kep") {
+    return <KepStep action={kepAction} token={state.token} statement={state.statement} pdf={state.pdf} code={state.code} nextHref={nextHref} />;
   }
   if (state.status === "check-email") {
     return (
@@ -135,6 +142,20 @@ export function LawyerVerifyForm({
             <p className="text-[15px] font-medium">{t("identityTitle")}</p>
             <p className={hint}>{t("identityLede")}</p>
           </div>
+          <fieldset>
+            <legend className="text-[14px]">{t("proof")}</legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <label className={choice}>
+                <input type="radio" name="how" value="kep" defaultChecked={values.how !== "email"} className="accent-[var(--ink)]" />
+                {t("proofKep")}
+              </label>
+              <label className={choice}>
+                <input type="radio" name="how" value="email" defaultChecked={values.how === "email"} className="accent-[var(--ink)]" />
+                {t("proofEmail")}
+              </label>
+            </div>
+            <p className={hint}>{t("proofHint")}</p>
+          </fieldset>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="name">{t("name")}</Label>
@@ -167,7 +188,7 @@ export function LawyerVerifyForm({
             </div>
             <div>
               <Label htmlFor="email">{t("email")}</Label>
-              <Input id="email" name="email" type="email" defaultValue={values.email} maxLength={LAWYER_LIMITS.email} autoComplete="email" required aria-invalid={Boolean(errors.email)} aria-describedby="email-hint email-err" className="mt-1.5" />
+              <Input id="email" name="email" type="email" defaultValue={values.email} maxLength={LAWYER_LIMITS.email} autoComplete="email" aria-invalid={Boolean(errors.email)} aria-describedby="email-hint email-err" className="mt-1.5" />
               <p id="email-hint" className={hint}>{t("emailHint")}</p>
               {err("email")}
             </div>

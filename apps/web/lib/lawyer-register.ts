@@ -1,0 +1,121 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/**
+ * One lookup in a public register for one lawyer who signed in with a КЕП
+ * (docs/REVIEW-LAWYERS.md §3): is the name in their certificate listed under the number they
+ * gave? As scripts/check-bar-register.py: one search for that one number, nothing else read,
+ * nothing kept but the answer.
+ *
+ * - advocates: bar-register.bg (Висш адвокатски съвет), search by „личен номер“;
+ * - notaries: notary-chamber.bg, search by the notary's number.
+ *
+ * Other routes have no public lookup by number: a maintainer checks them.
+ */
+
+import type { Route } from "./lawyer";
+import { namesMatch, textListsName } from "./lawyer-names";
+
+export const REGISTER_UA = "koigonapisa-register-check/1 (one lookup per registration)";
+const BAR_SEARCH = "https://bar-register.bg/search";
+const NOTARY_SEARCH = "https://notary-chamber.bg/bg/notaries";
+const NO_RESULTS = "Няма намерени резултати";
+
+/** `listed`: the name is under the number; `not-listed`: it is not; `unavailable`: no answer. */
+export type RegisterAnswer = "listed" | "not-listed" | "unavailable";
+
+type Fetch = typeof fetch;
+
+/** The routes we can look up automatically. */
+export function lookupRoute(route: Route): boolean {
+  return route === "advocate" || route === "notary";
+}
+
+/** The visible text of a page, without scripts, styles and the form's option lists. */
+export function pageText(raw: string): string {
+  return raw
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<option\b[\s\S]*?<\/option>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&quot;/g, '"')
+    .replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d)))
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Whether the bar register's answer lists `certName` under `number` (check-bar-register.py `listed`). */
+export function barListed(text: string, number: string, certName: string): boolean {
+  if (text.includes(NO_RESULTS) || !text.includes(number)) return false;
+  return textListsName(text, certName);
+}
+
+interface NotaryRow {
+  id: string;
+  name: string;
+  type: string;
+}
+
+/** The notaries listed on a notary-chamber.bg results page. */
+export function notaryRows(raw: string): NotaryRow[] {
+  const rows: NotaryRow[] = [];
+  const field = (block: string, cls: string) => {
+    const m = new RegExp(`class="${cls}"[^>]*>([\\s\\S]*?)</div>`).exec(block);
+    return m ? pageText(m[1]!) : "";
+  };
+  for (const block of raw.split('class="node-notary').slice(1)) {
+    rows.push({ id: field(block, "field-name-field-notary-id"), name: field(block, "field-name-field-first-name"), type: field(block, "field-name-field-notary-type") });
+  }
+  return rows;
+}
+
+/** Whether the notary chamber's answer lists a notary (not an assistant) with this number and name. */
+export function notaryListed(raw: string, number: string, certName: string): boolean {
+  const want = Number(number);
+  return notaryRows(raw).some((r) => r.id !== "" && Number(r.id) === want && /^нотариус$/i.test(r.type.trim()) && namesMatch(certName, r.name));
+}
+
+function cookiesOf(res: Response): string {
+  const all = typeof res.headers.getSetCookie === "function" ? res.headers.getSetCookie() : [];
+  return all.map((c) => c.split(";")[0]).join("; ");
+}
+
+async function barLookup(number: string, certName: string, f: Fetch): Promise<RegisterAnswer> {
+  const form = await f(BAR_SEARCH, { headers: { "User-Agent": REGISTER_UA }, signal: AbortSignal.timeout(30_000) });
+  if (!form.ok) return "unavailable";
+  const html = await form.text();
+  const token =
+    /name="__RequestVerificationToken"[^>]*value="([^"]+)"/.exec(html)?.[1] ?? /value="([^"]+)"[^>]*name="__RequestVerificationToken"/.exec(html)?.[1];
+  if (!token) return "unavailable";
+  const res = await f(BAR_SEARCH, {
+    method: "POST",
+    headers: { "User-Agent": REGISTER_UA, "Content-Type": "application/x-www-form-urlencoded", Cookie: cookiesOf(form) },
+    body: new URLSearchParams({ __RequestVerificationToken: token, IdentityNumber: number, Name: "", Page: "1" }).toString(),
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) return "unavailable";
+  return barListed(pageText(await res.text()), number, certName) ? "listed" : "not-listed";
+}
+
+async function notaryLookup(number: string, certName: string, f: Fetch): Promise<RegisterAnswer> {
+  // the chamber lists numbers with three digits: 001, 002, …
+  const url = `${NOTARY_SEARCH}?${new URLSearchParams({ field_notary_id_value: number.padStart(3, "0") })}`;
+  const res = await f(url, { headers: { "User-Agent": REGISTER_UA }, signal: AbortSignal.timeout(30_000) });
+  if (!res.ok) return "unavailable";
+  return notaryListed(await res.text(), number, certName) ? "listed" : "not-listed";
+}
+
+/**
+ * Is `certName` listed under `number` in the route's public register? One search; any failure
+ * to read the register is `unavailable` (the maintainer checks by hand), never `listed`.
+ */
+export async function registerLookup(route: Route, number: string, certName: string, f: Fetch = fetch): Promise<RegisterAnswer> {
+  const digits = number.replace(/\D/g, "");
+  if (!digits || !lookupRoute(route)) return "unavailable";
+  try {
+    return route === "advocate" ? await barLookup(digits, certName, f) : await notaryLookup(digits, certName, f);
+  } catch {
+    return "unavailable";
+  }
+}

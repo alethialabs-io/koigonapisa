@@ -211,12 +211,22 @@ _DECREED_RE = re.compile(
 )
 
 
+_SIGNED_LINE_RE = re.compile(r"^(?:За\s+)?(?:[Гг]лавен\s+секретар|[Мм]инистър)[^:]*:")
+_ORNAMENT_TAIL_RE = re.compile(r"(?:\s+[!%$#&\"„“”'*]+)+$")
+_CITED_SEC_RE = re.compile(r"^§\s*\d+[а-я]?\s+(?:от|на|и|към|във|в)\s")
+
+
 def tidy(lines: list[str]) -> list[str]:
     """The decree's lines as ДВ's HTML sets them: „МИНИСТЕРСКИЯТ СЪВЕТ“ / „ПОСТАНОВИ:“, and
     each signature on a line of its own („Член единствен. Приема … Министър-председател:
-    Иван Костов“ → two lines)."""
+    Иван Костов“ → two lines). A line that opens on a § cited, not a § of the act („§ 12 от
+    преходните и заключителните разпоредби на Закона за пътищата.“, ДВ бр. 98/2000, at a line
+    break after „Правилникът се приема на основание“), goes on the line before."""
     out: list[str] = []
     for x in lines:
+        if out and _CITED_SEC_RE.match(x) and not re.search(r"[.:;]$", out[-1]):
+            out[-1] = f"{out[-1]} {x}"
+            continue
         if m := _DECREED_RE.match(x):
             out += [m[1], "ПОСТАНОВИ:", *([m[2]] if m[2] else [])]
             continue
@@ -224,6 +234,10 @@ def tidy(lines: list[str]) -> list[str]:
             out.append("ПОСТАНОВИ:")
             continue
         out += [y for y in _SIGN_SPLIT_RE.split(x) if y]
+    # the ornament that closes a material, read onto its last signature („… Валентин Коркинов
+    # ! „%“, ДВ бр. 86/1996)
+    if out and _SIGNED_LINE_RE.match(out[-1]):
+        out[-1] = _ORNAMENT_TAIL_RE.sub("", out[-1])
     return out
 
 

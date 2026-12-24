@@ -317,3 +317,19 @@ def test_add_regs_builds_a_pravilnik_cut_from_the_issue_pdf(tmp_path: Path) -> N
     assert r["base"] == {"pdf": spec}
     assert [a.get("pdf", {}).get("number") or a.get("idMat") for a in r["amendments"]] == [112, 500]
     assert "62/2007" in r["complete"]["evidence"] and "regs-pre2003" in r["complete"]["evidence"]
+
+
+def test_a_paragraph_cited_at_a_line_break_goes_on_the_line_before() -> None:
+    """ДВ бр. 98/2000, ППЗП: „§ 2. Правилникът се приема на основание“ / „§ 12 от преходните и
+    заключителните разпоредби на Закона за пътищата.“ is one provision."""
+    assert dc.tidy(
+        [
+            "§ 2. Правилникът се приема на основание",
+            "§ 12 от преходните и заключителните разпоредби на Закона за пътищата.",
+            "§ 3. Правилникът влиза в сила.",
+        ]
+    ) == [
+        "§ 2. Правилникът се приема на основание § 12 от преходните и заключителните "
+        "разпоредби на Закона за пътищата.",
+        "§ 3. Правилникът влиза в сила.",
+    ]

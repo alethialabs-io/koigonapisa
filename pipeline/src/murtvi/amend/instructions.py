@@ -704,6 +704,21 @@ def ops_for_act(
             in_supplementary=ins.zone is not None,
         )
         follow_new_unit(ops, before)
+        if (
+            ins.children
+            and ins.payload
+            and len(ops) == 1
+            and ops[0].kind == "replace"
+            and len(ops[0].targets) == 1
+            and ops[0].targets[0]
+            and ops[0].targets[0][-1].t == "para"
+            and not ops[0].heading
+            and " ".join(ins.payload).rstrip(' “”".').endswith(":")
+        ):
+            # "1. Алинея 1 се изменя така: „(1) … е, както следва:“ / а) в т. 1 думите …"
+            # (ДВ бр. 80/2025, § 49 on ППЗНИ чл. 64): a new lead-in, then its points changed
+            # below; the points are that алинея's
+            sub = replace(sub, path=ops[0].targets[0], many=())
         for o in ops:
             if o.kind == "set-in-force":
                 if o.act is None:

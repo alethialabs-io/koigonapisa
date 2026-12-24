@@ -364,6 +364,8 @@ export async function setDisplayName(name: string | undefined): Promise<boolean>
     "account: name",
   );
   return true;
+}
+
 /** Removes one of the signed-in account's passkeys (a key added from a borrowed device, say). */
 export async function removePasskey(id: string): Promise<boolean> {
   const s = store();

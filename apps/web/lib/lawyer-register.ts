@@ -14,7 +14,7 @@
  * here and never come from input; redirects may not leave them (safe-fetch.ts).
  */
 
-import type { Route } from "./lawyer";
+import { LOOKUP_ROUTES, type Route } from "./lawyer";
 import { sameFullName } from "./lawyer-names";
 import { fetchSameHost, readCapped } from "./safe-fetch";
 
@@ -40,7 +40,7 @@ type Fetch = typeof fetch;
 
 /** The routes we can look up automatically. */
 export function lookupRoute(route: Route): boolean {
-  return route === "advocate" || route === "notary";
+  return LOOKUP_ROUTES.includes(route);
 }
 
 /** The visible text of a page, without scripts, styles and the form's option lists. */

@@ -108,9 +108,29 @@ function errorsOf(issues: readonly { path: PropertyKey[]; code: string; message:
   return out;
 }
 
+/** The registers we can look a number up in automatically (lawyer-register.ts). */
+export const LOOKUP_ROUTES: readonly Route[] = ["advocate", "notary"];
+
+/**
+ * Whether the form needs an email: always with the email link; with a КЕП only when no register
+ * can be looked up automatically (magistrates, academics), so the team can write after checking.
+ */
+export function emailNeeded(how: Proof, route: string | undefined): boolean {
+  return how === "email" || !LOOKUP_ROUTES.includes(route as Route);
+}
+
+/** The form's fields in the order a reader meets them: the first one with an error gets the focus. */
+export const FIELD_ORDER = ["verdict", "classification", "note", "conflict", "name", "route", "number", "email", "publicName", "consent", "finding"] as const satisfies readonly (keyof LawyerErrors)[];
+
+/** The first field, in the form's order, that has an error; undefined when none has. */
+export function firstInvalid(errors: LawyerErrors): keyof LawyerErrors | undefined {
+  return FIELD_ORDER.find((k) => errors[k]) ?? (Object.keys(errors)[0] as keyof LawyerErrors | undefined);
+}
+
 /**
  * A verdict submission; with `identity`, the lawyer's details too (no session yet), checked for
- * the chosen proof (`how`: a КЕП needs no email).
+ * the chosen proof (`how`: a КЕП needs no email, unless no register can be looked up for the route).
+ * Pure and safe in the browser: the form runs it before sending, the server again.
  */
 export function parseLawyerForm(
   form: FormData,
@@ -135,8 +155,9 @@ export function parseLawyerForm(
         consent: on("consent"),
       })
     : undefined;
-  const errors = { ...(v.success ? {} : errorsOf(v.error.issues)), ...(id && !id.success ? errorsOf(id.error.issues) : {}) };
-  if (!v.success || (id && !id.success)) return { ok: false, errors };
+  const errors: LawyerErrors = { ...(v.success ? {} : errorsOf(v.error.issues)), ...(id && !id.success ? errorsOf(id.error.issues) : {}) };
+  if (identity && !errors.email && !get("email")?.trim() && emailNeeded(how, get("route"))) errors.email = "too_small";
+  if (!v.success || (id && !id.success) || errors.email) return { ok: false, errors };
   return { ok: true, verdict: v.data, how, ...(id?.success ? { identity: id.data } : {}) };
 }
 

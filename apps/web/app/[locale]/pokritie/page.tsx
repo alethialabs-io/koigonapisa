@@ -15,7 +15,7 @@ import { getActsLight, getConsolidation, getIndex } from "@/lib/data";
 import { formatDate, localePath } from "@/lib/format";
 import { actFacts } from "@/lib/act-facets";
 import { actFilterUi } from "@/lib/act-filter-ui";
-import { actFilterQuery, filterActsBy, hrefWith, isFiltered, one, pageParam, paginate, parseActFilter, promulgationYears, type RawQuery } from "@/lib/list-query";
+import { actFilterQuery, filterActsBy, hrefWith, isFiltered, listCanonical, one, pageParam, paginate, parseActFilter, promulgationYears, type RawQuery } from "@/lib/list-query";
 import { pageMeta } from "@/lib/meta";
 import type { Lang } from "@/lib/trust";
 
@@ -27,10 +27,10 @@ type View = (typeof VIEWS)[number];
 /** Applied steps per act (the store's catalog keeps the count). */
 const stepsOf = (slug: string) => getConsolidation(slug)?.steps ?? 0;
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Promise<RawQuery> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "coverage" });
-  return pageMeta({ title: t("title"), description: t("lede"), path: "/pokritie" });
+  return pageMeta({ title: t("title"), description: t("lede"), path: listCanonical("/pokritie", await searchParams) });
 }
 
 /**
@@ -46,6 +46,7 @@ export default async function CoveragePage({ params, searchParams }: { params: P
   const t = await getTranslations("coverage");
   const tk = await getTranslations("kind");
   const tl = await getTranslations("list");
+  const th = await getTranslations("home");
   const index = getIndex();
   const all = index.acts;
 
@@ -63,14 +64,6 @@ export default async function CoveragePage({ params, searchParams }: { params: P
   const clearHref = hrefWith("/pokritie", viewQ, {});
   const mixed = matched.some((a) => a.curation === "automatic") && matched.some((a) => a.curation !== "automatic");
   const pageHref = (p: number) => hrefWith("/pokritie", query, { str: p });
-  const labels = (paged: { page: number; pages: number; from: number; to: number; total: number }) => ({
-    nav: tl("pages"),
-    prev: tl("prev"),
-    next: tl("next"),
-    page: tl("page", { page: paged.page, pages: paged.pages }),
-    range: tl("range", { from: paged.from, to: paged.to, total: paged.total }),
-  });
-
   const dv = (i?: { year: number; number: number }) => (i ? t("dvIssue", { number: i.number, year: i.year }) : "—");
   const n = (v?: number) => (v === undefined ? "—" : v.toLocaleString("bg-BG"));
   const tot = index.totals;
@@ -142,7 +135,7 @@ export default async function CoveragePage({ params, searchParams }: { params: P
             ) : null}
           </table>
         </div>
-        <Pagination paged={paged} href={pageHref} labels={labels(paged)} />
+        <Pagination paged={paged} href={pageHref} />
         <p className="mt-3 max-w-3xl text-[12.5px] text-text-tertiary">{t("completeNote")}</p>
       </>
     );
@@ -208,7 +201,7 @@ export default async function CoveragePage({ params, searchParams }: { params: P
             </tfoot>
           </table>
         </div>
-        <Pagination paged={paged} href={pageHref} labels={labels(paged)} />
+        <Pagination paged={paged} href={pageHref} />
         <p className="mt-3 max-w-3xl text-[12.5px] text-text-tertiary">{t("denominatorsText")}</p>
       </>
     );
@@ -235,7 +228,7 @@ export default async function CoveragePage({ params, searchParams }: { params: P
         ) : (
           isFiltered(actFilterQuery(filter)) ? <EmptyState clearHref={clearHref} /> : <p className="t-label text-text-tertiary">{t("deliberateNone")}</p>
         )}
-        <Pagination paged={paged} href={pageHref} labels={labels(paged)} />
+        <Pagination paged={paged} href={pageHref} />
         <p className="mt-3 max-w-3xl text-[12.5px] text-text-tertiary">{t("deliberateText")}</p>
       </>
     );
@@ -250,14 +243,9 @@ export default async function CoveragePage({ params, searchParams }: { params: P
         ]}
         path={path}
       />
-      <ListTitle
-        count={matched.length === all.length ? all.length : `${matched.length} / ${all.length}`}
-        after={<span className="font-mono text-[12px] tabular text-text-tertiary">{formatDate(index.asOf, lang)}</span>}
-      >
-        {t("title")}
-      </ListTitle>
+      <ListTitle>{t("title")}</ListTitle>
 
-      <nav aria-label={t("views")} className="ui-tabs mt-2">
+      <nav aria-label={t("views")} className="ui-tabs">
         {VIEWS.map((v) => (
           <Link key={v} href={hrefWith("/pokritie", actFilterQuery(filter), v === "izvor" ? {} : { izgled: v })} aria-current={v === view ? "page" : undefined} scroll={false}>
             {t(`view.${v}`)}
@@ -343,6 +331,7 @@ export default async function CoveragePage({ params, searchParams }: { params: P
       <p className="mt-6 text-[14px]">
         <Link href="/proveri/np" className="mc-link font-medium">{t("toChecker")}</Link>
       </p>
+      <p className="mt-10 t-meta text-text-tertiary">{th("asOf", { date: formatDate(index.asOf, lang) })}</p>
     </Container>
   );
 }

@@ -4,12 +4,15 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { LawyerQueueItem } from "@/lib/lawyer";
+import type { Paged } from "@/lib/list-query";
+import { EmptyState, Pagination } from "../list-ui";
 
-/** The first findings of the lawyers' queue, as a hairline list (DESIGN.md „Lists“). */
-export async function LawyerQueueList({ items, total }: { items: LawyerQueueItem[]; total: number }) {
+/** One page of the lawyers' queue, as a hairline list (DESIGN.md „Lists“), with the pager. */
+export async function LawyerQueueList({ paged, href }: { paged: Paged<LawyerQueueItem>; href: (page: number) => string }) {
   const t = await getTranslations("lawyers");
   const tk = await getTranslations("kind");
-  if (!items.length) return <p className="mt-4 text-text-secondary">{t("queueEmpty")}</p>;
+  const items = paged.rows;
+  if (!items.length) return <EmptyState text={t("queueEmpty")} />;
   return (
     <>
       <ol className="mt-4 divide-y divide-border-faint border-y border-border text-[14px]">
@@ -28,7 +31,7 @@ export async function LawyerQueueList({ items, total }: { items: LawyerQueueItem
           </li>
         ))}
       </ol>
-      {total > items.length ? <p className="mt-3 text-[13px] text-text-tertiary">{t("more", { count: total - items.length })}</p> : null}
+      <Pagination paged={paged} href={href} />
     </>
   );
 }

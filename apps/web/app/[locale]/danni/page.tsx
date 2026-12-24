@@ -74,8 +74,8 @@ export default async function DataPage({ params }: { params: Promise<{ locale: s
   return (
     <Container className="pt-4 pb-16 md:pt-6">
       <JsonLd data={dataset} />
-      <h1 className="t-title">{t("title")}</h1>
-      <div className="mt-4 grid gap-10 lg:grid-cols-[11rem_minmax(0,1fr)]">
+      <h1 className="sr-only">{t("title")}</h1>
+      <div className="grid gap-10 lg:grid-cols-[11rem_minmax(0,1fr)]">
         <nav aria-label={t("toc.label")} className="hidden lg:block">
           <ul className="sticky top-16 space-y-1 t-label">
             {toc.map(([id, label]) => (

@@ -24,6 +24,26 @@ export function rawOf(params: URLSearchParams): RawQuery {
   return raw;
 }
 
+/**
+ * The pages of an API list as an RFC 8288 `Link` header (first, prev, next, last), each URL the
+ * request's own with only `offset` changed; undefined when everything fits on one page.
+ */
+export function linkHeader(url: URL, total: number, limit: number, offset: number): string | undefined {
+  if (total <= limit && offset === 0) return undefined;
+  const at = (o: number) => {
+    const u = new URL(url);
+    if (o > 0) u.searchParams.set("offset", String(o));
+    else u.searchParams.delete("offset");
+    return `${u.pathname}${u.search}`;
+  };
+  const last = Math.max(0, Math.floor((total - 1) / limit) * limit);
+  const links: [string, number][] = [["first", 0]];
+  if (offset > 0) links.push(["prev", offset >= total ? last : Math.max(0, offset - limit)]);
+  if (offset + limit < total) links.push(["next", offset + limit]);
+  links.push(["last", last]);
+  return links.map(([rel, o]) => `<${at(o)}>; rel="${rel}"`).join(", ");
+}
+
 function paging(raw: RawQuery): { limit: number; offset: number } {
   const limit = Math.min(500, Math.max(1, Number(one(raw.limit, 4)) || API_PAGE));
   const offset = Math.max(0, Number(one(raw.offset, 7)) || 0);

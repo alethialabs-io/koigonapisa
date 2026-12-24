@@ -45,12 +45,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const messages = Object.fromEntries(CLIENT_NAMESPACES.map((k) => [k, all[k]]));
   return (
     <html lang={locale} suppressHydrationWarning className={fontVariables}>
-      <body className="min-h-full antialiased">
+      <body className="flex min-h-dvh flex-col antialiased">
         <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false} disableTransitionOnChange>
           <NextIntlClientProvider messages={messages}>
             {index.demo ? <DemoBanner /> : null}
             <SiteHeader />
-            <main id="main">{children}</main>
+            <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
             <SiteFooter />
           </NextIntlClientProvider>
         </ThemeProvider>

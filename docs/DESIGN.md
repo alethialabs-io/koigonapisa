@@ -106,12 +106,11 @@ no fill, sentence case.
 
 ```
 ┌ top bar (48 px, sticky) ─ name · Актове Комисии Покритие Проверка Методология Данни · [Търсене ⌘K] ┐
-│ Title, one line (t-title) · count (mono, tertiary)                   [secondary actions] │
 │ [filter] [filter ▾] [filter ▾] [години ▾]                      sort / view, if any       │
 │ chip × chip × chip ×  Изчистете всички                         336 акта                   │
 │ ─────────────────────────────────────────────────────────────────────────────────────── │
 │ table / list / text                                                                      │
-│ 1–50 от 336                                       ‹ Предишна  стр. 1 от 7  Следваща ›    │
+│ 1–50 от 336                              ‹ Предишна  1 2 3 … 7  Следваща ›               │
 └ footer (one row of links, the lockup) ──────────────────────────────────────────────────┘
 ```
 
@@ -120,6 +119,14 @@ no fill, sentence case.
 - **The title** is one line: what is listed, or the name of the act, provision or finding. Detail
   pages may let the name wrap on a phone; it is still one `h1` and nothing above it except a
   one-line trail (`ЗЗД / чл. 45`) in `t-label`.
+- **No title that repeats the bar.** A list or a tool (Актове, Комисии, Покритие, Проверка,
+  Преглед) and a reading page named exactly like its place in the bar (Методология, Данни) keep
+  their `h1` for screen readers and search engines only (`sr-only`): the page opens on its
+  filters, its tabs or its text. No count beside a title: the chips row says it. A tool's
+  instructions go under the tool as one `t-meta` line.
+- **The footer stays at the bottom.** The body is a flex column at least `100dvh` high and `main`
+  grows, so a short page never lifts the footer mid-screen; `scrollbar-gutter: stable` keeps the
+  width the same with and without a scrollbar.
 - **Explanations** that a page cannot do without go to the bottom as one `t-meta` line, or to
   /metodologia.
 
@@ -144,15 +151,21 @@ no fill, sentence case.
 
 ### List page (acts, committees, coverage, search)
 
-1. Title row: `t-title` and the count of what is listed in mono (`123 / 336` when filtered).
+1. The `h1`, visually hidden (`ListTitle`); a chosen committee's name is the one shown.
 2. **Filter bar**: one wrapping row of 32 px controls. A text field (applies on Enter) and
    **multi-selects** (below). The sort and the view switch sit at the right end.
 3. **Chips row**, only when something is set: one chip per chosen value
    („Комисия: Правни въпроси ×“), each a link that removes that value; „Изчистете всички“; and,
    at the right, the result count in words („123 акта“), `aria-live="polite"`.
 4. The table, full width, sticky header.
-5. Pagination: „1–50 от 336“ at the left; „‹ Предишна · стр. 1 от 7 · Следваща ›“ at the right.
-   50 rows a page; page 1 has no `str`.
+5. Pagination (`Pagination`): „1–50 от 336“ at the left; at the right „‹ Предишна“, the page
+   numbers (first, last, the current one and its neighbours, „…“ over two or more) and
+   „Следваща ›“; on a phone „стр. 2 от 7“ instead of the numbers. 50 rows a page; page 1 has no
+   `str` (`?page=` is read too). Plain links, server-rendered, with `rel="prev"`/`"next"` in the
+   head; a later page of the whole list is its own canonical URL, a filtered view's is the bare
+   path. Every long list pages this way: /aktove, /komisii, /pokritie (all three views),
+   /tarsene, /pregled, the queue on /za-yuristi. No infinite scroll. The API lists page with
+   `limit`/`offset` and an RFC 8288 `Link` header.
 6. **Empty state**: inside the table's frame, one line („Нищо не съвпада с филтрите.“) and one
    action, „Изчистете филтрите“. No illustration.
 

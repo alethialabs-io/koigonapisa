@@ -206,6 +206,8 @@ jobs:
             const team = mails().find((m) => m.subject.startsWith("Юрист за проверка"));
             const approve = team.text.match(/https?:\/\/\S+\/za-yuristi\/odobri\?t=\S+/)[0].replace(/^https?:\/\/[^/]+/, site);
             await page.goto(approve, { waitUntil: "networkidle" });
+            // the sign-in link goes only to an address the maintainer confirmed through the register
+            await page.fill("#approve-email", "anna@example.invalid");
             await shot("28-maintainer-approve");
             await page.getByRole("button", { name: "Да, вписан е" }).click();
             await page.getByRole("status").waitFor();

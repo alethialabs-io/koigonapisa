@@ -391,8 +391,11 @@ verdicts lift to „Вероятно“ only), the curated headline unchanged, a
   title's other правилник never counts.
 
 Step proposals of the gated AI applier (docs/AI-STEPS.md), written in this session from the step
-dossiers and accepted by gate v1 in the dry run: 17 (ППЗТМТМ, ППЗЗДет, ППЗЧРБ, ППЗДАНС, ППЗФИ,
-ППЗОВСРБ); 3 declined.
+dossiers and accepted by gate v1 in the dry run: 30 (ППЗТМТМ, ППЗЗДет, ППЗЧРБ, ППЗДАНС, ППЗФИ,
+ППЗОВСРБ, ППЗНИ); 4 declined. Two more engine causes the review found: a chapter replaced with
+articles named that it never had („Глава трета „…“ с чл. 11 – 26 се изменя така“, ДВ бр.
+74/2024 § 14 on ППЗЗДН) and an алинея replaced by a lead-in alone, ending on a colon, whose
+points stay (ДВ бр. 80/2025 § 14 on ППЗНИ чл. 28).
 
 **History notes (3).** Read against ДВ (data/bulk/regs-note-errors.yaml, with the evidence):
 
@@ -411,6 +414,26 @@ dossiers and accepted by gate v1 in the dry run: 17 (ППЗТМТМ, ППЗЗД�
 ДВ. One more general cause is fixed: a точка or буква a правилник's own алинея never had is
 its law's when the law has it that day („вписани в регистъра по чл. 19, ал. 1, т. 3 и 4“,
 ППЗФИ чл. 19а: ЗФИ's register, not the правилник's чл. 19).
+
+All 69 findings of the 14 правилници new in release export-2026-12-19-51494365675 were read
+against ДВ (data/review/ai): **23 hold, 39 false, 7 unsettled**. The false ones leave the counts:
+
+- the resolver read an annex's or a form's own points as the law's (ППЗРР приложение № 4,
+  ППЗМСИП приложения № 2 и 3), the points of an EU text named right after them as the law's
+  (ППЗДП чл. 27), a law's name a few words on as of an earlier citation (ППЗФВС чл. 25), and an
+  article of the Устройствен правилник на Министерския съвет as ЗРР's (ППЗРР чл. 30);
+- ДВ leaves out a level the reader cannot supply („по ал. 13, т. 6 – 11 от ЗРР“, ППЗРР чл. 27;
+  ЗФИ чл. 8, ал. 1 without „т. 1“; ЗОВСРБ чл. 50 without its алинея);
+- the rebuild missed steps (ППЗЗДН глава трета, ППЗНИ чл. 28 and чл. 66, ППЗТМТМ чл. 5) or the
+  partial ВАС annulment of ППЗМСИП чл. 64, ал. 3; the first two are fixed above;
+- a range member („чл. 71е – 71л“, „ал. 2 – 6“) and ЗДФИ's ПЗР, which the rebuild of ЗДФИ lacks.
+
+Wave 1's reading of ППЗФИ is corrected: ЗФИ never had чл. 33б and 33в (the contracts are in чл.
+35б, ал. 3 and чл. 35в, ал. 5, ДВ бр. 98/2018), so its чл. 62 cites wrong numbers; 12 of its 14
+findings hold. The unsettled ones cite, in a spent transitional rule, a unit repealed later
+(ППЗЧРБ § 6, ППЗМСИП § 6, ППЗНИ § 7, ППЗЗДН ЗР § 2, ППЗФИ § 4): literally true, they stay „За
+проверка“. With every finding read, none of the seven is held now (data/bulk/regs-holds.yaml
+keeps wave 1's reasons).
 
 **Before 2003 (9): not done in wave 1b.** The issue PDFs of 1994–2002 have a text layer
 (scale run 51488528381 read бр. 75/1999 and бр. 115/2002 with the law cutter's `show`: 15,540

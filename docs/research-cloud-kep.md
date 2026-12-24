@@ -29,10 +29,8 @@ themselves (Evrotrust, then BORICA).** Recommendation at the end.
 
 ### What it is
 
-- Defined in the Наредба за общите изисквания към информационните системи, регистрите и
-  електронните административни услуги (НОИИСРЕАУ), §1 т. 22 ДР: „хоризонтална система, чрез
-  която се идентифицират лицата и информационните системи в електронния свят, създадена и
-  поддържана от Министерството на електронното управление“. [НОИИСРЕАУ]
+- The ministry calls it the horizontal system for electronic authentication that it administers,
+  part of e-government's shared infrastructure (the eIDAS node is a part of it). [ПИТАЙ 12534]
 - SAML 2.0 IdP, HTTP-POST SSO at `https://eauth.egov.bg/SingleSignOnService`, persistent NameID,
   levels of assurance LOW / SUBSTANTIAL / HIGH. [eAuth IdP metadata]
 - Run for the ministry by Бул Ес Ай ООД under contract № 41/16.08.2023, extended to 16.08.2026
@@ -52,8 +50,6 @@ read the list users see):
   QESProviders]
 - **eIDAS node** module (`eauth-eidas-eid-provider`, CEF eIDAS-ref 2.6.0) for foreign eIDs.
   [eAuthV2 tree] [ПИТАЙ 12534]
-- НОИИСРЕАУ §5 ПЗР: reading the unique identifier (ЕГН) from a КЕП and the НАП/НОИ codes are
-  allowed only for a transition period after the national eID scheme goes live. [НОИИСРЕАУ]
 - **Bulgarian ID card eID:** not in the eAuthV2 provider list. Press reports say chip ID cards
   are issued since 2026 but the e-identity certificate is not yet activated. **Unverified**: we
   found no МВР or ministry page confirming either.
@@ -72,8 +68,6 @@ we found no way to log in without the state sending the ЕГН.
 - Закон за електронното управление чл. 1: the law covers administrative bodies and, under
   ал. 2, „лицата, осъществяващи публични функции, и … организациите, предоставящи обществени
   услуги“. [ЗЕУ] Alethia Labs is none of these.
-- НОИИСРЕАУ places eAuth among the shared resources of e-government that administrations use for
-  electronic administrative services. [НОИИСРЕАУ]
 - eAuth SAML requests carry eAuth extensions `RequestedService` and `Provider`, each a
   `ResourceOID`. [eAuthV2 saml-extensions] Our reading (**unverified**): these are the OIDs of
   the administrative service and the provider registered in the state's registers, which a
@@ -255,7 +249,6 @@ docs; InfoNotary if lawyers ask for it.
 - [ПИТАЙ 18033] https://pitay.government.bg/application/18033/view (decision 12.01.2026)
 - [ПИТАЙ 12534] https://pitay.government.bg/application/12534/view (decision 20.01.2025)
 - [ЗЕУ] Закон за електронното управление, Портал за законодателство: https://pz.government.bg/z/Zelupr.pdf
-- [НОИИСРЕАУ] text as published by the Министерство на иновациите и растежа: https://www.mi.government.bg/files/useruploads/files/admin_obslujvane/AO/NOIISREAU_20092024.pdf (consolidated to ДВ бр. 80/2024; note: the file's footer credits a commercial legal database as its source; official promulgation: ДВ бр. 5/2017 and amendments)
 - [BG TSL] Bulgarian Trusted List, CRC: https://crc.bg/files/_en/TSL_BG.xml (ListIssueDateTime 2026-12-21T07:35:01Z)
 - [ET e-Authentication] https://docs.evrotrust.com/docs/e-authentication
 - [ET /document/auth/online] https://docs.evrotrust.com/reference/document-auth-online

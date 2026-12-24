@@ -73,8 +73,11 @@ describe("parseXfcc: one certificate the ingress forwarded, nothing a client add
     expect(parseXfcc(`Hash=${hash};Cert="${encodeURIComponent(toPem(signer) + toPem(signer))}"`)).toEqual({ ok: false, reason: "ambiguous" });
   });
 
-  it("a comma inside a quoted value is not a second element", () => {
+  it("a comma inside a quoted value is not a second element; a subject's RFC 2253 escapes are fine", () => {
     expect(parseXfcc(`${xfcc(signer)}Subject="CN=a,O=b"`).ok).toBe(true);
+    expect(parseXfcc(`${xfcc(signer)}Subject="CN=Ivan,O=Firm\\, Ltd,OU=a\\"b"`).ok).toBe(true);
+    // but not in the certificate itself
+    expect(parseXfcc(`${xfcc(signer)}By="a\\,b"`).ok).toBe(false);
   });
 
   it("a Hash that is not the certificate's, broken quotes, garbage: refused", () => {

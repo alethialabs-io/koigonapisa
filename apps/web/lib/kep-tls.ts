@@ -40,6 +40,8 @@ const MAX_TOKEN = 8192;
 const MAX_HEADER = 64 * 1024;
 /** The fields Envoy writes in X-Forwarded-Client-Cert; any other key is refused. */
 const XFCC_KEYS = new Set(["by", "hash", "cert", "chain", "subject", "uri", "dns"]);
+/** Fields whose quoted value may contain backslash escapes (a subject such as `O=A\, B`). */
+const ESCAPED_KEYS = new Set(["subject", "uri", "dns"]);
 
 /** A usable gateway secret: at least 32 characters, different from LAWYER_SECRET. */
 export function gatewaySecret(env: NodeJS.ProcessEnv = process.env): string | undefined {
@@ -148,7 +150,9 @@ export function parseXfcc(value: string | string[] | undefined | null): XfccResu
       if (!XFCC_KEYS.has(k)) return { ok: false, reason: "malformed" };
       // a value is bare, or quoted once around text with no quote or backslash inside: nothing a
       // client could use to make its own element swallow the separator before the ingress's
-      if (!/^"[^"\\]*"$|^[^"\\]*$/.test(v)) return { ok: false, reason: "malformed" };
+      // (the DN-like fields may carry RFC 2253 escapes: one quoted run, every backslash escaping one character)
+      const clean = ESCAPED_KEYS.has(k) ? /^"(?:[^"\\]|\\.)*"$|^[^"\\]*$/ : /^"[^"\\]*"$|^[^"\\]*$/;
+      if (!clean.test(v)) return { ok: false, reason: "malformed" };
       fields.set(k, [...(fields.get(k) ?? []), v]);
     }
   } catch {

@@ -366,3 +366,48 @@ into the new acts, and no act's findings change.
 **Not done.** The 9 pre-2003 правилници need the decree cutter for issue PDFs (their PDFs
 need the issue list's postback, some are scans). Their amendments since 2003 are in the
 index.
+
+## Wave 1b: the held-back правилници (24.12.2026)
+
+Wave 1 held back 27 of the 43. Wave 1b goes after them under the same gates: the 10 % bar on
+failed steps, a precision sample of the new acts, a review of their findings against ДВ (AI
+verdicts lift to „Вероятно“ only), the curated headline unchanged, anything doubtful held.
+
+**Over the bar (6).** General parse and engine causes, each with a test
+(`pipeline/tests/test_regs_1b.py`):
+
+- the comma after another act's history note hid what followed it: „В Правилника … (ДВ, бр. 72
+  от 2018 г.), навсякъде думите „А“, „Б“ и „В“ се заменят съответно …“ kept „навсякъде“ for the
+  first pair only (ДВ бр. 9/2024 § 67 on ППЗДП, бр. 47/2022 § 3 on ППЗЕИ); „…), в чл. 26 се
+  правят …“ lost its article and „…), глава четвърта „…“ се отменя“ its chapter (бр. 64/2024 §
+  43 and бр. 89/2016 § 38 on ППЗЗДет);
+- „Приложения № 1 и 2 се отменят“; „се слага точка и текстът до края се заличава“ (ППЗТМТМ);
+  „Основният текст става ал. 1“, „сегашната ал. 4 става ал. 5“ (ППЗЗДет);
+- a heading replaced with its designator on a line of its own („Раздел I“ / its title: ДВ бр.
+  74/2024 § 6 on ППЗЗДН);
+- a правилник's forms now include the near-identical names its amending decrees give it:
+  ПМС № 112/2012 amends the „Правилника за прилагане на Закона за защита от домашно насилие“,
+  so none of its 15 steps reached the ППЗЗДН (it is „… от домашното насилие“); an omnibus
+  title's other правилник never counts.
+
+Step proposals of the gated AI applier (docs/AI-STEPS.md), written in this session from the step
+dossiers and accepted by gate v1 in the dry run: 17 (ППЗТМТМ, ППЗЗДет, ППЗЧРБ, ППЗДАНС, ППЗФИ,
+ППЗОВСРБ); 3 declined.
+
+**History notes (3).** Read against ДВ (data/bulk/regs-note-errors.yaml, with the evidence):
+
+- ППЗДАНС бр. 17/2009 is a misprint for бр. 7/2009 in one note: ПМС № 181/2009 (бр. 59/2009)
+  writes „изм. и доп., бр. 17 от 2009 г.“; the act's next amendment (ПМС № 308/2009, бр.
+  101/2009) reads „бр. 7 от 2009 г.“ and the 20 notes after it „бр. 7 и 101 от 2009 г.“;
+- ППЗОВСРБ бр. 48/2014 is бр. 48/2013, out of order in one note: ПМС № 66/2016 (бр. 27/2016)
+  lists „бр. 48, 37 и 77 от 2014 г.“, every other note „бр. 48 от 2013 г., бр. 37 и 77 от
+  2014 г.“ (ПМС № 121/2013 is in бр. 48/2013);
+- ППЗДФИ бр. 60/2014 is not an error of the note but of the decree's number: ПМС № 207/2014
+  (бр. 60/2014, § 4) amends the ППЗДФИ „приет с Постановление № 198 … от 2006 г.“ (it is № 197),
+  with the act's own promulgation in its note (бр. 65/2006). The regs index now takes such a
+  name as the act's; бр. 60/2014 is explained by that material.
+
+**Review holds (7).** Lifted for a batch so that every finding of theirs could be read against
+ДВ. One more general cause is fixed: a точка or буква a правилник's own алинея never had is
+its law's when the law has it that day („вписани в регистъра по чл. 19, ал. 1, т. 3 и 4“,
+ППЗФИ чл. 19а: ЗФИ's register, not the правилник's чл. 19).

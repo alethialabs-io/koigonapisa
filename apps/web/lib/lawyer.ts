@@ -52,8 +52,11 @@ const flag = z
   .optional()
   .transform((v) => ["on", "yes", "true", "1"].includes(v ?? ""));
 
-/** How a lawyer proves who they are the first time: a КЕП-signed statement, or an email link. */
-export const PROOFS = ["kep", "email"] as const;
+/**
+ * How a lawyer proves who they are the first time: a КЕП-signed statement (`kep`), a КЕП card or
+ * token presented to the gateway (`card`, kep-tls.ts), or an email link.
+ */
+export const PROOFS = ["kep", "card", "email"] as const;
 export type Proof = (typeof PROOFS)[number];
 
 const identityFields = {
@@ -144,7 +147,7 @@ export function parseLawyerForm(
     note: get("note"),
     conflict: on("conflict"),
   });
-  const how: Proof = get("how") === "kep" ? "kep" : "email";
+  const how: Proof = (PROOFS as readonly string[]).includes(get("how") ?? "") ? (get("how") as Proof) : "email";
   const id = identity
     ? (how === "email" ? IdentityInput : KepIdentityInput).safeParse({
         name: get("name"),

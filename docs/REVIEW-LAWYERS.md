@@ -42,6 +42,11 @@ top-10 report needs two lawyer confirmations per item).
      for 180 days at once and the waiting answer is filed. Otherwise nothing is filed and no
      session opens: a maintainer checks (§3), and the answer waits in the approval link. An
      email address is optional for advocates and notaries, required for the others.
+   - **КЕП on a card or USB token, no file.** „Карта или USB токен“: the browser goes to
+     `kep.<site>`, asks for the certificate and the PIN, and comes back signed in, with the same
+     checks and the same register step as a signed file (docs/research-lawyer-auth.md §5). A
+     returning lawyer uses „Вход с КЕП“ on /za-yuristi. Shown only when the gateway is set up
+     (docs/runbook-kep-gateway.md).
    - **Email (fallback).** We email a link (valid 24 hours). The link opens a page with one
      button (a POST, so mail scanners that open links change nothing). The button only tells the
      team: an email proves access to a mailbox, not who holds a register number. A maintainer

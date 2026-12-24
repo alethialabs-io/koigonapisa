@@ -1,0 +1,10 @@
+{
+  "name": "koigonapisa-kep-gateway",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "dependencies": {
+    "asn1js": "4.1.0",
+    "pkijs": "4.0.1"
+  }
+}

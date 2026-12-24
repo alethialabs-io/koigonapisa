@@ -1,0 +1,81 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# The КЕП gateway (kep-gateway/, docs/runbook-kep-gateway.md): build the small image, smoke-test it
+# (no certificate, a client's own X-Forwarded-Client-Cert, a forged request), and on main push it
+# to ghcr.io and roll the container app `koigonapisa-kep` when the repository variable
+# KEP_DEPLOY is `on` (set it once the app exists). Azure login is OIDC, as deploy-azure.yml.
+name: kep-gateway
+on:
+  push:
+    paths: [kep-gateway/**, apps/web/lib/kep-tls.ts, apps/web/lib/kep-cert.ts, apps/web/lib/seal.ts, apps/web/lib/safe-fetch.ts, apps/web/lib/lawyer-names.ts, apps/web/data/kep-trusted-list.json, .github/workflows/kep-gateway.yml]
+  pull_request:
+    paths: [kep-gateway/**, apps/web/lib/kep-tls.ts, apps/web/lib/kep-cert.ts, apps/web/lib/seal.ts, apps/web/lib/safe-fetch.ts, apps/web/lib/lawyer-names.ts, apps/web/data/kep-trusted-list.json, .github/workflows/kep-gateway.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+concurrency:
+  group: kep-gateway-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  IMAGE: ghcr.io/alethialabs-io/koigonapisa-kep
+jobs:
+  gateway:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+        with:
+          driver-opts: image=mirror.gcr.io/moby/buildkit:buildx-stable-1
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: kep-gateway/Dockerfile
+          load: true
+          tags: kep-gateway:test
+          cache-from: type=gha,scope=kep
+          cache-to: type=gha,mode=max,scope=kep
+      - name: Smoke-test the image
+        run: |
+          docker images kep-gateway:test --format '{{.Size}}'
+          docker run -d --name kep -p 8080:8080 -e KEP_GATEWAY_SECRET="$(openssl rand -hex 24)" -e KEP_MAIN_ORIGIN=https://zakon.example.invalid kep-gateway:test
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://localhost:8080/healthz && break; sleep 1; done
+          curl -sf http://localhost:8080/healthz
+          # a header a client adds next to the ingress's: two elements
+          shape=$(curl -s -H 'X-Forwarded-Client-Cert: Hash=a;Cert="x"' -H 'X-Forwarded-Client-Cert: Hash=b;Cert="y"' http://localhost:8080/xfcc)
+          echo "$shape"; echo "$shape" | grep -q '"elements":2' && echo "$shape" | grep -q '"cert":false'
+          # no request from the main site, or a forged one: 400
+          for q in "" "?r=abc&s=def" "?r=$(openssl rand -hex 40)&s=x"; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080/$q"); echo "$code /$q"; [ "$code" = 400 ]
+          done
+          [ "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:8080/)" = 405 ]
+          [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/etc/passwd)" = 404 ]
+          # refuses to start without its secret, or with a short one
+          if docker run --rm -e KEP_MAIN_ORIGIN=https://x.invalid kep-gateway:test; then exit 1; fi
+          if docker run --rm -e KEP_GATEWAY_SECRET=short -e KEP_MAIN_ORIGIN=https://x.invalid kep-gateway:test; then exit 1; fi
+          docker logs kep
+      - uses: docker/login-action@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          docker tag kep-gateway:test "$IMAGE:${{ github.sha }}"
+          docker tag kep-gateway:test "$IMAGE:latest"
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
+      - uses: azure/login@v2
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.KEP_DEPLOY == 'on'
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Roll the container app
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.KEP_DEPLOY == 'on'
+        run: az containerapp update -g koigonapisa -n koigonapisa-kep --image "$IMAGE:${{ github.sha }}" -o none

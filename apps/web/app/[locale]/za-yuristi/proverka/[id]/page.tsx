@@ -13,6 +13,7 @@ import { adjudicating } from "@/lib/lawyer";
 import { buildDossier } from "@/lib/lawyer-dossier";
 import { REGISTRY, decisionFor, queue, verdictsFor } from "@/lib/lawyer-data";
 import { currentSession } from "@/lib/lawyer-session";
+import { gatewayOrigin, gatewaySecret } from "@/lib/kep-tls";
 import { signOut, submitVerdict } from "../../actions";
 
 // Per request: the form depends on the lawyer's session cookie.
@@ -91,6 +92,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ locale:
           finding={f.id}
           signedIn={session ? { id: session.id, verified: Boolean(REGISTRY[session.id]) } : undefined}
           nextHref={next && next.finding.id !== f.id ? `/za-yuristi/proverka/${next.finding.id}` : undefined}
+          card={Boolean(gatewayOrigin() && gatewaySecret())}
         />
         {session ? (
           <form action={signOut} className="mt-4">

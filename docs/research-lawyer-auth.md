@@ -182,6 +182,60 @@ certificate is checked and discarded; we read only your name; your ЕГН is nev
 (needed only for the email fallback). Verify the team mailbox in SES so the team notification
 works in the sandbox.
 
+## 5. Card sign-in with no document (built 24.12.2026)
+
+Owner, 24.12.2026: a lawyer with a card or USB token clicks „Вход с КЕП“, picks the certificate,
+types the PIN and is signed in. No PDF.
+
+**What Azure offers** (read 24.12.2026, [Azure ACA client certificates], page updated 30.06.2025):
+`ingress.clientCertificateMode` is `ignore`, `accept` or `require`; with `accept` or `require` the
+ingress (Envoy) passes the certificate to the app in `X-Forwarded-Client-Cert`, as
+`Hash=<SHA-256>;Cert="<PEM>";Chain="<PEM>…"`. It accepts any certificate, self-signed included:
+the app must check the chain. The setting is per app, set by an ARM PATCH (not a CLI flag). The
+page does **not** say whether a header the client sends itself is removed.
+
+**Design**
+
+- **Its own app and subdomain.** The mode is per app, so `accept` on the site would show a
+  certificate picker to every visitor with a card in the reader. A second container app,
+  `koigonapisa-kep` on `kep.zakon.alethialabs.io`, with `require`; scale to zero (runbook:
+  docs/runbook-kep-gateway.md). It is a 60-line Node server (`kep-gateway/server.ts`) around
+  `apps/web/lib/kep-tls.ts`, run with Node 24's type stripping: two npm packages, no build.
+- **Same checks as a signed file**, steps 4–8 (`lib/kep-cert.ts`, shared): chain to a granted
+  CA/QC service of the Bulgarian Trusted List (intermediates from the header's `Chain`), valid
+  now, key usage, QcCompliance + QcType esign, a named holder, OCSP „good“. The TLS handshake
+  proves the browser holds the key.
+- **The header.** Exactly one element, else refused: Envoy either replaces a client's header or
+  appends its own element after it, so a forged header shows up as a second element. Two header
+  lines (Node joins them) count as two. `Hash`, when a SHA-256 digest, must match `Cert`. The
+  runbook's check confirms on the live ingress that a client's header never arrives alone.
+- **Handing over** (no shared state between the apps):
+  1. the site seals a fresh code twice: `r` for the gateway (`KEP_GATEWAY_SECRET`) and `s` for
+     itself (`LAWYER_SECRET`, with the form's details and the waiting answer), binds the code to
+     the browser in the sealed `kn_kep` cookie (as the file route does) and sends the browser to
+     `https://kep.…/?r=…&s=…`;
+  2. the gateway checks the certificate and seals its answer `a` (2 minutes): the code, the
+     name, the CA, and the subject's serialNumber, which leaves the gateway only inside `a`
+     (AES-256-GCM, a key the browser doesn't have). A page with a strict CSP posts `s` and `a`
+     to `/api/lawyer/kep-tls`;
+  3. the site accepts the POST only from the gateway's origin, opens `a` with the gateway's key,
+     requires the same code in `a`, `s` and the cookie, uses the code once (and deletes the
+     cookie), computes `personKey` and goes on exactly as after a signed file (register lookup,
+     `kepSignIn`, registry issue, waiting answer). A returning lawyer presses „Вход с КЕП“ with
+     no form: the holder key finds their registry entry.
+  The site never reads `X-Forwarded-Client-Cert`; only `a` counts, and only the gateway can seal
+  one. The gateway's secret is separate from `LAWYER_SECRET`, so the gateway can't forge
+  sessions, approval links or pseudonyms.
+- **Kept:** the signed-file route for cloud КЕП (Evrotrust, B-Trust Mobile), which can't do TLS
+  client authentication, and for anyone whose browser can't present the card.
+- **Precedent:** Bulgarian e-government portals (НАП, НОИ, Агенция по вписванията) have signed
+  people in with a КЕП by TLS client authentication for years, so the qualified certificates on
+  the cards are usable for it. Not yet tested here with a real card from each provider; the tests
+  use the generated certificates of `tests/fixtures/kep`.
+- **Risks:** a browser shows a TLS error page if the lawyer cancels the picker (the
+  `no-certificate` message covers the case where it sends none); a card whose certificate lacks
+  digitalSignature/nonRepudiation or the QC statements is refused like a file signed with it.
+
 ## Sources (read 23.12.2026)
 
 - [bar-register.bg] Единни адвокатски регистри: https://bar-register.bg ; search form https://bar-register.bg/search

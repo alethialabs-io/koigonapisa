@@ -23,7 +23,8 @@ import {
 } from "@/lib/lawyer-session";
 import { fileIssue, issuesConfigured, mailConfigured, sendMail } from "@/lib/lawyer-transport";
 import { REGISTRY } from "@/lib/lawyer-data";
-import { askMaintainer, clientIp, fileVerdict, kepLimiter } from "@/lib/lawyer-flow";
+import { askMaintainer, clientIp, fileVerdict, kepLimiter, startCardKep } from "@/lib/lawyer-flow";
+import { redirect } from "next/navigation";
 import { lookupRoute } from "@/lib/lawyer-register";
 import { createRateLimiter } from "@/lib/review";
 
@@ -38,6 +39,8 @@ export type VerdictState =
   | { status: "check-email"; email: string }
   /** The number is already verified for someone: only a КЕП can sign in under it. */
   | { status: "use-kep" }
+  /** The card route: the browser goes to the КЕП gateway (lib/kep-tls.ts). */
+  | { status: "card"; url: string }
   /** Step 2 of a КЕП sign-in: sign this statement and upload it. */
   | { status: "kep"; token: string; statement: string; pdf: string; code: string; expires: number }
   | { status: "invalid"; errors: LawyerErrors; values: Record<string, string> }
@@ -59,6 +62,16 @@ export type ApproveState = { status: "idle" } | { status: "approved"; url: strin
 
 const mailLimiter = createRateLimiter({ limit: 5, windowMs: 60 * 60 * 1000 });
 const verdictLimiter = createRateLimiter({ limit: 60, windowMs: 60 * 60 * 1000 });
+
+/**
+ * „Вход с КЕП“ for a lawyer the registry already knows: to the gateway, which asks the browser for
+ * the card's certificate. A holder nobody verified yet lands on the outcome page, which says so.
+ */
+export async function cardSignIn(): Promise<void> {
+  const started = await startCardKep(undefined, undefined);
+  if (!("url" in started)) redirect(`/za-yuristi/vhod?e=${started.status}`);
+  redirect(started.url);
+}
 
 export async function signOut(): Promise<void> {
   (await cookies()).delete(SESSION_COOKIE);
@@ -94,6 +107,11 @@ export async function submitVerdict(_prev: VerdictState, form: FormData): Promis
   }
 
   const identity = parsed.identity!;
+  if (parsed.how === "card") {
+    if (!lookupRoute(identity.route) && !identity.email) return { status: "invalid", errors: { email: "too_small" }, values: echo(form) };
+    const started = await startCardKep(identity, parsed.verdict);
+    return "url" in started ? { status: "card", url: started.url } : started;
+  }
   if (parsed.how === "kep") {
     // no register to look the number up in: a maintainer checks, and writes to this address
     if (!lookupRoute(identity.route) && !identity.email) return { status: "invalid", errors: { email: "too_small" }, values: echo(form) };

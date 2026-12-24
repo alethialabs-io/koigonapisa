@@ -17,6 +17,8 @@ def _cuts() -> dict[str, pre.Cut]:
     for sha, hs in pre.hand_texts(HAND).items():
         raw, vocab, bs = pre.hand_variant(hs)
         for h, b in zip(hs, bs, strict=True):
+            if "-pms" in h.name or "-vas" in h.name:
+                continue  # a decree or a ВАС ruling on a правилник (test_regs_1c)
             law = not any(k in h.name for k in ("zid", "popr", "-ks-"))
             out[h.name] = pre.cut(raw, b, (0, 0), vocab, amending=not law)
         assert len(sha) == 64

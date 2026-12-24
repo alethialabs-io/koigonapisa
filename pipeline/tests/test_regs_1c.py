@@ -333,3 +333,19 @@ def test_a_paragraph_cited_at_a_line_break_goes_on_the_line_before() -> None:
         "разпоредби на Закона за пътищата.",
         "§ 3. Правилникът влиза в сила.",
     ]
+
+
+def test_the_hand_checked_decrees_and_rulings_pass_their_checks() -> None:
+    """data/dvpdf/hand: the decrees and ВАС rulings on правилници read from scans (ДВ бр.
+    61/2001, ПМС № 169/2001; бр. 73/2001, ВАС Решение № 6288/2001, both on the ППЗВВ)."""
+    from murtvi.bulk.pre2003 import hand_texts
+
+    hand = Path(__file__).resolve().parents[2] / "data" / "dvpdf" / "hand"
+    mats = {m.act: m for hs in hand_texts(hand).values() for m in dc.hand_materials(hs)}
+    vv = _ppzvv()
+    pms = next(m for a, m in mats.items() if a.startswith("Постановление № 169 от 29 юни 2001"))
+    assert dc.amends(pms, pms.lines, vv)
+    assert dc.check(pms.lines, amending=True, signed=pms.signed) == []
+    vas = next(m for a, m in mats.items() if a.startswith("Решение № 6288"))
+    assert vas.kind == "ks" and dc.amends(vas, vas.lines, vv)
+    assert dc.check(vas.lines, amending=True, signed=vas.signed, kind="ks") == []

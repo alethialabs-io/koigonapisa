@@ -258,5 +258,26 @@
   ],
   "title": "Законът за авторското право и сродните му права",
   "from": "the cut its OCR gave (dvpdf/auto/1993-056-4.txt, OCR not checked by a person), with чл. 57 read from the page image of p. 9: „т. 1, 2 и 3 от чл. 56“, which the OCR read „т. 1, 2 иЗ от чл. 50“ (AI review round 10: the misread digit sent the provision to чл. 50); every other line as the OCR read it"
+ },
+ "2001-061-pms169-ppzvv.txt": {
+  "issue": "бр. 61/2001",
+  "idFileAtt": 136504,
+  "sha256": "55bdbfe5e6b61ad19671922240440478aee804ae4cf75a4a5149334a09fefbf0",
+  "pages": [
+   12
+  ],
+  "title": "Постановление № 169 от 29 юни 2001 г. за изменение и допълнение на Правилника за прилагане на Закона за ветераните от войните, приет с Постановление № 168 на Министерския съвет от 1999 г.",
+  "from": "read from the page image of p. 12 (the issue is a scan without a text layer; its OCR reads „§“ as „5“ or „8“ and „№“ as „Хо“) and checked word by word against it (regs wave 1c); „В чл. 2 ал. 1“ without a comma, as printed; the new приложение № 3 към чл. 4, ал. 4, printed after the signatures with no § to put it in, left out"
+ },
+ "2001-073-vas6288-ppzvv.txt": {
+  "issue": "бр. 73/2001",
+  "idFileAtt": 136521,
+  "sha256": "f35a6a4866917615bb9197ab1d0f8f345faae58d07d269207b667687b0cbe93e",
+  "pages": [
+   41
+  ],
+  "title": "Решение № 6288 от 31 юли 2001 г. по административно дело № 1062 от 2001 г.",
+  "kind": "ks",
+  "from": "the Върховен административен съд's ruling on the ППЗВВ: its title, operative part and signature read from the page image of p. 41 (a scan without a text layer) and checked word by word against it (regs wave 1c); the reasons left out"
  }
 }

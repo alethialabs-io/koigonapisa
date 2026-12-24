@@ -400,7 +400,8 @@ def add_regs(
             b = {**b, "date": bp["date"]}
             where = f"ДВ issue PDF idFileAtt={bp['idFileAtt']}"
             base_spec: dict[str, Any] = {"pdf": bp}
-            pre_ams = [{"short": a["short"], "act": a["act"], "pdf": a["pdf"]}
+            pre_ams = [{"short": a["short"], "act": a["act"],
+                        **({"ks": True} if a.get("ks") else {}), "pdf": a["pdf"]}
                        for a in cut["amendments"]]  # fmt: skip
         else:
             where = f"ДВ idMat={b['idMat']}"

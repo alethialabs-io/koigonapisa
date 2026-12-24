@@ -729,10 +729,12 @@ def regs_index(
     errs = yaml.safe_load(errs_path.read_text("utf-8")) or {} if errs_path.exists() else {}
     done = []
     for e in entries:
-        mis = {
-            (int(x["idMat"]), *map(int, str(x["issue"]).split("/"))): (
-                f"бр. {x['issue']} in idMat={x['idMat']}: {x['evidence']}"
-            )
+        mis: dict[tuple[int, int, int], str] = {
+            (
+                int(x["idMat"]),
+                int(str(x["issue"]).split("/")[0]),
+                int(str(x["issue"]).split("/")[1]),
+            ): (f"бр. {x['issue']} in idMat={x['idMat']}: {x['evidence']}")
             for x in errs.get(e["short"], [])
         }
         e.pop("noteMisprints", None)

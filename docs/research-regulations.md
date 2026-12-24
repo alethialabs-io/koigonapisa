@@ -411,3 +411,14 @@ dossiers and accepted by gate v1 in the dry run: 17 (ППЗТМТМ, ППЗЗД�
 ДВ. One more general cause is fixed: a точка or буква a правилник's own алинея never had is
 its law's when the law has it that day („вписани в регистъра по чл. 19, ал. 1, т. 3 и 4“,
 ППЗФИ чл. 19а: ЗФИ's register, not the правилник's чл. 19).
+
+**Before 2003 (9): not done in wave 1b.** The issue PDFs of 1994–2002 have a text layer
+(scale run 51488528381 read бр. 75/1999 and бр. 115/2002 with the law cutter's `show`: 15,540
+and 21,164 lines, Cyrillic share 1.00 and 0.98). A decree reads there as „ПОСТАНОВЛЕНИЕ № 168 /
+ОТ … 1999 Г. / за приемане на Правилник за прилагане / на Закона за ветераните от войните /
+МИНИСТЕРСКИЯТ СЪВЕТ / П О С Т А Н О В И: / Член единствен. Приема …“, the Prime Minister's
+and the secretary's signatures, then the правилник itself to the next material. The law
+cutter finds no block in such an issue (it opens on a УКАЗ), so a decree cutter is new work: the
+base after the adopting decree's signatures, each pre-2003 amending decree between its heading
+and its signatures, and the batch's PDF path for `kind: pravilnik`. ППЗСПЗЗ (бр. 34/1991) is a
+scan and stays out (no OCR guessing).

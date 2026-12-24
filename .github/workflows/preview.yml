@@ -156,7 +156,7 @@ jobs:
             await page.fill("#number", "1100012345");
             // the owner's case: everything but the consent box; nothing is sent, the summary and the box say why
             await page.getByRole("button", { name: "Продължете към подписа" }).click();
-            await page.getByRole("alert").waitFor();
+            await page.getByText("Проверете отбелязаните полета.").waitFor();
             await page.waitForTimeout(800);
             await page.screenshot({ path: "22-lawyer-invalid-desktop-top.png" });
             console.log("lawyer flow", "22-lawyer-invalid", await page.evaluate(() => document.activeElement?.id));

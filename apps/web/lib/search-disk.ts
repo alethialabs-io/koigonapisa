@@ -9,8 +9,8 @@
  * from disk when a query needs them.
  *
  * Files, in one directory:
- * - `terms.json`: `{ size, avgLength, acts: { [act]: first doc }, terms: [[term, first, count, surface?], …] }`,
- *   sorted by term, positions in postings.bin; `surface` is the commonest written form when it is not the term;
+ * - `terms.json`: `{ size, avgLength, acts: { [act]: first doc }, terms: [[term, first, count, forms?], …] }`,
+ *   sorted by term, positions in postings.bin; `forms`: its commonest written forms, space-separated, when not just the term;
  * - `postings.bin`: little-endian uint32 pairs (doc id, weight), each term's run by doc id;
  * - `lengths.bin`: uint32 per document, its length in terms (BM25);
  * - `docs.bin`: the documents ({@link SearchDoc}) as UTF-8 JSON, back to back;
@@ -169,9 +169,9 @@ export function openSearchIndex(dir: string, acts: ActEntry[]): SearchIndex {
     length: (id) => lengths[id]!,
     df: (t) => dict.get(t)?.[1] ?? 0,
     vocabulary: () => vocab,
-    surface: (t) => {
+    forms: (t) => {
       const e = dict.get(t);
-      return e ? (e[2] ?? t) : undefined;
+      return e ? (e[2] ?? t).split(" ") : [];
     },
     postings(term) {
       const hit = cache.get(term);

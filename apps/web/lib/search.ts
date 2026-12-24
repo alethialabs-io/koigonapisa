@@ -89,8 +89,8 @@ export interface SearchIndex {
   df(term: string): number;
   /** Every term, sorted (prefix and typo lookups). */
   vocabulary(): readonly string[];
-  /** The commonest written form of a term, for „did you mean“. */
-  surface(term: string): string | undefined;
+  /** The commonest written forms of a term (up to three, commonest first), for „did you mean“; empty when there is no such term. */
+  forms(term: string): string[];
   doc(id: number): SearchDoc;
   acts: ActEntry[];
   units(act: string): ActUnits | undefined;
@@ -110,11 +110,9 @@ export function searchDoc(a: Pick<Act, "summary">, u: Unit, asOf: string): { doc
       if (word.length < 2 && !/\d/.test(word)) continue;
       const t = stem(word);
       weights.set(t, (weights.get(t) ?? 0) + w);
-      if (t !== word) {
-        const s = surfaces.get(t);
-        if (s) s.add(word);
-        else surfaces.set(t, new Set([word]));
-      }
+      const s = surfaces.get(t);
+      if (s) s.add(word);
+      else surfaces.set(t, new Set([word]));
     }
   };
   add(texts.join(" "), 1);
@@ -140,15 +138,18 @@ export function countForms(counts: Map<string, Map<string, number>>, term: strin
   for (const f of forms) if (c.has(f) || c.size < 4) c.set(f, (c.get(f) ?? 0) + 1);
 }
 
-/** The commonest written form of each term (shorter on a tie), when it is not the term itself. */
+/** The commonest written forms of each term (up to three, shorter first on a tie), space-separated. */
 export function commonestForms(counts: Map<string, Map<string, number>>): Map<string, string> {
   const out = new Map<string, string>();
-  for (const [t, c] of counts) {
-    let best = t;
-    let n = 0;
-    for (const [f, k] of c) if (k > n || (k === n && f.length < best.length)) [best, n] = [f, k];
-    out.set(t, best);
-  }
+  for (const [t, c] of counts)
+    out.set(
+      t,
+      [...c]
+        .sort((x, y) => y[1] - x[1] || x[0].length - y[0].length)
+        .slice(0, 3)
+        .map(([f]) => f)
+        .join(" "),
+    );
   return out;
 }
 
@@ -192,7 +193,7 @@ export function searchIndex(acts: Act[], asOf: string): SearchIndex {
     postings: (t) => typed.get(t),
     df: (t) => typed.get(t)?.ids.length ?? 0,
     vocabulary: () => (vocab ??= [...typed.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))),
-    surface: (t) => (typed.has(t) ? (surfaces.get(t) ?? t) : undefined),
+    forms: (t) => (typed.has(t) ? (surfaces.get(t) ?? t).split(" ") : []),
     doc: (id) => docs[id]!,
     acts: acts.map((a) => ({ slug: a.summary.slug, short: a.summary.short, title: a.summary.title, ...(a.summary.curation === "automatic" ? { automatic: true } : {}) })),
     units: (slug) => units.get(slug),
@@ -347,7 +348,11 @@ function groupOf(index: SearchIndex, word: string, complete: boolean): Group {
   if (!out.size) {
     for (const [v, cheap] of variants) for (const [t, w] of fuzzyTerms(index, stem(v), cheap)) put(t, w);
     const best = [...out].sort((x, y) => y[1] - x[1] || index.df(y[0]) - index.df(x[0]))[0];
-    if (best) typo = index.surface(best[0]) ?? best[0];
+    if (best) {
+      // The written form nearest to what was typed: „постановлние“ → „постановление“, not „постановления“.
+      const forms = index.forms(best[0]);
+      typo = forms.sort((x, y) => editDistance(word, x, 9) - editDistance(word, y, 9))[0] ?? best[0];
+    }
   }
   return { word, terms: [...out], inexact: !exact, ...(typo ? { typo } : {}) };
 }

@@ -71,7 +71,7 @@ export function HomeSearch({ label, placeholder, submit }: { label: string; plac
             if (e.key === "Enter") return; // the form's submit handler opens the active option
             box.onKeyDown(e);
           }}
-          className="ui-input ui-input--lg w-full pl-10"
+          className="ui-input ui-input--lg w-full pl-10 [&::-webkit-search-cancel-button]:appearance-none"
         />
       </label>
       <button type="submit" className="ui-btn ui-btn--primary ui-btn--lg">{submit}</button>

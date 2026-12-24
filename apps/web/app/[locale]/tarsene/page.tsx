@@ -53,7 +53,7 @@ export default async function SearchPage({ params, searchParams }: { params: Par
       <form action={localePath(lang, "/tarsene")} method="get" role="search" aria-labelledby="search-h" className="mt-3 flex max-w-3xl gap-2">
         <label className="flex-1">
           <span className="sr-only">{t("title")}</span>
-          <input name="q" type="search" defaultValue={q} placeholder={t("placeholder")} autoComplete="off" maxLength={200} className="ui-input ui-input--lg w-full" />
+          <input name="q" type="search" defaultValue={q} placeholder={t("placeholder")} autoComplete="off" maxLength={200} className="ui-input ui-input--lg w-full [&::-webkit-search-cancel-button]:appearance-none" />
         </label>
         <button type="submit" className="ui-btn ui-btn--primary ui-btn--lg">{t("submit")}</button>
       </form>

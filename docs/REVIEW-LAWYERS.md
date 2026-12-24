@@ -100,7 +100,8 @@ A lawyer gives a register and the number it lists them under:
   2. the signed content is **exactly** the statement for this sign-in: its code, name, register,
      number and expiry come from a token sealed with `LAWYER_SECRET` (30 minutes), and the code
      is bound to the browser that asked for it (a sealed cookie). For a PDF: either our exact PDF
-     with the signature appended, or, when the signing tool re-saved the file (rewritten, object
+     with only a signature appended (no page, content, font or object of ours touched:
+     `signatureOnlyUpdate`), or, when the signing tool re-saved the file (rewritten, object
      streams, recompressed), a document whose pages show the statement's lines, code included,
      read by PDF.js with scripts and fonts off and a 10 s limit (`pdfShowsStatement`);
   3. the CMS signature verifies, signed attributes and message digest included;

@@ -233,8 +233,8 @@ function isIncrementalUpdate(tail: string): boolean {
  * Evrotrust appends a Document Security Store (the chain and an OCSP answer, PAdES-LT), and some
  * tools a document timestamp (PAdES-LTA, a second /ByteRange). Those updates are ignored: every
  * check runs on the signed revision only (`revision`, the file's first c + d bytes), so nothing
- * added later can change what is read. What follows the revision must still be well-formed
- * incremental updates, and the revision must itself end a PDF revision (%%EOF).
+ * added later can change what is read. What follows the revision is not parsed: it only has to
+ * end like a revision (startxref, %%EOF), and the signed revision must itself end with %%EOF.
  */
 function pdfSignature(file: Uint8Array): { signed: Uint8Array; firstRangeEnd: number; cms: Uint8Array; revision: Uint8Array } | undefined {
   const s = latin1(file);
@@ -260,6 +260,32 @@ function pdfSignature(file: Uint8Array): { signed: Uint8Array; firstRangeEnd: nu
   return { signed, firstRangeEnd: b, cms, revision: file.subarray(0, end) };
 }
 
+/** Our PDF's objects: an update that signs it may add objects and a new catalog (1 0 obj), never these. */
+const OUR_OBJECTS = /\b[2-6]\s+\d+\s+obj\b/;
+/** What a signature-only update has no business carrying: pages, content, fonts, actions, layers. */
+const NOT_A_SIGNATURE =
+  /\bstream\b|\/Type\s*\/Pages?\b|\/Kids\b|\/MediaBox\b|\/CropBox\b|\/Resources\b|\/Font\b|\/XObject\b|\/Parent\b|\/Rotate\b|\/Encoding\b|\/Differences\b|\/OpenAction\b|\/AA\b|\/JavaScript\b|\/JS\b|\/Names\b|\/OCProperties\b|\/OC\b|\/ObjStm\b|\/XRefStm\b|\/Encrypt\b/;
+
+/**
+ * Whether the bytes between our PDF and the signature (signed, so the signer's tool wrote them, or
+ * whoever prepared the file) are only a signature: the signature dictionary, its field and widget,
+ * an AcroForm, a new catalog pointing at our pages, the xref and trailer. Nothing that touches a
+ * page, a content stream or a font, no object of ours redefined, no escaped names, and `/Contents`
+ * only once, as the signature's own placeholder right before the signature. Anything else: the
+ * file is read as rewritten, and its pages' text must show the statement (pdfShowsStatement).
+ */
+export function signatureOnlyUpdate(update: string): boolean {
+  if (OUR_OBJECTS.test(update) || NOT_A_SIGNATURE.test(update)) return false;
+  // a name written with #xx escapes could spell any of the above
+  if (/\/[^\s/<>[\]()]*#[0-9A-Fa-f]{2}/.test(update)) return false;
+  // the catalog may name only our pages object
+  for (const m of update.matchAll(/\/Pages\b([^/>]*)/g)) if (!/^\s+2\s+0\s+R\s*$/.test(m[1]!)) return false;
+  const contents = [...update.matchAll(/\/Contents\b/g)];
+  if (contents.length > 1) return false;
+  if (contents.length === 1 && !/\/Contents\s*$/.test(update)) return false;
+  return true;
+}
+
 const normal = (s: string) => s.normalize("NFC").replace(/\s+/g, " ").trim();
 
 /** What the worker does: PDF.js reads the pages' text; the main thread compares it. */
@@ -274,8 +300,21 @@ const { parentPort, workerData } = require("node:worker_threads");
   if (doc.numPages < 1 || doc.numPages > 3) return parentPort.postMessage(null);
   const parts = [];
   for (let n = 1; n <= doc.numPages; n++) {
-    const tc = await (await doc.getPage(n)).getTextContent();
-    for (const item of tc.items) if ("str" in item) parts.push(item.str);
+    const page = await doc.getPage(n);
+    // invisible text (render modes 3 and 7) could carry the statement under a page that shows another
+    const ops = await page.getOperatorList();
+    for (let i = 0; i < ops.fnArray.length; i++) {
+      if (ops.fnArray[i] === pdfjs.OPS.setTextRenderingMode && (ops.argsArray[i][0] & 3) === 3) return parentPort.postMessage(null);
+    }
+    const [x0, y0, x1, y1] = page.view;
+    const tc = await page.getTextContent();
+    for (const item of tc.items) {
+      if (!("str" in item)) continue;
+      const [a, b, c, d, e, f] = item.transform;
+      // only text on the page, at a readable size
+      if (e < x0 || e > x1 || f < y0 || f > y1 || Math.hypot(c, d) < 4 || Math.hypot(a, b) < 1) continue;
+      parts.push(item.str);
+    }
   }
   parentPort.postMessage(parts.join(" "));
 })().catch(() => parentPort.postMessage(null));
@@ -285,7 +324,10 @@ const { parentPort, workerData } = require("node:worker_threads");
  * Whether a PDF signed after a full rewrite still shows our statement: its pages' text contains
  * the statement's lines in order, code included. Called only after the signature, the
  * certificate and its chain have passed, and only on the PDF's signed revision, so
- * the text read is the text signed. PDF.js (6.x, no eval; no fonts, no WebAssembly) runs in a
+ * the text read is the text signed. Only visible text counts: a page with invisible text (render
+ * mode 3 or 7) is refused, and text off the page or under 4 pt is not read. Text drawn in the page's
+ * own colour or covered by a shape is not detected: the signer sees the page they sign, and their
+ * signing tool shows it. PDF.js (6.x, no eval; no fonts, no WebAssembly) runs in a
  * worker thread with a 128 MB heap and is terminated after 10 s; any failure is a refusal.
  */
 export async function pdfShowsStatement(file: Uint8Array, c: KepChallenge, timeoutMs = 10_000): Promise<boolean> {
@@ -369,7 +411,12 @@ export async function verifyKep(
     const ours = kepPdf(challenge);
     // our exact PDF with the signature appended; else a signing tool re-saved it, and the text is
     // read below, only once the signature, the certificate and its chain have passed
-    rewritten = !(ours.length <= sig.firstRangeEnd && equalBytes(sig.signed.subarray(0, ours.length), ours));
+    rewritten = !(
+      ours.length <= sig.firstRangeEnd &&
+      equalBytes(sig.signed.subarray(0, ours.length), ours) &&
+      // what lies between our PDF and the signature is signed too: it must be only the signature
+      signatureOnlyUpdate(latin1(file.subarray(ours.length, sig.firstRangeEnd)))
+    );
     cmsDer = sig.cms;
     detached = sig.signed;
     pdfRevision = sig.revision;

@@ -82,7 +82,7 @@ export default async function SearchPage({ params, searchParams }: { params: Par
               <p className="t-body">{t("none", { q })}</p>
               {r.suggestion ? (
                 <p className="mt-2 t-body">
-                  <Link href={href(r.suggestion)} prefetch={false} className="mc-link font-medium">{t("didYouMean", { q: r.suggestion })}</Link>
+                  <Link prefetch={false} href={href(r.suggestion)} className="mc-link font-medium">{t("didYouMean", { q: r.suggestion })}</Link>
                 </p>
               ) : null}
               <p className="mt-3 flex flex-wrap items-center gap-1.5 t-label text-text-secondary">
@@ -100,14 +100,14 @@ export default async function SearchPage({ params, searchParams }: { params: Par
               <ul className="mt-1 divide-y divide-border-faint border-y border-border">
                 {(r.provisions.length ? r.provisions : [{ act: r.jump!.act, slug: r.jump!.slug, label: r.jump!.label, short: "", heading: r.jump!.heading, text: undefined }]).map((p, i) => (
                   <li key={`${p.act}/${p.slug}`} className="py-2.5">
-                    <Link href={`/akt/${p.act}/${p.slug}`} className="font-medium hover:underline">{i === 0 && r.jump ? r.jump.label : `${p.short}, ${p.label}`}</Link>
+                    <Link prefetch={false} href={`/akt/${p.act}/${p.slug}`} className="font-medium hover:underline">{i === 0 && r.jump ? r.jump.label : `${p.short}, ${p.label}`}</Link>
                     {p.heading ? <span className="ml-3 t-label text-text-secondary">{p.heading}</span> : null}
                     {p.text ? <p className="mt-1 t-label text-text-secondary">{p.text}</p> : null}
                   </li>
                 ))}
               </ul>
               <p className="mt-2 t-meta">
-                <Link href={`/proveri?${new URLSearchParams({ q })}`} className="mc-link">{t("checkDate")}</Link>
+                <Link prefetch={false} href={`/proveri?${new URLSearchParams({ q })}`} className="mc-link">{t("checkDate")}</Link>
               </p>
             </section>
           ) : null}
@@ -118,7 +118,7 @@ export default async function SearchPage({ params, searchParams }: { params: Par
               <ul className="mt-1 flex flex-wrap gap-1.5">
                 {r.acts.map((a) => (
                   <li key={a.slug}>
-                    <Link href={`/akt/${a.slug}`} className="ui-btn max-w-[24rem] font-normal" title={a.title}>
+                    <Link prefetch={false} href={`/akt/${a.slug}`} className="ui-btn max-w-[24rem] font-normal" title={a.title}>
                       <span className="font-medium">{a.short}</span>
                       <span className="truncate text-text-secondary">{a.title}</span>
                     </Link>
@@ -134,7 +134,7 @@ export default async function SearchPage({ params, searchParams }: { params: Par
               <ul className="mt-1 divide-y divide-border-faint border-y border-border">
                 {r.findings.map((f) => (
                   <li key={f.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
-                    <Link href={`/nahodka/${f.id}`} className="t-body hover:underline">{f.label}</Link>
+                    <Link prefetch={false} href={`/nahodka/${f.id}`} className="t-body hover:underline">{f.label}</Link>
                     <TierMark tier={f.tier} label={tt(f.tier)} />
                     <span className="t-meta text-text-secondary">{tk(f.kind)}</span>
                   </li>
@@ -152,14 +152,14 @@ export default async function SearchPage({ params, searchParams }: { params: Par
               {r.partial ? <p className="mt-1 text-[13px] text-text-secondary">{t("partial")}</p> : null}
               {r.suggestion && page === 1 ? (
                 <p className="mt-1 text-[13px]">
-                  <Link href={href(r.suggestion)} prefetch={false} className="mc-link">{t("didYouMean", { q: r.suggestion })}</Link>
+                  <Link prefetch={false} href={href(r.suggestion)} className="mc-link">{t("didYouMean", { q: r.suggestion })}</Link>
                 </p>
               ) : null}
               <ol className="mt-1 divide-y divide-border-faint border-y border-border">
                 {r.hits.map((h) => (
                   <li key={`${h.act}/${h.slug}`} className="py-3">
                     <div className="flex flex-wrap items-baseline gap-x-3">
-                      <Link href={`/akt/${h.act}/${h.slug}`} className="font-medium hover:underline">{`${h.short}, ${h.label}`}</Link>
+                      <Link prefetch={false} href={`/akt/${h.act}/${h.slug}`} className="font-medium hover:underline">{`${h.short}, ${h.label}`}</Link>
                       {h.heading ? <span className="t-label text-text-secondary">{h.heading}</span> : null}
                       {h.historic ? <span className="ui-badge">{t("historic")}</span> : null}
                     </div>

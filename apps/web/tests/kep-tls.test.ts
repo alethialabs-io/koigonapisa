@@ -90,7 +90,7 @@ describe("parseXfcc: one certificate the ingress forwarded, nothing a client add
   it("no Hash, an unknown key, a stray quote or backslash: refused (no smuggling past the ingress's element)", () => {
     expect(parseXfcc(`Cert="${encodeURIComponent(toPem(signer))}"`)).toEqual({ ok: false, reason: "malformed" });
     expect(parseXfcc(`${xfcc(signer)}Evil=1`)).toEqual({ ok: false, reason: "malformed" });
-    expect(parseXfcc(`${xfcc(signer)}Subject="a\\"b"`).ok).toBe(false);
+    expect(parseXfcc(`${xfcc(signer)}By="a\\"b"`).ok).toBe(false);
     // a client's element that opens a quote to swallow the comma and the ingress's own element
     const victim = xfcc(signer);
     const ingress = xfcc(new Uint8Array(derOf(toPem(certsOf("expired.p7s")[0]!))));

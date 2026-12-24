@@ -654,6 +654,32 @@ def test_regulation_point_under_an_alineya_it_never_had(registry):
     assert [(r.act, path_slug(r.path)) for r in rs] == [("zdds", "chl-99/al-7/t-2")]
 
 
+def test_regulation_point_its_own_alineya_never_had(registry):
+    # ППЗФИ чл. 19а, ал. 1, т. 4 (ДВ бр. 67/2021): its own чл. 19, ал. 1 has no points; the
+    # register of ЗФИ чл. 19, ал. 1 has т. 3 and 4 (as ППЗДДС: the act ppzdds, law zdds)
+    own = {"chl-19", "chl-19/al-1", "chl-19/al-2"}
+    text = ("двама представители на професионални организации и юридически лица, вписани в "
+            "регистъра по чл. 19, ал. 1, т. 3 и 4 и определени чрез жребий от регистъра.")
+
+    def got(b):  # type: ignore[no-untyped-def]
+        rs = extract_refs(text, act="ppzdds", src=parse_path("чл. 19а, ал. 1, т. 4"),
+                          registry=registry, exists=lambda p: path_slug(p) in own,
+                          basis_has=b)  # fmt: skip
+        return [(r.act, path_slug(r.path)) for r in rs]
+
+    law = {"chl-19/al-1/t-3", "chl-19/al-1/t-4"}
+    assert got(lambda p: path_slug(p) in law) == [
+        ("zdds", "chl-19/al-1/t-3"), ("zdds", "chl-19/al-1/t-4")
+    ]
+    # the law lacks them too: the правилник's own (a finding, as before)
+    assert got(lambda p: False) == [("ppzdds", "chl-19/al-1/t-3"), ("ppzdds", "chl-19/al-1/t-4")]
+    # its own point that exists stays its own
+    own |= {"chl-19/al-1/t-3", "chl-19/al-1/t-4"}
+    assert got(lambda p: path_slug(p) in law) == [
+        ("ppzdds", "chl-19/al-1/t-3"), ("ppzdds", "chl-19/al-1/t-4")
+    ]
+
+
 def test_zpfi_in_force_points_about_another_acts_articles_and_a_comma_typo(registry):
     # ЗПФИ ПЗР § 42, т. 4: § 17 amends ЗДКИСДПКИ; the articles its points are "about" are that
     # act's, which ЗПФИ never had

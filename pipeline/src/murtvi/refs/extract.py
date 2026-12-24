@@ -857,18 +857,22 @@ def extract_refs(
 
     def law_para(path: Path) -> bool:
         """An алинея (or a точка under it) the правилник's own article never had, which
-        its law's article of that number has on the citation's day."""
-        return (
-            basis is not None
-            and exists is not None
-            and basis_has is not None
-            and len(path) >= 2
-            and path[0].t == "art"
-            and path[1].t == "para"
-            and exists(path[:1])
-            and not exists(path[:2])
-            and basis_has(path)
-        )
+        its law's article of that number has on the citation's day; also a точка or буква
+        its own алинея never had: "вписани в регистъра по чл. 19, ал. 1, т. 3 и 4" (ППЗФИ чл.
+        19а, ал. 1, т. 4, ДВ бр. 67/2021): the правилник's чл. 19, ал. 1 has no points, the
+        register of ЗФИ чл. 19, ал. 1 has."""
+        if (
+            basis is None
+            or exists is None
+            or basis_has is None
+            or len(path) < 2
+            or path[0].t != "art"
+            or path[1].t != "para"
+            or not exists(path[:1])
+        ):
+            return False
+        missing = next((k for k in range(2, len(path) + 1) if not exists(path[:k])), None)
+        return missing is not None and basis_has(path)
 
     # "за лицата по чл. 69а – 15,8 на сто" (КСО чл. 6, ал. 1, т. 2, б. „а“): a rate after a
     # dash is no range end; masked, offsets kept

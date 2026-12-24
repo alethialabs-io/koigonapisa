@@ -152,7 +152,7 @@ describe("the card route, first time: the gateway's answer, the register, the wa
 
   it("no certificate at the gateway: the reason, no session", async () => {
     const { submitCardKep } = await import("@/lib/lawyer-flow");
-    const { s, a } = await throughGateway(identity, undefined);
+    const { s, a } = await throughGateway(identity, "");
     expect(await submitCardKep(form({ s, a }))).toEqual({ status: "refused", reason: "no-certificate" });
     expect(jar.has("kn_lawyer")).toBe(false);
   });

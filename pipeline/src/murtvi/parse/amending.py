@@ -2024,6 +2024,28 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
                                        unit=unit, payload=payload)  # fmt: skip
             return ops0 + more, ctx
         return ops0, ctx
+    if (
+        payload
+        and len(payload) >= 2
+        and (
+            zw := regex.match(
+                r"^(?:\d+\.\s*)?(?P<z>(?:Допълнителн|Преходн|Заключителн)\w+\s+"
+                r"разпоредба)\s+се\s+изменя\s+така\s*:\s*$",
+                text.strip(),
+            )
+        )
+        and (zq0 := parse_zone(zw["z"].replace("ата ", "а ").lower())) is not None
+        and parse_zone(payload[0].strip(" „“”.;")) == zq0
+        and (sq := regex.match(r"^§\s*(\d+)\.\s", payload[1].lstrip("„“"))) is not None
+        and not any(regex.match(r"^„?§\s*\d", x) for x in payload[2:])
+    ):
+        # "Допълнителната разпоредба се изменя така:" / „Допълнителна разпоредба“ / „§ 1. По
+        # смисъла на правилника: …“ (ДВ бр. 18/2006, ПМС № 31/2006, § 32 on the ППЗП): the
+        # zone's one §, replaced by the new text
+        tgt: Path = (Segment(t="sec", n=int(sq[1]), zone=zq0),)
+        body = ["„" + payload[1].lstrip("„“"), *payload[2:]]
+        return [AmendOp(kind="replace", unit=unit, raw=text, act=ctx.act, targets=[tgt],
+                        payload=body)], ctx  # fmt: skip
     if (zr2 := _ZONE_NAMED_RE.match(text)) is not None and (zq := parse_zone(zr2["z"])) is not None:
         # "В раздела „Заключителна разпоредба“ се правят следните изменения:" (ДВ бр. 87/1995,
         # § 3), "В раздел „Допълнителна разпоредба“ …" (бр. 51/1996, ЗВСВОНИ): that zone
@@ -3004,6 +3026,25 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             # раздели, not the глава (раздел I with чл. 28 stays)
             kw_rep["targets"] = [*((*ctx.path, x[0]) for x in hs if x is not None),
                                  *kw_rep.get("targets", [])]  # fmt: skip
+        elif (
+            not ctx.path
+            and not ctx.act
+            and not local
+            and (
+                mr := regex.match(
+                    r"\s*[Рр]аздел(?:и)?\s+(?P<l>[IVXІХ]+[а-я]?(?:(?:\s*,\s*|\s+и\s+)"
+                    r"[IVXІХ]+[а-я]?)*)\s*$",
+                    subject,
+                )
+            )
+            is not None
+            and all(hs := [parse_heading(f"Раздел {x}") for x in _LIST_SPLIT.split(mr["l"])])
+            and all(not x[1] for x in hs if x is not None)
+        ):
+            # "Раздели VI, VII и VIII се отменят." (ДВ бр. 18/2006, ПМС № 31/2006, § 31 on the
+            # ППЗП): раздели of no глава named; the engine finds the one глава that has them
+            kw_rep["targets"] = [(x[0],) for x in hs if x is not None]
+            kw_rep["note"] = "section of no chapter named"
         if sms := regex.search(
             r"\bизречени(?:е|я)\s+(?P<a>\w+)(?:\s+и\s+(?P<b>\w+))?\s*$", subject.strip(), regex.I
         ):

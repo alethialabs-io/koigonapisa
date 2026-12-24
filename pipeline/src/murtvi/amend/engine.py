@@ -3337,6 +3337,18 @@ class ActState:
             raise StepError(f"раздел placed by {article}: its глава is not known")
         return (head[0], *section)
 
+    def _chapter_with_section(self, section: Path) -> Path:
+        """A раздел named with no глава ("Раздели VI, VII и VIII се отменят.", ДВ бр. 18/2006,
+        § 31 on the ППЗП): the раздел as it stands, or in the one live глава that has it."""
+        if len(section) != 1 or section[0].t != "section" or self.live(section) is not None:
+            return section
+        hosts = [n.path for n in self.nodes.values()
+                 if n.status == "live" and len(n.path) == 2 and n.path[0].t == "chapter"
+                 and n.path[1] == section[0]]  # fmt: skip
+        if len(hosts) != 1:
+            raise StepError(f"{path_slug(section)}: {len(hosts)} глави have it")
+        return hosts[0]
+
     def _chapter_of(self, slug: str | None) -> Path | None:
         """The глава a heading (or a unit under it) sits in, if any."""
         seen: set[str] = set()
@@ -3780,6 +3792,8 @@ class ActState:
         if not op.targets:
             raise StepError("no target unit")
         op = self._heading_of_named_articles(op)
+        if op.note == "section of no chapter named":
+            op = replace(op, targets=[self._chapter_with_section(t) for t in op.targets])
         for t in op.targets:
             n = self.get(t)
             if n is None:

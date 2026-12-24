@@ -455,3 +455,38 @@ def test_words_replaced_in_two_annexes_at_once() -> None:
         ("replace-words", [[("annex", 1)]]),
         ("replace-words", [[("annex", 2)]]),
     ]
+
+
+def test_sections_of_no_chapter_named_and_the_zone_replaced_whole() -> None:
+    """ДВ бр. 18/2006, ПМС № 31/2006 on the ППЗП: „§ 31. Раздели VI, VII и VIII се отменят.“
+    (раздели of глава шеста, the one глава that has them) and „§ 32. Допълнителната
+    разпоредба се изменя така:“ / „„Допълнителна разпоредба“ / „§ 1. По смисъла …“."""
+    from murtvi.export.build import consolidate_sources
+    from tests.test_failed_steps import TITLE, src
+
+    base = ["ЗАКОН", "за примерните препратки", "Глава първа", "ОБЩИ ПОЛОЖЕНИЯ",
+            "Чл. 1. Законът урежда реда.", "Глава втора", "ФИНАНСИРАНЕ", "Раздел I", "Общи",
+            "Чл. 2. Финансирането е годишно.", "Раздел II", "Бюджет",
+            "Чл. 3. Бюджетът е на агенцията.", "Раздел III", "Контрол",
+            "Чл. 4. Контролът е на министъра.", "ДОПЪЛНИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. „Съоръжение“ е шахта.", "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА", "§ 2. Законът влиза в сила.",
+            "Законът е приет от ХХХVIII Народно събрание на 27 ноември 1997 г."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "§ 1. Раздели II и III се отменят.",
+           "§ 2. Допълнителната разпоредба се изменя така:", "„Допълнителна разпоредба",
+           "§ 1. По смисъла на закона:", "1. „Съоръжение“ е шахта.",
+           "2. „Връзка“ е платно.“",
+           "Законът е приет от 38-о Народно събрание на 15 декември 1998 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 117, "1997-12-10"), base),
+        amendments=[(src("zid-1998", 153, "1998-12-30", "Закон за изменение и допълнение на "
+                         "Закона за примерните препратки"), zid)],
+    )  # fmt: skip
+    live = {s: x[-1].node for s, x in c.history.versions.items() if x[-1].node is not None}
+    assert all(s["ok"] for s in c.step_log()), [s for s in c.step_log() if not s["ok"]]
+    v = c.history.versions
+    assert v["chl-2"][-1].status != "repealed"
+    assert v["chl-3"][-1].status == "repealed" and v["chl-4"][-1].status == "repealed"
+    pts = [k for k in live if k == "dr/par-1/t-2"]
+    assert pts and live[pts[0]].text == "„Връзка“ е платно."

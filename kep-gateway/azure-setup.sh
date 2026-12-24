@@ -12,8 +12,8 @@ set -euo pipefail
 RG=${RG:-koigonapisa}
 MAIN_APP=${MAIN_APP:-koigonapisa}
 APP=${APP:-koigonapisa-kep}
-HOST=${HOST:-kep.zakon.alethialabs.io}
-MAIN_ORIGIN=${MAIN_ORIGIN:-https://zakon.alethialabs.io}
+HOST=${HOST:-kep.koigonapisa.bg}
+MAIN_ORIGIN=${MAIN_ORIGIN:-https://koigonapisa.bg}
 IMAGE=${IMAGE:-ghcr.io/alethialabs-io/koigonapisa-kep:latest}
 API=2025-01-01
 

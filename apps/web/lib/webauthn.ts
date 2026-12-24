@@ -130,7 +130,7 @@ const fromSpki = (s: string) => createPublicKey({ key: Buffer.from(s, "base64url
 export interface Expected {
   /** The challenge we issued (base64url), single use. */
   challenge: string;
-  /** The site's origin, e.g. https://zakon.alethialabs.io. */
+  /** The site's origin, e.g. https://koigonapisa.bg. */
   origin: string;
   /** The RP ID, the site's host name. */
   rpId: string;

@@ -8,7 +8,7 @@
  * HTTP shell. Runs with Node's own type stripping (Node 24), no build step: kep-gateway/Dockerfile.
  *
  * Env: KEP_GATEWAY_SECRET (shared with the main site, not LAWYER_SECRET), KEP_MAIN_ORIGIN (the
- * main site, e.g. https://zakon.alethialabs.io), KEP_TRUSTED_LIST (path of
+ * main site, e.g. https://koigonapisa.bg), KEP_TRUSTED_LIST (path of
  * kep-trusted-list.json), PORT. It keeps nothing and logs no certificate, name or number.
  */
 

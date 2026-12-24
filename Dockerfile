@@ -16,7 +16,7 @@ RUN pnpm install --frozen-lockfile --filter web...
 # prerendering and shipped in the image, so a new container does not read every act before its
 # first answer (about a minute at 340 acts).
 ENV NEXT_OUTPUT=standalone NEXT_TELEMETRY_DISABLED=1 MURTVI_CACHE_DIR=/repo/.store-cache
-ARG NEXT_PUBLIC_SITE_URL=https://zakon.alethialabs.io
+ARG NEXT_PUBLIC_SITE_URL=https://koigonapisa.bg
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 # The forum (docs/FORUM.md) is off unless the build says `on` (repository variable FORUM).
 ARG NEXT_PUBLIC_FORUM=off

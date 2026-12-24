@@ -9,7 +9,7 @@ on:
     inputs:
       site:
         description: "Site to capture"
-        default: "https://zakon.alethialabs.io"
+        default: "https://koigonapisa.bg"
 permissions:
   contents: read
 jobs:

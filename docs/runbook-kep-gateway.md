@@ -1,7 +1,7 @@
 # Runbook: the КЕП gateway (card sign-in)
 
 The card route of „Вход с КЕП“ (docs/research-lawyer-auth.md §5): a small container app,
-`koigonapisa-kep`, on `kep.zakon.alethialabs.io`, whose ingress requires a client certificate.
+`koigonapisa-kep`, on `kep.koigonapisa.bg`, whose ingress requires a client certificate.
 Code: `kep-gateway/` and `apps/web/lib/kep-tls.ts`. Image: `ghcr.io/alethialabs-io/koigonapisa-kep`,
 built by `.github/workflows/kep-gateway.yml`.
 
@@ -48,9 +48,9 @@ an ingress that replaces the header or appends to it. This check confirms it doe
 
 ```
 openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 1 -subj /CN=test -keyout t.key -out t.pem
-curl -s --cert t.pem --key t.key https://kep.zakon.alethialabs.io/xfcc
-curl -s --cert t.pem --key t.key -H 'X-Forwarded-Client-Cert: Hash=x;Cert="forged"' https://kep.zakon.alethialabs.io/xfcc
-curl -s -o /dev/null -w '%{http_code}\n' https://kep.zakon.alethialabs.io/healthz   # no certificate
+curl -s --cert t.pem --key t.key https://kep.koigonapisa.bg/xfcc
+curl -s --cert t.pem --key t.key -H 'X-Forwarded-Client-Cert: Hash=x;Cert="forged"' https://kep.koigonapisa.bg/xfcc
+curl -s -o /dev/null -w '%{http_code}\n' https://kep.koigonapisa.bg/healthz   # no certificate
 rm t.key t.pem
 ```
 

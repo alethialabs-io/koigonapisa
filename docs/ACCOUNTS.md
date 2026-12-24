@@ -55,10 +55,9 @@ No email, no name, no ЕГН. Public keys are not secret, but the files are pers
   link changes (so a session from a removed passkey can no longer answer). A КЕП joins the
   signed-in account only when the answer form named that account; the returning „Вход с КЕП“ never
   joins one.
-- **RP ID** is the site's host (`zakon.alethialabs.io` today). Passkeys are bound to it: on the
-  move to koigonapisa.bg, keep `WEBAUTHN_RP_ID=zakon.alethialabs.io` and serve
-  `https://zakon.alethialabs.io/.well-known/webauthn` listing `https://koigonapisa.bg` (Related
-  Origin Requests), or ask users to add a new passkey. A lawyer can always sign in with the КЕП.
+- **RP ID** is the site's host: `koigonapisa.bg` since 25.12.2026 (the site moved from
+  zakon.alethialabs.io, which now redirects). Passkeys made on the old host no longer work there;
+  their owners add a new one. A lawyer can always sign in with the КЕП.
 
 ## Owner setup
 

@@ -16,7 +16,7 @@ concurrency:
   group: uptime
   cancel-in-progress: false
 env:
-  SITE: https://zakon.alethialabs.io
+  SITE: https://koigonapisa.bg
 jobs:
   check:
     runs-on: ubuntu-latest

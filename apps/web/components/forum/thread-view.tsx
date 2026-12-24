@@ -5,14 +5,14 @@ import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { tree, type Thread } from "@/lib/forum";
-import { me } from "@/lib/forum-store";
+import { me, renderTime } from "@/lib/forum-store";
 import { Byline, ModButtons, PostTree, ReplyForm, Text } from "./forum-ui";
 import { flag } from "@/app/[locale]/forum/actions";
 
 /** A thread: its title, text or link, and the replies as a tree; a reply box for the signed-in. */
 export async function ThreadView({ thread, threadId, title, problem, back, error }: { thread?: Thread; threadId: string; title: string; problem?: string; back: string; error?: string }) {
   const t = await getTranslations("forum");
-  const now = Date.now();
+  const now = await renderTime();
   const who = await me();
   const viewer = who ? { id: who.author.id, maintainer: who.maintainer } : undefined;
   const gone = thread && (thread.deleted || (thread.hidden && !viewer?.maintainer));

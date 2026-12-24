@@ -5,13 +5,13 @@ import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { FORUM_LIMITS, front, newest } from "@/lib/forum";
-import { forumIndex, me } from "@/lib/forum-store";
+import { forumIndex, me, renderTime } from "@/lib/forum-store";
 import { ThreadLine } from "./forum-ui";
 
 /** „Водещи“ (time-decayed score) or „Нови“, 30 a page, `?str=` pages. */
 export async function ForumList({ mode, page, error }: { mode: "top" | "new"; page: number; error?: string }) {
   const t = await getTranslations("forum");
-  const now = Date.now();
+  const now = await renderTime();
   const index = await forumIndex();
   const who = await me();
   const all = mode === "top" ? front(index.threads, now) : newest(index.threads);

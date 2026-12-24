@@ -281,3 +281,8 @@ export async function moderate(thread: string, post: string | undefined, action:
 export function _resetForumCache(): void {
   cache.clear();
 }
+
+/** The time a page is rendered at (ages, ranking): one clock per request. */
+export async function renderTime(): Promise<number> {
+  return Date.now();
+}

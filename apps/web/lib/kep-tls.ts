@@ -38,6 +38,8 @@ export const TLS_RETURN_PATH = "/api/lawyer/kep-tls";
 /** Sealed tokens are base64url; anything longer than this is not ours. */
 const MAX_TOKEN = 8192;
 const MAX_HEADER = 64 * 1024;
+/** The fields Envoy writes in X-Forwarded-Client-Cert; any other key is refused. */
+const XFCC_KEYS = new Set(["by", "hash", "cert", "chain", "subject", "uri", "dns"]);
 
 /** A usable gateway secret: at least 32 characters, different from LAWYER_SECRET. */
 export function gatewaySecret(env: NodeJS.ProcessEnv = process.env): string | undefined {
@@ -108,7 +110,6 @@ function pemBlocks(raw: string): Uint8Array[] | undefined {
       return undefined;
     }
   }
-  v = v.replace(/\\n/g, "\n");
   const blocks = [...v.matchAll(/-----BEGIN CERTIFICATE-----([\s\S]*?)-----END CERTIFICATE-----/g)].map((m) => m[1]!.replace(/\s+/g, ""));
   // a bare base64 DER (no armour) is one certificate
   if (!blocks.length && /^[A-Za-z0-9+/=\s]+$/.test(v) && v.trim()) blocks.push(v.replace(/\s+/g, ""));
@@ -143,7 +144,12 @@ export function parseXfcc(value: string | string[] | undefined | null): XfccResu
       const eq = pair.indexOf("=");
       if (eq <= 0) return { ok: false, reason: "malformed" };
       const k = pair.slice(0, eq).trim().toLowerCase();
-      fields.set(k, [...(fields.get(k) ?? []), pair.slice(eq + 1)]);
+      const v = pair.slice(eq + 1).trim();
+      if (!XFCC_KEYS.has(k)) return { ok: false, reason: "malformed" };
+      // a value is bare, or quoted once around text with no quote or backslash inside: nothing a
+      // client could use to make its own element swallow the separator before the ingress's
+      if (!/^"[^"\\]*"$|^[^"\\]*$/.test(v)) return { ok: false, reason: "malformed" };
+      fields.set(k, [...(fields.get(k) ?? []), v]);
     }
   } catch {
     return { ok: false, reason: "malformed" };
@@ -153,8 +159,9 @@ export function parseXfcc(value: string | string[] | undefined | null): XfccResu
   if (certField.length !== 1 || (fields.get("hash")?.length ?? 0) > 1 || (fields.get("chain")?.length ?? 0) > 1) return { ok: false, reason: "ambiguous" };
   const leafDer = pemBlocks(certField[0]!);
   if (!leafDer || leafDer.length !== 1) return { ok: false, reason: leafDer && leafDer.length > 1 ? "ambiguous" : "malformed" };
+  // the ingress always sends the certificate's SHA-256: required, and it must be this certificate's
   const hash = fields.get("hash")?.[0]?.trim().replace(/^"|"$/g, "");
-  if (hash && /^[0-9a-f]{64}$/i.test(hash) && createHash("sha256").update(leafDer[0]!).digest("hex") !== hash.toLowerCase()) {
+  if (!hash || !/^[0-9a-f]{64}$/i.test(hash) || createHash("sha256").update(leafDer[0]!).digest("hex") !== hash.toLowerCase()) {
     return { ok: false, reason: "malformed" };
   }
   const chainField = fields.get("chain")?.[0];
@@ -208,7 +215,9 @@ function page(status: number, main: string, title: string, body: string, script 
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-store",
       "Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'; script-src ${script ? `'sha256-${AUTO_POST_HASH}'` : "'none'"}; form-action ${main}; frame-ancestors 'none'; base-uri 'none'`,
-      "Referrer-Policy": "no-referrer",
+      // not no-referrer: under it a browser sends `Origin: null` with the form's POST, and the main
+      // site accepts the answer only from the gateway's origin; the URL's tokens never leave the host
+      "Referrer-Policy": "strict-origin",
       "X-Content-Type-Options": "nosniff",
       "X-Frame-Options": "DENY",
       "Strict-Transport-Security": "max-age=31536000",

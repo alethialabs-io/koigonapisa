@@ -274,6 +274,29 @@ describe("accounts: the lawyer link comes only from a КЕП sign-in", () => {
     expect(await lawyerNow(await accountSession())).toBeUndefined();
   });
 
+  it("removing a passkey ends the lawyer powers of every other session of the account", async () => {
+    const { account } = await signUp();
+    const { signInLawyer, removePasskey, lawyerNow, accountSession } = await A();
+    await signInLawyer({ id: "L-1212121212", route: "advocate", holder: "H-1212121212121212" }, SECRET, account);
+    const other = jar.get("kn_session")!; // a session elsewhere (a borrowed device)
+    expect(await lawyerNow(await accountSession())).toBeTruthy();
+    const second = new FakeAuthenticator();
+    const c = await challenge("add");
+    expect((await (await A()).registerPasskey("add", second.create({ challenge: c, origin: ORIGIN, rpId: RP }))).ok).toBe(true);
+    expect(await removePasskey(second.get({ challenge: "x", origin: ORIGIN, rpId: RP }).id)).toBe(true);
+    expect(await lawyerNow(await accountSession())).toBeTruthy(); // this session goes on
+    jar.set("kn_session", other);
+    expect(await lawyerNow(await accountSession())).toBeUndefined();
+  });
+
+  it("two lawyers' КЕП without a personal number never share an account", async () => {
+    const { account } = await signUp();
+    const { signInLawyer } = await A();
+    await signInLawyer({ id: "L-1313131313", route: "advocate" }, SECRET, account);
+    const s = await signInLawyer({ id: "L-1414141414", route: "advocate" }, SECRET, account);
+    expect(s.a).not.toBe(account);
+  });
+
   it("a passkey can be removed", async () => {
     const { auth, account } = await signUp();
     const { removePasskey } = await A();

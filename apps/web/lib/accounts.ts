@@ -55,6 +55,8 @@ export interface Account {
   created: string;
   passkeys: Passkey[];
   lawyer?: LawyerLink;
+  /** Session generation: bumped when a passkey is removed or the lawyer link changes; older sessions lose their powers. */
+  gen?: number;
 }
 
 export interface AccountSession {
@@ -63,6 +65,8 @@ export interface AccountSession {
   /** The lawyer pseudonym and route, when a КЕП made this account a lawyer's. */
   l?: string;
   r?: Route;
+  /** The account's session generation when this session began. */
+  g?: number;
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -104,7 +108,10 @@ export async function endSession(): Promise<void> {
 }
 
 /** The session for an account; a lawyer link whose registry entry is revoked carries no powers. */
-const sessionOf = (a: Account): AccountSession => ({ a: a.id, ...(a.lawyer && !revoked(a.lawyer.id) ? { l: a.lawyer.id, r: a.lawyer.route } : {}) });
+const sessionOf = (a: Account): AccountSession => ({ a: a.id, g: a.gen ?? 0, ...(a.lawyer && !revoked(a.lawyer.id) ? { l: a.lawyer.id, r: a.lawyer.route } : {}) });
+
+/** Whether a session is still of the account's current generation. */
+export const current = (session: AccountSession, a: Pick<Account, "gen">) => (session.g ?? 0) === (a.gen ?? 0);
 
 /** Revoked in the public registry (label `revoked`, docs/REVIEW-LAWYERS.md §3). */
 export function revoked(lawyer: string): boolean {
@@ -250,7 +257,8 @@ async function linkAccount(s: Store, account: string, link: LawyerLink): Promise
     (cur) => {
       if (!cur) return undefined;
       old = cur.lawyer?.holder;
-      return { ...cur, lawyer: link };
+      const changed = cur.lawyer?.id !== link.id || cur.lawyer?.holder !== link.holder;
+      return { ...cur, lawyer: link, ...(changed ? { gen: (cur.gen ?? 0) + 1 } : {}) };
     },
     "account: lawyer linked",
   );
@@ -295,7 +303,8 @@ export async function signInLawyer(link: { id: string; route: Route; holder?: st
   // the signed-in account only if it started this КЕП sign-in (the page said which account it
   // joins) and is not another lawyer's; else the КЕП's own account, or a new one
   const mine = current?.a && startedBy === current.a ? await s.get<Account>(accountKey(current.a)) : undefined;
-  const joinable = mine && (!mine.data.lawyer || mine.data.lawyer.holder === link.holder) ? mine.data.id : undefined;
+  const same = mine?.data.lawyer && link.holder !== undefined && mine.data.lawyer.holder === link.holder && mine.data.lawyer.id === link.id;
+  const joinable = mine && (!mine.data.lawyer || same) ? mine.data.id : undefined;
   let target = owner?.id ?? joinable;
   if (!target) {
     target = newAccountId();
@@ -344,9 +353,11 @@ export async function removePasskey(id: string): Promise<boolean> {
   const a = await update<Account>(
     s,
     accountKey(account),
-    (cur) => (cur && cur.passkeys.some((p) => p.id === id) ? { ...cur, passkeys: cur.passkeys.filter((p) => p.id !== id) } : undefined),
+    (cur) => (cur && cur.passkeys.some((p) => p.id === id) ? { ...cur, passkeys: cur.passkeys.filter((p) => p.id !== id), gen: (cur.gen ?? 0) + 1 } : undefined),
     "account: passkey removed",
   );
+  // every other session of the account is now of an older generation; this one goes on
+  if (a) await startAccountSession(sessionOf(a), lawyerSecret()!);
   return Boolean(a);
 }
 
@@ -360,7 +371,7 @@ export async function lawyerNow(session: AccountSession | undefined): Promise<{ 
   if (s && session.a) {
     if (!isAccountId(session.a)) return undefined;
     const a = (await s.get<Account>(accountKey(session.a)))?.data;
-    if (a?.lawyer?.id !== session.l) return undefined;
+    if (!a || a.lawyer?.id !== session.l || !current(session, a)) return undefined;
   }
   return { id: session.l, route: session.r };
 }

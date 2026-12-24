@@ -272,7 +272,8 @@ export async function startCardKep(identity: IdentityInput | undefined, verdict:
   if (!secret || !gsecret || !origin || !issuesConfigured()) return { status: "not-configured" };
   if (!kepLimiter.check(await clientIp())) return { status: "rate-limited" };
   const nonce = randomBytes(10).toString("hex");
-  const by = (await accountSession())?.a;
+  // only a form that named the account it joins may link the КЕП to it (the returning button doesn't)
+  const by = identity ? (await accountSession())?.a : undefined;
   const s = seal(
     { v: 1, nonce, ...(identity ? { identity } : {}), ...(verdict ? { verdict } : {}), ...(by ? { by } : {}) } satisfies CardState,
     "kep-tls-state",

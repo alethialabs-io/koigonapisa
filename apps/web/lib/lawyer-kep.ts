@@ -7,7 +7,9 @@
  * uploads the signed file. `verifyKep` accepts it only when all of this holds:
  *
  * 1. the file is at most 5 MB and is a CMS signature (.p7s, attached or detached, DER, PEM or
- *    base64) over our statement, or a PDF with one signature (PAdES) that covers the whole file;
+ *    base64) over our statement, or a signed PDF (PAdES), checked as its first signed revision:
+ *    data a signing service appends later as incremental updates (a DSS, a document timestamp) is
+ *    ignored, never read (pdfSignature);
  * 2. the signed content is **exactly** the statement for this challenge (its code and expiry come
  *    from a token sealed with LAWYER_SECRET): for a PDF, either our exact PDF with the signature
  *    added after it, or, when the signing tool rewrote the file, a document whose pages show the
@@ -219,20 +221,43 @@ function cmsBytes(file: Uint8Array): Uint8Array | undefined {
   return raw[0] === 0x30 ? new Uint8Array(raw) : undefined;
 }
 
-/** A signed PDF's byte ranges and signature, when it has exactly one well-formed signature. */
-function pdfSignature(file: Uint8Array): { signed: Uint8Array; firstRangeEnd: number; cms: Uint8Array } | undefined {
+/** Whether `tail` is one or more incremental updates: it ends a revision (startxref, then %%EOF). */
+function isIncrementalUpdate(tail: string): boolean {
+  return /startxref\s+\d+\s+%%EOF\s*$/.test(tail);
+}
+
+/**
+ * A signed PDF's first signature: the earliest signed revision, its byte ranges and its CMS.
+ *
+ * Signing services add data after signing, as incremental updates the signature does not cover:
+ * Evrotrust appends a Document Security Store (the chain and an OCSP answer, PAdES-LT), and some
+ * tools a document timestamp (PAdES-LTA, a second /ByteRange). Those updates are ignored: every
+ * check runs on the signed revision only (`revision`, the file's first c + d bytes), so nothing
+ * added later can change what is read. What follows the revision must still be well-formed
+ * incremental updates, and the revision must itself end a PDF revision (%%EOF).
+ */
+function pdfSignature(file: Uint8Array): { signed: Uint8Array; firstRangeEnd: number; cms: Uint8Array; revision: Uint8Array } | undefined {
   const s = latin1(file);
-  const all = [...s.matchAll(/\/ByteRange\s*\[\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*\]/g)];
-  if (all.length !== 1) return undefined;
-  const [a, b, c, d] = all[0]!.slice(1, 5).map(Number) as [number, number, number, number];
-  if (a !== 0 || b <= 0 || c <= b || c + d !== file.length) return undefined;
+  const all = [...s.matchAll(/\/ByteRange\s*\[\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*\]/g)].map(
+    (m) => m.slice(1, 5).map(Number) as [number, number, number, number],
+  );
+  if (all.length === 0 || all.length > 4) return undefined;
+  // the earliest revision: the signature whose ranges end first; every signature starts at 0
+  if (all.some(([a]) => a !== 0)) return undefined;
+  const [a, b, c, d] = all.reduce((x, y) => (y[2] + y[3] < x[2] + x[3] ? y : x));
+  const end = c + d;
+  if (a !== 0 || b <= 0 || c <= b || end > file.length) return undefined;
+  if (end < file.length) {
+    if (!/%%EOF\s*$/.test(s.slice(Math.max(0, end - 16), end))) return undefined;
+    if (!isIncrementalUpdate(s.slice(end))) return undefined;
+  }
   const gap = s.slice(b, c);
   if (!/^<[0-9A-Fa-f]+>$/.test(gap)) return undefined;
   const cms = new Uint8Array(Buffer.from(gap.slice(1, -1), "hex"));
   const signed = new Uint8Array(b + d);
   signed.set(file.subarray(0, b), 0);
-  signed.set(file.subarray(c, c + d), b);
-  return { signed, firstRangeEnd: b, cms };
+  signed.set(file.subarray(c, end), b);
+  return { signed, firstRangeEnd: b, cms, revision: file.subarray(0, end) };
 }
 
 const normal = (s: string) => s.normalize("NFC").replace(/\s+/g, " ").trim();
@@ -259,7 +284,7 @@ const { parentPort, workerData } = require("node:worker_threads");
 /**
  * Whether a PDF signed after a full rewrite still shows our statement: its pages' text contains
  * the statement's lines in order, code included. Called only after the signature, the
- * certificate and its chain have passed, for a PDF whose one signature covers the whole file, so
+ * certificate and its chain have passed, and only on the PDF's signed revision, so
  * the text read is the text signed. PDF.js (6.x, no eval; no fonts, no WebAssembly) runs in a
  * worker thread with a 128 MB heap and is terminated after 10 s; any failure is a refusal.
  */
@@ -337,6 +362,7 @@ export async function verifyKep(
   let detached: Uint8Array | undefined;
   let mustEmbed: Uint8Array | undefined;
   let rewritten = false;
+  let pdfRevision: Uint8Array | undefined;
   if (isPdf(file)) {
     const sig = pdfSignature(file);
     if (!sig) return fail("format");
@@ -346,6 +372,7 @@ export async function verifyKep(
     rewritten = !(ours.length <= sig.firstRangeEnd && equalBytes(sig.signed.subarray(0, ours.length), ours));
     cmsDer = sig.cms;
     detached = sig.signed;
+    pdfRevision = sig.revision;
   } else {
     cmsDer = cmsBytes(file);
     if (!cmsDer) return fail("format");
@@ -411,7 +438,7 @@ export async function verifyKep(
   if (!name) return fail("name");
 
   // 2, for a re-saved PDF: its pages must show the statement (PDF.js, in a worker with limits)
-  if (rewritten && !(await (opts.pdfText ?? pdfShowsStatement)(file, challenge))) return fail("content");
+  if (rewritten && !(await (opts.pdfText ?? pdfShowsStatement)(pdfRevision ?? file, challenge))) return fail("content");
 
   // 8. not revoked
   const status = await (opts.revocation ?? ((c, i, t) => ocspStatus(c, i, t)))(signer, path.issuer, now);

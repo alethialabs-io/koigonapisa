@@ -25,6 +25,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Literal, Protocol
 
 from murtvi.legal.alphabet import index_letter, letter_index
+from murtvi.legal.ordinals import ordinal_word, to_roman
 from murtvi.legal.paths import (
     RANK,
     ZONES,
@@ -3166,6 +3167,23 @@ class ActState:
         zone = op.targets[0][0].zone if op.targets[0] else None
         if zone is not None and payload and parse_zone(payload[0].lstrip("„").strip()):
             payload = ["„" + payload[1].lstrip("„"), *payload[2:]] if len(payload) > 1 else []
+        last = op.targets[0][-1] if op.targets and op.targets[0] else None
+        if (
+            last is not None
+            and last.t in ("chapter", "section")
+            and len(payload) == 1
+            and re.search(
+                r"[Сс]ъздава\s+се\s+(?:нов[аи]?\s+)?(?:глава|раздел)\s+\S+\s+с\s+"
+                r"наименование\s*:?\s*$",
+                op.raw,
+            )
+        ):
+            # "Създава се глава единадесета с наименование:" / „ПРАВО НА ЕДНОКРАТНА ЦЕЛЕВА
+            # ПОМОЩ …“ (ДВ бр. 53/2012, ПМС № 142/2012, § 3 on the ППЗВВ): the heading's
+            # designator is the instruction's, its title the new text
+            head = (f"Глава {ordinal_word(last.n, 'f')}" if last.t == "chapter"
+                    else f"Раздел {to_roman(last.n)}")  # fmt: skip
+            payload = ["„" + head, payload[0].lstrip("„")]
         pnodes = _drop_bare_parent(parse_payload(payload, anchor, zone), anchor, op.targets)
         nest = op.targets[0] if op.targets else ()
         if len(nest) > 1 and all(RANK[x.t] < 0 for x in nest):

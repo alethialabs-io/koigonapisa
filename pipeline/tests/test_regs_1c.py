@@ -397,3 +397,61 @@ def test_an_articles_number_is_not_a_paragraph_sign_read_as_a_digit() -> None:
              "Чл. 58. Дейностите, свързани с изграждането, се финансират.“",
              "58. Постановлението влиза в сила."]  # fmt: skip
     assert repair(lines) == [*lines[:3], "§ 8. Постановлението влиза в сила."]
+
+
+def test_a_chapter_created_with_its_title_alone() -> None:
+    """ДВ бр. 53/2012, ПМС № 142/2012 on the ППЗВВ: „§ 3. Създава се глава единадесета с
+    наименование:“ / „„ПРАВО НА ЕДНОКРАТНА ЦЕЛЕВА ПОМОЩ …“.“, then „§ 4. Създава се чл. 22:“."""
+    from murtvi.export.build import consolidate_sources
+    from tests.test_failed_steps import TITLE, src
+
+    base = ["ЗАКОН", "за примерните препратки", "Глава първа", "ОБЩИ ПОЛОЖЕНИЯ",
+            "Чл. 1. Законът урежда реда.", "Глава втора", "ПОМОЩИ",
+            "Чл. 2. Помощта е месечна.",
+            "Законът е приет от ХХХVIII Народно събрание на 27 ноември 1997 г."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "§ 1. Създава се глава трета с наименование:",
+           "„ПРАВО НА ЕДНОКРАТНА ЦЕЛЕВА ПОМОЩ ЗА ПОГРЕБЕНИЕ“.",
+           "§ 2. Създава се чл. 3:", "„Чл. 3. Помощта за погребение е 500 лв.“",
+           "Законът е приет от 38-о Народно събрание на 15 декември 1998 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 117, "1997-12-10"), base),
+        amendments=[(src("zid-1998", 153, "1998-12-30", "Закон за изменение и допълнение на "
+                         "Закона за примерните препратки"), zid)],
+    )  # fmt: skip
+    live = {s: x[-1].node for s, x in c.history.versions.items() if x[-1].node is not None}
+    assert "glava-3" in live
+    assert live["chl-3"].text == "Помощта за погребение е 500 лв."
+    assert all(s["ok"] for s in c.step_log())
+
+
+def test_new_text_opened_with_a_curly_quote() -> None:
+    """ДВ бр. 37/2008, ПМС № 62/2008, § 7 on the ППЗВВ: „1. Алинея 1 се изменя така:“ /
+    „“(1) Пътуването на ветераните …”“, the opening quote as the HTML of 2008 sets it."""
+    from murtvi.amend.instructions import split_instructions
+
+    (sec,) = split_instructions([
+        "§ 7. В чл. 12 се правят следните изменения:", "1. Алинея 1 се изменя така:",
+        "“(1) Пътуването се извършва срещу карта.”",
+        "2. В ал. 2 думата “местоживеене” се заменя с “постоянен адрес”.",
+    ])  # fmt: skip
+    one, two = sec.children
+    assert one.payload == ["„(1) Пътуването се извършва срещу карта.”"]
+    assert two.text.startswith("В ал. 2 думата") and two.payload == []
+
+
+def test_words_replaced_in_two_annexes_at_once() -> None:
+    """ДВ бр. 112/1999, ПМС № 237/1999, § 6, т. 3 on the ППЗВВ: „В приложение № 1 към чл. 4,
+    ал. 1 и в приложение № 2 към чл. 4, ал. 1 думите „…“ се заменят с „…“"."""
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    ops, _ = classify_text(
+        "В приложение № 1 към чл. 4, ал. 1 и в приложение № 2 към чл. 4, ал. 1 думите "
+        "„Министерство на отбраната“ се заменят с „Главно управление на архивите“.",
+        _Ctx(),
+    )
+    assert [(o.kind, [[(x.t, x.n) for x in t] for t in o.targets]) for o in ops] == [
+        ("replace-words", [[("annex", 1)]]),
+        ("replace-words", [[("annex", 2)]]),
+    ]

@@ -1797,6 +1797,27 @@ _RENUMBER_NAMED_RE = regex.compile(
 )
 
 
+_IN_ANNEX_RE = regex.compile(r"^(?:Във|В)\s+(?=приложение\s+№\s*\d)")
+_AND_IN_ANNEX_RE = regex.compile(r"\s+и\s+(?:във|в)\s+(?=приложение\s+№\s*\d)")
+
+
+def _two_annexes(text: str) -> tuple[str, str] | None:
+    """ "В приложение № 1 към чл. 4, ал. 1 и в приложение № 2 към чл. 4, ал. 1 думите …": the
+    instruction once for each annex, or ``None``."""
+    if (m := _IN_ANNEX_RE.match(text)) is None or (a := ANNEX_RE.match(text, m.end())) is None:
+        return None
+    end1 = _annex_of_end(text, a.end())
+    if end1 is None or (m2 := _AND_IN_ANNEX_RE.match(text, end1)) is None:
+        return None
+    if (b := ANNEX_RE.match(text, m2.end())) is None:
+        return None
+    end2 = _annex_of_end(text, b.end())
+    if end2 is None or not text[end2:].strip():
+        return None
+    rest = text[end2:]
+    return f"В {text[m.end() : end1]}{rest}", f"В {text[m2.end() : end2]}{rest}"
+
+
 def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
@@ -1823,6 +1844,16 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         r"\1 \3, \2",
         text,
     )
+    # "В приложение № 1 към чл. 4, ал. 1 и в приложение № 2 към чл. 4, ал. 1 думите „…“ се
+    # заменят с „…“" (ДВ бр. 112/1999, ПМС № 237/1999, § 6, т. 3 on the ППЗВВ): the words in
+    # each of the two annexes, not in a чл. 4, ал. 1 of the first
+    if (two := _two_annexes(text)) is not None:
+        ops1, _ = classify_text(two[0], ctx, unit=unit, payload=payload,
+                                in_supplementary=in_supplementary)  # fmt: skip
+        ops2, ctx2 = classify_text(two[1], ctx, unit=unit, payload=payload,
+                                   in_supplementary=in_supplementary)  # fmt: skip
+        if ops1 and ops2 and all(o.kind != "unparsed" for o in [*ops1, *ops2]):
+            return [*ops1, *ops2], ctx2
     # "В ал. 7 накрая точката става запетая и се добавят думите „…“" (ДВ бр. 26/2001, § 3 on
     # ЗВСВГЗГФ): the words added after a comma, as „накрая се поставя запетая и се добавят …“
     # "В чл. 10, ал. 2 точката става запетая и се добавят думите „…“" (ДВ бр. 109/2001, § 2 on

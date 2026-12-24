@@ -369,6 +369,9 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
     # "§ 24. B § 1 от допълнителните разпоредби …" (ДВ бр. 54/2025 on ЗТТСТИ), "B чл. 47, ал. 1
     # се създава т. 12:" (ДВ бр. 100/2019 on ЗАДС): a Latin „B“ for the preposition „В“
     lines = [_LATIN_B_RE.sub(r"\1В", x) for x in lines]
+    # "1. Алинея 1 се изменя така:" / "“(1) Пътуването на ветераните …”" (ДВ бр. 37/2008, ПМС
+    # № 62/2008, § 7 on the ППЗВВ): new text opened with “ as the HTML of 2008 sets it
+    lines = [re.sub(r"^“(?=\(\d+[а-я]?\)\s|\d+[а-я]?\.\s|Чл\.\s*\d|§\s*\d)", "„", x) for x in lines]
     # "В чл. 18, ал. 3т. 2 и 3 се изменят така:" (ДВ бр. 24/2018, § 53 on ЗНЗ): „ал. 3, т. 2“
     lines = [re.sub(r"^([^„]*?\bал\.\s*\d+)т\.(?=\s*\d)", r"\1, т.", x) for x in lines]
     # „(1a) Разрешение …“ after "Създава се ал. 1а:" (ДВ бр. 22/2024, ЗОБВВПИ чл. 54): a

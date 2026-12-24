@@ -18,8 +18,9 @@ the problem pages that link to it are prerendered).
   lines start with „>“ are quotes. No HTML, no Markdown, no images, no avatars.
 - Limits per account and hour: 3 threads, 20 replies, 120 points, 20 reports. One point per
   account per thread or reply; none for one's own.
-- **Reports and moderation.** A report emails the team (when SES is set up); three reports hide
-  a post until a maintainer looks. Maintainers (`FORUM_MAINTAINERS`: account ids, comma
+- **Reports and moderation.** A report emails the team (when SES is set up); three reports from
+  accounts older than a day hide a post until a maintainer looks (fresh accounts can't gang up).
+  A problem's own thread can't be reported, only replies in it. Maintainers (`FORUM_MAINTAINERS`: account ids, comma
   separated) hide, show again, or delete (the text is removed from the store; the post stays as
   „[изтрито]“).
 - **Votes and „Потвърдено от юрист“ never mix.** Forum points are not lawyer verdicts and nothing
@@ -31,7 +32,9 @@ The private store of docs/ACCOUNTS.md: `forum/index.json` (the lines of the list
 `forum/<thread id>.json` (the thread, its replies, and who gave points and reports, by account
 id, never shown). Writes name the version they replace and retry on a conflict. GitHub's
 secondary limit on content writes (about 80 a minute, 500 an hour) is the forum's ceiling: a
-post or a point is two writes. Enough for launch; past it, a real database is the next step.
+post or a point is two writes. Each instance keeps the forum to 40 writes a minute, so sign-ins
+keep their share; a thread's file stays under 700 KB (then „Темата е пълна“) and the lists keep
+the newest 3000 threads. Enough for launch; past it, a real database is the next step.
 
 ## Turning it on
 

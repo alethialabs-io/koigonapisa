@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC0-1.0
 
 **Мъртви членове.** *Къде води законът?*
 Every Bulgarian statute is checked by a theorem prover for references that lead nowhere.
-Built by [Alethia Labs](https://alethialabs.io).
+Made by Borislav Borisov, in partnership with [Alethia Labs](https://alethialabs.io).
 
 Status: **agreed; kept as the record of the design.** The system as built is described in [`METHODOLOGY.md`](./METHODOLOGY.md); where they differ, the code and METHODOLOGY win. Research behind every decision is in [`RESEARCH.md`](./RESEARCH.md).
 
@@ -271,7 +271,7 @@ fetch ─► store ─► parse ─► amend ─► timeline ─► refs ─► 
 
 ## 4. Web experience
 
-The design language is Alethia Labs': grayscale OKLCH ink, hairline borders, tight radii (2–6px), Geist / Geist Mono with **Cyrillic subsets loaded locally** (see RESEARCH.md §1), the blueprint grid in the hero only, status by dot shape plus a mono label, light by default with dark as a full equal. Footer and about page carry the `[·] Alethia Labs` lockup: "Изградено от Alethia Labs". The project wordmark is **Мъртви членове** set in Geist, with the eyebrow `КЪДЕ ВОДИ ЗАКОНЪТ?` in tracked mono.
+The design language is Alethia Labs': grayscale OKLCH ink, hairline borders, tight radii (2–6px), Geist / Geist Mono with **Cyrillic subsets loaded locally** (see RESEARCH.md §1), the blueprint grid in the hero only, status by dot shape plus a mono label, light by default with dark as a full equal. Footer and about page credit the maker and carry the partner's `[·] Alethia Labs` lockup: "Борислав Борисов в партньорство с Alethia Labs". The project wordmark is **Мъртви членове** set in Geist, with the eyebrow `КЪДЕ ВОДИ ЗАКОНЪТ?` in tracked mono.
 
 ### Routes (bg default; `/en/...` mirror via next-intl)
 
@@ -286,7 +286,7 @@ The design language is Alethia Labs': grayscale OKLCH ink, hairline borders, tig
 | `/nahodka/[id]` | Citable finding permalink: verdict, tier, blame ("счупено от ДВ, бр. …"), proof, source anchors, copyable citation and JSON |
 | `/metodologia` | Methodology, trust boundary, review κ, formulas (velite MDX) |
 | `/danni` | Downloads: JSONL, Parquet and SQLite releases, Lean sources, API notes |
-| `/za-proekta` | About, open source, the Alethia Labs credit |
+| `/za-proekta` | About, open source, the maker and the Alethia Labs partner credit |
 | `/pregled` | Legal review form (see §4.1) |
 | `/za-ai` | How to use the data from AI assistants: MCP endpoint, llms.txt, API (see §4.2) |
 

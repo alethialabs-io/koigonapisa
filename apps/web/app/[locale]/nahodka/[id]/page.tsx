@@ -113,7 +113,7 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
       isPartOf: { "@type": "Legislation", name: act.summary.title, legislationIdentifier: act.summary.short, url: `${SITE_URL}${localePath(lang, `/akt/${act.summary.slug}`)}` },
     },
     ...(f.anchors.find((a) => a.source === "dv") ? { isBasedOn: f.anchors.find((a) => a.source === "dv")!.url } : {}),
-    author: { "@type": "Organization", name: "Alethia Labs", url: "https://alethialabs.io" },
+    author: { "@type": "Person", name: "Borislav Borisov" },
     ...(index.demo ? { disambiguatingDescription: "DEMO: fictional finding. Not Bulgarian law." } : {}),
   };
 

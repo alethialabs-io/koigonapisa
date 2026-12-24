@@ -8,7 +8,7 @@ description = "Data ingestion pipeline for koigonapisa.bg: official Bulgarian le
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.13"
-authors = [{ name = "Alethia Labs" }]
+authors = [{ name = "Borislav Borisov" }]
 dependencies = [
     "httpx>=0.28",
     "lxml>=5.3",

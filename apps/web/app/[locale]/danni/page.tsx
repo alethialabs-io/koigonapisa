@@ -64,7 +64,7 @@ export default async function DataPage({ params }: { params: Promise<{ locale: s
     url: `${SITE_URL}${localePath(lang, "/danni")}`,
     license: "https://creativecommons.org/publicdomain/zero/1.0/",
     isAccessibleForFree: true,
-    creator: { "@type": "Organization", name: "Alethia Labs", url: "https://alethialabs.io" },
+    creator: { "@type": "Person", name: "Borislav Borisov" },
     dateModified: index.generatedAt,
     temporalCoverage: `../${index.asOf}`,
     spatialCoverage: { "@type": "Country", name: "Bulgaria" },

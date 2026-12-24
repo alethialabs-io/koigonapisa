@@ -49,10 +49,10 @@ export default async function About({ params }: { params: Promise<{ locale: stri
       </section>
       <section className="mt-10 max-w-3xl rounded-lg border border-border bg-surface p-5" aria-labelledby="alethia-h">
         <h2 id="alethia-h" className="text-[15px] font-medium">{t("builtBy")}</h2>
+        <p className="mt-4 text-text-secondary">{t("builtByText")}</p>
         <a href="https://alethialabs.io" className="mt-5 inline-block text-text-primary hover:opacity-80" aria-label="Alethia Labs">
           <AlethiaLockup tag="labs" size={40} />
         </a>
-        <p className="mt-5 text-text-secondary">{t("builtByText")}</p>
         <p className="mt-3 text-[13px] text-text-tertiary">{t("license")}</p>
         <p className="mt-5">
           <a href={REPO_URL} className="mc-link text-[14px]">

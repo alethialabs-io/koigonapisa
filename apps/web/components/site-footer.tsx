@@ -9,7 +9,7 @@ import { places } from "@/lib/nav";
 
 /**
  * The footer (docs/DESIGN.md „Navigation“): the notice that this is not an official site (#99), one
- * row of the secondary places, the API and the source, and the Alethia Labs lockup.
+ * row of the secondary places, the API and the source, and the credit: the maker, then the partner's Alethia Labs lockup.
  */
 export async function SiteFooter() {
   const t = await getTranslations("footer");

@@ -116,7 +116,7 @@ export async function findingCard(id: string): Promise<Response> {
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
             <img width={34} height={34} src={`data:image/svg+xml;utf8,${encodeURIComponent(MARK)}`} />
-            <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-0.02em" }}>Alethia Labs</div>
+            <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-0.02em" }}>Борислав Борисов · Alethia Labs</div>
           </div>
         </div>
       </div>
@@ -196,7 +196,7 @@ export async function siteCard(c: { eyebrow: string; title: string; text: string
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: `1px solid ${C.borderStrong}`, paddingTop: 24 }}>
           <div style={{ fontFamily: "Geist Mono", fontSize: 22, color: C.textSecondary }}>{url}</div>
-          <div style={{ fontSize: 22, color: C.textSecondary }}>{lang === "en" ? "Built by Alethia Labs" : "Изградено от Alethia Labs"}</div>
+          <div style={{ fontSize: 22, color: C.textSecondary }}>{lang === "en" ? "Borislav Borisov, in partnership with Alethia Labs" : "Борислав Борисов в партньорство с Alethia Labs"}</div>
         </div>
       </div>
     ),

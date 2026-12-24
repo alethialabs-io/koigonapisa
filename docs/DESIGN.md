@@ -144,7 +144,7 @@ no fill, sentence case.
   offers „Търсене в текстовете“ for the words typed. Keyboard: ↑/↓ move, Enter opens, Esc
   closes and returns focus. Without JavaScript the button is a link to /tarsene.
 - **Footer**: one row of secondary links (За проекта, Поправки, Преглед, Включете се, Подкрепа,
-  API, изходен код) and the Alethia Labs lockup. No columns.
+  API, изходен код) and the credit „Борислав Борисов в партньорство с“ followed by the Alethia Labs lockup. No columns.
 - **„За юристи“** (the lawyer-verification flow) follows „Проверка“ in the bar.
 
 ## Patterns

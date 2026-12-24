@@ -26,5 +26,5 @@ Send from 04.01.2027 to one named person per newsroom, at the address the newsro
 Проблемът: https://koigonapisa.bg/nahodka/zdvp-chl-189e-al-13--r4
 
 Поздрави,
-[Име и фамилия]
-Alethia Labs · [имейл] · [телефон за медии]
+Борислав Борисов
+koigonapisa.bg · [имейл] · [телефон за медии]

@@ -102,4 +102,4 @@ See [`CITATION.cff`](CITATION.cff), or use GitHub's "Cite this repository" butto
 
 ---
 
-Built by **[Alethia Labs](https://alethialabs.io)**.
+Made by **Borislav Borisov**, in partnership with [Alethia Labs](https://alethialabs.io) (hosting and support).

@@ -148,7 +148,7 @@ export function llmsTxt(index: Index, acts: Pick<Act, "summary" | "findings">[],
   const out: string[] = [];
   out.push("# koigonapisa.bg", "");
   out.push(
-    "> Къде води законът? An open-source check of every cross-reference in Bulgarian legislation. A reference that leads to a repealed, voided, not-yet-in-force or nonexistent provision is a finding; each Proven or Probable finding carries a Lean 4 proof that the rule, applied to the recorded facts, returns that verdict. Built by Alethia Labs (https://alethialabs.io).",
+    "> Къде води законът? An open-source check of every cross-reference in Bulgarian legislation. A reference that leads to a repealed, voided, not-yet-in-force or nonexistent provision is a finding; each Proven or Probable finding carries a Lean 4 proof that the rule, applied to the recorded facts, returns that verdict. Made by Borislav Borisov, in partnership with Alethia Labs (https://alethialabs.io).",
     "",
   );
   if (index.demo) out.push("**This deployment serves synthetic demo data: every act below is fictional. Do not cite it as Bulgarian law.**", "");

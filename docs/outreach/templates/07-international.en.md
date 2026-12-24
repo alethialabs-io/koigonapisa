@@ -11,7 +11,7 @@ figures from `data/export.json`.
 
 Hello,
 
-We have released koigonapisa.bg ("Where does the law lead?"), a free tool by Alethia Labs. It
+We have released koigonapisa.bg ("Where does the law lead?"), a free tool made by Borislav Borisov in partnership with Alethia Labs. It
 rebuilds Bulgarian laws in force, point in time, from the official State Gazette (Държавен
 вестник), resolves every cross-reference on every day, and flags the ones that lead to a repealed,
 non-existent or unconstitutional provision. Each finding is one theorem, checked by the Lean 4
@@ -43,4 +43,4 @@ Repo: https://github.com/alethialabs-io/koigonapisa
 
 Comparisons with other jurisdictions, and corrections, are very welcome.
 
-[Name], Alethia Labs
+Borislav Borisov, koigonapisa.bg

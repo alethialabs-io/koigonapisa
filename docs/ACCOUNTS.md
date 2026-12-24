@@ -48,6 +48,13 @@ No email, no name, no ЕГН. Public keys are not secret, but the files are pers
   10 minutes per address. Checked: ceremony type, challenge, origin, no cross-origin frame, RP ID
   hash, user presence, the signature with the stored key, and a growing counter when the
   authenticator keeps one. Registration asks for no attestation.
+- **Revocation and stale sessions.** A lawyer whose registry entry is labelled `revoked` loses the
+  powers on every session at the next deploy (the registry is part of the build). Before an answer
+  is filed the server also re-reads the account: it must still carry the link, and the session must
+  be of the account's current generation, which goes up when a passkey is removed or the lawyer
+  link changes (so a session from a removed passkey can no longer answer). A КЕП joins the
+  signed-in account only when the answer form named that account; the returning „Вход с КЕП“ never
+  joins one.
 - **RP ID** is the site's host (`zakon.alethialabs.io` today). Passkeys are bound to it: on the
   move to koigonapisa.bg, keep `WEBAUTHN_RP_ID=zakon.alethialabs.io` and serve
   `https://zakon.alethialabs.io/.well-known/webauthn` listing `https://koigonapisa.bg` (Related

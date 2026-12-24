@@ -3,7 +3,7 @@
 
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { accountSession, currentAccount, revoked } from "./accounts";
+import { accountSession, current, currentAccount, revoked } from "./accounts";
 import { SITE_URL } from "./format";
 import {
   FORUM_LIMITS,
@@ -42,6 +42,9 @@ const budget = createRateLimiter({ limit: 40, windowMs: 60 * 1000 });
 const MAX_THREAD_BYTES = 700_000;
 /** The lists keep the newest threads; older ones stay readable at their address. */
 const MAX_INDEX = 3000;
+
+/** Every forum write of one account, together: an hour's share of the budget. */
+const perAccount = createRateLimiter({ limit: 60, windowMs: 60 * 60 * 1000 });
 
 const limits = {
   thread: createRateLimiter({ limit: 3, windowMs: 60 * 60 * 1000 }),
@@ -82,7 +85,8 @@ export async function me(): Promise<{ author: Author; maintainer: boolean; creat
   const session = await accountSession();
   if (!session?.a) return undefined;
   const account = await currentAccount();
-  if (!account) return undefined;
+  // a session from before a passkey was removed writes nothing
+  if (!account || !current(session, account)) return undefined;
   return {
     author: { id: account.id, ...(account.name ? { name: account.name } : {}), ...(account.lawyer && !revoked(account.lawyer.id) ? { lawyer: true } : {}) },
     maintainer: forumMaintainers().has(account.id),
@@ -122,7 +126,7 @@ export async function createThread(input: { title: string; url?: string; body: s
   if (!who) return { ok: false, reason: "signed-out" };
   const parsed = ThreadInput.safeParse(input);
   if (!parsed.success || (!parsed.data.url && !parsed.data.body)) return { ok: false, reason: "invalid" };
-  if (!limits.thread.check(who.author.id) || !budget.check("forum")) return { ok: false, reason: "rate-limited" };
+  if (!limits.thread.check(who.author.id) || !perAccount.check(who.author.id) || !budget.check("forum")) return { ok: false, reason: "rate-limited" };
   return guarded(async () => {
     const id = threadId(randomBytes(8));
     const { title, url, body } = parsed.data;
@@ -145,7 +149,7 @@ export async function reply(input: { thread: string; parent?: string; body: stri
   const parsed = ReplyInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "invalid" };
   if (problem && parsed.data.thread !== problemThreadId(problem.id)) return { ok: false, reason: "invalid" };
-  if (!limits.post.check(who.author.id) || !budget.check("forum")) return { ok: false, reason: "rate-limited" };
+  if (!limits.post.check(who.author.id) || !perAccount.check(who.author.id) || !budget.check("forum")) return { ok: false, reason: "rate-limited" };
   return guarded(async () => {
     const post: Post = { id: `c-${randomBytes(6).toString("hex")}`, ...(parsed.data.parent ? { parent: parsed.data.parent } : {}), author: who.author, body: parsed.data.body, created: Date.now(), points: 1 };
     let refused: "not-found" | "full" | "invalid" | undefined;
@@ -181,7 +185,7 @@ export async function vote(thread: string, post?: string): Promise<ForumResult<n
   const who = await me();
   if (!who) return { ok: false, reason: "signed-out" };
   if (!isThreadId(thread) || (post !== undefined && !/^c-[0-9a-f]{12}$/.test(post))) return { ok: false, reason: "invalid" };
-  if (!limits.vote.check(who.author.id) || !budget.check("forum")) return { ok: false, reason: "rate-limited" };
+  if (!limits.vote.check(who.author.id) || !perAccount.check(who.author.id) || !budget.check("forum")) return { ok: false, reason: "rate-limited" };
   return guarded(async () => {
     let points = 0;
     let refused: "not-found" | "forbidden" | undefined;
@@ -198,9 +202,11 @@ export async function vote(thread: string, post?: string): Promise<ForumResult<n
         if (voters.includes(who.author.id)) return (points = target.points), undefined;
         points = target.points + 1;
         const voted = { ...cur.voters, [key]: [...voters, who.author.id] };
-        return post
+        const next = post
           ? { ...cur, posts: cur.posts.map((p) => (p.id === post ? { ...p, points } : p)), voters: voted }
           : { ...cur, points, voters: voted };
+        // a full thread keeps its points as they are
+        return JSON.stringify(next).length > MAX_THREAD_BYTES ? ((refused = "forbidden"), undefined) : next;
       },
       `forum: vote ${thread}`,
     );
@@ -217,7 +223,7 @@ export async function report(thread: string, post?: string): Promise<ForumResult
   const who = await me();
   if (!who) return { ok: false, reason: "signed-out" };
   if (!isThreadId(thread) || (post !== undefined && !/^c-[0-9a-f]{12}$/.test(post))) return { ok: false, reason: "invalid" };
-  if (!limits.report.check(who.author.id) || !budget.check("forum")) return { ok: false, reason: "rate-limited" };
+  if (!limits.report.check(who.author.id) || !perAccount.check(who.author.id) || !budget.check("forum")) return { ok: false, reason: "rate-limited" };
   const established = Boolean(who.created) && who.created < new Date(Date.now() - 24 * 3_600_000).toISOString().slice(0, 10);
   return guarded(async () => {
     let refused = false;
@@ -232,7 +238,8 @@ export async function report(thread: string, post?: string): Promise<ForumResult
           const reports = [...new Set([...(x.reports ?? []), who.author.id])];
           // only accounts older than a day hide anything: fresh accounts can't gang up
           const weighty = established ? [...new Set([...(x.reports ?? []).filter((r) => !r.startsWith("~")), who.author.id])] : [];
-          return { ...x, reports: established ? reports : [...(x.reports ?? []), `~${who.author.id}`], ...(weighty.length >= HIDE_AFTER_REPORTS ? { hidden: true } : {}) };
+          const all = established ? reports : [...new Set([...(x.reports ?? []), `~${who.author.id}`])];
+          return { ...x, reports: all.slice(0, 200), ...(weighty.length >= HIDE_AFTER_REPORTS ? { hidden: true } : {}) };
         };
         if (post) {
           if (!cur.posts.some((p) => p.id === post)) return (refused = true), undefined;

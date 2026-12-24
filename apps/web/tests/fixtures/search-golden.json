@@ -59,6 +59,7 @@
     { "kind": "fulltext", "q": "развод по взаимно съгласие", "hit": "sk", "in": 10 },
     { "kind": "fulltext", "q": "неустойка", "hit": "zzd", "in": 10 },
     { "kind": "fulltext", "q": "несъществуващадумаху", "none": true },
+    { "kind": "fulltext", "q": "ксилофонщх", "none": true },
     { "kind": "instant", "q": "наказателно постановл", "mode": "instant", "hit": "zann" },
     { "kind": "instant", "q": "здвп 18", "mode": "instant", "jump": "zdvp/chl-18" },
     { "kind": "instant", "q": "кодекс на тру", "mode": "instant", "act": "kt" }

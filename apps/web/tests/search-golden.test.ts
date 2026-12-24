@@ -63,7 +63,10 @@ describe("the golden set has at least 40 queries of every kind", () => {
 describe.runIf(real)("search golden set on the certified export", () => {
   const run = golden.cases.filter((c) => needs(c).every((a) => have.has(a)));
   it.each(run.map((c) => [`${c.kind}: ${c.q}`, c] as const))("%s", (_, c) => {
+    const t0 = performance.now();
     const r = searchEverything(c.q, { limit: 10, prefix: c.mode === "instant" });
+    const ms = performance.now() - t0;
+    if (ms > 200) console.log(`slow: ${c.q} ${ms.toFixed(0)} ms`);
     expect(check(c, r)).toBeNull();
   });
 

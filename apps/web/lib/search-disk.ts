@@ -9,8 +9,8 @@
  * from disk when a query needs them.
  *
  * Files, in one directory:
- * - `terms.json`: `{ size, avgLength, acts: { [act]: first doc }, terms: { [term]: [first, count, surface?] } }`,
- *   positions in postings.bin; `surface` is the shortest written form when it is not the term;
+ * - `terms.json`: `{ size, avgLength, acts: { [act]: first doc }, terms: [[term, first, count, surface?], …] }`,
+ *   sorted by term, positions in postings.bin; `surface` is the commonest written form when it is not the term;
  * - `postings.bin`: little-endian uint32 pairs (doc id, weight), each term's run by doc id;
  * - `lengths.bin`: uint32 per document, its length in terms (BM25);
  * - `docs.bin`: the documents ({@link SearchDoc}) as UTF-8 JSON, back to back;
@@ -40,6 +40,9 @@ class U32 {
     this.data[this.length++] = x;
   }
 }
+
+/** A row of terms.json: the term, its first posting, its document count, its written form. */
+type TermRow = [string, number, number] | [string, number, number, string];
 
 const file = (dir: string, name: string) => path.join(/* turbopackIgnore: true */ dir, name);
 
@@ -111,13 +114,15 @@ export class SearchIndexWriter {
       postings[2 * at + 1] = this.tWeight.data[i]!;
     }
     writeFileSync(file(this.dir, "postings.bin"), Buffer.from(postings.buffer, postings.byteOffset, postings.byteLength));
-    const terms: Record<string, [number, number] | [number, number, string]> = {};
+    // Sorted, so opening the index needs no sort for the prefix lookups.
     const surfaces = commonestForms(this.forms);
     this.forms.clear();
-    for (const [t, id] of this.termIds) {
-      const s = surfaces.get(t) ?? t;
-      terms[t] = s === t ? [start[id]!, count[id]!] : [start[id]!, count[id]!, s];
-    }
+    const terms = [...this.termIds]
+      .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+      .map(([t, id]): TermRow => {
+        const s = surfaces.get(t) ?? t;
+        return s === t ? [t, start[id]!, count[id]!] : [t, start[id]!, count[id]!, s];
+      });
     const avgLength = this.size ? this.total / this.size : 1;
     writeFileSync(file(this.dir, "terms.json"), JSON.stringify({ size: this.size, avgLength, acts: this.firsts, terms }));
     const lengths = this.lengths.data.subarray(0, this.lengths.length);
@@ -146,13 +151,9 @@ const POSTINGS_CACHE = 24 * 2 ** 20;
  * parsing and the act group).
  */
 export function openSearchIndex(dir: string, acts: ActEntry[]): SearchIndex {
-  const meta = JSON.parse(readFileSync(file(dir, "terms.json"), "utf8")) as {
-    size: number;
-    avgLength: number;
-    acts: Record<string, number>;
-    terms: Record<string, [number, number] | [number, number, string]>;
-  };
-  const dict = new Map(Object.entries(meta.terms));
+  const meta = JSON.parse(readFileSync(file(dir, "terms.json"), "utf8")) as { size: number; avgLength: number; acts: Record<string, number>; terms: TermRow[] };
+  const vocab = meta.terms.map((r) => r[0]);
+  const dict = new Map<string, [number, number, string?]>(meta.terms.map((r) => [r[0], r.length === 4 ? [r[1], r[2], r[3]] : [r[1], r[2]]]));
   const raw = readFileSync(file(dir, "offsets.bin"));
   const offsets = new Float64Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
   const rawLen = readFileSync(file(dir, "lengths.bin"));
@@ -161,14 +162,13 @@ export function openSearchIndex(dir: string, acts: ActEntry[]): SearchIndex {
   const docsFd = openSync(file(dir, "docs.bin"), "r");
   const cache = new Lru<string, Postings>(POSTINGS_CACHE, (p) => p.ids.byteLength * 2);
   const unitCache = new Lru<string, ActUnits | undefined>(16);
-  let vocab: string[] | undefined;
   return {
     size: meta.size,
     avgLength: meta.avgLength,
     acts,
     length: (id) => lengths[id]!,
     df: (t) => dict.get(t)?.[1] ?? 0,
-    vocabulary: () => (vocab ??= [...dict.keys()].sort()),
+    vocabulary: () => vocab,
     surface: (t) => {
       const e = dict.get(t);
       return e ? (e[2] ?? t) : undefined;

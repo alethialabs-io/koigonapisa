@@ -190,7 +190,7 @@ export function searchIndex(acts: Act[], asOf: string): SearchIndex {
     length: (id) => lengths[id]!,
     postings: (t) => typed.get(t),
     df: (t) => typed.get(t)?.ids.length ?? 0,
-    vocabulary: () => (vocab ??= [...typed.keys()].sort()),
+    vocabulary: () => (vocab ??= [...typed.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))),
     surface: (t) => (typed.has(t) ? (surfaces.get(t) ?? t) : undefined),
     doc: (id) => docs[id]!,
     acts: acts.map((a) => ({ slug: a.summary.slug, short: a.summary.short, title: a.summary.title, ...(a.summary.curation === "automatic" ? { automatic: true } : {}) })),

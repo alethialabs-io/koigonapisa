@@ -31,9 +31,9 @@ export function terms(text: string): string[] {
   return (fold(text).match(WORD) ?? []).filter((t) => t.length > 1 || /\d/.test(t)).map(stem);
 }
 
-/** Function words a query may contain but should not be required to match. */
+/** Function words, and the words of a citation („чл.“, „ал.“), a query may contain but should not be required to match. */
 const STOP = new Set(
-  "и или на за в във с със от до по при към като че се да не е са съм сме сте ако след преди без между чрез този тази тези това той тя то те му им ги го ѝ си ли нито но а когато който която които което кой коя кое".split(" "),
+  "и или на за в във с със от до по при към като че се да не е са съм сме сте ако след преди без между чрез този тази тези това той тя то те му им ги го ѝ си ли нито но а когато който която които което кой коя кое чл член ал алинея т точка б буква пар параграф".split(" "),
 );
 
 /** The content words of a query, folded, without function words (in order, once each). */
@@ -136,7 +136,8 @@ export const docLength = (weights: Map<string, number>) => {
 export function countForms(counts: Map<string, Map<string, number>>, term: string, forms: Iterable<string>): void {
   let c = counts.get(term);
   if (!c) counts.set(term, (c = new Map()));
-  for (const f of forms) c.set(f, (c.get(f) ?? 0) + 1);
+  // The first few forms met are enough to know the common one; more would only cost memory.
+  for (const f of forms) if (c.has(f) || c.size < 4) c.set(f, (c.get(f) ?? 0) + 1);
 }
 
 /** The commonest written form of each term (shorter on a tie), when it is not the term itself. */

@@ -94,6 +94,64 @@ describe("verifyKep: accepted", () => {
   });
 });
 
+/** `pdf` with an incremental update appended, as a signing service adds after signing. */
+const withUpdate = (pdf: Uint8Array, body: string) => {
+  const update = new TextEncoder().encode(`\r\n${body}\nxref\n0 1\n0000000000 65535 f \ntrailer\n<< /Size 1 /Prev 0 >>\nstartxref\n${pdf.length + 2}\n%%EOF\n`);
+  const out = new Uint8Array(pdf.length + update.length);
+  out.set(pdf);
+  out.set(update, pdf.length);
+  return out;
+};
+const DSS = "17 0 obj\n<< /Certs [18 0 R] /OCSPs [19 0 R] >>\nendobj\n1 0 obj\n<< /Type /Catalog /DSS 17 0 R >>\nendobj";
+const DOC_TIMESTAMP =
+  "20 0 obj\n<< /Type /DocTimeStamp /Filter /Adobe.PPKLite /SubFilter /ETSI.RFC3161 /ByteRange [0 10 20 999999] /Contents <00> >>\nendobj";
+
+describe("verifyKep: data a signing service adds after signing", () => {
+  it("a Document Security Store appended after the signature (Evrotrust, PAdES-LT)", async () => {
+    for (const n of ["good.pdf", "rewrite-full.pdf", "rewrite-objstm.pdf"]) {
+      const r = await check(withUpdate(file(n), DSS));
+      expect(r.ok, n).toBe(true);
+    }
+  });
+
+  it("a document timestamp appended after the signature (PAdES-LTA): the first signature is checked", async () => {
+    expect((await check(withUpdate(withUpdate(file("good.pdf"), DSS), DOC_TIMESTAMP))).ok).toBe(true);
+  });
+
+  it("the text of a re-saved PDF is read from the signed revision only, never from what was added", async () => {
+    const f = file("rewrite-full.pdf");
+    let read: Uint8Array | undefined;
+    const pdfText = async (b: Uint8Array) => {
+      read = b;
+      return true;
+    };
+    expect((await verifyKep(withUpdate(f, DSS), challenge, { trusted, now, revocation: good, pdfText })).ok).toBe(true);
+    expect(read?.length).toBe(f.length);
+  });
+
+  it("refused: the signed part changed, even with an update after it", async () => {
+    const pdf = file("good.pdf");
+    const changed = pdf.slice();
+    flip(changed, pdf.length - 10);
+    expect(await check(withUpdate(changed, DSS))).toEqual({ ok: false, reason: "signature" });
+  });
+
+  it("refused: bytes after the signature that are not an incremental update", async () => {
+    const pdf = file("good.pdf");
+    const junk = new Uint8Array(pdf.length + 6);
+    junk.set(pdf);
+    junk.set(new TextEncoder().encode("\nhello"), pdf.length);
+    expect(await check(junk)).toEqual({ ok: false, reason: "format" });
+  });
+
+  it("refused: the content of another challenge, with an update after it", async () => {
+    expect(await check(withUpdate(file("good.pdf"), DSS), { c: { ...challenge, nonce: "00000000000000000000" } })).toEqual({
+      ok: false,
+      reason: "content",
+    });
+  });
+});
+
 describe("verifyKep: refused", () => {
   it("another text", async () => expect(await check("wrong-content.p7s")).toEqual({ ok: false, reason: "content" }));
 

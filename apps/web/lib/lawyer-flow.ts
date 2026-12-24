@@ -20,7 +20,7 @@ import {
   type VerdictRecord,
 } from "./lawyer";
 import { randomBytes } from "node:crypto";
-import { accountOfHolder, signInLawyer } from "./accounts";
+import { accountOfHolder, accountSession, signInLawyer } from "./accounts";
 import { findingFingerprint, lawyerId, personKey, lawyerSecret, same, seal, unseal } from "./lawyer-crypto";
 import { TLS_REQUEST_TTL, gatewayOrigin, gatewaySecret, gatewayUrl, isToken, readAssertion } from "./kep-tls";
 import { REGISTRY, decisionFor } from "./lawyer-data";
@@ -190,7 +190,7 @@ export async function submitKep(form: FormData): Promise<KepState> {
   const raw = form.get("t");
   const data = typeof raw === "string" ? unseal<KepToken>(raw, "kep", secret) : undefined;
   if (!data) return { status: "expired" };
-  const { challenge, identity, verdict } = data;
+  const { challenge, identity, verdict, by } = data;
   if (!(await boundKep(challenge.nonce, secret))) return { status: "expired" };
   const upload = form.get("file");
   if (!(upload instanceof File) || upload.size === 0) return { status: "refused", reason: "no-file" };
@@ -207,7 +207,7 @@ export async function submitKep(form: FormData): Promise<KepState> {
   if (!kepLedger.use(challenge.nonce, challenge.expires)) return { status: "refused", reason: "replay" };
   await unbindKep();
 
-  return finishKep({ name: result.name, tsp: result.tsp, ...(result.person ? { person: result.person } : {}) }, identity, verdict, secret);
+  return finishKep({ name: result.name, tsp: result.tsp, ...(result.person ? { person: result.person } : {}) }, identity, verdict, secret, by);
 }
 
 /**
@@ -220,6 +220,7 @@ async function finishKep(
   identity: IdentityInput,
   verdict: VerdictInput | undefined,
   secret: string,
+  startedBy?: string,
 ): Promise<KepState> {
   const token = process.env.GITHUB_REVIEW_TOKEN;
   const id = lawyerId(identity.route, identity.number, secret);
@@ -235,7 +236,7 @@ async function finishKep(
       await askMaintainer({ id, holder, identity, verdict, certName: result.name, tsp: result.tsp, answer, taken: Boolean(stored) }, secret);
       return { status: "pending", email: Boolean(identity.email) };
     }
-    await signInLawyer({ id, route: identity.route, ...(holder ? { holder } : {}) }, secret);
+    await signInLawyer({ id, route: identity.route, ...(holder ? { holder } : {}) }, secret, startedBy);
     if (outcome === "listed") {
       await fileIssue(
         registryIssue({ v: 1, id, route: identity.route, by: "kep", ...(holder ? { holder } : {}), ...(identity.publicName ? { name: identity.name } : {}) }, SITE_URL),
@@ -255,6 +256,8 @@ export interface CardState {
   nonce: string;
   identity?: IdentityInput;
   verdict?: VerdictInput;
+  /** The account signed in when the sign-in started (accounts.ts signInLawyer). */
+  by?: string;
 }
 
 /**
@@ -269,8 +272,9 @@ export async function startCardKep(identity: IdentityInput | undefined, verdict:
   if (!secret || !gsecret || !origin || !issuesConfigured()) return { status: "not-configured" };
   if (!kepLimiter.check(await clientIp())) return { status: "rate-limited" };
   const nonce = randomBytes(10).toString("hex");
+  const by = (await accountSession())?.a;
   const s = seal(
-    { v: 1, nonce, ...(identity ? { identity } : {}), ...(verdict ? { verdict } : {}) } satisfies CardState,
+    { v: 1, nonce, ...(identity ? { identity } : {}), ...(verdict ? { verdict } : {}), ...(by ? { by } : {}) } satisfies CardState,
     "kep-tls-state",
     secret,
     TLS_REQUEST_TTL,
@@ -309,11 +313,15 @@ export async function submitCardKep(form: FormData): Promise<KepState> {
         ? [linked.id, linked]
         : Object.entries(REGISTRY).find(([, l]) => !l.revoked && l.holder !== undefined && same(l.holder, person));
     if (!found) return { status: "unknown" };
-    await signInLawyer({ id: found[0], route: found[1].route, holder: person }, secret);
+    try {
+      await signInLawyer({ id: found[0], route: found[1].route, holder: person }, secret, state.by);
+    } catch {
+      return { status: "upstream-error" };
+    }
     return { status: "filed", id: found[0], verified: true };
   }
   const { identity, verdict } = state;
   if (!namesMatch(answer.name, identity.name) && !namesMatch(identity.name, answer.name)) return { status: "refused", reason: "name-mismatch" };
   warnIfStale();
-  return finishKep({ name: answer.name, tsp: answer.tsp, ...(person ? { person } : {}) }, identity, verdict, secret);
+  return finishKep({ name: answer.name, tsp: answer.tsp, ...(person ? { person } : {}) }, identity, verdict, secret, state.by);
 }

@@ -8,7 +8,7 @@ import { PasskeyButton } from "@/components/account/passkey-button";
 import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { accountSession, currentAccount } from "@/lib/accounts";
-import { deleteMyAccount, signOutAccount } from "./actions";
+import { deleteMyAccount, dropPasskey, signOutAccount } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -43,6 +43,20 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
       {session.a ? (
         <section className="mt-10 max-w-2xl">
           <p className="text-[14px] text-text-secondary">{keys ? t("passkeys", { count: keys }) : t("noPasskey")}</p>
+          {keys ? (
+            <ul className="mt-2 space-y-1 text-[14px]">
+              {account!.passkeys.map((p) => (
+                <li key={p.id} className="flex items-center gap-3">
+                  <span>{t("passkeyItem", { date: p.created.split("-").reverse().join(".") })}</span>
+                  <span className="font-mono text-[12px] text-text-tertiary">{p.id.slice(0, 8)}</span>
+                  <form action={dropPasskey}>
+                    <input type="hidden" name="id" value={p.id} />
+                    <button type="submit" className="mc-link text-[13px]">{t("passkeyRemove")}</button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          ) : null}
           <div className="mt-3">
             <PasskeyButton kind="add" label={t("add")} next="/profil" />
           </div>

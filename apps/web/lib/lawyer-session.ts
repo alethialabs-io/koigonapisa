@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
 import type { IdentityInput, Route, VerdictInput } from "./lawyer";
 import { lawyerSecret, seal, same, unseal } from "./lawyer-crypto";
 import { KEP_TTL, type KepChallenge } from "./lawyer-kep";
-import { accountSession } from "./accounts";
+import { accountSession, lawyerNow, revoked } from "./accounts";
 
 export interface Session {
   id: string;
@@ -18,6 +18,8 @@ export interface KepToken {
   challenge: KepChallenge;
   identity: IdentityInput;
   verdict?: VerdictInput;
+  /** The account signed in when the sign-in started: the only one the КЕП may join (accounts.ts). */
+  by?: string;
 }
 
 /** Binds a КЕП statement to the browser that asked for it: a signed file alone signs nobody in. */
@@ -59,11 +61,13 @@ export interface ApproveToken {
 
 /**
  * The signed-in lawyer: an account session that a КЕП made a lawyer's (accounts.ts). Any other
- * session (a reader's account) is not a lawyer's, and can't answer as one.
+ * session (a reader's account) is not a lawyer's, and can't answer as one. A revoked lawyer has no
+ * session; `fresh` also checks that the account still carries the link (before filing an answer).
  */
-export async function currentSession(): Promise<Session | undefined> {
+export async function currentSession(opts: { fresh?: boolean } = {}): Promise<Session | undefined> {
   const s = await accountSession();
-  return s?.l && s.r ? { id: s.l, route: s.r } : undefined;
+  if (opts.fresh) return lawyerNow(s);
+  return s?.l && s.r && !revoked(s.l) ? { id: s.l, route: s.r } : undefined;
 }
 
 /** What the approval link holds, for the maintainer's page. */

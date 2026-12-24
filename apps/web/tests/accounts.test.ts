@@ -10,6 +10,8 @@ import { encodeCbor, FakeAuthenticator } from "./fake-authenticator";
 const jar = new Map<string, string>();
 let n = 0;
 vi.mock("server-only", () => ({}));
+const registry: Record<string, { revoked?: boolean }> = {};
+vi.mock("@/lib/lawyer-data", () => ({ REGISTRY: registry }));
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: (k: string) => (jar.has(k) ? { value: jar.get(k)! } : undefined),
@@ -73,6 +75,7 @@ describe("webauthn: our own checks", () => {
     expect(verifyRegistration(a.create({ ...e, rpId: "evil.example" }), e)).toEqual({ ok: false, reason: "rp" });
     expect(verifyRegistration(a.create({ ...e, type: "webauthn.get" }), e)).toEqual({ ok: false, reason: "type" });
     expect(verifyRegistration(a.create({ ...e, flags: 0x44 }), e)).toEqual({ ok: false, reason: "presence" });
+    expect(verifyRegistration(a.create({ ...e, flags: 0x41 }), e)).toEqual({ ok: false, reason: "verification" });
     const reg = verifyRegistration(a.create(e), e);
     if (!reg.ok) throw new Error();
     expect(verifyAssertion(a.get({ ...e, challenge: "x" }), reg, e)).toEqual({ ok: false, reason: "challenge" });
@@ -80,6 +83,7 @@ describe("webauthn: our own checks", () => {
     expect(verifyAssertion(a.get({ ...e, rpId: "example.invalid" }), reg, e)).toEqual({ ok: false, reason: "rp" });
     expect(verifyAssertion(a.get({ ...e, type: "webauthn.create" }), reg, e)).toEqual({ ok: false, reason: "type" });
     expect(verifyAssertion(a.get({ ...e, flags: 0x04 }), reg, e)).toEqual({ ok: false, reason: "presence" });
+    expect(verifyAssertion(a.get({ ...e, flags: 0x01 }), reg, e)).toEqual({ ok: false, reason: "verification" });
     const cross = a.get(e);
     cross.clientDataJSON = Buffer.from(JSON.stringify({ type: "webauthn.get", challenge: e.challenge, origin: ORIGIN, crossOrigin: true })).toString("base64url");
     expect(verifyAssertion(cross, reg, e)).toEqual({ ok: false, reason: "origin" });
@@ -208,7 +212,7 @@ describe("accounts: passkeys", () => {
   it("deleting an account removes its record and holder index and ends the session", async () => {
     const { account } = await signUp();
     const { signInLawyer, deleteAccount, accountSession } = await A();
-    await signInLawyer({ id: "L-00000000aa", route: "advocate", holder: "H-aaaaaaaaaaaaaaaa" }, SECRET);
+    await signInLawyer({ id: "L-00000000aa", route: "advocate", holder: "H-aaaaaaaaaaaaaaaa" }, SECRET, account);
     expect(existsSync(path.join(dir, "holders", "H-aaaaaaaaaaaaaaaa.json"))).toBe(true);
     expect(await deleteAccount()).toBe(true);
     expect(existsSync(path.join(dir, "accounts", `${account}.json`))).toBe(false);
@@ -221,10 +225,61 @@ describe("accounts: the lawyer link comes only from a КЕП sign-in", () => {
   it("a signed-in reader who passes the КЕП check becomes a lawyer, and the holder finds them next time", async () => {
     const { account } = await signUp();
     const { signInLawyer, accountSession, accountOfHolder } = await A();
-    const s = await signInLawyer({ id: "L-1111111111", route: "notary", holder: "H-1111111111111111" }, SECRET);
+    const s = await signInLawyer({ id: "L-1111111111", route: "notary", holder: "H-1111111111111111" }, SECRET, account);
     expect(s).toEqual({ a: account, l: "L-1111111111", r: "notary" });
     expect(await accountSession()).toEqual(s);
     expect((await accountOfHolder("H-1111111111111111"))?.id).toBe(account);
+  });
+
+  it("a signed-in account that did not start the КЕП sign-in (a shared browser) is never linked", async () => {
+    const { account } = await signUp();
+    const { signInLawyer, accountOfHolder } = await A();
+    const s = await signInLawyer({ id: "L-4444444444", route: "advocate", holder: "H-4444444444444444" }, SECRET, undefined);
+    expect(s.a).not.toBe(account);
+    expect((await accountOfHolder("H-4444444444444444"))?.id).toBe(s.a);
+    // nor one that already carries another lawyer's link
+    jar.clear();
+    const other = await signUp();
+    await signInLawyer({ id: "L-5555555555", route: "advocate", holder: "H-5555555555555555" }, SECRET, other.account);
+    const again = await signInLawyer({ id: "L-6666666666", route: "advocate", holder: "H-6666666666666666" }, SECRET, other.account);
+    expect(again.a).not.toBe(other.account);
+  });
+
+  it("a stale holder index (the account now carries another link) leads nowhere", async () => {
+    const { account } = await signUp();
+    const { signInLawyer, accountOfHolder } = await A();
+    await signInLawyer({ id: "L-7777777777", route: "advocate", holder: "H-7777777777777777" }, SECRET, account);
+    await signInLawyer({ id: "L-7777777777", route: "advocate", holder: "H-8888888888888888" }, SECRET, account);
+    expect(await accountOfHolder("H-7777777777777777")).toBeUndefined();
+    expect((await accountOfHolder("H-8888888888888888"))?.id).toBe(account);
+  });
+
+  it("a revoked lawyer: no lawyer powers from a passkey, an old cookie, or a stale link", async () => {
+    const { auth, account } = await signUp();
+    const { signInLawyer, loginPasskey, lawyerNow, accountSession } = await A();
+    await signInLawyer({ id: "L-9999999999", route: "advocate", holder: "H-9999999999999999" }, SECRET, account);
+    const { currentSession } = await import("@/lib/lawyer-session");
+    expect(await currentSession({ fresh: true })).toEqual({ id: "L-9999999999", route: "advocate" });
+    registry["L-9999999999"] = { revoked: true };
+    expect(await currentSession()).toBeUndefined();
+    expect(await currentSession({ fresh: true })).toBeUndefined();
+    jar.clear();
+    const c = await challenge("login");
+    expect((await loginPasskey(auth.get({ challenge: c, origin: ORIGIN, rpId: RP, userHandle: handle(account) }))).ok).toBe(true);
+    expect((await accountSession())?.l).toBeUndefined();
+    delete registry["L-9999999999"];
+    // a cookie that names a link the account no longer has
+    const { seal } = await import("@/lib/seal");
+    jar.set("kn_session", seal({ a: account, l: "L-0000000bad", r: "advocate" }, "account-v1", SECRET, 60_000));
+    expect(await lawyerNow(await accountSession())).toBeUndefined();
+  });
+
+  it("a passkey can be removed", async () => {
+    const { auth, account } = await signUp();
+    const { removePasskey } = await A();
+    const id = auth.get({ challenge: "x", origin: ORIGIN, rpId: RP }).id;
+    expect(await removePasskey(id)).toBe(true);
+    expect(JSON.parse(readFileSync(path.join(dir, "accounts", `${account}.json`), "utf8")).passkeys).toHaveLength(0);
   });
 
   it("no account yet: one is made for the КЕП holder", async () => {

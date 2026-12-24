@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/format";
 import { parseLawyerForm, registryIssue, type LawyerErrors } from "@/lib/lawyer";
 import { lawyerSecret, seal, unseal } from "@/lib/lawyer-crypto";
 import { KEP_TTL, kepCode, kepPdf, kepStatement, type KepChallenge } from "@/lib/lawyer-kep";
-import { endSession } from "@/lib/accounts";
+import { accountSession, endSession } from "@/lib/accounts";
 import { bindKep, currentSession, type ApproveToken, type KepToken } from "@/lib/lawyer-session";
 import { fileIssue, issuesConfigured } from "@/lib/lawyer-transport";
 import { clientIp, fileVerdict, kepLimiter, startCardKep } from "@/lib/lawyer-flow";
@@ -62,7 +62,7 @@ function echo(form: FormData): Record<string, string> {
  * signed file); the answer waits for that. A reader's account without a КЕП can't answer.
  */
 export async function submitVerdict(_prev: VerdictState, form: FormData): Promise<VerdictState> {
-  const session = await currentSession();
+  const session = await currentSession({ fresh: true });
   const parsed = parseLawyerForm(form, !session);
   if (!parsed.ok) return { status: "invalid", errors: parsed.errors, values: echo(form) };
   if (!getFinding(parsed.verdict.finding)) return { status: "invalid", errors: { finding: "finding" }, values: echo(form) };
@@ -103,7 +103,8 @@ export async function submitVerdict(_prev: VerdictState, form: FormData): Promis
       route: identity.route,
       number: identity.number,
     };
-    const token = seal({ challenge, identity, verdict: parsed.verdict } satisfies KepToken, "kep", secret, KEP_TTL, now);
+    const by = (await accountSession())?.a;
+    const token = seal({ challenge, identity, verdict: parsed.verdict, ...(by ? { by } : {}) } satisfies KepToken, "kep", secret, KEP_TTL, now);
     await bindKep(challenge.nonce, secret);
     return {
       status: "kep",

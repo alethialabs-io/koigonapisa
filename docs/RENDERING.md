@@ -91,7 +91,7 @@ container share it, waiting on a lock while the first one builds it):
 |---|---|---|
 | `catalog.json` | always: per act summary, ДВ timeline, findings, deliberate references, the references findings name, the days its versions start; span and status of every unit a finding cites | feeds, digest, committees, coverage, sitemap, llms.txt, scrubber stops, citation checks across acts |
 | `skeleton/<act>.json` | 16 acts at most | sitemap, links to cited units |
-| `search/` (postings, documents, offsets) | the term dictionary and offsets only | /tarsene, /api/v1/search, MCP search |
+| `search/` (postings, documents, offsets, lengths, unit lists: docs/SEARCH.md) | the term dictionary, vocabulary, lengths and offsets | /tarsene, the home search, the palette, /api/v1/search, MCP search |
 
 A full act is parsed when a page or a check needs it and kept in an LRU cache of
 `MURTVI_ACT_CACHE_MB` (default 64) of act JSON. The search index is built by the site, not

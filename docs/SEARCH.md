@@ -74,9 +74,23 @@ typos.
 
 Measured by `.github/workflows/search-bench.yml` (`apps/web/bench/search-engines.ts`): every
 engine gets the same documents (every searchable unit, the stemmed text of all its versions), the
-same queries (the golden set's 61) and a V8 heap limit; GitHub Actions runner, DATE.
+same queries (the golden set's 61) and a V8 heap limit; GitHub Actions runner, 24 December 2026.
 
-BENCH_TABLE
+| Engine | heap limit | build | index | heap after GC | peak RSS | p50 | p95 | queries answered |
+|---|---|---|---|---|---|---|---|---|
+| **ours** (on disk) | 256 MB | 13 s | 271 MB on disk (texts included) | **24 MB** | 514 MB | 1.8 ms | 5.8 ms | **54/61** |
+| ours | 1 GB | 13 s | 271 MB | 35 MB | 495 MB | 1.8 ms | 8.8 ms | 54/61 |
+| SQLite FTS5 (`node:sqlite`) | 1 GB | 18 s | 169 MB (no texts to show) | 10 MB | 425 MB | 0.03 ms | 6.7 ms | 26/61 |
+| MiniSearch 7 | 1 GB | 23 s | 63 MB serialised | 455 MB | 1 202 MB | 8.3 ms | 380 ms | 36/61 |
+| Orama 3 | 1 GB | – | – | out of memory | – | – | – | – |
+| Orama 3 | 6 GB | 31 s | 416 MB serialised | 1 545 MB | 2 864 MB | 39 ms | 47 900 ms | 53/61 |
+| FlexSearch 0.7 | 1 GB | 24 s | – | 596 MB | 1 033 MB | 0.2 ms | 36 ms | 44/61 |
+
+289 213 documents (every searchable unit of 356 acts). Peak RSS includes reading the export's
+acts, which every engine does once. „Queries answered“ counts golden queries with at least one
+result; the others are citations and act names, which only ours reads — FTS5, MiniSearch and
+FlexSearch get the same stemmed words and still miss the typos and Latin spellings. Run
+[51487096856](https://github.com/alethialabs-io/koigonapisa/actions/runs/51487096856).
 
 - **Ours** (`lib/search-disk.ts`): the inverted index the site already had (#137), extended. On
   disk, so the heap holds only the dictionary; the build is part of the data layer's one pass.
@@ -87,7 +101,7 @@ BENCH_TABLE
   be our code around it, plus a second store of the texts and an experimental Node API.
 - **MiniSearch, Orama, FlexSearch**: in memory. They hold the whole corpus's postings (and
   MiniSearch and Orama their documents) on the heap the pages need, rebuilt or deserialised at
-  every start; at the heap limit we run with, HEAP_VERDICT. Their typo and prefix features are
+  every start; with the site's 1 GB heap Orama runs out of memory, and MiniSearch and FlexSearch would take half of it (455–596 MB kept after GC) before the first page is drawn; their p95 on our queries is 36–380 ms. Their typo and prefix features are
   what we added in ~200 lines.
 - **Meilisearch, Typesense, Tantivy (as a server)**: a second process or container, its own
   memory (Meilisearch maps the index and wants more RAM than the container has to spare), an
@@ -106,7 +120,10 @@ must come first (the jump, the first act, an act among the first hits, the sugge
 the warm-path latency: p95 under 100 ms. A case is skipped only when an act it names is not in the
 export.
 
-GOLDEN_RESULT
+On the certified export (356 acts, run [51487257482](https://github.com/alethialabs-io/koigonapisa/actions/runs/51487257482)):
+**61 of 61 pass**; the whole engine (all four groups, the ranked-list cache off) answers in
+6.8 ms at the median and 20.4 ms at p95 over 122 queries (each query plain and as typed).
+On the site's one vCPU expect about twice that.
 
 ## API
 

@@ -31,8 +31,9 @@ function certsOf(name: string): Uint8Array[] {
 }
 
 /** An XFCC header as the ingress writes it: Hash, the PEM certificate, optionally a chain. */
-function xfcc(der: Uint8Array, opts: { chain?: Uint8Array[]; hash?: string; encode?: boolean } = {}): string {
-  const q = (s: string) => `"${opts.encode ? encodeURIComponent(s) : s.replace(/\n/g, "\\n")}"`;
+function xfcc(der: Uint8Array, opts: { chain?: Uint8Array[]; hash?: string; flat?: boolean } = {}): string {
+  // Envoy URL-encodes the PEM; a flat PEM (no line breaks) is read too
+  const q = (s: string) => `"${opts.flat ? s.replace(/\n/g, "") : encodeURIComponent(s)}"`;
   const hash = opts.hash ?? createHash("sha256").update(der).digest("hex");
   return `Hash=${hash};Cert=${q(toPem(der))}${opts.chain ? `;Chain=${q(opts.chain.map(toPem).join("\n"))}` : ""};`;
 }
@@ -40,8 +41,8 @@ function xfcc(der: Uint8Array, opts: { chain?: Uint8Array[]; hash?: string; enco
 const signer = derOf(signerPem);
 
 describe("parseXfcc: one certificate the ingress forwarded, nothing a client added", () => {
-  it("reads the certificate, PEM with escaped or URL-encoded newlines", () => {
-    for (const h of [xfcc(signer), xfcc(signer, { encode: true })]) {
+  it("reads the certificate, URL-encoded or flat PEM", () => {
+    for (const h of [xfcc(signer), xfcc(signer, { flat: true })]) {
       const r = parseXfcc(h);
       expect(r.ok).toBe(true);
       if (r.ok) expect(Buffer.from(r.leaf.toSchema().toBER(false)).equals(signer)).toBe(true);
@@ -67,8 +68,9 @@ describe("parseXfcc: one certificate the ingress forwarded, nothing a client add
     expect(parseXfcc(`${xfcc(signer)}, ${forged}`)).toEqual({ ok: false, reason: "ambiguous" });
     expect(parseXfcc([xfcc(signer), forged])).toEqual({ ok: false, reason: "ambiguous" });
     // two Cert fields in one element, or two certificates in one Cert
-    expect(parseXfcc(`${xfcc(signer)}Cert="${toPem(signer).replace(/\n/g, "\\n")}"`).ok).toBe(false);
-    expect(parseXfcc(`Cert="${(toPem(signer) + toPem(signer)).replace(/\n/g, "\\n")}"`)).toEqual({ ok: false, reason: "ambiguous" });
+    expect(parseXfcc(`${xfcc(signer)}Cert="${encodeURIComponent(toPem(signer))}"`).ok).toBe(false);
+    const hash = createHash("sha256").update(signer).digest("hex");
+    expect(parseXfcc(`Hash=${hash};Cert="${encodeURIComponent(toPem(signer) + toPem(signer))}"`)).toEqual({ ok: false, reason: "ambiguous" });
   });
 
   it("a comma inside a quoted value is not a second element", () => {
@@ -78,8 +80,19 @@ describe("parseXfcc: one certificate the ingress forwarded, nothing a client add
   it("a Hash that is not the certificate's, broken quotes, garbage: refused", () => {
     expect(parseXfcc(xfcc(signer, { hash: "0".repeat(64) }))).toEqual({ ok: false, reason: "malformed" });
     expect(parseXfcc('Cert="-----BEGIN CERTIFICATE-----abc').ok).toBe(false);
-    expect(parseXfcc('Cert="-----BEGIN CERTIFICATE-----\\nnot*base64\\n-----END CERTIFICATE-----"')).toEqual({ ok: false, reason: "malformed" });
-    expect(parseXfcc('Cert="-----BEGIN CERTIFICATE-----\\nAAAA\\n-----END CERTIFICATE-----"')).toEqual({ ok: false, reason: "malformed" });
+    expect(parseXfcc('Hash=00;Cert="-----BEGIN CERTIFICATE-----%0Anot*base64%0A-----END CERTIFICATE-----"')).toEqual({ ok: false, reason: "malformed" });
+    expect(parseXfcc('Hash=00;Cert="-----BEGIN CERTIFICATE-----%0AAAAA%0A-----END CERTIFICATE-----"')).toEqual({ ok: false, reason: "malformed" });
+  });
+
+  it("no Hash, an unknown key, a stray quote or backslash: refused (no smuggling past the ingress's element)", () => {
+    expect(parseXfcc(`Cert="${encodeURIComponent(toPem(signer))}"`)).toEqual({ ok: false, reason: "malformed" });
+    expect(parseXfcc(`${xfcc(signer)}Evil=1`)).toEqual({ ok: false, reason: "malformed" });
+    expect(parseXfcc(`${xfcc(signer)}Subject="a\\"b"`).ok).toBe(false);
+    // a client's element that opens a quote to swallow the comma and the ingress's own element
+    const victim = xfcc(signer);
+    const ingress = xfcc(new Uint8Array(derOf(toPem(certsOf("expired.p7s")[0]!))));
+    expect(parseXfcc(`${victim}Subject="x,${ingress}`).ok).toBe(false);
+    expect(parseXfcc(`${victim}Subject="x\\",${ingress}`).ok).toBe(false);
     expect(parseXfcc("x".repeat(70_000))).toEqual({ ok: false, reason: "malformed" });
   });
 });

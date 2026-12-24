@@ -4,7 +4,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { deleteAccount, endSession, setDisplayName } from "@/lib/accounts";
+import { deleteAccount, endSession, removePasskey, setDisplayName } from "@/lib/accounts";
 import { DisplayName } from "@/lib/forum";
 
 /** „Изход“: the session cookie goes; nothing else changes. */
@@ -26,5 +26,8 @@ export async function saveName(form: FormData): Promise<void> {
   const parsed = raw.trim() ? DisplayName.safeParse(raw) : undefined;
   if (parsed && !parsed.success) redirect("/profil?e=name");
   await setDisplayName(parsed?.data);
+/** „Махнете“ next to a passkey. */
+export async function dropPasskey(form: FormData): Promise<void> {
+  await removePasskey(String(form.get("id") ?? ""));
   redirect("/profil");
 }

@@ -38,6 +38,7 @@ export function LawyerVerifyForm({
   signedIn,
   nextHref,
   card = false,
+  account,
 }: {
   action: Action;
   finding: string;
@@ -46,6 +47,8 @@ export function LawyerVerifyForm({
   nextHref?: string;
   /** Whether the card route (the КЕП gateway, lib/kep-tls.ts) is configured. */
   card?: boolean;
+  /** The signed-in reader's account, which the КЕП will join. */
+  account?: string;
 }) {
   const t = useTranslations("lawyers");
   const [state, formAction, pending] = useActionState(action, { status: "idle" } as VerdictState);
@@ -88,6 +91,7 @@ export function LawyerVerifyForm({
       finding={finding}
       signedIn={signedIn}
       card={card}
+      account={account}
       values={values}
       serverErrors={errors}
       notice={
@@ -116,6 +120,7 @@ function VerdictFields({
   finding,
   signedIn,
   card,
+  account,
   values,
   serverErrors,
   notice,
@@ -125,6 +130,7 @@ function VerdictFields({
   finding: string;
   signedIn?: { id: string; verified: boolean };
   card: boolean;
+  account?: string;
   values: Record<string, string>;
   serverErrors: LawyerErrors;
   notice?: string;
@@ -260,6 +266,7 @@ function VerdictFields({
           <div>
             <p className="text-[15px] font-medium">{t("identityTitle")}</p>
             <p className={hint}>{t("identityLede")}</p>
+            {account ? <p className="mt-1 text-[13px]">{t("joinAccount", { id: account })}</p> : null}
           </div>
           <input type="hidden" name="how" value={how} />
           {card ? (

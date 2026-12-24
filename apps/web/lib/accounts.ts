@@ -6,6 +6,7 @@ import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import type { Route } from "./lawyer";
 import { SITE_URL } from "./format";
+import { REGISTRY } from "./lawyer-data";
 import { NonceLedger } from "./lawyer-kep";
 import { lawyerSecret, seal, unseal } from "./seal";
 import { store, update, type Store } from "./store";
@@ -104,7 +105,13 @@ export async function endSession(): Promise<void> {
   (await cookies()).delete(SESSION_COOKIE);
 }
 
-const sessionOf = (a: Account): AccountSession => ({ a: a.id, ...(a.lawyer ? { l: a.lawyer.id, r: a.lawyer.route } : {}) });
+/** The session for an account; a lawyer link whose registry entry is revoked carries no powers. */
+const sessionOf = (a: Account): AccountSession => ({ a: a.id, ...(a.lawyer && !revoked(a.lawyer.id) ? { l: a.lawyer.id, r: a.lawyer.route } : {}) });
+
+/** Revoked in the public registry (label `revoked`, docs/REVIEW-LAWYERS.md §3). */
+export function revoked(lawyer: string): boolean {
+  return Boolean((REGISTRY as Record<string, { revoked?: boolean } | undefined>)[lawyer]?.revoked);
+}
 
 // --------------------------------------------------------------------------- passkeys
 
@@ -135,7 +142,7 @@ export async function passkeyOptions(kind: PasskeyKind): Promise<{ ok: true; opt
   const c = randomBytes(32).toString("base64url");
   (await cookies()).set(WEBAUTHN_COOKIE, seal({ c, k: kind, ...(userId ? { a: userId } : {}) } satisfies Challenge, "webauthn", secret, WEBAUTHN_TTL), cookieOptions(WEBAUTHN_TTL));
   const { rpId } = relyingParty();
-  if (kind === "login") return { ok: true, options: { challenge: c, rpId, userVerification: "preferred", timeout: WEBAUTHN_TTL } };
+  if (kind === "login") return { ok: true, options: { challenge: c, rpId, userVerification: "required", timeout: WEBAUTHN_TTL } };
   let exclude: string[] = [];
   if (kind === "add") exclude = ((await store()!.get<Account>(accountKey(userId!)))?.data.passkeys ?? []).map((p) => p.id);
   return {
@@ -149,7 +156,7 @@ export async function passkeyOptions(kind: PasskeyKind): Promise<{ ok: true; opt
         { type: "public-key", alg: -8 },
         { type: "public-key", alg: -257 },
       ],
-      authenticatorSelection: { residentKey: "required", requireResidentKey: true, userVerification: "preferred" },
+      authenticatorSelection: { residentKey: "required", requireResidentKey: true, userVerification: "required" },
       attestation: "none",
       excludeCredentials: exclude.map((id) => ({ type: "public-key", id })),
       timeout: WEBAUTHN_TTL,
@@ -238,8 +245,24 @@ export async function loginPasskey(input: AssertionInput): Promise<{ ok: true; a
 // --------------------------------------------------------------------------- the lawyer link
 
 async function linkAccount(s: Store, account: string, link: LawyerLink): Promise<Account | undefined> {
-  const a = await update<Account>(s, accountKey(account), (cur) => (cur ? { ...cur, lawyer: link } : undefined), "account: lawyer linked");
-  if (a && link.holder) await s.put(holderKey(link.holder), { account }, (await s.get(holderKey(link.holder)))?.sha, "holder");
+  let old: string | undefined;
+  const a = await update<Account>(
+    s,
+    accountKey(account),
+    (cur) => {
+      if (!cur) return undefined;
+      old = cur.lawyer?.holder;
+      return { ...cur, lawyer: link };
+    },
+    "account: lawyer linked",
+  );
+  if (!a) return undefined;
+  if (link.holder) await update<{ account: string }>(s, holderKey(link.holder), () => ({ account }), "holder");
+  // the account's earlier КЕП no longer leads here
+  if (old && old !== link.holder) {
+    const h = await s.get<{ account: string }>(holderKey(old));
+    if (h && h.data.account === account) await s.del(holderKey(old), h.sha, "holder: replaced").catch(() => undefined);
+  }
   return a;
 }
 
@@ -249,16 +272,19 @@ export async function accountOfHolder(holder: string): Promise<Account | undefin
   if (!s || !/^H-[0-9a-f]{16}$/.test(holder)) return undefined;
   const h = await s.get<{ account: string }>(holderKey(holder));
   if (!h || !isAccountId(h.data.account)) return undefined;
-  return (await s.get<Account>(accountKey(h.data.account)))?.data;
+  const a = (await s.get<Account>(accountKey(h.data.account)))?.data;
+  // the index is a hint: the account must still carry this holder's link
+  return a?.lawyer?.holder === holder ? a : undefined;
 }
 
 /**
  * After a КЕП sign-in the register or a maintainer confirmed (lawyer-flow.ts finishKep): the
- * lawyer link goes on the account. The signed-in account if there is one (unless the holder's
- * КЕП already belongs to another account: then that one, the КЕП decides); else the holder's
- * account; else a new account. Without a store: a lawyer session with no account.
+ * lawyer link goes on the holder's own account if the КЕП has one; else on the signed-in account,
+ * but only if that account started this sign-in (`startedBy`, sealed in the flow's state; the form
+ * names the account it joins) and carries no other lawyer's link; else on a new account. Without
+ * a store: a lawyer session with no account.
  */
-export async function signInLawyer(link: { id: string; route: Route; holder?: string }, secret: string): Promise<AccountSession> {
+export async function signInLawyer(link: { id: string; route: Route; holder?: string }, secret: string, startedBy?: string): Promise<AccountSession> {
   const s = store();
   if (!s) {
     const session = { l: link.id, r: link.route };
@@ -268,7 +294,11 @@ export async function signInLawyer(link: { id: string; route: Route; holder?: st
   const full: LawyerLink = { ...link, since: today() };
   const current = await accountSession();
   const owner = link.holder ? await accountOfHolder(link.holder) : undefined;
-  let target = owner?.id ?? current?.a;
+  // the signed-in account only if it started this КЕП sign-in (the page said which account it
+  // joins) and is not another lawyer's; else the КЕП's own account, or a new one
+  const mine = current?.a && startedBy === current.a ? await s.get<Account>(accountKey(current.a)) : undefined;
+  const joinable = mine && (!mine.data.lawyer || mine.data.lawyer.holder === link.holder) ? mine.data.id : undefined;
+  let target = owner?.id ?? joinable;
   if (!target) {
     target = newAccountId();
     await s.put(accountKey(target), { v: 1, id: target, created: today(), passkeys: [] } satisfies Account, undefined, "account: new (КЕП)");
@@ -325,4 +355,31 @@ export async function setDisplayName(name: string | undefined): Promise<boolean>
     "account: name",
   );
   return true;
+/** Removes one of the signed-in account's passkeys (a key added from a borrowed device, say). */
+export async function removePasskey(id: string): Promise<boolean> {
+  const s = store();
+  const account = (await accountSession())?.a;
+  if (!s || !isAccountId(account) || !/^[A-Za-z0-9_-]{16,1400}$/.test(id)) return false;
+  const a = await update<Account>(
+    s,
+    accountKey(account),
+    (cur) => (cur && cur.passkeys.some((p) => p.id === id) ? { ...cur, passkeys: cur.passkeys.filter((p) => p.id !== id) } : undefined),
+    "account: passkey removed",
+  );
+  return Boolean(a);
+}
+
+/**
+ * The lawyer behind this session, checked against the store now (for filing an answer): the
+ * account must still carry the link and the registry must not have revoked it.
+ */
+export async function lawyerNow(session: AccountSession | undefined): Promise<{ id: string; route: Route } | undefined> {
+  if (!session?.l || !session.r || revoked(session.l)) return undefined;
+  const s = store();
+  if (s && session.a) {
+    if (!isAccountId(session.a)) return undefined;
+    const a = (await s.get<Account>(accountKey(session.a)))?.data;
+    if (a?.lawyer?.id !== session.l) return undefined;
+  }
+  return { id: session.l, route: session.r };
 }

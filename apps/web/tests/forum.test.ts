@@ -9,6 +9,8 @@ import { DisplayName, ThreadInput, blocks, front, newest, problemThreadId, safeB
 
 const jar = new Map<string, string>();
 vi.mock("server-only", () => ({}));
+const registry: Record<string, { revoked?: boolean }> = {};
+vi.mock("@/lib/lawyer-data", () => ({ REGISTRY: registry }));
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: (k: string) => (jar.has(k) ? { value: jar.get(k)! } : undefined),
@@ -74,12 +76,12 @@ describe("the rules", () => {
 });
 
 /** Signs in as a fresh account (in the store), optionally a lawyer. */
-async function as(id: string, opts: { lawyer?: boolean; name?: string } = {}) {
+async function as(id: string, opts: { lawyer?: boolean; name?: string; created?: string } = {}) {
   const { seal } = await import("@/lib/seal");
   const { store } = await import("@/lib/store");
   const s = store()!;
   const cur = await s.get(`accounts/${id}.json`);
-  await s.put(`accounts/${id}.json`, { v: 1, id, created: "2026-12-24", passkeys: [], ...(opts.lawyer ? { lawyer: { id: "L-0000000001", route: "advocate", since: "2026-12-24" } } : {}), ...(opts.name ? { name: opts.name } : {}) }, cur?.sha, "test");
+  await s.put(`accounts/${id}.json`, { v: 1, id, created: opts.created ?? "2026-01-01", passkeys: [], ...(opts.lawyer ? { lawyer: { id: "L-0000000001", route: "advocate", since: "2026-12-24" } } : {}), ...(opts.name ? { name: opts.name } : {}) }, cur?.sha, "test");
   jar.set("kn_session", seal({ a: id, ...(opts.lawyer ? { l: "L-0000000001", r: "advocate" } : {}) }, "account-v1", SECRET, 60_000));
   (await import("@/lib/forum-store"))._resetForumCache();
 }
@@ -147,6 +149,31 @@ describe("the forum's server side", () => {
     expect(p.deleted).toBe(true);
     expect(p.body).toBe("");
     expect(readFileSync(path.join(dir, "forum", `${t.value}.json`), "utf8")).not.toContain("лош текст");
+  });
+
+  it("fresh accounts can't hide anything by reporting; a problem's own thread can't be reported", async () => {
+    const f = await import("@/lib/forum-store");
+    await as("U-9999999990");
+    const t = await f.createThread({ title: "Тема за нови", body: "x" });
+    if (!t.ok) throw new Error();
+    const today = new Date().toISOString().slice(0, 10);
+    for (const who of ["U-9999999991", "U-9999999992", "U-9999999993"]) {
+      await as(who, { created: today });
+      expect((await f.report(t.value)).ok).toBe(true);
+    }
+    expect((await f.getThread(t.value))!.hidden).toBeFalsy();
+    const tid = problemThreadId("kz-chl-1");
+    await as("U-9999999994");
+    expect((await f.reply({ thread: tid, body: "Въпрос" }, { id: "kz-chl-1", title: "чл. 1 → чл. 2" })).ok).toBe(true);
+    expect(await f.report(tid)).toEqual({ ok: false, reason: "not-found" });
+  });
+
+  it("a revoked lawyer's posts carry no mark", async () => {
+    const f = await import("@/lib/forum-store");
+    registry["L-0000000001"] = { revoked: true };
+    await as("U-9999999995", { lawyer: true });
+    expect((await f.me())!.author.lawyer).toBeUndefined();
+    delete registry["L-0000000001"];
   });
 
   it("a problem's thread is made by its first reply, under the problem's fixed id", async () => {

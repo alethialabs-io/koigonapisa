@@ -6,7 +6,7 @@
  * no library. Registration asks for no attestation (`attestation: "none"`), so it reads only the
  * new credential's id and public key from the authenticator data; sign-in checks the assertion
  * against the stored public key. Both check the challenge (single use, from a sealed cookie), the
- * origin, the RP ID hash and the user-presence flag. Pure: the caller supplies what is expected.
+ * origin, the RP ID hash, and the user-presence and user-verification flags. Pure: the caller supplies what is expected.
  */
 
 import { createHash, createPublicKey, verify, type KeyObject } from "node:crypto";
@@ -136,7 +136,7 @@ export interface Expected {
   rpId: string;
 }
 
-export type WebAuthnFailure = "format" | "type" | "challenge" | "origin" | "rp" | "presence" | "key" | "signature" | "counter";
+export type WebAuthnFailure = "format" | "type" | "challenge" | "origin" | "rp" | "presence" | "verification" | "key" | "signature" | "counter";
 type Fail = { ok: false; reason: WebAuthnFailure };
 const fail = (reason: WebAuthnFailure): Fail => ({ ok: false, reason });
 
@@ -223,6 +223,8 @@ export function verifyRegistration(input: RegistrationInput, e: Expected): ({ ok
   }
   if (!sameBytes(ad.rpIdHash, rpHash(e.rpId))) return fail("rp");
   if (!(ad.flags & FLAG_UP)) return fail("presence");
+  // the person unlocked the key (PIN, fingerprint, face): an account may carry a lawyer's powers
+  if (!(ad.flags & FLAG_UV)) return fail("verification");
   if (!ad.credentialId || !ad.publicKey) return fail("format");
   if (b64u(ad.credentialId) !== input.id) return fail("format");
   let key: { key: KeyObject; alg: Alg };
@@ -264,6 +266,7 @@ export function verifyAssertion(
   }
   if (!sameBytes(ad.rpIdHash, rpHash(e.rpId))) return fail("rp");
   if (!(ad.flags & FLAG_UP)) return fail("presence");
+  if (!(ad.flags & FLAG_UV)) return fail("verification");
   let ok = false;
   try {
     const key = fromSpki(stored.publicKey);

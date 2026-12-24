@@ -3,7 +3,7 @@
 
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { accountSession, currentAccount } from "./accounts";
+import { accountSession, currentAccount, revoked } from "./accounts";
 import { SITE_URL } from "./format";
 import {
   FORUM_LIMITS,
@@ -35,6 +35,13 @@ import { store, update, type Store } from "./store";
 const INDEX = "forum/index.json";
 const threadKey = (id: string) => `forum/${id}.json`;
 const CACHE_MS = 15_000;
+
+/** The store takes a few hundred writes an hour (docs/FORUM.md): the forum keeps to its share, per instance. */
+const budget = createRateLimiter({ limit: 40, windowMs: 60 * 1000 });
+/** A thread's file stays well under the contents API's 1 MB. */
+const MAX_THREAD_BYTES = 700_000;
+/** The lists keep the newest threads; older ones stay readable at their address. */
+const MAX_INDEX = 3000;
 
 const limits = {
   thread: createRateLimiter({ limit: 3, windowMs: 60 * 60 * 1000 }),
@@ -71,14 +78,15 @@ export async function getThread(id: string): Promise<Thread | undefined> {
 }
 
 /** Who is acting: the account, its chosen name and its lawyer mark. */
-export async function me(): Promise<{ author: Author; maintainer: boolean } | undefined> {
+export async function me(): Promise<{ author: Author; maintainer: boolean; created: string } | undefined> {
   const session = await accountSession();
   if (!session?.a) return undefined;
   const account = await currentAccount();
   if (!account) return undefined;
   return {
-    author: { id: account.id, ...(account.name ? { name: account.name } : {}), ...(account.lawyer ? { lawyer: true } : {}) },
+    author: { id: account.id, ...(account.name ? { name: account.name } : {}), ...(account.lawyer && !revoked(account.lawyer.id) ? { lawyer: true } : {}) },
     maintainer: forumMaintainers().has(account.id),
+    created: account.created,
   };
 }
 
@@ -90,7 +98,8 @@ async function saveIndex(s: Store, t: Thread): Promise<void> {
     INDEX,
     (cur) => {
       const list = (cur?.threads ?? []).filter((x) => x.id !== t.id);
-      return { v: 1, threads: [summary(t), ...list] };
+      const all = [summary(t), ...list];
+      return { v: 1, threads: all.length > MAX_INDEX ? [...all].sort((a, b) => b.created - a.created).slice(0, MAX_INDEX) : all };
     },
     `forum: ${t.id}`,
   );
@@ -113,7 +122,7 @@ export async function createThread(input: { title: string; url?: string; body: s
   if (!who) return { ok: false, reason: "signed-out" };
   const parsed = ThreadInput.safeParse(input);
   if (!parsed.success || (!parsed.data.url && !parsed.data.body)) return { ok: false, reason: "invalid" };
-  if (!limits.thread.check(who.author.id)) return { ok: false, reason: "rate-limited" };
+  if (!limits.thread.check(who.author.id) || !budget.check("forum")) return { ok: false, reason: "rate-limited" };
   return guarded(async () => {
     const id = threadId(randomBytes(8));
     const { title, url, body } = parsed.data;
@@ -136,7 +145,7 @@ export async function reply(input: { thread: string; parent?: string; body: stri
   const parsed = ReplyInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "invalid" };
   if (problem && parsed.data.thread !== problemThreadId(problem.id)) return { ok: false, reason: "invalid" };
-  if (!limits.post.check(who.author.id)) return { ok: false, reason: "rate-limited" };
+  if (!limits.post.check(who.author.id) || !budget.check("forum")) return { ok: false, reason: "rate-limited" };
   return guarded(async () => {
     const post: Post = { id: `c-${randomBytes(6).toString("hex")}`, ...(parsed.data.parent ? { parent: parsed.data.parent } : {}), author: who.author, body: parsed.data.body, created: Date.now(), points: 1 };
     let refused: "not-found" | "full" | "invalid" | undefined;
@@ -153,7 +162,9 @@ export async function reply(input: { thread: string; parent?: string; body: stri
         if (base.posts.length >= FORUM_LIMITS.posts) return (refused = "full"), undefined;
         if (post.parent && !base.posts.some((p) => p.id === post.parent && !p.deleted)) return (refused = "invalid"), undefined;
         if (depthOf(base.posts, post.parent) >= FORUM_LIMITS.depth) return (refused = "invalid"), undefined;
-        return { ...base, posts: [...base.posts, post], voters: { ...base.voters, [post.id]: [who.author.id] } };
+        const next = { ...base, posts: [...base.posts, post], voters: { ...base.voters, [post.id]: [who.author.id] } };
+        if (JSON.stringify(next).length > MAX_THREAD_BYTES) return (refused = "full"), undefined;
+        return next;
       },
       `forum: reply ${parsed.data.thread}`,
     );
@@ -170,7 +181,7 @@ export async function vote(thread: string, post?: string): Promise<ForumResult<n
   const who = await me();
   if (!who) return { ok: false, reason: "signed-out" };
   if (!isThreadId(thread) || (post !== undefined && !/^c-[0-9a-f]{12}$/.test(post))) return { ok: false, reason: "invalid" };
-  if (!limits.vote.check(who.author.id)) return { ok: false, reason: "rate-limited" };
+  if (!limits.vote.check(who.author.id) || !budget.check("forum")) return { ok: false, reason: "rate-limited" };
   return guarded(async () => {
     let points = 0;
     let refused: "not-found" | "forbidden" | undefined;
@@ -206,7 +217,8 @@ export async function report(thread: string, post?: string): Promise<ForumResult
   const who = await me();
   if (!who) return { ok: false, reason: "signed-out" };
   if (!isThreadId(thread) || (post !== undefined && !/^c-[0-9a-f]{12}$/.test(post))) return { ok: false, reason: "invalid" };
-  if (!limits.report.check(who.author.id)) return { ok: false, reason: "rate-limited" };
+  if (!limits.report.check(who.author.id) || !budget.check("forum")) return { ok: false, reason: "rate-limited" };
+  const established = Boolean(who.created) && who.created < new Date(Date.now() - 24 * 3_600_000).toISOString().slice(0, 10);
   return guarded(async () => {
     let refused = false;
     const t = await update<Thread>(
@@ -214,9 +226,13 @@ export async function report(thread: string, post?: string): Promise<ForumResult
       threadKey(thread),
       (cur) => {
         if (!cur) return (refused = true), undefined;
+        // a problem's own thread has no author to report; its replies can be reported
+        if (!post && cur.problem) return (refused = true), undefined;
         const mark = <T extends { reports?: string[]; hidden?: boolean }>(x: T): T => {
           const reports = [...new Set([...(x.reports ?? []), who.author.id])];
-          return { ...x, reports, ...(reports.length >= HIDE_AFTER_REPORTS ? { hidden: true } : {}) };
+          // only accounts older than a day hide anything: fresh accounts can't gang up
+          const weighty = established ? [...new Set([...(x.reports ?? []).filter((r) => !r.startsWith("~")), who.author.id])] : [];
+          return { ...x, reports: established ? reports : [...(x.reports ?? []), `~${who.author.id}`], ...(weighty.length >= HIDE_AFTER_REPORTS ? { hidden: true } : {}) };
         };
         if (post) {
           if (!cur.posts.some((p) => p.id === post)) return (refused = true), undefined;

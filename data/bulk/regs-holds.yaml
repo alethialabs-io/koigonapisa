@@ -4,10 +4,15 @@
 # Правилници за прилагане of wave 1 held back after review against ДВ (batch 51208514370,
 # precision samples 51234661167 / 51234678684, seed 20261215; docs/research-regulations.md).
 # Key: the census short name (or census id); value: why. bulk batch --regs leaves them out.
-# (wave 1, under re-review in wave 1b) ППЗФИ: "8 of 8 sampled findings false: citations of ЗФИ units the rebuild of ЗФИ lacks (чл. 33б, чл. 8, ал. 1, б. „б“) and of the act's own points after its renumbering by ДВ бр. 2/2024"
-# (wave 1, under re-review in wave 1b) ППЗРР: "5 of 6 sampled findings false: an annex's own points („по т. 4, буква „а““) read as the law's; „ал. 13, т. 6 – 11 от ЗРР“ written without its article in ДВ"
-# (wave 1, under re-review in wave 1b) ППЗФВС: "3 of 3 sampled findings false: „по чл. 24, т. 1 – 3 и … по чл. 23, ал. 1 от Закона за търговския регистър“, the law's name read as of both citations"
-# (wave 1, under re-review in wave 1b) ППЗЕКПСОИТДУ: "its only findings (чл. 5, ал. 1 и 2 от закона) not confirmed: the law's чл. 5 as rebuilt has no алинеи; 1 of 1 sampled false"
-# (wave 1, under re-review in wave 1b) ППЗМСИП: "3 of 7 sampled findings false: a declaration form's field „т. 2“ resolved to the Търговски закон (annexes № 2 and 3)"
-# (wave 1, under re-review in wave 1b) ППЗНИ: "2 of 7 sampled findings false: a bare „по буква „е““ resolved to the law, and чл. 22е, ал. 2, т. 1, б. „б“ ЗНИ, which the rebuild of ЗНИ lacks after ДВ бр. 80/2025 cited it"
-# (wave 1, under re-review in wave 1b) ППЗЧРБ: "neither of its 2 findings confirmed against ДВ: § 6 ПЗР cites чл. 11, ал. 4 as it stood before ПМС № 295/2013 (ДВ бр. 110/2013), which repealed it; чл. 39, ал. 1, т. 2 ЗЧРБ is not in the rebuild of a law promulgated before 2003"
+#
+# Wave 1b (24.12.2026) read every finding of the seven held after review against ДВ (69
+# findings of 14 new acts, release export-2026-12-19-51494365675; verdicts in data/review/ai):
+# false ones are out of the counts, the rest hold or stay „За проверка“. None is held now.
+# Wave 1's reasons, for the record:
+#   ППЗФИ: "8 of 8 sampled findings false: citations of ЗФИ units the rebuild of ЗФИ lacks (чл. 33б, чл. 8, ал. 1, б. „б“) and of the act's own points after its renumbering by ДВ бр. 2/2024"
+#   ППЗРР: "5 of 6 sampled findings false: an annex's own points („по т. 4, буква „а““) read as the law's; „ал. 13, т. 6 – 11 от ЗРР“ written without its article in ДВ"
+#   ППЗФВС: "3 of 3 sampled findings false: „по чл. 24, т. 1 – 3 и … по чл. 23, ал. 1 от Закона за търговския регистър“, the law's name read as of both citations"
+#   ППЗЕКПСОИТДУ: "its only findings (чл. 5, ал. 1 и 2 от закона) not confirmed: the law's чл. 5 as rebuilt has no алинеи; 1 of 1 sampled false"
+#   ППЗМСИП: "3 of 7 sampled findings false: a declaration form's field „т. 2“ resolved to the Търговски закон (annexes № 2 and 3)"
+#   ППЗНИ: "2 of 7 sampled findings false: a bare „по буква „е““ resolved to the law, and чл. 22е, ал. 2, т. 1, б. „б“ ЗНИ, which the rebuild of ЗНИ lacks after ДВ бр. 80/2025 cited it"
+#   ППЗЧРБ: "neither of its 2 findings confirmed against ДВ: § 6 ПЗР cites чл. 11, ал. 4 as it stood before ПМС № 295/2013 (ДВ бр. 110/2013), which repealed it; чл. 39, ал. 1, т. 2 ЗЧРБ is not in the rebuild of a law promulgated before 2003"

@@ -165,26 +165,60 @@
   "2000-98:правилник за прилагане на закона за пътищата": {
    "id": "2000-98:правилник за прилагане на закона за пътищата",
    "short": "ППЗП",
-   "status": "held",
-   "reason": "amending issues before 2003 not read: бр. 42/2001, бр. 62/2001",
-   "unresolved": [
-    [
-     42,
-     2001
-    ],
-    [
-     62,
-     2001
-    ]
-   ],
-   "problems": {
-    "2001-42": [
-     "no decree amends it"
-    ],
-    "2001-62": [
-     "a scan without a text layer"
-    ]
+   "status": "ok",
+   "reason": null,
+   "base": {
+    "pdf": {
+     "idFileAtt": 163795,
+     "sha256": "24e2b63354e849b1b611ec71f95527c85e9b313eb8f3c084ade7c6796f126f18",
+     "year": 2000,
+     "number": 98,
+     "date": "2000-12-01",
+     "idObj": 4432,
+     "text": "dvpdf/regs/2000-098-pms245.txt",
+     "textSha256": "fef801624191c922b99744ec0ac3d0f8cb26144662cc012f67a4b498e0bb6d0b"
+    }
    },
+   "amendments": [
+    {
+     "short": "ПМС 101/2001",
+     "act": "Постановление № 101 от 18 април 2001 г. за изменение и допълнение на Правилника за прилагане на Закона за пътищата, приет с Постановление № 245 на Министерския съвет от 2000 г.",
+     "names": [
+      "Правилника за прилагане на Закона за пътищата"
+     ],
+     "pdf": {
+      "idFileAtt": 136120,
+      "sha256": "26c21527e8059822ad15c1eb7f5d6c91a830f85f852830856f2a30ffa1c37e2d",
+      "year": 2001,
+      "number": 42,
+      "date": "2001-04-27",
+      "idObj": 3771,
+      "text": "dvpdf/regs/2001-042-pms101.txt",
+      "textSha256": "2e2f971b700d8566ad18c8a394842a57d5288141295a2cf4526b5bc707e060fd",
+      "checked": "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
+     }
+    },
+    {
+     "short": "ПМС 179/2001",
+     "act": "Постановление № 179 от 4 юли 2001 г. за приемане на Наредба за специално ползване на пътищата",
+     "names": [
+      "Правилника за прилагане на Закона за пътищата"
+     ],
+     "pdf": {
+      "idFileAtt": 136505,
+      "sha256": "942a940daef9c3fb5c0c84e77927dc8b4d2f456f8f354d8d4bab2f48854bc470",
+      "year": 2001,
+      "number": 62,
+      "date": "2001-07-13",
+      "idObj": 3791,
+      "text": "dvpdf/regs/2001-062-pms179.txt",
+      "textSha256": "b5e0eefb8badaff52f7ece63620c3b3c1839ae46023245a9000f559a6fb872e7",
+      "checked": "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
+     }
+    }
+   ],
+   "unresolved": [],
+   "problems": {},
    "explained": []
   },
   "2002-67:правилник за прилагане на закона за семейни помощи за деца": {
@@ -488,7 +522,7 @@
      "§ 2 after § 0"
     ],
     "2001-62": [
-     "a scan without a text layer"
+     "no decree amends it"
     ],
     "2001-78": [
      "a scan without a text layer"
@@ -749,9 +783,9 @@
    "letters": 2358,
    "cyrillic": 0.092,
    "text_layer": false,
-   "ocr": false,
-   "hand": false,
-   "error": "a scan without a text layer"
+   "ocr": true,
+   "hand": true,
+   "error": null
   },
   "2002-67": {
    "number": 67,

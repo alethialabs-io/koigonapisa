@@ -1,0 +1,749 @@
+{
+ "about": "Правилници за прилагане promulgated before 2003, cut from the ДВ issue PDFs by murtvi.bulk regs-pre2003 (the decree cutter, docs/research-regulations.md „Wave 1c“). Not checked by a person, except the texts marked checked.",
+ "acts": {
+  "1999-75:правилник за прилагане на закона за ветераните от войните": {
+   "id": "1999-75:правилник за прилагане на закона за ветераните от войните",
+   "short": "ППЗВВ",
+   "status": "held",
+   "reason": "amending issues before 2003 not read: бр. 61/2001, бр. 73/2001",
+   "unresolved": [
+    [
+     61,
+     2001
+    ],
+    [
+     73,
+     2001
+    ]
+   ],
+   "problems": {
+    "2001-61": [
+     "a scan without a text layer"
+    ],
+    "2001-73": [
+     "a scan without a text layer"
+    ]
+   }
+  },
+  "2002-115:правилник за прилагане на закона за защита на класифицираната информация": {
+   "id": "2002-115:правилник за прилагане на закона за защита на класифицираната информация",
+   "short": "ППЗЗКИ",
+   "status": "held",
+   "reason": "base issue бр. 115/2002: no reliable cut (2002-115: the adopted act's heading not found; 2002-115c: annexes named but not in the cut: 14, 15, 17, 18, 19, 20)",
+   "unresolved": [],
+   "problems": {
+    "2002-115": [
+     "the adopted act's heading not found"
+    ],
+    "2002-115c": [
+     "annexes named but not in the cut: 14, 15, 17, 18, 19, 20"
+    ]
+   }
+  },
+  "2001-58:правилник за прилагане на закона за лова и опазване на дивеча": {
+   "id": "2001-58:правилник за прилагане на закона за лова и опазване на дивеча",
+   "short": "ППЗЛОД",
+   "status": "held",
+   "reason": "base issue бр. 58/2001: a scan without a text layer",
+   "unresolved": [],
+   "problems": {}
+  },
+  "1996-84:правилник за прилагане на закона за опазване на земеделските земи": {
+   "id": "1996-84:правилник за прилагане на закона за опазване на земеделските земи",
+   "short": "ППЗОЗЗ",
+   "status": "held",
+   "reason": "amending issues before 2003 not read: бр. 41/2001, бр. 66/2001",
+   "unresolved": [
+    [
+     41,
+     2001
+    ],
+    [
+     66,
+     2001
+    ]
+   ],
+   "problems": {
+    "2001-41": [
+     "a scan without a text layer"
+    ],
+    "2001-66": [
+     "a scan without a text layer"
+    ]
+   }
+  },
+  "2000-98:правилник за прилагане на закона за пътищата": {
+   "id": "2000-98:правилник за прилагане на закона за пътищата",
+   "short": "ППЗП",
+   "status": "held",
+   "reason": "amending issues before 2003 not read: бр. 42/2001, бр. 62/2001",
+   "unresolved": [
+    [
+     42,
+     2001
+    ],
+    [
+     62,
+     2001
+    ]
+   ],
+   "problems": {
+    "2001-42": [
+     "no decree amends it"
+    ],
+    "2001-62": [
+     "a scan without a text layer"
+    ]
+   }
+  },
+  "2002-67:правилник за прилагане на закона за семейни помощи за деца": {
+   "id": "2002-67:правилник за прилагане на закона за семейни помощи за деца",
+   "short": "ППЗСПД",
+   "status": "ok",
+   "reason": null,
+   "base": {
+    "pdf": {
+     "idFileAtt": 132718,
+     "sha256": "93d9842cd75b3567fea525a94607cfd1d770b3bc191617d92f952476877b07be",
+     "year": 2002,
+     "number": 67,
+     "date": "2002-07-12",
+     "idObj": 3645,
+     "text": "dvpdf/regs/2002-067-pms139.txt",
+     "textSha256": "378b8f2a0e71a00ca77e48867011b6a4ea803d9947e7e8b63bc9d45054d9df4a"
+    }
+   },
+   "amendments": [],
+   "unresolved": [],
+   "problems": {}
+  },
+  "1991-34:правилник за прилагане на закона за собствеността и ползването на земеделските земи": {
+   "id": "1991-34:правилник за прилагане на закона за собствеността и ползването на земеделските земи",
+   "short": "ППЗСПЗЗ",
+   "status": "held",
+   "reason": "base issue бр. 34/1991: a scan without a text layer",
+   "unresolved": [],
+   "problems": {}
+  },
+  "1998-133:правилник за прилагане на закона за социално подпомагане": {
+   "id": "1998-133:правилник за прилагане на закона за социално подпомагане",
+   "short": "ППЗСП",
+   "status": "held",
+   "reason": "amending issues before 2003 not read: бр. 100/2000, бр. 19/2001, бр. 97/2001",
+   "unresolved": [
+    [
+     100,
+     2000
+    ],
+    [
+     19,
+     2001
+    ],
+    [
+     97,
+     2001
+    ]
+   ],
+   "problems": {
+    "2000-100": [
+     "no decree amends it"
+    ],
+    "2001-19": [
+     "a scan without a text layer"
+    ],
+    "2001-97": [
+     "a scan without a text layer"
+    ]
+   }
+  },
+  "1994-18:правилник за прилагане на закона за тютюна, тютюневите и свързаните с тях изделия": {
+   "id": "1994-18:правилник за прилагане на закона за тютюна, тютюневите и свързаните с тях изделия",
+   "short": "ППЗТТСТИ",
+   "status": "held",
+   "reason": "amending issues before 2003 not read: бр. 99/1994, бр. 62/2001, бр. 78/2001, бр. 96/2001",
+   "unresolved": [
+    [
+     99,
+     1994
+    ],
+    [
+     62,
+     2001
+    ],
+    [
+     78,
+     2001
+    ],
+    [
+     96,
+     2001
+    ]
+   ],
+   "problems": {
+    "1994-99": [
+     "a scan without a text layer"
+    ],
+    "1999-114/239": [
+     "§ 2 after § 0"
+    ],
+    "2001-62": [
+     "a scan without a text layer"
+    ],
+    "2001-78": [
+     "a scan without a text layer"
+    ],
+    "2001-96": [
+     "no decree amends it"
+    ]
+   }
+  }
+ },
+ "issues": {
+  "1999-75": {
+   "number": 75,
+   "year": 1999,
+   "date": "1999-08-24",
+   "id_obj": 5152,
+   "id_file_att": 195489,
+   "sha256": "5086d5deb5a363a404c10cb8c2af2d233ad937f817098ec0bd3dfaa833817f4d",
+   "letters": 394686,
+   "cyrillic": 0.997,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "1999-112": {
+   "number": 112,
+   "year": 1999,
+   "date": "1999-12-23",
+   "id_obj": 5491,
+   "id_file_att": 204321,
+   "sha256": "db0be0fe7ce1492c01a18f51cd005a3d0c2936167e9c2114d7ea64ae3f516d38",
+   "letters": 144522,
+   "cyrillic": 0.997,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2000-29": {
+   "number": 29,
+   "year": 2000,
+   "date": "2000-04-07",
+   "id_obj": 4147,
+   "id_file_att": 148825,
+   "sha256": "272d7997b61ace04edf36aa9ba9cf4a82d97d920c4af56f811f24287c2dcc5b7",
+   "letters": 578998,
+   "cyrillic": 0.958,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2001-61": {
+   "number": 61,
+   "year": 2001,
+   "date": "2001-07-10",
+   "id_obj": 3790,
+   "id_file_att": 136504,
+   "sha256": "55bdbfe5e6b61ad19671922240440478aee804ae4cf75a4a5149334a09fefbf0",
+   "letters": 5341,
+   "cyrillic": 0.205,
+   "text_layer": false,
+   "ocr": false,
+   "hand": false,
+   "error": "a scan without a text layer"
+  },
+  "2001-73": {
+   "number": 73,
+   "year": 2001,
+   "date": "2001-08-21",
+   "id_obj": 3802,
+   "id_file_att": 136521,
+   "sha256": "f35a6a4866917615bb9197ab1d0f8f345faae58d07d269207b667687b0cbe93e",
+   "letters": 1583,
+   "cyrillic": 0.111,
+   "text_layer": false,
+   "ocr": false,
+   "hand": false,
+   "error": "a scan without a text layer"
+  },
+  "2002-38": {
+   "number": 38,
+   "year": 2002,
+   "date": "2002-04-12",
+   "id_obj": 3584,
+   "id_file_att": 131160,
+   "sha256": "d6464b173f6f4ccc84dd9eecbb4112785b7add73889953b216f0dbd29d0d74f5",
+   "letters": 835950,
+   "cyrillic": 0.996,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2002-115": {
+   "number": 115,
+   "year": 2002,
+   "date": "2002-12-10",
+   "id_obj": 3986,
+   "id_file_att": 142379,
+   "sha256": "89c947d7609206edf35afce6617e73488ee17465a8bd00c8a8b79587b4b57d84",
+   "letters": 516858,
+   "cyrillic": 0.984,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2001-58": {
+   "number": 58,
+   "year": 2001,
+   "date": "2001-06-29",
+   "id_obj": 3787,
+   "id_file_att": 136491,
+   "sha256": "ac22c9f13e1caeb744eb84cfc0810aadeec33b8ebfe30a3441bd634eb516feaa",
+   "letters": 1744,
+   "cyrillic": 0.093,
+   "text_layer": false,
+   "ocr": false,
+   "hand": false,
+   "error": "a scan without a text layer"
+  },
+  "1996-84": {
+   "number": 84,
+   "year": 1996,
+   "date": "1996-10-04",
+   "id_obj": 5295,
+   "id_file_att": 199465,
+   "sha256": "7c1288118b24042937b4739f077e67aeaba336db0679817f2831723225ed8fec",
+   "letters": 185604,
+   "cyrillic": 0.999,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "1997-100": {
+   "number": 100,
+   "year": 1997,
+   "date": "1997-10-31",
+   "id_obj": 5561,
+   "id_file_att": 205267,
+   "sha256": "41e1b6a973387cde74c833d782470fb173019432311a7557cdbe227dbd4a1625",
+   "letters": 455016,
+   "cyrillic": 0.997,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2000-14": {
+   "number": 14,
+   "year": 2000,
+   "date": "2000-02-18",
+   "id_obj": 4111,
+   "id_file_att": 148504,
+   "sha256": "1a25f7ead6f00e9522a925e5f7a23467eb8f570289f9839fbd003cd0be392c4f",
+   "letters": 394855,
+   "cyrillic": 0.998,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2000-48": {
+   "number": 48,
+   "year": 2000,
+   "date": "2000-06-13",
+   "id_obj": 4251,
+   "id_file_att": 154650,
+   "sha256": "527ef8edfb0d929380dcdbc0da3a2158e7256847fb3bc49f94225aee901cc5b6",
+   "letters": 468491,
+   "cyrillic": 0.997,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2000-63": {
+   "number": 63,
+   "year": 2000,
+   "date": "2000-08-01",
+   "id_obj": 4310,
+   "id_file_att": 159306,
+   "sha256": "d38118dbe39fb591a968c506ecd03274e37253ff06542a5de60fecaed0b4b261",
+   "letters": 612776,
+   "cyrillic": 0.996,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2001-41": {
+   "number": 41,
+   "year": 2001,
+   "date": "2001-04-24",
+   "id_obj": 3770,
+   "id_file_att": 136117,
+   "sha256": "86e5244f5032b3e049c901fa1bb74d1ec539c8253b606a0c5bd76d9b4832fac1",
+   "letters": 2459,
+   "cyrillic": 0.1,
+   "text_layer": false,
+   "ocr": false,
+   "hand": false,
+   "error": "a scan without a text layer"
+  },
+  "2001-66": {
+   "number": 66,
+   "year": 2001,
+   "date": "2001-07-27",
+   "id_obj": 3795,
+   "id_file_att": 136510,
+   "sha256": "15c1f8f3ba6b73686bc5adad68851ac859f73ba49b0651a18a74cd8f82fb2fb1",
+   "letters": 3810,
+   "cyrillic": 0.094,
+   "text_layer": false,
+   "ocr": false,
+   "hand": false,
+   "error": "a scan without a text layer"
+  },
+  "2000-98": {
+   "number": 98,
+   "year": 2000,
+   "date": "2000-12-01",
+   "id_obj": 4432,
+   "id_file_att": 163795,
+   "sha256": "24e2b63354e849b1b611ec71f95527c85e9b313eb8f3c084ade7c6796f126f18",
+   "letters": 623384,
+   "cyrillic": 0.998,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2001-42": {
+   "number": 42,
+   "year": 2001,
+   "date": "2001-04-27",
+   "id_obj": 3771,
+   "id_file_att": 136120,
+   "sha256": "26c21527e8059822ad15c1eb7f5d6c91a830f85f852830856f2a30ffa1c37e2d",
+   "letters": 3836,
+   "cyrillic": 0.092,
+   "text_layer": false,
+   "ocr": true,
+   "hand": true,
+   "error": null
+  },
+  "2001-62": {
+   "number": 62,
+   "year": 2001,
+   "date": "2001-07-13",
+   "id_obj": 3791,
+   "id_file_att": 136505,
+   "sha256": "942a940daef9c3fb5c0c84e77927dc8b4d2f456f8f354d8d4bab2f48854bc470",
+   "letters": 2358,
+   "cyrillic": 0.092,
+   "text_layer": false,
+   "ocr": false,
+   "hand": false,
+   "error": "a scan without a text layer"
+  },
+  "2002-67": {
+   "number": 67,
+   "year": 2002,
+   "date": "2002-07-12",
+   "id_obj": 3645,
+   "id_file_att": 132718,
+   "sha256": "93d9842cd75b3567fea525a94607cfd1d770b3bc191617d92f952476877b07be",
+   "letters": 754307,
+   "cyrillic": 0.995,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "1991-34": {
+   "number": 34,
+   "year": 1991,
+   "date": "1991-04-30",
+   "id_obj": 6898,
+   "id_file_att": 259349,
+   "sha256": "5829d5b5574124f2960ff5649940dc5c04ada332b156b364a61b70ec741b963d",
+   "letters": 0,
+   "cyrillic": 0.0,
+   "text_layer": false,
+   "ocr": false,
+   "hand": false,
+   "error": "a scan without a text layer"
+  },
+  "1998-133": {
+   "number": 133,
+   "year": 1998,
+   "date": "1998-11-11",
+   "id_obj": 5465,
+   "id_file_att": 203996,
+   "sha256": "2335675b9f027bd09a873ae7d85af822268ab2e04e4ace66ca04f324f04abaab",
+   "letters": 149461,
+   "cyrillic": 0.993,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "1999-38": {
+   "number": 38,
+   "year": 1999,
+   "date": "1999-04-23",
+   "id_obj": 4773,
+   "id_file_att": 181875,
+   "sha256": "2e70aee41937bb1cd054a7b232cdf23b9bbdc232ed71de985b548c6481197da2",
+   "letters": 418828,
+   "cyrillic": 0.998,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "1999-42": {
+   "number": 42,
+   "year": 1999,
+   "date": "1999-05-05",
+   "id_obj": 4891,
+   "id_file_att": 189637,
+   "sha256": "0a90d320941e0379d9f0ac9c4f0e3e2831ef27dd000882b3eb923a62759cf6ea",
+   "letters": 115044,
+   "cyrillic": 0.996,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2000-30": {
+   "number": 30,
+   "year": 2000,
+   "date": "2000-04-11",
+   "id_obj": 4148,
+   "id_file_att": 148826,
+   "sha256": "622067cefce016f023a504fd49237127b5963839be48ec6ddf9b290f2c077c54",
+   "letters": 315687,
+   "cyrillic": 0.996,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2000-100": {
+   "number": 100,
+   "year": 2000,
+   "date": "2000-12-08",
+   "id_obj": 4437,
+   "id_file_att": 163845,
+   "sha256": "f829fda976196b4509c901210a38c95a51da7a87a5a39460d0ea6f360c74b05c",
+   "letters": 460451,
+   "cyrillic": 0.993,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2001-19": {
+   "number": 19,
+   "year": 2001,
+   "date": "2001-03-02",
+   "id_obj": 3744,
+   "id_file_att": 135970,
+   "sha256": "b5e5e40b528b23680d27fbb732a08023912c6f4d6c02397f2384e2c9cc570c9d",
+   "letters": 2010,
+   "cyrillic": 0.096,
+   "text_layer": false,
+   "ocr": false,
+   "hand": false,
+   "error": "a scan without a text layer"
+  },
+  "2001-97": {
+   "number": 97,
+   "year": 2001,
+   "date": "2001-11-13",
+   "id_obj": 3891,
+   "id_file_att": 139121,
+   "sha256": "963f793bafb0e1c2eb8079278c39a529cc1d82b25cf507909857e9ed9510c80f",
+   "letters": 2340,
+   "cyrillic": 0.103,
+   "text_layer": false,
+   "ocr": false,
+   "hand": false,
+   "error": "a scan without a text layer"
+  },
+  "2002-26": {
+   "number": 26,
+   "year": 2002,
+   "date": "2002-03-12",
+   "id_obj": 3571,
+   "id_file_att": 130811,
+   "sha256": "b8cc0324244fc1292456aaad7879ef1c1fb59252e08ae3dff1894ca54f0acb24",
+   "letters": 551179,
+   "cyrillic": 0.989,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2002-46": {
+   "number": 46,
+   "year": 2002,
+   "date": "2002-05-07",
+   "id_obj": 3592,
+   "id_file_att": 131187,
+   "sha256": "2e11973b1a8dfe97ed01845bf1081ff8caac0c159c6a7cb8b042c3a1b0426466",
+   "letters": 557916,
+   "cyrillic": 0.997,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2002-81": {
+   "number": 81,
+   "year": 2002,
+   "date": "2002-08-23",
+   "id_obj": 3720,
+   "id_file_att": 135839,
+   "sha256": "ad2a7b3a93338d222036bbd9a5fb84531496fe8c47f43e918db74cfb2adb4ff3",
+   "letters": 803307,
+   "cyrillic": 0.998,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2002-118": {
+   "number": 118,
+   "year": 2002,
+   "date": "2002-12-20",
+   "id_obj": 3989,
+   "id_file_att": 142382,
+   "sha256": "b6cf50fb2681d0f1661a07776cefa1cd81339e46bc5b9de5a1582bcf6456a3d2",
+   "letters": 745161,
+   "cyrillic": 0.997,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "1994-18": {
+   "number": 18,
+   "year": 1994,
+   "date": "1994-03-01",
+   "id_obj": 5775,
+   "id_file_att": 221997,
+   "sha256": "c0b4e5caca776e73cf9e40bf7f9ae1a42c2a81655e1161b434affaf051d61fac",
+   "letters": 118763,
+   "cyrillic": 0.999,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "1994-99": {
+   "number": 99,
+   "year": 1994,
+   "date": "1994-12-02",
+   "id_obj": 6418,
+   "id_file_att": 247404,
+   "sha256": "62dd51d6df7afdfb5eaaa35367b210d805524a42df1059c4750943229c039e3f",
+   "letters": 0,
+   "cyrillic": 0.0,
+   "text_layer": false,
+   "ocr": false,
+   "hand": false,
+   "error": "a scan without a text layer"
+  },
+  "1996-86": {
+   "number": 86,
+   "year": 1996,
+   "date": "1996-10-11",
+   "id_obj": 5297,
+   "id_file_att": 199478,
+   "sha256": "6b77f53ce674cef174bccb288d10e37f0d6cc324ae891aa8706164f4473dea18",
+   "letters": 184003,
+   "cyrillic": 0.998,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "1997-18": {
+   "number": 18,
+   "year": 1997,
+   "date": "1997-02-28",
+   "id_obj": 4845,
+   "id_file_att": 184259,
+   "sha256": "7d3499d05aa1bc8902a6ef550929a0431124118a05c302989c5667ea8936d4fd",
+   "letters": 190856,
+   "cyrillic": 0.997,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "1999-60": {
+   "number": 60,
+   "year": 1999,
+   "date": "1999-07-02",
+   "id_obj": 4964,
+   "id_file_att": 190382,
+   "sha256": "4d7690358044fe2b3f1e1ab94cdfd4ba15ee085a6c70fe29734d6bcad6b05a2e",
+   "letters": 413856,
+   "cyrillic": 0.997,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "1999-114": {
+   "number": 114,
+   "year": 1999,
+   "date": "1999-12-30",
+   "id_obj": 5493,
+   "id_file_att": 204329,
+   "sha256": "a9c1894ce52ad4b7cb19fa01f1360135dc9b03b5a600df95bea30c6a80a34057",
+   "letters": 411343,
+   "cyrillic": 0.998,
+   "text_layer": true,
+   "ocr": false,
+   "hand": false,
+   "error": null
+  },
+  "2001-78": {
+   "number": 78,
+   "year": 2001,
+   "date": "2001-09-11",
+   "id_obj": 3807,
+   "id_file_att": 137709,
+   "sha256": "f58bcc6e7186e6c5da8aa926253ad7349f8f858bfb1a7623c4aac7526f424392",
+   "letters": 553,
+   "cyrillic": 0.016,
+   "text_layer": false,
+   "ocr": false,
+   "hand": false,
+   "error": "a scan without a text layer"
+  },
+  "2001-96": {
+   "number": 96,
+   "year": 2001,
+   "date": "2001-11-09",
+   "id_obj": 3889,
+   "id_file_att": 138927,
+   "sha256": "6dae8a57c97a915f3635c883b28916d2f05e6c04eef220e8440758f70fd47929",
+   "letters": 2501,
+   "cyrillic": 0.09,
+   "text_layer": false,
+   "ocr": true,
+   "hand": true,
+   "error": null
+  }
+ }
+}

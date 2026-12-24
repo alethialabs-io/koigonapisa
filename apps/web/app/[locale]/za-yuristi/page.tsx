@@ -8,6 +8,7 @@ import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { getAllFindings } from "@/lib/data";
 import { acknowledged, queue } from "@/lib/lawyer-data";
+import { hrefWith, pageParam, paginate, type RawQuery } from "@/lib/list-query";
 import { pageMeta } from "@/lib/meta";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -16,12 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMeta({ title: t("title"), description: t("lede"), path: "/za-yuristi" });
 }
 
-const SHOWN = 30;
 const BUTTON =
   "ui-btn ui-btn--primary ui-btn--lg";
 
-export default async function ForLawyersPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function ForLawyersPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<RawQuery> }) {
   const { locale } = await params;
+  const page = pageParam(await searchParams);
   setRequestLocale(locale);
   const t = await getTranslations("lawyers");
   const q = queue();
@@ -82,12 +83,12 @@ export default async function ForLawyersPage({ params }: { params: Promise<{ loc
         </section>
       </div>
 
-      <section aria-labelledby="queue" className="mt-14">
-        <h2 id="queue" className="t-heading">
+      <section aria-labelledby="queue-h" id="queue" className="mt-14 scroll-mt-20">
+        <h2 id="queue-h" className="t-heading">
           {t("queueTitle")} <span className="ml-2 font-mono text-[14px] tabular text-text-tertiary">{q.length}</span>
         </h2>
         <p className="mt-2 text-[13px] text-text-secondary">{t("queueOrder")}</p>
-        <LawyerQueueList items={q.slice(0, SHOWN)} total={q.length} />
+        <LawyerQueueList paged={paginate(q, page)} href={(p) => `${hrefWith("/za-yuristi", {}, { str: p })}#queue`} />
       </section>
     </Container>
   );

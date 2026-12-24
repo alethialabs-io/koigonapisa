@@ -76,10 +76,41 @@ export function many<T extends string>(v: string | string[] | undefined, known: 
   return (known as readonly T[]).filter((k) => seen.includes(k));
 }
 
-/** `?str=` → a page number from 1; anything else is page 1. */
+/** `?str=` (or `?page=`, as other sites write it) → a page number from 1; anything else is page 1. */
 export function pageParam(raw: RawQuery): number {
-  const n = Number(one(raw.str, 6));
-  return Number.isInteger(n) && n > 1 ? n : 1;
+  const s = one(raw.str ?? raw.page, 7);
+  const n = /^\d{1,6}$/.test(s) ? Number(s) : 1;
+  return n > 1 ? n : 1;
+}
+
+/**
+ * The page numbers a pager shows (Geist's pagination): the first, the last, the current one and
+ * one on each side; a gap where at least two pages are skipped (a single skipped page is shown,
+ * so „…“ never hides just one number).
+ */
+export function pageItems(page: number, pages: number): (number | "gap")[] {
+  if (pages <= 1) return [1];
+  const p = Math.min(Math.max(1, page), pages);
+  const keep = new Set([1, pages, p - 1, p, p + 1].filter((n) => n >= 1 && n <= pages));
+  const shown = [...keep].sort((a, b) => a - b);
+  const out: (number | "gap")[] = [];
+  for (const n of shown) {
+    const last = out.at(-1);
+    if (typeof last === "number" && n - last === 2) out.push(last + 1);
+    else if (typeof last === "number" && n - last > 2) out.push("gap");
+    out.push(n);
+  }
+  return out;
+}
+
+/**
+ * A list page's canonical URL: the bare path for page 1 and for any filtered view (filters make
+ * near-copies of the list), `?str=N` for a later page of the whole list, so each page is its own.
+ */
+export function listCanonical(path: string, raw: RawQuery): string {
+  const others = Object.keys(raw).filter((k) => k !== "str" && k !== "page" && raw[k] !== undefined && raw[k] !== "");
+  const page = pageParam(raw);
+  return others.length || page === 1 ? path : `${path}?str=${page}`;
 }
 
 function year(s: string): number | undefined {

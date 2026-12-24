@@ -32,6 +32,7 @@ import { summarizeConsolidation, type ConsolidationFile, type ConsolidationSumma
 import { indexTimeline, type KernelIndex, type KernelTimelineFile } from "./legal/kernel-timeline";
 import { Lru } from "./lru";
 import type { SearchIndex } from "./search";
+import { searchAll, type EngineOptions, type EngineResult } from "./search-engine";
 import { openSearchIndex, SearchIndexWriter } from "./search-disk";
 import { pickLatest } from "./latest";
 import {
@@ -72,7 +73,7 @@ function readJson(file: string): unknown {
 }
 
 /** Bump when the layout of the cache directory changes. */
-const CACHE_FORMAT = 2;
+const CACHE_FORMAT = 3;
 
 interface CatalogFile {
   format: number;
@@ -288,8 +289,7 @@ export function createStore(opts: StoreOptions): Store {
     search() {
       search ??= openSearchIndex(
         path.join(/* turbopackIgnore: true */ cache, "search"),
-        light.map((a) => ({ slug: a.summary.slug, short: a.summary.short, title: a.summary.title })),
-        (slug) => store.act(slug)?.units,
+        light.map((a) => ({ slug: a.summary.slug, short: a.summary.short, title: a.summary.title, ...(a.summary.curation === "automatic" ? { automatic: true } : {}) })),
       );
       return search;
     },
@@ -402,6 +402,20 @@ export function getFinding(id: string): Finding | undefined {
 
 export function getAllFindings(): Finding[] {
   return [...load().findings.values()];
+}
+
+/** Every finding, one array per store (the search engine indexes it once). */
+const findingList = new WeakMap<Store, Finding[]>();
+function allFindingsCached(): Finding[] {
+  const s = load();
+  let l = findingList.get(s);
+  if (!l) findingList.set(s, (l = [...s.findings.values()]));
+  return l;
+}
+
+/** The search engine (lib/search-engine.ts) over this dataset. */
+export function searchEverything(q: string, opts?: EngineOptions): EngineResult {
+  return searchAll({ index: getSearchIndex(), findings: allFindingsCached }, q, opts);
 }
 
 export function getUnit(act: string, slug: string): Unit | undefined {

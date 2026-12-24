@@ -14,6 +14,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["./tests/**/*.test.ts"],
+    globalSetup: ["./tests/global-setup.ts"],
     css: false,
     // the batch export holds ~230 acts (docs/SCALE.md); loading it takes longer than 5 s
     testTimeout: 120_000,

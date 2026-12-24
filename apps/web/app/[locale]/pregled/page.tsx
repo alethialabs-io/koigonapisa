@@ -3,6 +3,7 @@
 
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { EmptyState, Pagination } from "@/components/list-ui";
 import { Container } from "@/components/marks";
 import { ReviewForm } from "@/components/review-form";
 import { Link } from "@/i18n/navigation";
@@ -10,6 +11,7 @@ import { actShort, findReference, getAllFindings, getFinding, getIndex } from "@
 import { opinionsFor } from "@/lib/opinions";
 import { nextInQueue, queueActs, reviewQueue } from "@/lib/review-queue";
 import { formatDate } from "@/lib/format";
+import { hrefWith, pageParam, paginate } from "@/lib/list-query";
 import type { Lang } from "@/lib/trust";
 import { submitReview } from "./actions";
 import { pageMeta } from "@/lib/meta";
@@ -61,7 +63,6 @@ async function FindingSummary({ id, lang }: { id: string; lang: Lang }) {
 
 const BUTTON =
   "ui-btn ui-btn--primary ui-btn--lg";
-const SHOWN = 30;
 
 const href = (id: string, act: string) => `/pregled?target=${encodeURIComponent(id)}${act ? `&akt=${act}` : ""}`;
 
@@ -74,24 +75,23 @@ function queueFor(act: string) {
 }
 
 /** No finding chosen: where to start, by act, and the first findings of the queue. */
-async function Queue({ act }: { act: string }) {
+async function Queue({ act, page }: { act: string; page: number }) {
   const t = await getTranslations("review");
   const tk = await getTranslations("kind");
   const tt = await getTranslations("tier");
   const { queue, acts } = queueFor(act);
+  const paged = paginate(queue, page);
   const total = acts.reduce((n, a) => n + a.count, 0);
   const chip = (on: boolean) =>
     `rounded-sm border px-2.5 py-1 text-[13px] ${on ? "border-text-primary bg-surface-muted" : "border-border hover:border-text-secondary"}`;
   return (
     <>
       {queue[0] ? (
-        <Link href={href(queue[0].finding.id, act)} className={`${BUTTON} mt-8`}>
+        <Link href={href(queue[0].finding.id, act)} className={BUTTON}>
           {t("start")}
         </Link>
-      ) : (
-        <p className="mt-8 text-text-secondary">{t("queueEmpty")}</p>
-      )}
-      <nav aria-label={t("byAct")} className="mt-8 flex flex-wrap gap-2">
+      ) : null}
+      <nav aria-label={t("byAct")} className={`${queue[0] ? "mt-6" : ""} flex flex-wrap gap-2`}>
         <Link href="/pregled" className={chip(!act)}>
           {t("all")} <span className="tabular text-text-tertiary">{total}</span>
         </Link>
@@ -101,8 +101,10 @@ async function Queue({ act }: { act: string }) {
           </Link>
         ))}
       </nav>
+      {queue.length ? null : <EmptyState text={t("queueEmpty")} />}
+      {queue.length ? (
       <ol className="mt-6 divide-y divide-border border-y border-border text-[14px]">
-        {queue.slice(0, SHOWN).map(({ finding: f, opinions }) => (
+        {paged.rows.map(({ finding: f, opinions }) => (
           <li key={f.id}>
             <Link href={href(f.id, act)} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2.5 hover:bg-surface-muted">
               <span>{f.src.label}</span>
@@ -115,7 +117,8 @@ async function Queue({ act }: { act: string }) {
           </li>
         ))}
       </ol>
-      {queue.length > SHOWN ? <p className="mt-3 text-[13px] text-text-tertiary">{t("more", { count: queue.length - SHOWN })}</p> : null}
+      ) : null}
+      {queue.length ? <Pagination paged={paged} href={(p) => hrefWith("/pregled", { akt: act || undefined }, { str: p })} /> : null}
     </>
   );
 }
@@ -138,9 +141,9 @@ export default async function ReviewPage({
   if (!target) {
     return (
       <Container className="pt-4 pb-16 md:pt-6">
-        <h1 className="t-title">{t("title")}</h1>
-        <p className="mt-3 max-w-2xl text-text-secondary">{t("queueLede")}</p>
-        <Queue act={act} />
+        <h1 className="sr-only">{t("title")}</h1>
+        <Queue act={act} page={pageParam(sp)} />
+        <p className="mt-10 max-w-2xl t-meta text-text-tertiary">{t("queueLede")}</p>
       </Container>
     );
   }

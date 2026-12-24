@@ -226,6 +226,14 @@ page does **not** say whether a header the client sends itself is removed.
   The site never reads `X-Forwarded-Client-Cert`; only `a` counts, and only the gateway can seal
   one. The gateway's secret is separate from `LAWYER_SECRET`, so the gateway can't forge
   sessions, approval links or pseudonyms.
+- **The header, strictly** (after the security review): `Hash` is required and must be the
+  certificate's SHA-256; only Envoy's keys are accepted; a value is bare or quoted once with no
+  quote or backslash inside, so a client's own element can't swallow the comma before the
+  ingress's. Intermediates must be CAs allowed to sign certificates.
+- **The gateway page** sends `Referrer-Policy: strict-origin`, not `no-referrer`: under
+  `no-referrer` browsers post with `Origin: null`, which the main site refuses.
+- **Replays across replicas.** Codes are refused a second time per instance; across instances a
+  replay still needs the victim's browser cookie (deleted on use) within 2 minutes.
 - **Kept:** the signed-file route for cloud КЕП (Evrotrust, B-Trust Mobile), which can't do TLS
   client authentication, and for anyone whose browser can't present the card.
 - **Precedent:** Bulgarian e-government portals (НАП, НОИ, Агенция по вписванията) have signed

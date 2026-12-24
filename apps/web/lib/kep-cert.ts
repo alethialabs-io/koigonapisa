@@ -89,6 +89,14 @@ export function signsDocuments(cert: pkijs.Certificate): boolean {
   return first !== undefined && (first & 0xc0) !== 0;
 }
 
+/** An intermediate may sign certificates: keyCertSign (bit 5), when it states a key usage at all. */
+export function signsCertificates(cert: pkijs.Certificate): boolean {
+  const ku = ext(cert, OID.keyUsage)?.parsedValue as asn1js.BitString | undefined;
+  if (!ku) return true;
+  const first = ku.valueBlock.valueHexView[0];
+  return first !== undefined && (first & 0x04) !== 0;
+}
+
 /** QcCompliance and QcType esign (ETSI EN 319 412-5). */
 export function qualifiedForESig(cert: pkijs.Certificate): boolean {
   const e = ext(cert, OID.qcStatements);
@@ -188,7 +196,7 @@ export async function chain(
     }
     let next: pkijs.Certificate | undefined;
     for (const c of pool) {
-      if (c !== cur && isCA(c) && (await signedBy(cur, c))) {
+      if (c !== cur && isCA(c) && signsCertificates(c) && (await signedBy(cur, c))) {
         next = c;
         break;
       }

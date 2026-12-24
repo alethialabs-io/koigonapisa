@@ -52,7 +52,7 @@ const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtur
 const trusted = JSON.parse(readFileSync(path.join(fixtures, "trusted-list.json"), "utf8"));
 const signerPem = readFileSync(path.join(fixtures, "signer.pem"), "utf8").trim();
 const signerDer = Buffer.from(signerPem.replace(/-----[A-Z ]+-----/g, "").replace(/\s+/g, ""), "base64");
-const XFCC = `Hash=${createHash("sha256").update(signerDer).digest("hex")};Cert="${signerPem.replace(/\n/g, "\\n")}";`;
+const XFCC = `Hash=${createHash("sha256").update(signerDer).digest("hex")};Cert="${encodeURIComponent(signerPem)}";`;
 
 const dir = mkdtempSync(path.join(tmpdir(), "kn-card-"));
 beforeAll(() => {

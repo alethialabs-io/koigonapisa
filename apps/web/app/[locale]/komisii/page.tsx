@@ -13,16 +13,16 @@ import { COMMITTEES } from "@/lib/committees";
 import { committeeLists, committeeMarkdown, committeeRows, filterCommitteeRows, type CommitteeFacet, type CommitteeRow, type CommitteeRowFilter } from "@/lib/committee-list";
 import { getActsLight, getIndex } from "@/lib/data";
 import { formatDate, formatDv, localePath } from "@/lib/format";
-import { DEFECT_KINDS, hrefWith, hrefWithout, isFiltered, many, pageParam, paginate, yearRange, type Query, type RawQuery } from "@/lib/list-query";
+import { DEFECT_KINDS, hrefWith, hrefWithout, isFiltered, listCanonical, many, pageParam, paginate, yearRange, type Query, type RawQuery } from "@/lib/list-query";
 import { pageMeta } from "@/lib/meta";
 import type { Lang } from "@/lib/trust";
 
 type Params = Promise<{ locale: string }>;
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Promise<RawQuery> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "committees" });
-  return pageMeta({ title: t("title"), description: t("lede"), path: "/komisii" });
+  return pageMeta({ title: t("title"), description: t("lede"), path: listCanonical("/komisii", await searchParams) });
 }
 
 const TIER_PARAM = { yurist: "proven", veroyatno: "probable" } as const;
@@ -95,9 +95,9 @@ export default async function CommitteesPage({ params, searchParams }: { params:
   return (
     <Container className="pt-4 pb-16 md:pt-6">
       <HashToQuery rules={[{ hash: "k-", param: "komisia" }]} path={path} />
-      <ListTitle count={matched.length === all.length ? all.length : `${matched.length} / ${all.length}`}>{chosen ? chosen.name : t("title")}</ListTitle>
+      <ListTitle visible={Boolean(chosen)}>{chosen ? chosen.name : t("title")}</ListTitle>
 
-      <FilterForm key={JSON.stringify(query)} action={path} label={tl("filters")} className="mt-3" toggle={{ label: tl("filters"), count: chips.length }}>
+      <FilterForm key={JSON.stringify(query)} action={path} label={tl("filters")} className={chosen ? "mt-3" : ""} toggle={{ label: tl("filters"), count: chips.length }}>
         {facets.map((x) => (
           <FilterMulti key={x.name} name={x.name} label={x.label} options={x.options} selected={x.selected} />
         ))}
@@ -174,17 +174,7 @@ export default async function CommitteesPage({ params, searchParams }: { params:
           </tbody>
         </table>
       </div>
-      <Pagination
-        paged={paged}
-        href={(p) => hrefWith("/komisii", query, { str: p })}
-        labels={{
-          nav: tl("pages"),
-          prev: tl("prev"),
-          next: tl("next"),
-          page: tl("page", { page: paged.page, pages: paged.pages }),
-          range: tl("range", { from: paged.from, to: paged.to, total: paged.total }),
-        }}
-      />
+      <Pagination paged={paged} href={(p) => hrefWith("/komisii", query, { str: p })} />
       <p className="mt-10 max-w-2xl t-meta text-text-tertiary">
         {t("basis", { assembly: COMMITTEES.assembly, date: formatDate(asOf, lang) })} {t("footer")}
       </p>

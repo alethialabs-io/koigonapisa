@@ -18,6 +18,8 @@ import {
   nearestUnit,
   normalizeNumber,
   kepSignIn,
+  emailNeeded,
+  firstInvalid,
   parseLawyerForm,
   registryIssue,
   verdictIssue,
@@ -133,6 +135,31 @@ describe("the form", () => {
     expect(parseLawyerForm(form({ ...verdict, ...id, how: "kep", email: "nope" }), true).ok).toBe(false);
     // without a КЕП the email link needs an address
     expect(parseLawyerForm(form({ ...verdict, ...id, how: "email" }), true)).toMatchObject({ ok: false, errors: { email: expect.any(String) } });
+  });
+
+  it("with a КЕП, asks for an email only where no register can be looked up", () => {
+    const id = { name: "Анна Иванова", number: "1100012345", consent: "on", how: "kep" };
+    expect(parseLawyerForm(form({ ...verdict, ...id, route: "advocate" }), true).ok).toBe(true);
+    expect(parseLawyerForm(form({ ...verdict, ...id, route: "notary" }), true).ok).toBe(true);
+    for (const route of ["magistrate", "academic"])
+      expect(parseLawyerForm(form({ ...verdict, ...id, route }), true)).toMatchObject({ ok: false, errors: { email: "too_small" } });
+    expect(parseLawyerForm(form({ ...verdict, ...id, route: "academic", email: "a@example.bg" }), true).ok).toBe(true);
+    expect(emailNeeded("kep", "advocate")).toBe(false);
+    expect(emailNeeded("kep", "magistrate")).toBe(true);
+    expect(emailNeeded("email", "advocate")).toBe(true);
+  });
+
+  it("focuses the first refused field in the order of the form, not of the errors", () => {
+    // an empty form: nothing chosen, nothing typed, no consent
+    const r = parseLawyerForm(form({ finding: verdict.finding, how: "kep" }), true);
+    expect(r.ok).toBe(false);
+    const errors = r.ok ? {} : r.errors;
+    expect(Object.keys(errors).sort()).toEqual(["consent", "email", "name", "number", "route", "verdict"]);
+    expect(firstInvalid(errors)).toBe("verdict");
+    expect(firstInvalid({ consent: "invalid_value", name: "too_small" })).toBe("name");
+    // the owner's case: everything filled but the consent box
+    expect(firstInvalid({ consent: "invalid_value" })).toBe("consent");
+    expect(firstInvalid({})).toBeUndefined();
   });
 
   it("rejects an unknown answer, classification or route", () => {

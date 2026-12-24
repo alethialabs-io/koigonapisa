@@ -5,7 +5,7 @@
 
 import { Label } from "@alethialabs/ui/label";
 import { useTranslations } from "next-intl";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import type { KepState } from "@/app/[locale]/za-yuristi/actions";
 import { Link } from "@/i18n/navigation";
 import { KEP_MAX_BYTES } from "@/lib/lawyer";
@@ -57,6 +57,15 @@ export function KepStep({
 }) {
   const t = useTranslations("lawyers.kep");
   const [state, formAction, pending] = useActionState(upload, { status: "idle" } as KepState);
+  // the step replaces the form further down the page: bring it into view and say where we are
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const el = title.current;
+    if (!el) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+    el.focus({ preventScroll: true });
+  }, []);
 
   if (state.status === "filed") {
     return (
@@ -82,10 +91,11 @@ export function KepStep({
 
   const restart = state.status === "expired" || (state.status === "refused" && (state.reason === "time" || state.reason === "replay"));
   return (
-    <div className="space-y-6">
+    <div className="mc-panel scroll-mt-20 space-y-6 p-6">
       <div>
-        <h3 className="text-[17px] font-medium">{t("title")}</h3>
+        <h3 ref={title} tabIndex={-1} className="scroll-mt-20 text-[17px] font-medium focus:outline-none">{t("title")}</h3>
         <p className="mt-1 text-[14px] text-text-secondary">{t("lede")}</p>
+        <p className="mt-1 text-[14px] font-medium">{t("noEmail")}</p>
         <p className="mt-2 font-mono text-[13px]">{t("code", { code })}</p>
       </div>
 

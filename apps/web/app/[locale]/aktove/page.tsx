@@ -13,16 +13,16 @@ import { actFilterUi } from "@/lib/act-filter-ui";
 import { getIndex } from "@/lib/data";
 import { localePath } from "@/lib/format";
 import { actColumns, sortActs, type ActCol } from "@/lib/leaderboard";
-import { actFilterQuery, filterActsBy, hrefWith, one, pageParam, paginate, parseActFilter, promulgationYears, type RawQuery } from "@/lib/list-query";
+import { actFilterQuery, filterActsBy, hrefWith, listCanonical, one, pageParam, paginate, parseActFilter, promulgationYears, type RawQuery } from "@/lib/list-query";
 import { pageMeta } from "@/lib/meta";
 import type { Lang } from "@/lib/trust";
 
 type Params = Promise<{ locale: string }>;
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Promise<RawQuery> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "acts" });
-  return pageMeta({ title: t("title"), description: t("description", { count: getIndex().totals.acts }), path: "/aktove" });
+  return pageMeta({ title: t("title"), description: t("description", { count: getIndex().totals.acts }), path: listCanonical("/aktove", await searchParams) });
 }
 
 /** Every act, filtered, sorted and paged by the query (docs/DESIGN.md „List page“). */
@@ -53,12 +53,11 @@ export default async function ActsPage({ params, searchParams }: { params: Param
 
   return (
     <Container className="pt-4 pb-16 md:pt-6">
-      <ListTitle count={matched.length === all.length ? all.length : `${matched.length} / ${all.length}`}>{t("title")}</ListTitle>
+      <ListTitle>{t("title")}</ListTitle>
       <FilterForm
         key={JSON.stringify(query)}
         action={path}
         label={tl("filters")}
-        className="mt-3"
         lead={<FilterText name="q" label={tl("name")} value={filter.q} placeholder={tl("namePlaceholder")} />}
         toggle={{ label: tl("filters"), count: ui.chips.filter((c) => c.key !== "q").length }}
       >
@@ -93,17 +92,7 @@ export default async function ActsPage({ params, searchParams }: { params: Param
           lang={lang}
         />
       </div>
-      <Pagination
-        paged={paged}
-        href={(p) => hrefWith("/aktove", query, { str: p })}
-        labels={{
-          nav: tl("pages"),
-          prev: tl("prev"),
-          next: tl("next"),
-          page: tl("page", { page: paged.page, pages: paged.pages }),
-          range: tl("range", { from: paged.from, to: paged.to, total: paged.total }),
-        }}
-      />
+      <Pagination paged={paged} href={(p) => hrefWith("/aktove", query, { str: p })} />
     </Container>
   );
 }

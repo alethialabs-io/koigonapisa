@@ -26,8 +26,8 @@ export default async function Methodology({ params }: { params: Promise<{ locale
   const deliberate = getIndex().totals.deliberate;
   return (
     <Container className="pt-4 pb-16 md:pt-6">
-      <h1 className="t-title">{t("title")}</h1>
-      <div className="mt-4 grid gap-10 lg:grid-cols-[11rem_minmax(0,1fr)]">
+      <h1 className="sr-only">{t("title")}</h1>
+      <div className="grid gap-10 lg:grid-cols-[11rem_minmax(0,1fr)]">
       <nav aria-label={t("toc")} className="hidden lg:block">
         <ul className="sticky top-16 space-y-1 t-label">
           {(["s1", "s2", "s3", "s4", "s6", "s8", "s9", "deliberate", "more"] as const).map((id) => (

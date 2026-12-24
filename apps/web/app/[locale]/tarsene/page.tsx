@@ -4,6 +4,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { Pagination } from "@/components/list-ui";
 import { Container, TierMark } from "@/components/marks";
 import { Marked } from "@/components/search/search-options";
 import { Link } from "@/i18n/navigation";
@@ -168,16 +169,7 @@ export default async function SearchPage({ params, searchParams }: { params: Par
                   </li>
                 ))}
               </ol>
-              {pages > 1 ? (
-                <nav aria-label={t("pages")} className="mt-3 flex flex-wrap items-center justify-between gap-2 t-label">
-                  <span className="font-mono text-[12px] tabular text-text-tertiary">{t("range", { from, to, total: r.total })}</span>
-                  <span className="flex items-center gap-1">
-                    {page > 1 ? <Link href={href(q, page - 1)} rel="prev" className="ui-btn ui-btn--ghost">{t("prev")}</Link> : null}
-                    <span className="px-2 font-mono text-[12px] tabular text-text-secondary">{t("page", { page, pages })}</span>
-                    {page < pages ? <Link href={href(q, page + 1)} rel="next" className="ui-btn ui-btn--ghost">{t("next")}</Link> : null}
-                  </span>
-                </nav>
-              ) : null}
+              {pages > 1 ? <Pagination paged={{ page, pages, total: r.total, from, to }} href={(n) => href(q, n)} /> : null}
             </section>
           ) : null}
         </div>

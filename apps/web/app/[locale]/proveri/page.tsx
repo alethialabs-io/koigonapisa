@@ -39,14 +39,14 @@ export default async function CheckPage({ params, searchParams }: { params: Para
   const result = checkCitation(getDataset(), q, den, todayInSofia());
   return (
     <Container className="pt-4 pb-16 md:pt-6">
-      <h1 id="check-h" className="t-title">{t("pageTitle")}</h1>
+      <h1 id="check-h" className="sr-only">{t("pageTitle")}</h1>
       <CheckTabs current="/proveri" />
-      <p className="mt-4 max-w-3xl t-label text-text-secondary">{t("lede")}</p>
-      <div className="mt-3 max-w-3xl">
+      <div className="mt-4 max-w-3xl">
         <ScopedMessages namespaces={["check"]}>
           <CheckBox lang={lang} demo={index.demo} initialQuery={q} initialDate={den} initialResult={result} headingId="check-h" example={checkExample()} />
         </ScopedMessages>
       </div>
+      <p className="mt-10 max-w-3xl t-meta text-text-tertiary">{t("lede")}</p>
     </Container>
   );
 }

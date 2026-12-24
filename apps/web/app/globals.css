@@ -23,6 +23,8 @@
 /* Bulgarian set in Geist: headings default to the Cyrillic-capable sans, never Space Grotesk. */
 html {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  /* the same width with and without a scrollbar: no sideways jump between short and long pages */
+  scrollbar-gutter: stable;
 }
 body {
   font-size: 14px;
@@ -231,6 +233,16 @@ pre {
 .ui-btn--ghost:hover { color: var(--text-primary); background: var(--surface-muted); border-color: transparent; }
 .ui-btn--lg { height: 40px; padding: 0 14px; font-size: 14px; }
 .ui-btn[aria-disabled="true"], .ui-btn:disabled { color: var(--text-disabled); pointer-events: none; }
+
+/* A page number in the pager: square, mono; the current one is framed, not filled. */
+.ui-page { min-width: 32px; padding: 0 6px; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.ui-page[aria-current="page"] { border-color: var(--border-strong); background: var(--surface); color: var(--text-primary); font-weight: 500; cursor: default; }
+.ui-page[aria-current="page"]:hover { background: var(--surface); }
+
+/* A field the form refused: a heavier frame and the message under it, in text, never in hue. */
+.ui-invalid, :where(input, select, textarea)[aria-invalid="true"] { border-color: var(--text-primary) !important; box-shadow: 0 0 0 1px var(--text-primary); }
+.ui-field-error { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12.5px; font-weight: 500; color: var(--text-primary); }
+.ui-field-group[data-invalid="true"] { border-left: 2px solid var(--text-primary); padding-left: 12px; margin-left: -14px; }
 
 .ui-input {
   height: 32px; padding: 0 10px; border-radius: var(--radius-md);

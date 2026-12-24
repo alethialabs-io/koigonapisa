@@ -7,7 +7,7 @@ import { actHeadline } from "@/lib/buckets";
 import { committeeLists, committeeRows, filterCommitteeRows } from "@/lib/committee-list";
 import { COMMITTEES } from "@/lib/committees";
 import { getActsLight, getIndex } from "@/lib/data";
-import { committeeOf, facetCounts, filterActsBy, hrefWith, hrefWithout, many, pageParam, paginate, parseActFilter, promulgationYears, queryString } from "@/lib/list-query";
+import { committeeOf, facetCounts, filterActsBy, hrefWith, hrefWithout, listCanonical, many, pageItems, pageParam, paginate, parseActFilter, promulgationYears, queryString } from "@/lib/list-query";
 
 const acts = getIndex().acts;
 
@@ -115,5 +115,53 @@ describe("old fragments become a query", () => {
     expect(hashQuery("k-pravni", rules)).toEqual({ komisia: "pravni" });
     expect(hashQuery("k-", rules)).toBeNull();
     expect(hashQuery("findings", rules)).toBeNull();
+  });
+});
+
+describe("pagination", () => {
+  it("reads ?str= and the common ?page=, anything odd is page 1", () => {
+    expect(pageParam({ str: "3" })).toBe(3);
+    expect(pageParam({ page: "4" })).toBe(4);
+    expect(pageParam({ str: "2", page: "9" })).toBe(2);
+    for (const v of ["0", "-2", "1.5", "x", "", "1e3", "0x10", "9999999"]) expect(pageParam({ str: v }), v).toBe(1);
+    // a page past the end is the last page (paginate clamps it)
+    expect(paginate([1, 2, 3], pageParam({ str: "999" }), 2).page).toBe(2);
+  });
+
+  it("numbers the first, the last, the current page and its neighbours, with a gap only over two or more", () => {
+    expect(pageItems(1, 1)).toEqual([1]);
+    expect(pageItems(1, 0)).toEqual([1]);
+    expect(pageItems(1, 3)).toEqual([1, 2, 3]);
+    expect(pageItems(1, 7)).toEqual([1, 2, "gap", 7]);
+    expect(pageItems(4, 7)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(pageItems(5, 10)).toEqual([1, "gap", 4, 5, 6, "gap", 10]);
+    expect(pageItems(3, 10)).toEqual([1, 2, 3, 4, "gap", 10]);
+    expect(pageItems(10, 10)).toEqual([1, "gap", 9, 10]);
+    // past the end: the last page
+    expect(pageItems(40, 10)).toEqual([1, "gap", 9, 10]);
+    for (let pages = 1; pages < 30; pages++)
+      for (let page = 1; page <= pages; page++) {
+        const items = pageItems(page, pages);
+        const nums = items.filter((x): x is number => x !== "gap");
+        expect(nums).toEqual([...nums].sort((a, b) => a - b));
+        expect(nums).toContain(page);
+        expect(nums[0]).toBe(1);
+        expect(nums.at(-1)).toBe(pages);
+        expect(items.length).toBeLessThanOrEqual(7);
+      }
+  });
+
+  it("links every page back to page 1 without ?str=, and a filter change back to page 1", () => {
+    expect(hrefWith("/aktove", { q: "зз" }, { str: 1 })).toBe("/aktove?q=зз".replace("зз", encodeURIComponent("зз")));
+    expect(hrefWith("/aktove", { q: "a", str: 3 }, { vid: ["kurirani"] })).toBe("/aktove?q=a&vid=kurirani");
+    expect(hrefWith("/aktove", { vid: ["kurirani"] }, { str: 2 })).toBe("/aktove?vid=kurirani&str=2");
+  });
+
+  it("gives each page of the whole list its own canonical URL, and a filtered view the bare path", () => {
+    expect(listCanonical("/aktove", {})).toBe("/aktove");
+    expect(listCanonical("/aktove", { str: "1" })).toBe("/aktove");
+    expect(listCanonical("/aktove", { str: "3" })).toBe("/aktove?str=3");
+    expect(listCanonical("/aktove", { page: "3" })).toBe("/aktove?str=3");
+    expect(listCanonical("/aktove", { str: "3", vid: "kurirani" })).toBe("/aktove");
   });
 });

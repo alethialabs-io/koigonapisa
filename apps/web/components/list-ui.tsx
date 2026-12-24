@@ -5,25 +5,23 @@ import { ArrowDown, ArrowUp, ArrowUpDown, X } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
-import type { Paged } from "@/lib/list-query";
+import { pageItems, type Paged } from "@/lib/list-query";
 import { MultiSelect, type MultiOption } from "./multi-select";
 
 /**
- * The parts every list page shares (docs/DESIGN.md „List page“): a one-line title with the count,
+ * The parts every list page shares (docs/DESIGN.md „List page“): the page's h1,
  * a bar of filters (multi-selects, a text field, a year range), the chips of what is chosen with the
  * result count, pagination, sortable column headers and the empty state. Server components; the
  * client parts are FilterForm and MultiSelect.
  */
 
-/** The one-line title, with the count of what is listed beside it in mono. */
-export function ListTitle({ id, children, count, after }: { id?: string; children: ReactNode; count?: ReactNode; after?: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <h1 id={id} className="t-title">{children}</h1>
-      {count !== undefined ? <span className="font-mono text-[13px] tabular text-text-tertiary">{count}</span> : null}
-      {after ? <span className="ml-auto t-label">{after}</span> : null}
-    </div>
-  );
+/**
+ * The page's one h1. A list page opens on its filters and the list: the top bar already says where
+ * you are and the chips row gives the count, so the title is for screen readers and search engines
+ * only, unless `visible` (a chosen committee's name says something the bar does not).
+ */
+export function ListTitle({ id, children, visible }: { id?: string; children: ReactNode; visible?: boolean }) {
+  return <h1 id={id} className={visible ? "t-title" : "sr-only"}>{children}</h1>;
 }
 
 /** A multi-select with the site's labels. */
@@ -123,11 +121,11 @@ export async function FilterChips({ chips, clearHref, count }: { chips: Chip[]; 
 }
 
 /** Nothing matches: one line and one way out. */
-export async function EmptyState({ clearHref, colSpan }: { clearHref?: string; colSpan?: number }) {
+export async function EmptyState({ clearHref, colSpan, text }: { clearHref?: string; colSpan?: number; text?: string }) {
   const tl = await getTranslations("list");
   const body = (
     <div className="py-12 text-center">
-      <p className="t-body text-text-secondary">{tl("empty")}</p>
+      <p className="t-body text-text-secondary">{text ?? tl("empty")}</p>
       {clearHref ? (
         <Link href={clearHref} className="ui-btn mt-3">{tl("clearFilters")}</Link>
       ) : null}
@@ -142,22 +140,49 @@ export async function EmptyState({ clearHref, colSpan }: { clearHref?: string; c
   );
 }
 
-export function Pagination<T>({ paged, href, labels }: { paged: Paged<T>; href: (page: number) => string; labels: { nav: string; prev: string; next: string; page: string; range: string } }) {
+/**
+ * Pages of a list (docs/DESIGN.md „List page“): „1–50 от 336“ at the left; at the right „‹ Предишна“,
+ * the page numbers (first, last, the current one and its neighbours) and „Следваща ›“. Plain links,
+ * so a page can be shared and the back button works; the `prev`/`next` links also go to <head>
+ * (React hoists them). On a phone the numbers give way to „стр. 2 от 7“.
+ */
+export async function Pagination<T>({ paged, href, className = "mt-3" }: { paged: Pick<Paged<T>, "page" | "pages" | "from" | "to" | "total">; href: (page: number) => string; className?: string }) {
+  const tl = await getTranslations("list");
+  const { page, pages } = paged;
+  const prev = page > 1 ? href(page - 1) : undefined;
+  const next = page < pages ? href(page + 1) : undefined;
   return (
-    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 t-label">
-      <p className="font-mono text-[12px] tabular text-text-tertiary">{labels.range}</p>
-      {paged.pages > 1 ? (
-        <nav aria-label={labels.nav} className="flex items-center gap-1">
-          {paged.page > 1 ? (
-            <Link href={href(paged.page - 1)} rel="prev" className="ui-btn ui-btn--ghost">‹ {labels.prev}</Link>
+    <div className={`${className} flex flex-wrap items-center justify-between gap-3 t-label`}>
+      <p className="font-mono text-[12px] tabular text-text-tertiary">{tl("range", { from: paged.from, to: paged.to, total: paged.total })}</p>
+      {pages > 1 ? (
+        <nav aria-label={tl("pages")} className="flex items-center gap-1">
+          {prev ? <link rel="prev" href={prev} /> : null}
+          {next ? <link rel="next" href={next} /> : null}
+          {prev ? (
+            <Link href={prev} className="ui-btn ui-btn--ghost">‹ {tl("prev")}</Link>
           ) : (
-            <span className="ui-btn ui-btn--ghost" aria-disabled="true">‹ {labels.prev}</span>
+            <span className="ui-btn ui-btn--ghost" aria-disabled="true">‹ {tl("prev")}</span>
           )}
-          <span className="px-2 font-mono text-[12px] tabular text-text-secondary">{labels.page}</span>
-          {paged.page < paged.pages ? (
-            <Link href={href(paged.page + 1)} rel="next" className="ui-btn ui-btn--ghost">{labels.next} ›</Link>
+          <span className="px-2 font-mono text-[12px] tabular text-text-secondary sm:hidden">{tl("page", { page, pages })}</span>
+          <ol className="hidden items-center gap-0.5 sm:flex">
+            {pageItems(page, pages).map((n, i) =>
+              n === "gap" ? (
+                <li key={`gap-${i}`} aria-hidden="true" className="w-6 text-center text-text-tertiary">…</li>
+              ) : (
+                <li key={n}>
+                  {n === page ? (
+                    <span aria-current="page" className="ui-btn ui-page">{n}</span>
+                  ) : (
+                    <Link href={href(n)} aria-label={tl("goTo", { page: n })} className="ui-btn ui-btn--ghost ui-page">{n}</Link>
+                  )}
+                </li>
+              ),
+            )}
+          </ol>
+          {next ? (
+            <Link href={next} className="ui-btn ui-btn--ghost">{tl("next")} ›</Link>
           ) : (
-            <span className="ui-btn ui-btn--ghost" aria-disabled="true">{labels.next} ›</span>
+            <span className="ui-btn ui-btn--ghost" aria-disabled="true">{tl("next")} ›</span>
           )}
         </nav>
       ) : null}

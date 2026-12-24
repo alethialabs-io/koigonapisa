@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 export async function CheckTabs({ current }: { current: "/proveri" | "/proveri/np" }) {
   const t = await getTranslations("check");
   return (
-    <nav aria-label={t("tools")} className="ui-tabs mt-2 print:hidden">
+    <nav aria-label={t("tools")} className="ui-tabs print:hidden">
       {(
         [
           ["/proveri", t("tabCitation")],

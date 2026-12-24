@@ -24,7 +24,7 @@ import yaml
 from murtvi.bulk.census import Act, InForce
 from murtvi.bulk.pre2003 import FIRST_YEAR
 from murtvi.bulk.recipes import Generated, generate
-from murtvi.bulk.regs import material_short
+from murtvi.bulk.regs import material_short, ppz_law, ppz_name
 from murtvi.bulk.scan import name_key
 from murtvi.legal.alphabet import transliterate
 from murtvi.sources import dv
@@ -299,6 +299,35 @@ def add_acts(
     return added
 
 
+def _reg_forms(genitive: str, ams: list[dict[str, Any]]) -> list[str]:
+    """The правилник's genitive and the other names its amending materials give it, so their
+    §§ are read as its own: ПМС № 112/2012 (ДВ бр. 47/2012) amends the „Правилника за
+    прилагане на Закона за защита от домашно насилие“, the ППЗЗДН being „… от домашното
+    насилие“. Case, quotes and spacing aside (as the build compares names)."""
+
+    from difflib import SequenceMatcher  # noqa: PLC0415
+
+    def key(n: str) -> str:
+        return " ".join(n.replace("„", "").replace("“", "").split()).lower()
+
+    law = ppz_law(genitive) or ""
+    forms, seen = [genitive], {key(genitive)}
+    for a in ams:
+        # a decree's title may name several acts: „… на Правилника за прилагане на Закона за
+        # социално подпомагане и на Правилника за прилагане на Закона за закрила на детето“
+        parts = re.split(r"\s+и\s+на\s+(?=Правилника\s)", a.get("title") or "")
+        for n in [*(ppz_name(p) for p in parts), *(a.get("names") or [])]:
+            if not n or key(n) in seen or not n.startswith("Правилника"):
+                continue
+            # the same law's name, as ДВ misspells or shortens it („домашно“ for „домашното“,
+            # „Репубика“): never another law's
+            got = ppz_law(n) or ""
+            if got and got != law and SequenceMatcher(None, got, law).ratio() >= 0.93:
+                seen.add(key(n))
+                forms.append(n)
+    return forms
+
+
 def add_regs(
     work: Path,
     entries: list[dict[str, Any]],
@@ -354,7 +383,7 @@ def add_regs(
         ams = [a for a in e["amendments"] if not as_of or a["date"] <= as_of]
         reg["acts"].append({
             "slug": slug, "kind": "pravilnik", "title": title, "short": short,
-            "forms": [genitive], "basis": law, "curation": "automatic",
+            "forms": _reg_forms(genitive, ams), "basis": law, "curation": "automatic",
             "promulgated": {"year": b["year"], "number": b["number"], "verified": True,
                             "evidence": f"ДВ idMat={b['idMat']}"
                                         + (f", {e['adoptedBy']}" if e.get("adoptedBy") else "")

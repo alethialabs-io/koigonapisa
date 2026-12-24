@@ -724,9 +724,19 @@ def regs_index(
     for r in rows:
         by_issue[(r["number"], r["year"])].append(r)
     entries = [json.loads(x) for x in wave1_file.read_text(encoding="utf-8").splitlines() if x]
+    # issues one material's history note misprints, read against ДВ, by the act's short name
+    errs_path = wave1_file.parent / "regs-note-errors.yaml"
+    errs = yaml.safe_load(errs_path.read_text("utf-8")) or {} if errs_path.exists() else {}
     done = []
     for e in entries:
-        x = regs.index_entry(e, rows, rd, by_issue=by_issue)
+        mis = {
+            (int(x["idMat"]), *map(int, str(x["issue"]).split("/"))): (
+                f"бр. {x['issue']} in idMat={x['idMat']}: {x['evidence']}"
+            )
+            for x in errs.get(e["short"], [])
+        }
+        e.pop("noteMisprints", None)
+        x = regs.index_entry(e, rows, rd, by_issue=by_issue, misprints=mis)
         done.append(x)
         via = Counter(v for a in x["amendments"] for v in a["via"])
         rep = f"; REPEAL? {[r['idMat'] for r in x['repeals']]}" if x["repeals"] else ""

@@ -370,7 +370,8 @@ RE_PREPEND_WORDS = _rx(
 #: се заличава" (ДВ бр. 59/2007 on ЗКВНВП, бр. 75/2006 on ЗЧРБ, бр. 36/2008 on ЗПСК, …).
 _MARK = r"точка\s+и\s+запетая|точка|запетая|двоеточие"
 _TRUNC_TAIL = (
-    r"(?:(?:се\s+поставя\s+(?P<p>" + _MARK + r")"
+    # "… се слага точка и текстът до края се заличава" (ДВ бр. 52/2021, § 20 on ППЗТМТМ)
+    r"(?:(?:се\s+(?:поставя|слага)\s+(?P<p>" + _MARK + r")"
     r"|(?:точката|запетаята)\s+се\s+заменя\s+(?:с|със)\s+(?P<p2>" + _MARK + r")"
     r"|(?:точката|запетаята)\s+се\s+заличава)\s*,?\s+(?:и|а)\s+|запетаята\s+и\s+)?"
     r"(?:текстът|текста|думите|изразът)\s+(?:(?:докрая|до\s+края)(?P<sent>\s+на\s+изречението)?\s+)?"
@@ -856,12 +857,22 @@ def _annex_of_end(text: str, pos: int) -> int | None:
     return None
 
 
+_ANNEX_LIST_RE = regex.compile(
+    r"^[Пп]риложения\s+№\s*(?P<l>\d+[а-я]?(?:(?:\s*,\s*(?:и\s+)?|\s+и\s+)\d+[а-я]?)+)\s*$"
+)
+
+
 def _annexes(subject: str) -> list[Path]:
     """ "Приложение № 1 към чл. 100, т. 1 и приложение № 2 към чл. 100, т. 3 и чл. 108,
     ал. 2, т. 1" (ДВ бр. 69/2008, § 6, т. 5 on ЗКПО): the annexes a subject names whole;
     ``[]`` when it names anything else."""
     out: list[Path] = []
     pos, text = 0, subject.strip()
+    # "Приложения № 1 и 2 се отменят." (ДВ бр. 52/2021, § 24 on ППЗТМТМ): one "№" for a list
+    # of annexes attached to nothing named; each of them
+    if (pl := _ANNEX_LIST_RE.match(text)) is not None:
+        nums = regex.split(r"\s*,\s*(?:и\s+)?|\s+и\s+", pl.group("l"))
+        text = ", ".join(f"приложение № {n}" for n in nums)
     while pos < len(text):
         if out and (sep := regex.match(r"\s*(?:,\s*(?:и\s+)?|\s+и\s+)", text[pos:])) is not None:
             pos += sep.end()
@@ -1053,7 +1064,10 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
     if m := _CTX_ACT_RE.match(rest):
         ctx = _Ctx(act=" ".join(m.group("act").split()), path=(), zone=None, stacked=False)
         paren = rest.find("(", m.start("act"))
-        rest = rest[_skip_parens(rest, paren) :].strip()
+        # "В Правилника за … (ДВ, бр. 72 от 2018 г.), навсякъде думите „А“, „Б“ и „В“ се
+        # заменят съответно с …" (ДВ бр. 9/2024, § 67 on ППЗДП): the comma after the note
+        # goes, so „навсякъде“ opens the instruction and holds for every pair of words
+        rest = rest[_skip_parens(rest, paren) :].strip().lstrip(",").strip()
         rest = regex.sub(r"^в\s+", "В ", rest)
         if not rest.startswith("В "):
             return ctx, rest
@@ -2298,6 +2312,19 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         r"\1досегашният текст ",
         text,
     )
+    # "Основният текст става ал. 1." (ДВ бр. 2/2021, § 14 on ППЗЗДет), "сегашната ал. 4 става
+    # ал. 5 и се изменя така:" (ДВ бр. 98/2020, § 2 on ППЗЗДет): as "досегашният …"
+    text = regex.sub(
+        r"^((?:(?:В|Във)\s+чл\.\s*\d+[а-я]*\s+)?)[Оо]сновният\s+текст\s+(?=става\s+ал\.\s*1\b)",
+        lambda m: m[1] + ("досегашният" if m[1] else "Досегашният") + " текст ",
+        text,
+    )
+    text = regex.sub(
+        r"^((?:(?:В|Във)\s+[^„“]*?\s)?)([Сс])егашн(ата|ият|ото|ите|ия)"
+        r"(?=\s+(?:ал\.|т\.|чл\.|алине|точк|бук|б\.)[^„]*?\s+(?:става|стават)\s)",
+        lambda m: m[1] + ("Д" if m[2] == "С" else "д") + "осегашн" + m[3],
+        text,
+    )
     # "накрая се поставя запетайка" (ДВ бр. 101/2000 on ЗЗТ); "Точка 4 изменя така:" (ЗЗП)
     text = regex.sub(r"\bзапетайка\b", "запетая", text)
     text = regex.sub(r"(?<!\bсе\s)(?<=\S\s)изменя(т)?\s+така\b", r"се изменя\1 така", text)
@@ -2899,7 +2926,12 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         cap = head.strip()[:1].upper() + head.strip()[1:]
         if (
             ctx.act
-            and regex.match(r"\s*глава\s+\S+\s*$", head)
+            # "… (обн., …), глава четвърта „Лицензиране на …“ се отменя." (ДВ бр. 89/2016, §
+            # 38 on ППЗЗДет): with its title, and its articles, as written
+            and regex.match(
+                r"\s*глава\s+\S+(?:\s+„[^„“]*+(?:„[^„“]*+“[^„“]*+)*+“)?(?:\s+с\s+чл\.[^„“]*)?\s*$",
+                head,
+            )
             and not any(x.t == "part" for x in ctx.path)
         ):
             # "В Закона за статистиката (обн., …) глава осма се отменя." (ДВ бр. 74/2002, §

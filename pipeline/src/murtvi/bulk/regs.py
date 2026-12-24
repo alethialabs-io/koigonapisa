@@ -792,10 +792,13 @@ _ADOPTED_IN = re.compile(rf"(?:приет|утвърден|издаден)\w*\s+
 _CORRECTED_ISSUE = re.compile(r"\(\s*ДВ,?\s*бр\.\s*(\d+)\s+от\s+(?:\d{1,2}\.\d{1,2}\.)?(\d{4})")
 
 
-def names_entry(name: str, e: dict[str, Any]) -> bool:
+def names_entry(name: str, e: dict[str, Any], *, note: str = "") -> bool:
     """Does an act's name, as a text writes it, name wave-1 entry ``e``: its law, and its
     adopting decree when the name gives one (an older правилник of the same law was adopted
-    by another)?"""
+    by another)? A decree of another number in the same year still names it when the name's
+    history ``note`` opens on the entry's own promulgation: ПМС № 207/2014 (ДВ бр. 60/2014,
+    § 4) writes „приет с Постановление № 198 … от 2006 г. (обн., ДВ, бр. 65 от 2006 г.; …)“
+    of the ППЗДФИ, adopted by ПМС № 197/2006 and promulgated in бр. 65/2006."""
     got, want = ppz_law(name) or "", ppz_law(e["title"]) or ""
     # „… на Закона за X – приложението към чл. 1а …“, „… на Закона за X в частта …“: the name
     # ends where the text goes on
@@ -811,8 +814,37 @@ def names_entry(name: str, e: dict[str, Any]) -> bool:
         return False
     m = _ADOPTED_IN.search(name)
     if m and e.get("adoptedBy"):
-        return bool(f"ПМС № {m.group(1)}/{m.group(2)}" == e["adoptedBy"])
+        if f"ПМС № {m.group(1)}/{m.group(2)}" == e["adoptedBy"]:
+            return True
+        base = e.get("base") or {}
+        first = _NOTE.search(note) if note.lstrip("( ").startswith("обн") else None
+        return bool(
+            first is not None
+            and e["adoptedBy"].endswith(f"/{m.group(2)}")
+            and (int(first.group(1)), int(first.group(2))) == (base.get("number"), base.get("year"))
+        )
     return True
+
+
+_PPZ_NAME = re.compile(
+    r"(Правилника\s+за\s+прилагане\s+на\s+.+?)\s*(?=,\s*(?:приет|утвърден|издаден)|\(|$)"
+)
+
+
+def ppz_name(text: str) -> str | None:
+    """The name of a правилник за прилагане as a title or a § writes it, without its decree
+    and note: „… на Правилника за прилагане на Закона за защита от домашно насилие, приет с
+    Постановление № 113 …“ → „Правилника за прилагане на Закона за защита от домашно
+    насилие“."""
+    m = _PPZ_NAME.search(" ".join(text.split()))
+    return m.group(1).rstrip(" ,") if m else None
+
+
+def _name_used(x: dict[str, Any], name: str) -> None:
+    """Keep the name a material gives the act (its §§ are read as the act's by it)."""
+    n = ppz_name(name)
+    if n and n not in x.setdefault("names", []):
+        x["names"].append(n)
 
 
 def index_entry(
@@ -821,11 +853,14 @@ def index_entry(
     reads: dict[int, dict[str, Any]],
     *,
     by_issue: dict[tuple[int, int], list[dict[str, Any]]] | None = None,
+    misprints: dict[tuple[int, int, int], str] | None = None,
 ) -> dict[str, Any]:
     """Wave 0b for one правилник за прилагане: every ДВ material since its base that amends
     it (its own amending materials by title; a § of another decree that opens „В Правилника
     … (обн., ДВ, …)“; a correction of either; a ВАС ruling that annuls a provision), the
-    issues of its history notes no material explains (``unresolved``) and any repeal."""
+    issues of its history notes no material explains (``unresolved``) and any repeal.
+    ``misprints``: (idMat, number, year) of an issue one material's note misprints, read
+    against ДВ (data/bulk/regs-note-errors.yaml), with the evidence; not an issue of the act."""
     base = e["base"]
     base_issue = (base["number"], base["year"])
     since = base.get("date") or ""
@@ -847,8 +882,8 @@ def index_entry(
             x["via"].append(via)
 
     by_id = {r["id_mat"]: r for r in rows}
-    for a in e["amendments"]:  # by title (the census)
-        if a["idMat"] in by_id:
+    for a in e["amendments"]:  # by title (the census); on an indexed entry, those so found
+        if a["idMat"] in by_id and "title" in a.get("via", ["title"]):
             add(by_id[a["idMat"]], "title")
     notes: set[tuple[int, int]] = set()
     repeals: list[dict[str, Any]] = []
@@ -864,15 +899,22 @@ def index_entry(
                 found[r["id_mat"]]["ruling"] = ops
             continue
         for m in rd.get("mentions") or []:
-            if not names_entry(m["name"], e):
+            if not names_entry(m["name"], e, note=m.get("note") or ""):
                 continue
             iss = [tuple(i) for i in m.get("issues") or []]
             # a note of another act of the same name: its promulgation is another issue
             if iss and m["note"].lstrip("( ").startswith("обн") and iss[0] != base_issue:
                 continue
-            notes.update(iss)
+            for i in iss:
+                why = (misprints or {}).get((r["id_mat"], *i))
+                if why is None:
+                    notes.add(i)
+                elif why not in (mp := e.setdefault("noteMisprints", [])):
+                    mp.append(why)
             if m["role"] in ("amend", "heading"):
                 add(r, "text" if m["role"] == "amend" else "title")
+                if r["id_mat"] in found:
+                    _name_used(found[r["id_mat"]], m["name"])
             elif m["role"] == "repeal" and r["id_mat"] != base.get("idMat"):
                 repeals.append({"idMat": r["id_mat"], "date": r["date"], "title": r["title"],
                                 "text": m["text"]})  # fmt: skip
@@ -942,6 +984,7 @@ __all__ = [
     "material_short",
     "names_entry",
     "ppz_law",
+    "ppz_name",
     "read_material",
     "scan",
     "subject",

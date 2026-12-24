@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: CC0-1.0
+#
+# Issues that one ДВ material's history note of a правилник за прилагане misprints, read
+# against ДВ (docs/research-regulations.md, „Wave 1b“). Key: the census short name. Each: the
+# material whose note has it (idMat), the issue as printed, and the evidence. `bulk
+# regs-index` does not count that issue of that material's note; every other note still does.
+ППЗДАНС:
+  - idMat: 23729
+    issue: 17/2009
+    evidence: >-
+      ПМС № 181/2009 (ДВ бр. 59/2009) cites чл. 43, ал. 2 of the ППЗДАНС „(обн., ДВ, бр. 17 от
+      2008 г.; изм. и доп., бр. 17 от 2009 г.)“; the one amendment before it is ПМС № 7/2009
+      in бр. 7/2009 (idMat=14588). No material of бр. 17/2009 read for the census and the law
+      index names the act (ПМС № 41 and № 45/2009, two наредби, the ЗИД of ЗУТ and of ЗЕС). The
+      act's next amendment, ПМС № 308/2009 (бр. 101/2009, idMat=28006), reads „изм. и доп., бр.
+      7 от 2009 г.“, and each of the 20 notes after it „бр. 7 и 101 от 2009 г.“.
+ППЗОВСРБ:
+  - idMat: 102285
+    issue: 48/2014
+    evidence: >-
+      ПМС № 66/2016 (ДВ бр. 27/2016) repeals a § of the ППЗОВСРБ „(обн., ДВ, бр. 25 от 2010
+      г.; … бр. 36, 54, 92 и 99 от 2012 г., бр. 48, 37 и 77 от 2014 г. …)“: бр. 48 is of 2013
+      (ПМС № 121/2013, idMat=76077), out of order in the list. Each of the 20 other notes of the
+      act from ПМС № 281/2014 (бр. 77/2014) to 2026 reads „бр. 48 от 2013 г., бр. 37 и 77 от
+      2014 г.“; no material of бр. 48/2014
+      read for the census and the law index names it.

@@ -430,7 +430,11 @@ def batch(
         holds_path = regs_file.parent / "regs-holds.yaml"
         holds = yaml.safe_load(holds_path.read_text("utf-8")) or {} if holds_path.exists() else {}
         entries = [{**e, "hold": holds.get(e["id"]) or holds.get(e["short"])} for e in entries]
-        regs_added, regs_passed = dr.add_regs(work, entries, law_slugs=law_slugs, as_of=as_of)
+        from murtvi.bulk import decrees as dc  # noqa: PLC0415
+
+        regs_pdf = dc.load(repo_data / "bulk" / "regs-pre2003.json")
+        regs_added, regs_passed = dr.add_regs(work, entries, law_slugs=law_slugs, as_of=as_of,
+                                              pdf=regs_pdf)  # fmt: skip
     order.write_text(
         "\n".join([*curated, *(a["slug"] for a in added), *(a["slug"] for a in regs_added)]) + "\n",
         "utf-8",
@@ -578,6 +582,60 @@ def pre2003(
                f"{rd.fx.client.requests_sent} requests, {time.monotonic() - t0:.0f} s")  # fmt: skip
 
 
+@app.command("regs-pre2003")
+def regs_pre2003(
+    *,
+    issues_file: Annotated[Path, typer.Option("--issues")],
+    data: Data = Path("data"),
+    repo_data: Annotated[Path, typer.Option(help="Where the texts and the manifest go.")] = Path(
+        "data"
+    ),
+    wave1_file: Annotated[Path, typer.Option("--wave1")] = Path("../data/bulk/regs-wave1.jsonl"),
+    laws: Annotated[Path, typer.Option()] = Path("../data/bulk/in-force.jsonl"),
+    manifest: Annotated[Path, typer.Option()] = Path("data/bulk/regs-pre2003.json"),
+    interval: Annotated[float, typer.Option()] = 2.5,
+    only: Annotated[str, typer.Option(help="Census ids or shorts, comma-separated.")] = "",
+) -> None:
+    """The правилници за прилагане promulgated before ДВ HTML (2003): the base and the
+    amending decrees before 2003 cut from the issue PDFs (bulk.decrees), or the reason each
+    is held back."""
+    from murtvi.bulk import decrees as dc  # noqa: PLC0415
+    from murtvi.bulk import pre2003 as pre  # noqa: PLC0415
+    from murtvi.bulk import regs  # noqa: PLC0415
+    from murtvi.parse.dvpdf import issue_text  # noqa: PLC0415
+
+    entries = [json.loads(x) for x in wave1_file.read_text("utf-8").splitlines() if x]
+    todo = [e for e in entries if not e["base"].get("html") and not e.get("curated")]
+    if only:
+        want = set(only.split(","))
+        todo = [e for e in todo if e["id"] in want or e["short"] in want]
+    names: list[str] = []
+    for x in laws.read_text("utf-8").splitlines():
+        if x:
+            lw = json.loads(x)
+            names += [lw["title"], *lw.get("names", [])]
+            names += [f["title"] if isinstance(f, dict) else f for f in lw.get("former", [])]
+    dc.LAWS = frozenset(regs._law_key(n) for n in names)
+    known = pre.known_files(repo_data / "bulk" / "pre2003.json") | pre.known_files(manifest)
+    fx = _fetcher(data, interval)
+    fx.refetch_missing = True
+    rd = pre.Reader(fx, issues_mod.load(issues_file), text_of=issue_text,
+                    text_columns=lambda p: issue_text(p, columns=True), log=typer.echo,
+                    known=known, hand=pre.hand_texts(repo_data / "dvpdf" / "hand"))  # fmt: skip
+    cutter = dc.Cutter(rd)
+    results = []
+    for e in todo:
+        r = cutter.build(e)
+        results.append(r)
+        typer.echo(f"{r.status:4} {r.short:12} {e['base'].get('number')}/{e['base'].get('year')} "
+                   f"amendments={len(r.amendments)} {r.reason or ''}")  # fmt: skip
+        for k, v in r.problems.items():
+            typer.echo(f"     {k}: {'; '.join(v)[:500]}")
+    dc.write(results, cutter, repo_data, manifest)
+    typer.echo(f"{len(results)} правилници: {dict(Counter(r.status for r in results))}; "
+               f"{len(rd.pdfs)} issues; {rd.fx.client.requests_sent} requests")  # fmt: skip
+
+
 @app.command("regs-contents")
 def regs_contents(
     *,
@@ -706,6 +764,10 @@ def regs_index(
     reads: Annotated[Path, typer.Option()],
     wave1_file: Annotated[Path, typer.Option("--wave1")] = Path("../data/bulk/regs-wave1.jsonl"),
     out: Annotated[Path | None, typer.Option(help="Default: --wave1, rewritten.")] = None,
+    laws: Annotated[
+        Path,
+        typer.Option(help="The laws in force (bulk census): each law's names and former titles."),
+    ] = Path("../data/bulk/in-force.jsonl"),
 ) -> None:
     """Wave 0b: each wave-1 правилник's full amendment list from the regs index (its own
     amending materials, other decrees' §§ that amend it, corrections, ВАС rulings), the
@@ -727,8 +789,37 @@ def regs_index(
     # issues one material's history note misprints, read against ДВ, by the act's short name
     errs_path = wave1_file.parent / "regs-note-errors.yaml"
     errs = yaml.safe_load(errs_path.read_text("utf-8")) or {} if errs_path.exists() else {}
+    # each law's names and former titles: a правилник is named after its law as it was then
+    law_names: dict[str, list[str]] = {}
+    if laws.exists():
+        for ln in laws.read_text(encoding="utf-8").splitlines():
+            if ln:
+                lw = json.loads(ln)
+                law_names[lw["id"]] = list(
+                    dict.fromkeys(
+                        [
+                            lw["title"],
+                            *lw.get("names", []),
+                            *(
+                                f["title"] if isinstance(f, dict) else f
+                                for f in lw.get("former", [])
+                            ),
+                        ]
+                    )
+                )
+    # materials that change words in every act of the Council, read against ДВ
+    bl_path = wave1_file.parent / "regs-blanket.yaml"
+    blanket: dict[tuple[int, int], list[dict[str, Any]]] = defaultdict(list)
+    for x in (yaml.safe_load(bl_path.read_text("utf-8")) or []) if bl_path.exists() else []:
+        n_, y_ = (int(v) for v in str(x["issue"]).split("/"))
+        blanket[(n_, y_)].append(
+            {"idMat": int(x["idMat"]), "act": x["act"], "evidence": x["evidence"]}
+        )
+    law_keys = frozenset(regs._law_key(n) for ns in law_names.values() for n in ns) or None
     done = []
     for e in entries:
+        if e.get("basis") in law_names:
+            e["lawNames"] = law_names[e["basis"]]
         mis: dict[tuple[int, int, int], str] = {
             (
                 int(x["idMat"]),
@@ -738,7 +829,10 @@ def regs_index(
             for x in errs.get(e["short"], [])
         }
         e.pop("noteMisprints", None)
-        x = regs.index_entry(e, rows, rd, by_issue=by_issue, misprints=mis)
+        e.pop("blanket", None)
+        x = regs.index_entry(
+            e, rows, rd, by_issue=by_issue, misprints=mis, laws=law_keys, blanket=blanket
+        )
         done.append(x)
         via = Counter(v for a in x["amendments"] for v in a["via"])
         rep = f"; REPEAL? {[r['idMat'] for r in x['repeals']]}" if x["repeals"] else ""

@@ -26,6 +26,10 @@
 #           amending acts cut from the issue PDFs (bulk.pre2003; ocr=true reads scans), from
 #           the census of bulk run <from_run>; publish=true pushes data/dvpdf/auto and
 #           data/bulk/pre2003.json to <ref>
+# regs-pre2003 — the правилници за прилагане promulgated before 2003 (data/bulk/regs-wave1.jsonl):
+#           base and amending decrees cut from the issue PDFs (bulk.decrees, the decree cutter;
+#           no OCR: a scan is read only from data/dvpdf/hand); publish=true pushes data/dvpdf/regs
+#           and data/bulk/regs-pre2003.json to <ref>. Requested by .github/scale-request.json
 #
 # step-dossiers — the step dossiers of scale run <from_run> (its artifact `step-dossiers`: the
 #           failed steps the AI step applier has no proposal for in data/review/applier,
@@ -401,7 +405,7 @@ jobs:
   # ------------------------------------------------------------------ laws before ДВ HTML
   pre2003:
     needs: params
-    if: needs.params.outputs.job == 'pre2003'
+    if: needs.params.outputs.job == 'pre2003' || needs.params.outputs.job == 'regs-pre2003'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     permissions:
@@ -456,17 +460,25 @@ jobs:
               --probe "${{ needs.params.outputs.probe }}"
             exit 0
           fi
+          if [ "${{ needs.params.outputs.job }}" = regs-pre2003 ]; then
+            cat ../data/bulk/pre2003-fetches.jsonl >> "$W/data/manifests/dv.jsonl" || true
+            before=$(wc -l < "$W/data/manifests/dv.jsonl")
+            uv run python -m murtvi.bulk regs-pre2003 --issues "$W/index/issues.jsonl" --data "$W/data" \
+              --repo-data ../data --manifest ../data/bulk/regs-pre2003.json \
+              --only "${{ needs.params.outputs.only }}" 2>&1 | tee "$W/pre2003.log"
+          else
           uv run python -m murtvi.bulk census --index "$W/index/laws.jsonl" --out "$W/in-force.jsonl" --excluded "$W/left-out.jsonl"
           ocr=(); [ "${{ needs.params.outputs.ocr }}" = true ] && ocr=(--ocr)
           uv run python -m murtvi.bulk pre2003 --index "$W/index/laws.jsonl" --census "$W/in-force.jsonl" \
             --issues "$W/index/issues.jsonl" --data "$W/data" --repo-data ../data \
             --manifest ../data/bulk/pre2003.json --exclude "${{ needs.params.outputs.exclude }}" \
             --only "${{ needs.params.outputs.only }}" "${ocr[@]}" 2>&1 | tee "$W/pre2003.log"
+          fi
           # the fetches of the issue PDFs, for the batch's manifests (the bytes are in the raw store)
           tail -n +"$((before + 1))" "$W/data/manifests/dv.jsonl" | grep 'fileUploadShowing' \
             | cat ../data/bulk/pre2003-fetches.jsonl - 2>/dev/null | sort -u > "$W/fetches.jsonl" || true
           mv "$W/fetches.jsonl" ../data/bulk/pre2003-fetches.jsonl
-          { echo '```'; grep -E "^(ok|held) |laws:" "$W/pre2003.log" | tail -200; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '```'; grep -E "^(ok|held) |laws:|правилници:" "$W/pre2003.log" | tail -200; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Save the raw store
         if: always()
         uses: actions/cache/save@v4
@@ -479,8 +491,10 @@ jobs:
           name: pre2003
           path: |
             data/bulk/pre2003.json
+            data/bulk/regs-pre2003.json
             data/bulk/pre2003-fetches.jsonl
             data/dvpdf/auto
+            data/dvpdf/regs
             scalework/pre2003.log
           retention-days: 14
       - uses: actions/upload-artifact@v4
@@ -495,8 +509,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ needs.params.outputs.job }}" = regs-pre2003 ]; then
+            git add -A data/dvpdf/regs data/bulk/regs-pre2003.json data/bulk/pre2003-fetches.jsonl
+            git commit -m "regs-pre2003: правилници before ДВ HTML cut from the issue PDFs (scale run ${GITHUB_RUN_ID})"
+          else
           git add -A data/dvpdf/auto data/bulk/pre2003.json data/bulk/pre2003-fetches.jsonl
           git commit -m "pre2003: laws before ДВ HTML cut from the issue PDFs (scale run ${GITHUB_RUN_ID})"
+          fi
           git pull --rebase origin "${{ needs.params.outputs.ref }}"
           git push origin "HEAD:${{ needs.params.outputs.ref }}"
 

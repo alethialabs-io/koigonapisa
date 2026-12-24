@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: CC0-1.0
+#
+# Materials of the Министерски съвет that change words in every act of the Council at once
+# („В нормативните актове на Министерския съвет: …“), read against ДВ (docs/research-
+# regulations.md, „Wave 1c“). The history notes of a правилник adopted by a decree list such
+# an issue; `bulk regs-index` takes it as explained by the material here. It is not applied:
+# its words name no unit, and the rebuild keeps the earlier wording of the names it changes.
+- idMat: 3999
+  issue: 62/2007
+  act: ПМС № 168/2007
+  evidence: >-
+    ПМС № 168 от 23 юли 2007 г. за преобразуване на Националното управление по горите в
+    Държавна агенция по горите (ДВ бр. 62/2007), § 6: „В нормативните актове на Министерския
+    съвет: 1. Думите „министърът на земеделието и горите“ и „министъра на земеделието и
+    горите“ се заменят съответно с „министърът на земеделието и продоволствието“ и „министъра
+    на земеделието и продоволствието“. 2. Думите „Министерството на земеделието и горите“ …
+    се заменят …“. No other material of бр. 62/2007 names the ППЗОЗЗ, ППЗЛОД or ППЗТТСТИ,
+    whose notes list бр. 62/2007.
+- idMat: 7720
+  issue: 71/2008
+  act: ПМС № 194/2008
+  evidence: >-
+    ПМС № 194 от 5 август 2008 г. (ДВ бр. 71/2008), its last §: „В нормативните актове на
+    Министерския съвет: 1. Думите „министърът на земеделието и продоволствието“ и „министъра
+    на земеделието и продоволствието“ се заменят съответно с „министърът на земеделието и
+    храните“ и „министъра на земеделието и храните“. 2. Думите „Министерството на земеделието
+    и продоволствието“ … се заменят …“. No other material of бр. 71/2008 names the ППЗОЗЗ,
+    ППЗЛОД or ППЗТТСТИ, whose notes list бр. 71/2008.

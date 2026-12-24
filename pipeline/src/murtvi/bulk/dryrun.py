@@ -24,7 +24,7 @@ import yaml
 from murtvi.bulk.census import Act, InForce
 from murtvi.bulk.pre2003 import FIRST_YEAR
 from murtvi.bulk.recipes import Generated, generate
-from murtvi.bulk.regs import material_short, ppz_law, ppz_name
+from murtvi.bulk.regs import _law_key, material_short, ppz_law, ppz_name
 from murtvi.bulk.scan import name_key
 from murtvi.legal.alphabet import transliterate
 from murtvi.sources import dv
@@ -299,7 +299,9 @@ def add_acts(
     return added
 
 
-def _reg_forms(genitive: str, ams: list[dict[str, Any]]) -> list[str]:
+def _reg_forms(
+    genitive: str, ams: list[dict[str, Any]], law_names: list[str] | None = None
+) -> list[str]:
     """The правилник's genitive and the other names its amending materials give it, so their
     §§ are read as its own: ПМС № 112/2012 (ДВ бр. 47/2012) amends the „Правилника за
     прилагане на Закона за защита от домашно насилие“, the ППЗЗДН being „… от домашното
@@ -311,6 +313,7 @@ def _reg_forms(genitive: str, ams: list[dict[str, Any]]) -> list[str]:
         return " ".join(n.replace("„", "").replace("“", "").split()).lower()
 
     law = ppz_law(genitive) or ""
+    former = {_law_key(n) for n in law_names or []}
     forms, seen = [genitive], {key(genitive)}
     for a in ams:
         # a decree's title may name several acts: „… на Правилника за прилагане на Закона за
@@ -322,7 +325,10 @@ def _reg_forms(genitive: str, ams: list[dict[str, Any]]) -> list[str]:
             # the same law's name, as ДВ misspells or shortens it („домашно“ for „домашното“,
             # „Репубика“): never another law's
             got = ppz_law(n) or ""
-            if got and got != law and SequenceMatcher(None, got, law).ratio() >= 0.93:
+            # or the law's own name before it was renamed („… на Закона за тютюна и тютюневите
+            # изделия“, ПМС № 113/2012, of the ППЗТТСТИ)
+            if got and got != law and (SequenceMatcher(None, got, law).ratio() >= 0.93
+                                       or got in former):  # fmt: skip
                 seen.add(key(n))
                 forms.append(n)
     return forms
@@ -334,11 +340,14 @@ def add_regs(
     *,
     law_slugs: dict[str, str],
     as_of: str | None = None,
+    pdf: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Registry entries (``kind: pravilnik``, ``basis`` its law, ``curation: automatic``) and
     recipes for the правилници за прилагане of the regs index (data/bulk/regs-wave1.jsonl,
     wave 0b), after the laws in the work copy; ``law_slugs``: each law's slug by its census
-    id. Returns those added and those not built, each with the reason."""
+    id; ``pdf``: those promulgated before 2003, cut from the issue PDFs by the decree cutter
+    (data/bulk/regs-pre2003.json, :mod:`murtvi.bulk.decrees`), by id. Returns those added and
+    those not built, each with the reason."""
     reg_path = work / "registry" / "acts.yaml"
     rec_path = work / "registry" / "consolidation.yaml"
     reg = yaml.safe_load(reg_path.read_text(encoding="utf-8"))
@@ -356,9 +365,11 @@ def add_regs(
         elif e.get("hold"):
             # held back after review against ДВ (data/bulk/regs-holds.yaml)
             why = f"held back after review: {e['hold']}"
-        elif not e["base"].get("html"):
+        elif not e["base"].get("html") and (pdf or {}).get(e["id"], {}).get("status") != "ok":
+            row_pdf = (pdf or {}).get(e["id"])
+            held = row_pdf["reason"] if row_pdf else "needs the issue PDF"
             why = (f"promulgated in ДВ бр. {e['base']['number']}/{e['base']['year']}, before ДВ "
-                   "HTML: needs the issue PDF")  # fmt: skip
+                   f"HTML: {held}")  # fmt: skip
         elif law is None or law not in by_slug:
             why = "its law is not built"
         elif e.get("repeals"):
@@ -381,23 +392,50 @@ def add_regs(
         short = "ПП" + by_slug[law]["short"]
         b = e["base"]
         ams = [a for a in e["amendments"] if not as_of or a["date"] <= as_of]
+        cut = (pdf or {}).get(e["id"]) if not b.get("html") else None
+        if cut is not None:
+            # before 2003: the base and the amending decrees before 2003 cut from the issue
+            # PDFs (bulk.decrees); the amendments since, from ДВ HTML
+            bp = cut["base"]["pdf"]
+            b = {**b, "date": bp["date"]}
+            where = f"ДВ issue PDF idFileAtt={bp['idFileAtt']}"
+            base_spec: dict[str, Any] = {"pdf": bp}
+            pre_ams = [{"short": a["short"], "act": a["act"], "pdf": a["pdf"]}
+                       for a in cut["amendments"]]  # fmt: skip
+        else:
+            where = f"ДВ idMat={b['idMat']}"
+            base_spec = {"idMat": b["idMat"], "idObj": b["idObj"], "parliament": None}
+            pre_ams = []
+        names = [
+            *ams,
+            *(
+                {"title": a["act"], "names": a.get("names") or []}
+                for a in (cut or {}).get("amendments") or []
+            ),
+        ]
         reg["acts"].append({
             "slug": slug, "kind": "pravilnik", "title": title, "short": short,
-            "forms": _reg_forms(genitive, ams), "basis": law, "curation": "automatic",
+            "forms": _reg_forms(genitive, names, e.get("lawNames")), "basis": law,
+            "curation": "automatic",
             "promulgated": {"year": b["year"], "number": b["number"], "verified": True,
-                            "evidence": f"ДВ idMat={b['idMat']}"
+                            "evidence": where
                                         + (f", {e['adoptedBy']}" if e.get("adoptedBy") else "")
                                         + " (generated, murtvi.bulk regs wave 1)"},
         })  # fmt: skip
         through = max([b["date"], *(a["date"] for a in ams)])
+        blank = "".join(
+            f" Issue бр. {x['issue']} ({x['act']}) changes words in every act of the Council "
+            "(data/bulk/regs-blanket.yaml), not applied."
+            for x in e.get("blanket") or []
+        )
         rec["acts"][slug] = {
-            "base": {"idMat": b["idMat"], "idObj": b["idObj"], "parliament": None},
-            "amendments": [
+            "base": base_spec,
+            "amendments": [*pre_ams, *(
                 {"idMat": a["idMat"], "idObj": a["idObj"], "parliament": None,
                  "short": a.get("short") or material_short(a["title"]), "act": a["title"],
                  **({"ks": True} if a.get("ks") else {})}
                 for a in ams
-            ],
+            )],
             "complete": {
                 "through": as_of or through,
                 "evidence": (
@@ -407,6 +445,10 @@ def add_regs(
                     "its history notes: "
                     + (", ".join(f"бр. {n}/{y}" for n, y in e.get("noteIssues") or []) or "none")
                     + "; each explained by a material above or its base."
+                    + (" Its base and its amending decrees before 2003 are cut from the issue "
+                       "PDFs by the decree cutter (data/bulk/regs-pre2003.json)."
+                       if cut is not None else "")
+                    + blank
                 ),
             },
         }  # fmt: skip

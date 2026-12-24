@@ -792,24 +792,49 @@ _ADOPTED_IN = re.compile(rf"(?:приет|утвърден|издаден)\w*\s+
 _CORRECTED_ISSUE = re.compile(r"\(\s*ДВ,?\s*бр\.\s*(\d+)\s+от\s+(?:\d{1,2}\.\d{1,2}\.)?(\d{4})")
 
 
-def names_entry(name: str, e: dict[str, Any], *, note: str = "") -> bool:
+def _like(got: str, want: str, laws: frozenset[str] | None) -> bool:
+    """A law's name as ДВ misspells it („Закона за семейните помощи за деца“ for the Закон
+    за семейни помощи за деца, ВАС Решение № 12921/2014; „… за социалното подпомагане“, ПМС
+    № 98/2000): like the law's (ratio ≥ 0.93) and no law of the census by that name."""
+    from difflib import SequenceMatcher  # noqa: PLC0415
+
+    return (
+        laws is not None
+        and got not in laws
+        and abs(len(got) - len(want)) <= 6
+        and SequenceMatcher(None, got, want, autojunk=False).ratio() >= 0.93
+    )
+
+
+def names_entry(
+    name: str, e: dict[str, Any], *, note: str = "", laws: frozenset[str] | None = None
+) -> bool:
     """Does an act's name, as a text writes it, name wave-1 entry ``e``: its law, and its
     adopting decree when the name gives one (an older правилник of the same law was adopted
     by another)? A decree of another number in the same year still names it when the name's
     history ``note`` opens on the entry's own promulgation: ПМС № 207/2014 (ДВ бр. 60/2014,
     § 4) writes „приет с Постановление № 198 … от 2006 г. (обн., ДВ, бр. 65 от 2006 г.; …)“
     of the ППЗДФИ, adopted by ПМС № 197/2006 and promulgated in бр. 65/2006."""
-    got, want = ppz_law(name) or "", ppz_law(e["title"]) or ""
+    # a name ends with its sentence („… на Закона за семейните помощи за деца. Осъжда …“, a
+    # ВАС ruling's operative part)
+    got = re.split(r"\.\s", ppz_law(name) or "")[0].rstrip(".")
+    # the law's names (``lawNames``, its census names and former titles): a правилник keeps
+    # the name its law had when it was amended („… на Закона за тютюна и тютюневите изделия“,
+    # ДВ бр. 47/2012, of the ППЗТТСТИ, its law renamed by ДВ бр. 28/2016)
+    mine = [ppz_law(e["title"]) or "", *(_law_key(n) for n in e.get("lawNames") or [])]
+    wants = [w for w in dict.fromkeys(mine) if w]
     # „… на Закона за X – приложението към чл. 1а …“, „… на Закона за X в частта …“: the name
     # ends where the text goes on
-    if not want or not (
+    # (a law's name followed by the text: „… на дивеча, изменен с Постановление № 29 …“, „…
+    # на дивеча в редакцията, изменена с …“, ВАС Решение № 11553/2023)
+    tail = re.compile(
+        r"\s*[–—;]|\s+(?:в\s+частта|в\s+редакцията|от\s+него|на\s+министерств\w*)\b|,\s*изменен"
+    )
+    if not any(
         got == want
-        or (
-            re.match(
-                r"\s*[–—;]|\s+(?:в\s+частта|от\s+него|на\s+министерств\w*)\b", got[len(want) :]
-            )
-            and got.startswith(want)
-        )
+        or (tail.match(got[len(want) :]) and got.startswith(want))
+        or _like(got, want, laws)
+        for want in wants
     ):
         return False
     m = _ADOPTED_IN.search(name)
@@ -818,10 +843,18 @@ def names_entry(name: str, e: dict[str, Any], *, note: str = "") -> bool:
             return True
         base = e.get("base") or {}
         first = _NOTE.search(note) if note.lstrip("( ").startswith("обн") else None
+        own = first is not None and (int(first.group(1)), int(first.group(2))) == (
+            base.get("number"), base.get("year"))  # fmt: skip
+        # the note opens on the act's own promulgation: a decree misnumbered in the same
+        # year, or the same decree with a misprinted year („приет с Постановление № 240 на
+        # Министерския съвет от 2006 г. (обн., ДВ, бр. 84 от 1996 г.; …)“, ПМС № 260/2008, ДВ
+        # бр. 95/2008, of the ППЗОЗЗ, adopted by ПМС № 240/1996)
         return bool(
-            first is not None
-            and e["adoptedBy"].endswith(f"/{m.group(2)}")
-            and (int(first.group(1)), int(first.group(2))) == (base.get("number"), base.get("year"))
+            own
+            and (
+                e["adoptedBy"].endswith(f"/{m.group(2)}")
+                or e["adoptedBy"].startswith(f"ПМС № {m.group(1)}/")
+            )
         )
     return True
 
@@ -854,13 +887,21 @@ def index_entry(
     *,
     by_issue: dict[tuple[int, int], list[dict[str, Any]]] | None = None,
     misprints: dict[tuple[int, int, int], str] | None = None,
+    laws: frozenset[str] | None = None,
+    blanket: dict[tuple[int, int], list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     """Wave 0b for one правилник за прилагане: every ДВ material since its base that amends
     it (its own amending materials by title; a § of another decree that opens „В Правилника
     … (обн., ДВ, …)“; a correction of either; a ВАС ruling that annuls a provision), the
     issues of its history notes no material explains (``unresolved``) and any repeal.
     ``misprints``: (idMat, number, year) of an issue one material's note misprints, read
-    against ДВ (data/bulk/regs-note-errors.yaml), with the evidence; not an issue of the act."""
+    against ДВ (data/bulk/regs-note-errors.yaml), with the evidence; not an issue of the act.
+    ``laws``: every law name of the census (lowercased, nominative), for a name ДВ misspells
+    (:func:`_like`). ``blanket``: by issue, the materials of the Министерски съвет that
+    change words in every act of the Council („В нормативните актове на Министерския съвет:
+    1. Думите „министърът на земеделието и горите“ … се заменят …“, ПМС № 168/2007 § 6),
+    read against ДВ (data/bulk/regs-blanket.yaml): such an issue of a decree-adopted act's
+    note is explained (``blanket``), not applied."""
     base = e["base"]
     base_issue = (base["number"], base["year"])
     since = base.get("date") or ""
@@ -892,14 +933,18 @@ def index_entry(
         if not rd or r["date"] < since:
             continue
         if r["op"] == "vas":
-            ops = [o for o in rd.get("ruling") or [] if _PPZ_OF.search(o) and names_entry(o, e)]
+            ops = [
+                o
+                for o in rd.get("ruling") or []
+                if _PPZ_OF.search(o) and names_entry(o, e, laws=laws)
+            ]
             if ops:
                 add(r, "vas")
                 found[r["id_mat"]]["ks"] = True
                 found[r["id_mat"]]["ruling"] = ops
             continue
         for m in rd.get("mentions") or []:
-            if not names_entry(m["name"], e, note=m.get("note") or ""):
+            if not names_entry(m["name"], e, note=m.get("note") or "", laws=laws):
                 continue
             iss = [tuple(i) for i in m.get("issues") or []]
             # a note of another act of the same name: its promulgation is another issue
@@ -924,7 +969,7 @@ def index_entry(
             continue
         t = r["title"]
         m = _CORRECTED_ISSUE.search(t)
-        if _PPZ_OF.search(t) and names_entry(t, e):
+        if _PPZ_OF.search(t) and names_entry(t, e, laws=laws):
             add(r, "correction")
         elif (
             m
@@ -955,12 +1000,20 @@ def index_entry(
         for r in by_issue.get(i, []):
             rd = reads.get(r["id_mat"]) or {}
             text = " ".join(h for h in rd.get("heading") or [])
-            if any(names_entry(m["name"], e) for m in rd.get("mentions") or []) or (
-                _PPZ_OF.search(text) and names_entry(text, e)
+            if any(names_entry(m["name"], e, laws=laws) for m in rd.get("mentions") or []) or (
+                _PPZ_OF.search(text) and names_entry(text, e, laws=laws)
             ):
                 add(r, "issue")
                 unresolved.remove(i)
                 break
+    blank: list[dict[str, Any]] = []
+    for i in list(unresolved):
+        hits = (blanket or {}).get(i) or []
+        if hits and str(e.get("adoptedBy") or "").startswith("ПМС"):
+            blank += [{"issue": f"{i[0]}/{i[1]}", **h} for h in hits]
+            unresolved.remove(i)
+    if blank:
+        e = {**e, "blanket": blank}
     ams = sorted(found.values(), key=lambda x: (x["date"], x["idMat"]))
     return {**e, "amendments": ams, "noteIssues": sorted(notes, key=lambda i: (i[1], i[0])),
             "unresolved": [f"{n}/{y}" for n, y in sorted(unresolved, key=lambda i: (i[1], i[0]))],

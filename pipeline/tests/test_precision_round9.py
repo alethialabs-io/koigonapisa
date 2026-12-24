@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Round 9 of precision (`scale-precision-9`): round 8's open items, the false findings of
 engine round 3's sample and the systematic false patterns of the automatic „За проверка“

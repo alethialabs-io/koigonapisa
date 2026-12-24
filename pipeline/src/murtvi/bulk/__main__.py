@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """``python -m murtvi.bulk …``: the bulk commands. Heavy ones run on GitHub Actions
 (``.github/workflows/bulk.yml``), never on a laptop."""

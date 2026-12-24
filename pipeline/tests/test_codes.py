@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """The parser, engine and extractor rules the procedural codes (АПК #18, ГПК #14)
 needed, each with the ДВ wording that called for it."""

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Lawyers' verdicts (docs/REVIEW-LAWYERS.md): two independent confirmations and no unsettled
 dissent make a kernel-checked finding „Потвърдено от юрист“; a dissent waits for a third lawyer;

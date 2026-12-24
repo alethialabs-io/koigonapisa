@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: Apache-2.0
 // Refuse to start a heavy step when the disk is nearly full. Shared machines run several
 // sessions at once; a build that fills the disk breaks all of them.

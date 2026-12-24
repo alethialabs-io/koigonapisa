@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """ЗБЛД's history-note issues left unresolved (coordinator's report, 18.12.2026): a § whose
 mention reads as a citation, and a КС ruling in the older formula."""

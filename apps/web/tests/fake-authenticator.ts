@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /** A software passkey for the tests: makes registrations and assertions as a browser would. */

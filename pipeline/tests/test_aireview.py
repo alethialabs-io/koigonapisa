@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """AI review verdicts in the export (docs/REVIEW-AI.md): „holds“ lifts an automatic finding to
 „Вероятно“ (never „Потвърдено от юрист“), „false“ takes a finding out of the counts into

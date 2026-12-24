@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Seeds printed by Word to PDF, read from ``pdftotext -bbox-layout`` (ТЗ, МИИ, #13).
 

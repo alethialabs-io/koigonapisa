@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """A citation into another act's unit that was later renumbered is misdirected (#143), as
 within one act: ЗКИ чл. 62, ал. 12, т. 4, б. „г“ cites ЗБН ДР § 1, т. 6, which бр. 22/2015

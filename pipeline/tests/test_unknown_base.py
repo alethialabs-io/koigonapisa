@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """An act whose earliest text is not available (ЗАНН before ДВ бр. 94/1990, #138): it is
 rebuilt from its amendments alone; the units they name are put in with unknown words."""

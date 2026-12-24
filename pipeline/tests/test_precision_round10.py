@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Precision round 10 (`scale-precision-10`, docs/SCALE.md): rebuild misses that left a wrong
 text on the site, each with the ДВ wording that called for it."""

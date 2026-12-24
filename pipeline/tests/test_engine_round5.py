@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Engine round 5 (`scale-engine-5`, docs/SCALE.md): the ЗМДТ's failed steps and the
 leftovers of precision round 10, each with the ДВ wording that called for it."""

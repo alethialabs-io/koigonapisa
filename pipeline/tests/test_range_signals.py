@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """A defect strictly inside a range whose other members still work is a signal (METHODOLOGY §4).
 Endpoints and enumerated units are named in the text and keep their tier."""

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """The certified export lives in a GitHub release asset, not in git (docs/SCALE.md). Git
 holds ``data/export.json``: which release, the tarball's sha256, and per act its file's

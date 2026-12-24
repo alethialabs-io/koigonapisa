@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Acts of the Council of Ministers rebuilt from ДВ: a Правилник adopted by a decree,
 amended by decrees whose wording differs from the National Assembly's (ППЗОП, ДВ бр.

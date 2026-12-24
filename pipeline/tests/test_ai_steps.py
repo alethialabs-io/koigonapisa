@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """The gated AI step applier (docs/AI-STEPS.md): the gate, the cache, the engine's hook,
 superseded failures, the „За проверка“ cap, the dossiers and the dry run."""

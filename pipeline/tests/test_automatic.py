@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Automatic acts (docs/SCALE.md): findings capped, acts with too many failed steps held
 back, headline totals over the curated acts only."""

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: AGPL-3.0-only
 
 """ДВ watcher (#35, #80): what did the latest issue of the Държавен вестник do to the corpus?

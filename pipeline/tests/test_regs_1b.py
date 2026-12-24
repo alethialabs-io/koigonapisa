@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Regulations wave 1b (docs/research-regulations.md): the parse, index and batch fixes that
 bring held-back правилници under the 10 % bar, each with the ДВ wording that called for it."""

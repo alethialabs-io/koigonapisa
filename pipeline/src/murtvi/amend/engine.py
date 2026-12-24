@@ -2540,6 +2540,23 @@ class ActState:
             # bare wording: the whole text of the target, its children dropped
             pnodes = [PNode(op.targets[0], " ".join(p.text for p in pnodes), None)]
         pnodes = _drop_bare_parent(pnodes, anchor, op.targets)
+        if (
+            len(op.targets) == 1
+            and len(pnodes) == 1
+            and pnodes[0].path == op.targets[0]
+            and pnodes[0].text.rstrip(' “”"').endswith(":")
+            and (cur := self.live(op.targets[0])) is not None
+            and any(
+                m.status == "live" and m.parent == cur.slug and m.path[-1].t in ("item", "letter")
+                for m in self.nodes.values()
+            )
+        ):
+            # "Алинея 1 се изменя така: „(1) Продажба … при наличие на следните условия:“" (ДВ
+            # бр. 80/2025, § 14 on ППЗНИ чл. 28): a new lead-in alone, ending on a colon; the
+            # points under it stay
+            step.warnings.append(f"{cur.slug}: the new text is a lead-in; its points kept")
+            self._replace_lead(op, change, step, payload)
+            return
         tset = {path_slug(t) for t in op.targets}
         roots = [
             p for p in pnodes if not any(is_prefix(t, p.path) and t != p.path for t in op.targets)

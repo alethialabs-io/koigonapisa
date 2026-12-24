@@ -222,3 +222,27 @@ def test_a_chapter_replaced_with_articles_named_that_never_were() -> None:
     assert live["chl-2"].text == "Програмите се финансират от бюджета."
     assert c.history.versions["chl-3"][-1].stop is not None  # gone with the old chapter
     assert live["chl-4"].text == "Контролът е на министъра."
+
+
+def test_an_alineya_replaced_by_a_lead_in_keeps_its_points() -> None:
+    """ДВ бр. 80/2025, § 14 on ППЗНИ чл. 28: „Алинея 1 се изменя така: „(1) Продажба … при
+    наличие на следните условия:““ — the new lead-in ends on a colon; the points stay."""
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. (1) Продажбата се извършва при условия:", "1. искане;", "2. оценка.",
+            "(2) Срокът е месец.",
+            "Законът е приет от ХХХVIII Народно събрание на 27 ноември 1997 г."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "§ 1. В чл. 1 алинея 1 се изменя така:",
+           "„(1) Продажбата и наемът се извършват при наличие на следните условия:“",
+           "Законът е приет от 38-о Народно събрание на 15 декември 1998 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 117, "1997-12-10"), base),
+        amendments=[(src("zid-1998", 153, "1998-12-30", "Закон за изменение и допълнение на "
+                         "Закона за примерните препратки"), zid)],
+    )  # fmt: skip
+    live = {s: x[-1] for s, x in c.history.versions.items()}
+    assert live["chl-1/al-1"].node.text == (
+        "Продажбата и наемът се извършват при наличие на следните условия:"
+    )
+    assert live["chl-1/al-1/t-1"].stop is None and live["chl-1/al-1/t-2"].stop is None

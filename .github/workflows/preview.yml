@@ -101,6 +101,11 @@ jobs:
             ["33-palette-api", "/api/v1/findings?problemi=veroyatno&limit=3"],
             ["34-for-lawyers", "/za-yuristi"],
             ["35-lawyer-verify", `/za-yuristi/proverka/${f}`],
+            ["36-search-text", "/tarsene?q=%D0%BD%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D0%BD%D0%BE+%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5"],
+            ["37-search-page-2", "/tarsene?q=%D0%B3%D0%BB%D0%BE%D0%B1%D0%B0&page=2"],
+            ["38-search-none", "/tarsene?q=%D0%BE%D0%B1%D0%B6%D0%B0%D0%BB%D0%B2%D0%BD%D0%B5%D1%85"],
+            ["39-search-latin", "/tarsene?q=zakon+za+dvizhenieto"],
+            ["40-search-api", "/api/v1/search?q=189%D0%B7+%D0%B7%D0%B4%D0%B2%D0%BF&mode=instant"],
           ];
           const sizes = [["desktop", { width: 1440, height: 900 }, 1], ["phone", { width: 390, height: 844 }, 2]];
           const browser = await chromium.launch();
@@ -132,6 +137,21 @@ jobs:
               await page.keyboard.type("зз");
               await page.waitForTimeout(600);
               await page.screenshot({ path: `91-palette-${size}-top.png` });
+              await page.keyboard.press("Control+a");
+              await page.keyboard.type("zakon za dvizh");
+              await page.waitForTimeout(800);
+              await page.screenshot({ path: `92-palette-latin-${size}-top.png` });
+              await page.keyboard.press("Escape");
+              // The home search as you type: a citation, then words with a typo.
+              await page.goto(site + "/", { waitUntil: "networkidle" });
+              await page.locator("main form[role=search] input").click();
+              await page.keyboard.type("189з здвп");
+              await page.waitForTimeout(800);
+              await page.screenshot({ path: `93-home-citation-${size}-top.png` });
+              await page.keyboard.press("Control+a");
+              await page.keyboard.type("наказателно постановлние");
+              await page.waitForTimeout(800);
+              await page.screenshot({ path: `94-home-words-${size}-top.png` });
               console.log("interactive", size, errors.splice(0).join(" | "));
             } catch (e) {
               console.log("interactive failed", size, e.message.split("\n")[0]);

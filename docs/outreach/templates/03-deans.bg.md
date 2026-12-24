@@ -31,8 +31,8 @@ free seminar material. Send to the dean's office (деканат), copy the rele
 
 Удобно ли е да поговорим 15 минути през януари? Мога да дойда във факултета.
 
-Сайт: https://zakon.alethialabs.io
-Проблемът от СК: https://zakon.alethialabs.io/nahodka/sk-chl-106-al-1-t-1--r7
+Сайт: https://koigonapisa.bg
+Проблемът от СК: https://koigonapisa.bg/nahodka/sk-chl-106-al-1-t-1--r7
 
 С уважение,
 [Име и фамилия]

@@ -1,7 +1,6 @@
 # Outreach plan: 22.12.2026 – 07.02.2027
 
-Launch: **Sunday 10.01.2027, 10:00** (embargo lift). Site: https://zakon.alethialabs.io until
-koigonapisa.bg is ours.
+Launch: **Sunday 10.01.2027, 10:00** (embargo lift). Site: https://koigonapisa.bg (zakon.alethialabs.io redirects there).
 
 Files:
 

@@ -22,7 +22,7 @@ and the Lean 4 kernel checks every finding.
 
 Data as of 19.12.2026. The 190 are „Вероятно“: kernel-checked, but not yet confirmed by a lawyer.
 Another 106 references are „За проверка“ and are not counted.
-These are the 49 acts we rebuild and check by hand. Another **291 laws in force** and **31 implementing regulations** (правилници за прилагане) are built automatically from ДВ (98 974 references). Of their findings, 430 were checked against ДВ by AI and are „Вероятно“, and 202 stay „За проверка“ ([docs/SCALE.md](docs/SCALE.md), [docs/research-regulations.md](docs/research-regulations.md)). Site: **[zakon.alethialabs.io](https://zakon.alethialabs.io)**.
+These are the 49 acts we rebuild and check by hand. Another **291 laws in force** and **31 implementing regulations** (правилници за прилагане) are built automatically from ДВ (98 974 references). Of their findings, 430 were checked against ДВ by AI and are „Вероятно“, and 202 stay „За проверка“ ([docs/SCALE.md](docs/SCALE.md), [docs/research-regulations.md](docs/research-regulations.md)). Site: **[koigonapisa.bg](https://koigonapisa.bg)**.
 
 ## Why it matters
 
@@ -40,12 +40,12 @@ Method, eval set and raw answers: [`apps/web/bench/`](apps/web/bench/results.md)
 
 | You are | Start here |
 |---|---|
-| **Fined?** (наказателно постановление, фиш) | [`/proveri/np`](https://zakon.alethialabs.io/proveri/np): paste the decree, and we check every provision it cites on the day of the violation. The text stays in your browser. |
-| **A lawyer, journalist or MP** | Findings with ДВ evidence on [`/pregled`](https://zakon.alethialabs.io/pregled). A cleanup list per parliamentary committee: `GET /api/v1/digest?committee=<id>`. |
-| **Building legal AI** | An MCP server at `https://zakon.alethialabs.io/mcp` (no key). Add it to any MCP client: `{"mcpServers":{"koigonapisa":{"url":"https://zakon.alethialabs.io/mcp"}}}`. REST and OpenAPI: [`docs/USING.md`](docs/USING.md). |
+| **Fined?** (наказателно постановление, фиш) | [`/proveri/np`](https://koigonapisa.bg/proveri/np): paste the decree, and we check every provision it cites on the day of the violation. The text stays in your browser. |
+| **A lawyer, journalist or MP** | Findings with ДВ evidence on [`/pregled`](https://koigonapisa.bg/pregled). A cleanup list per parliamentary committee: `GET /api/v1/digest?committee=<id>`. |
+| **Building legal AI** | An MCP server at `https://koigonapisa.bg/mcp` (no key). Add it to any MCP client: `{"mcpServers":{"koigonapisa":{"url":"https://koigonapisa.bg/mcp"}}}`. REST and OpenAPI: [`docs/USING.md`](docs/USING.md). |
 | **Working with data** | Versioned releases (JSON, SQLite, SHA256SUMS) under [Releases](../../releases), CC0. Dataset card: [`docs/DATASET.md`](docs/DATASET.md). |
 | **Tracking a bill** | `murtvi blast <bill id> --slug <act>`: which references a draft bill on parliament.bg would break. See [`docs/BLAST-RADIUS.md`](docs/BLAST-RADIUS.md). |
-| **Contributing** | [`CONTRIBUTING.md`](CONTRIBUTING.md). Found a wrong finding? [Report it](../../issues/new?template=wrong-finding.yml): every correction is logged publicly at [`/popravki`](https://zakon.alethialabs.io/popravki). |
+| **Contributing** | [`CONTRIBUTING.md`](CONTRIBUTING.md). Found a wrong finding? [Report it](../../issues/new?template=wrong-finding.yml): every correction is logged publicly at [`/popravki`](https://koigonapisa.bg/popravki). |
 
 ## How it works
 

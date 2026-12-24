@@ -47,12 +47,9 @@ top-10 report needs two lawyer confirmations per item).
      checks and the same register step as a signed file (docs/research-lawyer-auth.md §5). A
      returning lawyer uses „Вход с КЕП“ on /za-yuristi. Shown only when the gateway is set up
      (docs/runbook-kep-gateway.md).
-   - **Email (fallback).** We email a link (valid 24 hours). The link opens a page with one
-     button (a POST, so mail scanners that open links change nothing). The button only tells the
-     team: an email proves access to a mailbox, not who holds a register number. A maintainer
-     checks (§3); on approval the waiting answer is filed and the lawyer gets a sign-in link
-     (7 days) that signs them in for 180 days.
-5. From then on an answer is one click: it is filed at once.
+   There is no email route (docs/ACCOUNTS.md): a lawyer is verified only with a КЕП.
+5. From then on an answer is one click: it is filed at once. The КЕП sign-in also makes (or
+   joins) an account, to which the lawyer can add a passkey (docs/ACCOUNTS.md).
 
 ## 2. When a finding is „Потвърдено от юрист“
 
@@ -88,7 +85,7 @@ cases (`pipeline/tests/fixtures/lawyers/cases.json`).
 
 A lawyer gives a register and the number it lists them under:
 
-| route | register | check with a КЕП | check with email |
+| route | register | check with a КЕП | (email route: removed) |
 |---|---|---|---|
 | `advocate` | Единен регистър на адвокатите, Висш адвокатски съвет (bar-register.bg) | site, at sign-in | maintainer |
 | `magistrate` | Висш съдебен съвет | maintainer | maintainer |
@@ -136,7 +133,7 @@ A lawyer gives a register and the number it lists them under:
 
   The file goes to its own route, `POST /api/lawyer/kep` (same origin only; the body is read with
   a 5 MB + 64 KB cap before parsing), so server actions keep Next's 1 MB limit. Rate limits for
-  the sign-in (КЕП and email) count by the address the Azure ingress appended to
+  the КЕП sign-in count by the address the Azure ingress appended to
   X-Forwarded-For (the last entry), which a client can't forge.
 
   From the certificate the site reads only the holder's name, the fuller of CN and givenName +
@@ -166,17 +163,14 @@ A lawyer gives a register and the number it lists them under:
   maintainer check below, with the КЕП's name and the register's answer, and the answer waits
   sealed in the approval link.
 
-- **Maintainer check** (the email path, and every КЕП sign-in the register did not confirm):
+- **Maintainer check** (every КЕП sign-in the register did not confirm):
   the team gets a private email with the details and an approval link; a number already
   verified for someone else is flagged in the subject and the text. The maintainer looks the
   person up in the public register and confirms with the lawyer through the contact details the
-  register lists, then opens the link, enters the address they confirmed that way (optional)
-  and presses „Да, вписан е“. The site files the public `lawyer-registry` issue (`by:
-  maintainer`, the pseudonym, the route, `holder` for a КЕП, the name if opted in), files the
-  answer that waited, and sends the sign-in link only to the address the maintainer entered,
-  never to the one typed in the form.
-- **The email path can't claim a verified number.** For a number already in the registry the
-  form and the email link answer „Влезте с КЕП“ and send nothing.
+  register lists, then opens the link and presses „Да, вписан е“. The site files the public
+  `lawyer-registry` issue (`by: maintainer`, the pseudonym, the route, `holder` for a КЕП, the
+  name if opted in) and files the answer that waited. Nothing is mailed to the lawyer: they sign
+  in again with the same КЕП, which the holder key now recognises.
 - **No CI check counts.** `by: register` (a typed name and number that CI found in the register)
   proves nobody's identity: the site no longer files it, and `collect-reviews` counts only
   `by: maintainer` and `by: kep`. A verdict counts only for an id in that registry.
@@ -210,9 +204,9 @@ token (`GITHUB_REVIEW_TOKEN`, as the open review form does), and the daily
 - **Fingerprint:** each verdict carries the hash the AI review uses (the citing text on the day,
   the target's versions, kind and target). When the export's reading changes, the verdict stops
   counting and the finding comes back to the queue.
-- **Sessions** are sealed with the purpose `session-v2`: sessions opened by the email link before
+- **Sessions** are account sessions (`kn_session`, purpose `account-v1`, docs/ACCOUNTS.md); before that, sessions sealed `session-v2` (and those opened by the email link before
   this rule (when it signed in before any check) no longer open.
-- **Tokens:** the email link, the approval link, the КЕП statement's token, its browser binding
+- **Tokens:** the approval link, the КЕП statement's token, its browser binding
   and the session cookie are AES-256-GCM sealed with `LAWYER_SECRET`, each with its purpose and
   expiry, so the personal data in them is unreadable in logs and can't be forged.
 
@@ -226,14 +220,13 @@ Nothing new on Azure beyond settings on the existing container app. Three things
    az containerapp secret set -g koigonapisa -n koigonapisa --secrets lawyer-secret="$(openssl rand -hex 32)"
    az containerapp update -g koigonapisa -n koigonapisa --set-env-vars LAWYER_SECRET=secretref:lawyer-secret
    ```
-2. **Email** (for the team's notices, and for lawyers who choose the email link) through Amazon SES (the SDK the review form already uses): verify the sending
+2. **Email** (for the team's notices only) through Amazon SES (the SDK the review form already uses): verify the sending
    domain or address in SES (eu-central-1), create an IAM user limited to `ses:SendEmail`, and
    set on the container app:
    `SES_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` (as secrets), `LAWYER_MAIL_FROM`
    (e.g. `koigonapisa.bg <yuristi@koigonapisa.bg>`), `REVIEW_NOTIFY_TO` (the team mailbox that
    receives the private details and the approval links). In the SES sandbox, verify the team
-   mailbox: the КЕП sign-in then works fully, since it emails only the team. Lift the sandbox
-   only for the email fallback (lawyers' own addresses).
+   mailbox: the КЕП sign-in emails only the team, so the sandbox is enough.
 3. **Repository variable `REVIEW_BOT_LOGIN`**: the GitHub login that owns
    `GITHUB_REVIEW_TOKEN` (today the issues of /pregled come from `bobikenobi12`, which is the
    default). The token needs Issues: read and write on this repository, as now.

@@ -27,8 +27,8 @@ const BUTTON =
 /**
  * „Вярно / Невярно / Не мога да преценя“ with an optional note and legal reading. Without a
  * session (`signedIn` unset) it also asks who the lawyer is; they prove it with a КЕП-signed
- * statement (step 2, KepStep), or, behind „Нямате КЕП?“, with the email link; the answer waits
- * for either. The form checks itself before sending (the same parser as the server): nothing is
+ * statement (step 2, KepStep) or with a card through the КЕП gateway; the answer waits for
+ * either. There is no email route. The form checks itself before sending (the same parser as the server): nothing is
  * sent while a field is wrong, a summary at the top lists what to fix and the first wrong field
  * takes the focus. The server checks again and decides whether the answer is a third reviewer's.
  */
@@ -76,20 +76,6 @@ export function LawyerVerifyForm({
     return (
       <div role="status" className="mc-panel p-6">
         <p>{t("proofHints.card")}</p>
-      </div>
-    );
-  }
-  if (state.status === "use-kep") {
-    return (
-      <div role="status" className="mc-panel p-6">
-        <p>{t("useKep")}</p>
-      </div>
-    );
-  }
-  if (state.status === "check-email") {
-    return (
-      <div role="status" className="mc-panel p-6">
-        <p>{t("checkEmail", { email: state.email })}</p>
       </div>
     );
   }
@@ -145,9 +131,7 @@ function VerdictFields({
 }) {
   const t = useTranslations("lawyers");
   const [errors, setErrors] = useState<LawyerErrors>(serverErrors);
-  const [how, setHow] = useState<Proof>(
-    values.how === "email" ? "email" : values.how === "kep" || !card ? "kep" : "card",
-  );
+  const [how, setHow] = useState<Proof>(values.how === "kep" || !card ? "kep" : "card");
   const [route, setRoute] = useState(values.route ?? "");
   const showEmail = emailNeeded(how, route);
 
@@ -278,7 +262,7 @@ function VerdictFields({
             <p className={hint}>{t("identityLede")}</p>
           </div>
           <input type="hidden" name="how" value={how} />
-          {card && how !== "email" ? (
+          {card ? (
             <fieldset>
               <legend className="text-[14px] font-medium">{t("proofTitle")}</legend>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -329,7 +313,7 @@ function VerdictFields({
               <div>
                 <Label htmlFor="email">{t("email")}</Label>
                 <Input id="email" name="email" type="email" defaultValue={values.email} maxLength={LAWYER_LIMITS.email} autoComplete="email" required aria-invalid={errors.email ? true : undefined} aria-describedby={`email-hint${errors.email ? " email-err" : ""}`} className="mt-1.5" />
-                <p id="email-hint" className={hint}>{how === "email" ? t("emailHintLink") : t("emailHint")}</p>
+                <p id="email-hint" className={hint}>{t("emailHint")}</p>
                 {err("email")}
               </div>
             ) : null}
@@ -360,16 +344,11 @@ function VerdictFields({
       </div>
 
       <div>
-        {signedIn || how === "card" ? null : <p className="mb-3 text-[13px] text-text-secondary">{how === "kep" ? t("kepNext") : t("emailNext")}</p>}
+        {signedIn || how === "card" ? null : <p className="mb-3 text-[13px] text-text-secondary">{t("kepNext")}</p>}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <button type="submit" disabled={pending} className={BUTTON}>
-            {pending ? t("submitting") : signedIn || how === "email" ? t("submit") : how === "card" ? t("submitCard") : t("submitKep")}
+            {pending ? t("submitting") : signedIn ? t("submit") : how === "card" ? t("submitCard") : t("submitKep")}
           </button>
-          {signedIn ? null : (
-            <button type="button" onClick={() => setHow(how === "email" ? (card ? "card" : "kep") : "email")} className="mc-link text-[13px] text-text-secondary hover:text-text-primary">
-              {how === "email" ? t("withKep") : t("noKep")}
-            </button>
-          )}
         </div>
       </div>
     </form>

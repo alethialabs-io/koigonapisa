@@ -99,7 +99,7 @@ describe("the card route, first time: the gateway's answer, the register, the wa
     expect(jar.has("kn_kep")).toBe(true);
     const r = await submitCardKep(form({ s, a }));
     expect(r).toMatchObject({ status: "filed", id: lawyerId("advocate", "1100012345", SECRET), verified: true });
-    expect(jar.has("kn_lawyer")).toBe(true);
+    expect(jar.has("kn_session")).toBe(true);
     expect(jar.has("kn_kep")).toBe(false);
     const issues = files("issue");
     expect(issues.some((i) => i.labels.includes("lawyer-registry") && i.body.includes('"by": "kep"'))).toBe(true);
@@ -117,7 +117,7 @@ describe("the card route, first time: the gateway's answer, the register, the wa
     expect(await submitCardKep(form({ s, a }))).toEqual({ status: "expired" });
     jar.set("kn_kep", bind);
     expect(await submitCardKep(form({ s, a }))).toEqual({ status: "refused", reason: "replay" });
-    expect(jar.has("kn_lawyer")).toBe(false);
+    expect(jar.has("kn_session")).toBe(false);
   });
 
   it("another browser (no cookie, or another code's): refused, nothing filed", async () => {
@@ -147,21 +147,21 @@ describe("the card route, first time: the gateway's answer, the register, the wa
       expect(await submitCardKep(form({ s: two.s, a }))).toEqual({ status: "expired" });
     }
     expect(await submitCardKep(form({ s: two.a, a: two.a }))).toEqual({ status: "expired" });
-    expect(jar.has("kn_lawyer")).toBe(false);
+    expect(jar.has("kn_session")).toBe(false);
   });
 
   it("no certificate at the gateway: the reason, no session", async () => {
     const { submitCardKep } = await import("@/lib/lawyer-flow");
     const { s, a } = await throughGateway(identity, "");
     expect(await submitCardKep(form({ s, a }))).toEqual({ status: "refused", reason: "no-certificate" });
-    expect(jar.has("kn_lawyer")).toBe(false);
+    expect(jar.has("kn_session")).toBe(false);
   });
 
   it("a name that is not the certificate's: refused", async () => {
     const { submitCardKep } = await import("@/lib/lawyer-flow");
     const { s, a } = await throughGateway({ ...identity, name: "Борис Иванов Петров" });
     expect(await submitCardKep(form({ s, a }))).toEqual({ status: "refused", reason: "name-mismatch" });
-    expect(jar.has("kn_lawyer")).toBe(false);
+    expect(jar.has("kn_session")).toBe(false);
   });
 
   it("not configured: no gateway secret, or the same as the lawyer secret", async () => {
@@ -180,7 +180,7 @@ describe("the card route, returning: „Вход с КЕП“ with no form", () 
     const { submitCardKep } = await import("@/lib/lawyer-flow");
     const { s, a } = await throughGateway(undefined);
     expect(await submitCardKep(form({ s, a }))).toEqual({ status: "filed", id: RETURNING, verified: true });
-    expect(jar.has("kn_lawyer")).toBe(true);
+    expect(jar.has("kn_session")).toBe(true);
     delete registry[RETURNING];
   });
 
@@ -192,7 +192,7 @@ describe("the card route, returning: „Вход с КЕП“ with no form", () 
     delete registry[RETURNING];
     t = await throughGateway(undefined);
     expect(await submitCardKep(form(t))).toEqual({ status: "unknown" });
-    expect(jar.has("kn_lawyer")).toBe(false);
+    expect(jar.has("kn_session")).toBe(false);
   });
 });
 
@@ -211,7 +211,7 @@ describe("the main site's return route", () => {
     const ok = await post(body, { origin: "https://kep.example.invalid" });
     expect(ok.status).toBe(303);
     expect(ok.headers.get("location")).toMatch(/^\/za-yuristi\/vhod\?k=/);
-    expect(jar.has("kn_lawyer")).toBe(true);
+    expect(jar.has("kn_session")).toBe(true);
   });
 
   it("an X-Forwarded-Client-Cert header sent to the main site counts for nothing", async () => {
@@ -221,7 +221,7 @@ describe("the main site's return route", () => {
     expect(res.status).toBe(303);
     const k = new URL(res.headers.get("location")!, "https://x.invalid").searchParams.get("k")!;
     expect(unseal(k, "kep-result", lawyerSecret()!)).toEqual({ status: "expired" });
-    expect(jar.has("kn_lawyer")).toBe(false);
+    expect(jar.has("kn_session")).toBe(false);
   });
 
   it("too large, or not a form: refused before parsing", async () => {

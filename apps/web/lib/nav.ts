@@ -37,6 +37,8 @@ export const PLACES: Place[] = [
   { key: "review", href: "/pregled" },
   { key: "join", href: "/vklyuchete-se" },
   { key: "support", href: "/podkrepa" },
+  // accounts (lib/accounts.ts): footer only, no clutter in the bar
+  { key: "account", href: "/profil", also: ["/vhod"] },
 ];
 
 export function places(filter: (p: Place) => boolean = () => true): Place[] {

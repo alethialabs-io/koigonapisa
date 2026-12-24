@@ -15,17 +15,19 @@ import {
   registryIssue,
   verdictIssue,
   type IdentityInput,
+  type Route,
   type VerdictInput,
   type VerdictRecord,
 } from "./lawyer";
 import { randomBytes } from "node:crypto";
+import { accountOfHolder, signInLawyer } from "./accounts";
 import { findingFingerprint, lawyerId, personKey, lawyerSecret, same, seal, unseal } from "./lawyer-crypto";
 import { TLS_REQUEST_TTL, gatewayOrigin, gatewaySecret, gatewayUrl, isToken, readAssertion } from "./kep-tls";
 import { REGISTRY, decisionFor } from "./lawyer-data";
 import { KEP_MAX_BYTES, NonceLedger, verifyKep, type KepFailure, type TrustedList } from "./lawyer-kep";
 import { namesMatch } from "./lawyer-names";
 import { lookupRoute, registerLookup, type RegisterAnswer } from "./lawyer-register";
-import { bindKep, boundKep, startSession, unbindKep, type ApproveToken, type KepToken } from "./lawyer-session";
+import { bindKep, boundKep, unbindKep, type ApproveToken, type KepToken } from "./lawyer-session";
 import { fileIssue, issuesConfigured, mailConfigured, sendMail, teamAddresses } from "./lawyer-transport";
 import { ingressClient } from "./rate-limit";
 import { createRateLimiter } from "./review";
@@ -233,7 +235,7 @@ async function finishKep(
       await askMaintainer({ id, holder, identity, verdict, certName: result.name, tsp: result.tsp, answer, taken: Boolean(stored) }, secret);
       return { status: "pending", email: Boolean(identity.email) };
     }
-    await startSession({ id, route: identity.route }, secret);
+    await signInLawyer({ id, route: identity.route, ...(holder ? { holder } : {}) }, secret);
     if (outcome === "listed") {
       await fileIssue(
         registryIssue({ v: 1, id, route: identity.route, by: "kep", ...(holder ? { holder } : {}), ...(identity.publicName ? { name: identity.name } : {}) }, SITE_URL),
@@ -299,10 +301,15 @@ export async function submitCardKep(form: FormData): Promise<KepState> {
   const person = answer.serial ? personKey(answer.serial, answer.name, secret) : undefined;
 
   if (!state.identity) {
-    // a returning lawyer: the registry knows this holder under a number
-    const found = person ? Object.entries(REGISTRY).find(([, l]) => !l.revoked && l.holder !== undefined && same(l.holder, person)) : undefined;
+    // a returning lawyer: an account this КЕП holder linked, or the registry knows the holder
+    if (!person) return { status: "unknown" };
+    const linked = (await accountOfHolder(person))?.lawyer;
+    const found: [string, { route: Route }] | undefined =
+      linked?.holder !== undefined && same(linked.holder, person) && !REGISTRY[linked.id]?.revoked
+        ? [linked.id, linked]
+        : Object.entries(REGISTRY).find(([, l]) => !l.revoked && l.holder !== undefined && same(l.holder, person));
     if (!found) return { status: "unknown" };
-    await startSession({ id: found[0], route: found[1].route }, secret);
+    await signInLawyer({ id: found[0], route: found[1].route, holder: person }, secret);
     return { status: "filed", id: found[0], verified: true };
   }
   const { identity, verdict } = state;

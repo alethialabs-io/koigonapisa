@@ -133,8 +133,9 @@ describe("the form", () => {
     expect(r.ok && r.how).toBe("kep");
     expect(r.ok && r.identity?.email).toBeUndefined();
     expect(parseLawyerForm(form({ ...verdict, ...id, how: "kep", email: "nope" }), true).ok).toBe(false);
-    // without a КЕП the email link needs an address
-    expect(parseLawyerForm(form({ ...verdict, ...id, how: "email" }), true)).toMatchObject({ ok: false, errors: { email: expect.any(String) } });
+    // there is no email route: whatever `how` says, it is a КЕП (a file, or a card)
+    expect(parseLawyerForm(form({ ...verdict, ...id, how: "email" }), true)).toMatchObject({ ok: true, how: "kep" });
+    expect(parseLawyerForm(form({ ...verdict, ...id, how: "card" }), true)).toMatchObject({ ok: true, how: "card" });
   });
 
   it("with a КЕП, asks for an email only where no register can be looked up", () => {
@@ -146,7 +147,7 @@ describe("the form", () => {
     expect(parseLawyerForm(form({ ...verdict, ...id, route: "academic", email: "a@example.bg" }), true).ok).toBe(true);
     expect(emailNeeded("kep", "advocate")).toBe(false);
     expect(emailNeeded("kep", "magistrate")).toBe(true);
-    expect(emailNeeded("email", "advocate")).toBe(true);
+    expect(emailNeeded("card", "advocate")).toBe(false);
   });
 
   it("focuses the first refused field in the order of the form, not of the errors", () => {

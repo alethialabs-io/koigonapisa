@@ -151,7 +151,9 @@ if (engine === "ours") {
     fx.add(d.id, d.text);
     n++;
   }
+  // FlexSearch 0.7 exports asynchronously, key by key: wait for the callbacks to settle.
   fx.export((_k, v) => (bytes += v ? Buffer.byteLength(v) : 0));
+  await new Promise((r) => setTimeout(r, 2000));
   run = (q) => fx.search(qStems(q).join(" "), { limit: 20, suggest: true }).length;
 } else throw new Error(`unknown engine ${engine}`);
 

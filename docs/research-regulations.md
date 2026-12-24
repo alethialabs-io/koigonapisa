@@ -369,7 +369,7 @@ index.
 
 ## Wave 1b: the held-back правилници (24.12.2026)
 
-Wave 1 held back 27 of the 43. Wave 1b goes after them under the same gates: the 10 % bar on
+Wave 1 held back 25 of the 43. Wave 1b goes after them under the same gates: the 10 % bar on
 failed steps, a precision sample of the new acts, a review of their findings against ДВ (AI
 verdicts lift to „Вероятно“ only), the curated headline unchanged, anything doubtful held.
 

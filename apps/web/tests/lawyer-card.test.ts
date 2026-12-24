@@ -72,7 +72,7 @@ const files = (kind: string) =>
     .map((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")));
 
 const identity = { name: "Анна Петрова Иванова", route: "advocate" as const, number: "1100012345", publicName: false, consent: true as const };
-const verdict = { finding: "f-1", verdict: "confirm" as const, conflict: false };
+const verdict = { finding: "f-1", verdict: "confirm" as const, note: undefined, conflict: false };
 
 /** Step 1 and the gateway's step 2: what the gateway's page posts back. */
 async function throughGateway(id: typeof identity | undefined, xfcc: string | undefined = XFCC): Promise<{ s: string; a: string }> {

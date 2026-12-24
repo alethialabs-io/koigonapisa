@@ -25,7 +25,7 @@ import { REGISTRY, decisionFor } from "./lawyer-data";
 import { KEP_MAX_BYTES, NonceLedger, verifyKep, type KepFailure, type TrustedList } from "./lawyer-kep";
 import { namesMatch } from "./lawyer-names";
 import { lookupRoute, registerLookup, type RegisterAnswer } from "./lawyer-register";
-import { boundKep, startSession, unbindKep, type ApproveToken, type KepToken } from "./lawyer-session";
+import { bindKep, boundKep, startSession, unbindKep, type ApproveToken, type KepToken } from "./lawyer-session";
 import { fileIssue, issuesConfigured, mailConfigured, sendMail, teamAddresses } from "./lawyer-transport";
 import { ingressClient } from "./rate-limit";
 import { createRateLimiter } from "./review";

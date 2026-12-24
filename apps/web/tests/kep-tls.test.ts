@@ -199,8 +199,8 @@ describe("the gateway", () => {
   });
 
   it("the gateway's secret: 32+ characters, never the lawyer secret", () => {
-    expect(gatewaySecret({ KEP_GATEWAY_SECRET: "short" } as NodeJS.ProcessEnv)).toBeUndefined();
-    expect(gatewaySecret({ KEP_GATEWAY_SECRET: SECRET, LAWYER_SECRET: SECRET } as NodeJS.ProcessEnv)).toBeUndefined();
-    expect(gatewaySecret({ KEP_GATEWAY_SECRET: SECRET } as NodeJS.ProcessEnv)).toBe(SECRET);
+    expect(gatewaySecret({ KEP_GATEWAY_SECRET: "short" } as unknown as NodeJS.ProcessEnv)).toBeUndefined();
+    expect(gatewaySecret({ KEP_GATEWAY_SECRET: SECRET, LAWYER_SECRET: SECRET } as unknown as NodeJS.ProcessEnv)).toBeUndefined();
+    expect(gatewaySecret({ KEP_GATEWAY_SECRET: SECRET } as unknown as NodeJS.ProcessEnv)).toBe(SECRET);
   });
 });

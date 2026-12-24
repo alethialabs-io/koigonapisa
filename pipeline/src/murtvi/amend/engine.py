@@ -2777,6 +2777,21 @@ class ActState:
 
     def _replace_heading(self, op: AmendOp, change: Change, step: Step, payload: list[str]) -> None:
         """ "Наименованието на глава трета се изменя така: „…“" / "Заглавието на чл. 5 …"."""
+        if (
+            len(op.targets) == 1
+            and len(payload) == 2
+            and op.targets[0]
+            and op.targets[0][-1].t in ("chapter", "section", "part", "division")
+            and re.match(
+                r"^„\s*(?:Глава|Раздел|Част|Дял)\s+\S+(?:\s+„[а-я]“)?\s*$", payload[0].strip()
+            )
+            and "„" not in payload[1].strip()[:1]
+            and "“" in payload[1]
+        ):
+            # "Наименованието на раздел I от глава втора се изменя така: / „Раздел I /
+            # Взаимодействие за защита, …“." (ДВ бр. 74/2024, § 6 on ППЗЗДН): the heading's
+            # designator on a line of its own, then its title
+            payload = ["„" + payload[1].strip()]
         if len(op.targets) != 1 or len(payload) != 1:
             raise StepError("heading replacement needs one unit and one line of new text")
         n = self.live(op.targets[0])

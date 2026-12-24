@@ -279,5 +279,27 @@
   "title": "Решение № 6288 от 31 юли 2001 г. по административно дело № 1062 от 2001 г.",
   "kind": "ks",
   "from": "the Върховен административен съд's ruling on the ППЗВВ: its title, operative part and signature read from the page image of p. 41 (a scan without a text layer) and checked word by word against it (regs wave 1c); the reasons left out"
+ },
+ "2001-019-pms48-ppzsp.txt": {
+  "issue": "бр. 19/2001",
+  "idFileAtt": 135970,
+  "sha256": "b5e5e40b528b23680d27fbb732a08023912c6f4d6c02397f2384e2c9cc570c9d",
+  "pages": [
+   8,
+   9
+  ],
+  "title": "Постановление № 48 от 23 февруари 2001 г. за изменение на Правилника за прилагане на Закона за социално подпомагане, приет с Постановление № 243 на Министерския съвет от 1998 г.",
+  "from": "read from the page images of pp. 8–9 (the issue is a scan without a text layer) and checked word by word against them (regs wave 1c); „В чл. 15, ал. 10 се изменя така:“ as printed"
+ },
+ "2001-097-pms251-ppzsp.txt": {
+  "issue": "бр. 97/2001",
+  "idFileAtt": 139121,
+  "sha256": "963f793bafb0e1c2eb8079278c39a529cc1d82b25cf507909857e9ed9510c80f",
+  "pages": [
+   7,
+   8
+  ],
+  "title": "Постановление № 251 от 5 ноември 2001 г. за изменение и допълнение на Правилника за прилагане на Закона за социално подпомагане, приет с Постановление № 243 на Министерския съвет от 1998 г.",
+  "from": "read from the page images of pp. 7–8 (the issue is a scan without a text layer; its OCR reads „§“ as „5“ or „8“ and „т.“ as „г.“) and checked word by word against them (regs wave 1c); ДВ's “…“ quotes set as „…“; the stray closing quote after § 23 (… „от същия закон.““) kept as printed"
  }
 }

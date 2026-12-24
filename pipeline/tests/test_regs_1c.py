@@ -376,3 +376,13 @@ def test_an_issue_explained_without_being_applied() -> None:
     c = dc.Cutter(Reader(), {"ППЗВВ": [why]})  # type: ignore[arg-type]
     r = c.build({**_ppzvv(), "noteIssues": [[75, 1999], [100, 2000]]})
     assert r.status == "ok" and r.explained == [why] and r.amendments == []
+
+
+def test_every_hand_checked_decree_passes_its_checks() -> None:
+    from murtvi.bulk.pre2003 import hand_texts
+
+    hand = Path(__file__).resolve().parents[2] / "data" / "dvpdf" / "hand"
+    mats = [m for hs in hand_texts(hand).values() for m in dc.hand_materials(hs)]
+    assert len(mats) >= 4
+    for m in mats:
+        assert dc.check(m.lines, amending=True, signed=m.signed, kind=m.kind) == [], m.act

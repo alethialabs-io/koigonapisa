@@ -197,3 +197,28 @@ def test_a_heading_replaced_with_its_designator_on_a_line_of_its_own() -> None:
     )  # fmt: skip
     live = {s: x[-1].node for s, x in c.history.versions.items() if x[-1].node is not None}
     assert live["glava-2/razdel-1"].heading == "Взаимодействие за защита на пострадалите"
+
+
+def test_a_chapter_replaced_with_articles_named_that_never_were() -> None:
+    """ДВ бр. 74/2024, § 14 on ППЗЗДН: „Глава трета „Финансиране …“ с чл. 11 – 26 се изменя
+    така:“ where the правилник's глава трета ends with чл. 13: the chapter and its articles
+    give way to the new text."""
+    base = ["ЗАКОН", "за примерните препратки", "Глава първа", "ОБЩИ ПОЛОЖЕНИЯ",
+            "Чл. 1. Законът урежда реда.", "Глава втора", "ФИНАНСИРАНЕ",
+            "Чл. 2. Финансирането е годишно.", "Чл. 3. Конкурсът се обявява.",
+            "Глава трета", "ЗАКЛЮЧИТЕЛНИ", "Чл. 4. Контролът е на министъра.",
+            "Законът е приет от ХХХVIII Народно събрание на 27 ноември 1997 г."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "§ 1. Глава втора „Финансиране“ с чл. 2 – 5 се изменя така:", "„Глава втора",
+           "Финансиране на програмите", "Чл. 2. Програмите се финансират от бюджета.“",
+           "Законът е приет от 38-о Народно събрание на 15 декември 1998 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 117, "1997-12-10"), base),
+        amendments=[(src("zid-1998", 153, "1998-12-30", "Закон за изменение и допълнение на "
+                         "Закона за примерните препратки"), zid)],
+    )  # fmt: skip
+    live = {s: x[-1].node for s, x in c.history.versions.items() if x[-1].node is not None}
+    assert live["chl-2"].text == "Програмите се финансират от бюджета."
+    assert c.history.versions["chl-3"][-1].stop is not None  # gone with the old chapter
+    assert live["chl-4"].text == "Контролът е на министъра."

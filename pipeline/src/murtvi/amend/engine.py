@@ -2461,6 +2461,26 @@ class ActState:
             return
         if not op.targets:
             raise StepError("no target unit")
+        if (
+            op.note is None
+            and len(op.targets) > 2
+            and len(op.targets[0]) >= 1
+            and op.targets[0][-1].t in ("chapter", "section")
+            and self.live(op.targets[0]) is not None
+            and all(len(t) == 1 and t[0].t == "art" for t in op.targets[1:])
+            and any(self.live(t) is None for t in op.targets[1:])
+        ):
+            # "Глава трета „Финансиране …“ с чл. 11 – 26 се изменя така:" (ДВ бр. 74/2024, §
+            # 14 on ППЗЗДН), where чл. 25 and 26 were never made: the heading with the
+            # articles from the first to the last that exist, as "Глава втора се изменя така"
+            arts = sorted(op.targets[1:], key=order_key)
+            step.warnings.append(
+                "articles named with the heading that do not exist: "
+                + ", ".join(path_slug(t) for t in arts if self.live(t) is None)
+            )
+            op = replace(op, targets=[op.targets[0], arts[0], arts[-1]], note="whole heading")
+            self._replace_whole_heading(op, change, step, self._payload(op))
+            return
         for t in op.targets:
             if (
                 (n := self.get(t)) is not None

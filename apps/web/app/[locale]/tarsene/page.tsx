@@ -69,7 +69,7 @@ export default async function SearchPage({ params, searchParams }: { params: Par
               {r.within ? (
                 <>
                   {t("within", { short: r.within.short })}{" "}
-                  <Link href={href(q.split(/\s+/).filter((w) => w.toLocaleLowerCase("bg") !== r.within!.short.toLocaleLowerCase("bg")).join(" "))} className="mc-link">
+                  <Link prefetch={false} href={href(q.split(/\s+/).filter((w) => w.toLocaleLowerCase("bg") !== r.within!.short.toLocaleLowerCase("bg")).join(" "))} className="mc-link">
                     {t("everywhere")}
                   </Link>
                 </>
@@ -82,13 +82,13 @@ export default async function SearchPage({ params, searchParams }: { params: Par
               <p className="t-body">{t("none", { q })}</p>
               {r.suggestion ? (
                 <p className="mt-2 t-body">
-                  <Link href={href(r.suggestion)} className="mc-link font-medium">{t("didYouMean", { q: r.suggestion })}</Link>
+                  <Link href={href(r.suggestion)} prefetch={false} className="mc-link font-medium">{t("didYouMean", { q: r.suggestion })}</Link>
                 </p>
               ) : null}
               <p className="mt-3 flex flex-wrap items-center gap-1.5 t-label text-text-secondary">
                 {t("try")}
                 {EXAMPLES.map((e) => (
-                  <Link key={e} href={href(e)} className="ui-btn font-normal">{e}</Link>
+                  <Link key={e} href={href(e)} prefetch={false} className="ui-btn font-normal">{e}</Link>
                 ))}
               </p>
             </div>
@@ -152,7 +152,7 @@ export default async function SearchPage({ params, searchParams }: { params: Par
               {r.partial ? <p className="mt-1 text-[13px] text-text-secondary">{t("partial")}</p> : null}
               {r.suggestion && page === 1 ? (
                 <p className="mt-1 text-[13px]">
-                  <Link href={href(r.suggestion)} className="mc-link">{t("didYouMean", { q: r.suggestion })}</Link>
+                  <Link href={href(r.suggestion)} prefetch={false} className="mc-link">{t("didYouMean", { q: r.suggestion })}</Link>
                 </p>
               ) : null}
               <ol className="mt-1 divide-y divide-border-faint border-y border-border">

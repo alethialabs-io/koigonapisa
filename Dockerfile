@@ -18,6 +18,9 @@ RUN pnpm install --frozen-lockfile --filter web...
 ENV NEXT_OUTPUT=standalone NEXT_TELEMETRY_DISABLED=1 MURTVI_CACHE_DIR=/repo/.store-cache
 ARG NEXT_PUBLIC_SITE_URL=https://zakon.alethialabs.io
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+# The forum (docs/FORUM.md) is off unless the build says `on` (repository variable FORUM).
+ARG NEXT_PUBLIC_FORUM=off
+ENV NEXT_PUBLIC_FORUM=$NEXT_PUBLIC_FORUM
 RUN pnpm --filter web build
 # PDF.js for the КЕП sign-in (lib/lawyer-kep.ts runs it in a worker thread, resolved from the
 # server's working directory): only the two files it loads, dereferenced from pnpm's store.

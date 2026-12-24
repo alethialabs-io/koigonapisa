@@ -39,6 +39,8 @@ export const PLACES: Place[] = [
   { key: "support", href: "/podkrepa" },
   // accounts (lib/accounts.ts): footer only, no clutter in the bar
   { key: "account", href: "/profil", also: ["/vhod"] },
+  // the forum (lib/forum.ts), only when it is switched on at build time
+  ...(process.env.NEXT_PUBLIC_FORUM === "on" ? [{ key: "forum", href: "/forum" }] : []),
 ];
 
 export function places(filter: (p: Place) => boolean = () => true): Place[] {

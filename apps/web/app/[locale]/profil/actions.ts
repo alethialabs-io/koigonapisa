@@ -4,7 +4,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { deleteAccount, endSession } from "@/lib/accounts";
+import { deleteAccount, endSession, setDisplayName } from "@/lib/accounts";
+import { DisplayName } from "@/lib/forum";
 
 /** „Изход“: the session cookie goes; nothing else changes. */
 export async function signOutAccount(): Promise<void> {
@@ -17,4 +18,13 @@ export async function deleteMyAccount(form: FormData): Promise<void> {
   if (form.get("confirm") !== "on") redirect("/profil");
   await deleteAccount();
   redirect("/vhod?deleted=1");
+}
+
+/** The name shown in the forum instead of the pseudonym; empty, or „Махнете“, removes it. */
+export async function saveName(form: FormData): Promise<void> {
+  const raw = form.get("remove") === "1" ? "" : String(form.get("name") ?? "");
+  const parsed = raw.trim() ? DisplayName.safeParse(raw) : undefined;
+  if (parsed && !parsed.success) redirect("/profil?e=name");
+  await setDisplayName(parsed?.data);
+  redirect("/profil");
 }

@@ -42,7 +42,9 @@ jobs:
           context: .
           push: true
           tags: ${{ env.IMAGE }}:${{ github.sha }},${{ env.IMAGE }}:latest
-          build-args: NEXT_PUBLIC_SITE_URL=${{ vars.SITE_URL || 'https://zakon.alethialabs.io' }}
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ vars.SITE_URL || 'https://zakon.alethialabs.io' }}
+            NEXT_PUBLIC_FORUM=${{ vars.FORUM || 'off' }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Smoke-test the image

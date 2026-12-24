@@ -54,6 +54,8 @@ export interface Account {
   created: string;
   passkeys: Passkey[];
   lawyer?: LawyerLink;
+  /** A name the holder chose to show in the forum instead of the pseudonym (opt-in). */
+  name?: string;
 }
 
 export interface AccountSession {
@@ -303,5 +305,24 @@ export async function deleteAccount(): Promise<boolean> {
     await s.del(accountKey(id), got.sha, "account: deleted");
   }
   await endSession();
+  return true;
+}
+
+/** Sets (or, with undefined, removes) the name shown instead of the pseudonym. */
+export async function setDisplayName(name: string | undefined): Promise<boolean> {
+  const s = store();
+  const id = (await accountSession())?.a;
+  if (!s || !isAccountId(id)) return false;
+  await update<Account>(
+    s,
+    accountKey(id),
+    (cur) => {
+      if (!cur) return undefined;
+      const { name: _old, ...rest } = cur;
+      void _old;
+      return name ? { ...rest, name } : rest;
+    },
+    "account: name",
+  );
   return true;
 }

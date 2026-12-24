@@ -8,7 +8,8 @@ import { PasskeyButton } from "@/components/account/passkey-button";
 import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { accountSession, currentAccount } from "@/lib/accounts";
-import { deleteMyAccount, signOutAccount } from "./actions";
+import { deleteMyAccount, saveName, signOutAccount } from "./actions";
+import { forumOn } from "@/lib/forum";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,20 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
           <div className="mt-3">
             <PasskeyButton kind="add" label={t("add")} next="/profil" />
           </div>
+        </section>
+      ) : null}
+
+      {session.a && forumOn() ? (
+        <section className="mt-10 max-w-2xl">
+          <h2 className="text-[15px] font-medium">{t("nameTitle")}</h2>
+          <p className="mt-1 text-[13px] text-text-secondary">{t("nameLede", { id: session.a })}</p>
+          <form action={saveName} className="mt-3 flex flex-wrap items-center gap-2">
+            <input name="name" defaultValue={account?.name ?? ""} maxLength={40} aria-label={t("nameTitle")} className="h-9 w-64 rounded-md border border-input bg-transparent px-3 text-[14px]" />
+            <button type="submit" className="ui-btn ui-btn--secondary">{t("nameSave")}</button>
+            {account?.name ? (
+              <button type="submit" name="remove" value="1" className="mc-link text-[13px]">{t("nameRemove")}</button>
+            ) : null}
+          </form>
         </section>
       ) : null}
 

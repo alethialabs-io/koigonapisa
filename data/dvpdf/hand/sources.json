@@ -301,5 +301,29 @@
   ],
   "title": "Постановление № 251 от 5 ноември 2001 г. за изменение и допълнение на Правилника за прилагане на Закона за социално подпомагане, приет с Постановление № 243 на Министерския съвет от 1998 г.",
   "from": "read from the page images of pp. 7–8 (the issue is a scan without a text layer; its OCR reads „§“ as „5“ or „8“ and „т.“ as „г.“) and checked word by word against them (regs wave 1c); ДВ's “…“ quotes set as „…“; the stray closing quote after § 23 (… „от същия закон.““) kept as printed"
+ },
+ "2001-042-pms101-ppzp.txt": {
+  "issue": "бр. 42/2001",
+  "idFileAtt": 136120,
+  "sha256": "26c21527e8059822ad15c1eb7f5d6c91a830f85f852830856f2a30ffa1c37e2d",
+  "pages": [
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "title": "Постановление № 101 от 18 април 2001 г. за изменение и допълнение на Правилника за прилагане на Закона за пътищата, приет с Постановление № 245 на Министерския съвет от 2000 г.",
+  "from": "read from the page images of pp. 27–31 (the issue is a scan; its text layer is not the text) and checked word by word against them (regs wave 1c); one paragraph a line; „ал.1“ set as „ал. 1“, ДВ's “…“ quotes as „…“; „на Изпълнителна агенция „Пътища““ (чл. 87, ал. 2) as printed"
+ },
+ "2001-062-pms179-ppzp.txt": {
+  "issue": "бр. 62/2001",
+  "idFileAtt": 136505,
+  "sha256": "942a940daef9c3fb5c0c84e77927dc8b4d2f456f8f354d8d4bab2f48854bc470",
+  "pages": [
+   25
+  ],
+  "title": "Постановление № 179 от 4 юли 2001 г. за приемане на Наредба за специално ползване на пътищата",
+  "from": "the decree, to its signatures, read from the page image of p. 25 (a scan without a text layer) and checked word by word against it (regs wave 1c); its Параграф единствен amends the ППЗП; the Наредба it adopts, printed after the signatures, left out (not an act of this recipe)"
  }
 }

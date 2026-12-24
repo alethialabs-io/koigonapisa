@@ -445,3 +445,31 @@ cutter finds no block in such an issue (it opens on a УКАЗ), so a decree cut
 base after the adopting decree's signatures, each pre-2003 amending decree between its heading
 and its signatures, and the batch's PDF path for `kind: pravilnik`. ППЗСПЗЗ (бр. 34/1991) is a
 scan and stays out (no OCR guessing).
+
+**Results.** Release **export-2026-12-19-51541196143** (scale run 51541196143, data/export.json
+on this branch). Of wave 1's 25 held-back правилници (6 over the bar, 7 after review, 3 history notes, 9
+before 2003):
+
+| | |
+|---|---:|
+| published now (automatic, capped „За проверка“, AI verdicts lift to „Вероятно“) | 15 |
+| still held: ППЗАДС (555 of 1,802 steps failed, mostly its forms; a unit under a § outside any zone) | 1 |
+| still held: promulgated before 2003 (decree cutter not written) | 9 |
+
+The 15: ППЗДП, ППЗЕИ, ППЗЗДет, ППЗЗДН, ППЗТМТМ (were over the bar); ППЗФИ, ППЗРР, ППЗФВС,
+ППЗМСИП, ППЗЕКПСОИТДУ, ППЗНИ, ППЗЧРБ (were review holds); ППЗДАНС, ППЗДФИ, ППЗОВСРБ (were
+history-note holds); with wave 1's 16, **31 правилници за прилагане** are published. Each is under the 10 % bar (largest share: ППЗЗДет 25 of 284 before
+superseded steps; 34 AI steps applied). They publish **30 findings**: 20 „Вероятно“ by AI
+verdict, 3 that hold but stay „За проверка“ (a range member or an AI-written unit), 7 unsettled
+(spent transitional rules); 28 false findings are out of the counts, the rest of wave 1b's 39
+false ones are gone with the rebuild fixes.
+
+**Against main** (export-2026-12-19-51279880278): the curated headline is unchanged (proven 0,
+probable 190, signal 106, 49 acts, 62,542 references; inScope, outside and wholeAct too; failed
+steps 936 → 935, a curated law's heading now applied). No existing act's findings change.
+Automatic: 307 → 322 acts, probable 410 → 430, signal 192 → 202, references 92,437 → 98,974.
+
+**Precision sample** (scale run 51562592038, seed 20261224, the 15 new правилници, pool finer
+plus all others): **11 of 11** finer and **19 of 19** others are what the finding says, read
+against the ДВ lines; 7 of the 30 cite, in a spent transitional rule, a unit repealed later
+(literally true, left „За проверка“).

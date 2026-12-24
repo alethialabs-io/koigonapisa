@@ -74,23 +74,24 @@ typos.
 
 Measured by `.github/workflows/search-bench.yml` (`apps/web/bench/search-engines.ts`): every
 engine gets the same documents (every searchable unit, the stemmed text of all its versions), the
-same queries (the golden set's 61) and a V8 heap limit; GitHub Actions runner, 24 December 2026.
+same queries (the golden set's 61 at the time, the last word completed as in a search box) and a V8 heap limit; GitHub Actions runner, 24 December 2026.
 
 | Engine | heap limit | build | index | heap after GC | peak RSS | p50 | p95 | queries answered |
 |---|---|---|---|---|---|---|---|---|
-| **ours** (on disk) | 256 MB | 13 s | 271 MB on disk (texts included) | **24 MB** | 514 MB | 1.8 ms | 5.8 ms | **54/61** |
-| ours | 1 GB | 13 s | 271 MB | 35 MB | 495 MB | 1.8 ms | 8.8 ms | 54/61 |
-| SQLite FTS5 (`node:sqlite`) | 1 GB | 18 s | 169 MB (no texts to show) | 10 MB | 425 MB | 0.03 ms | 6.7 ms | 26/61 |
-| MiniSearch 7 | 1 GB | 23 s | 63 MB serialised | 455 MB | 1 202 MB | 8.3 ms | 380 ms | 36/61 |
+| **ours** (on disk) | 256 MB | 23 s | 272 MB on disk (texts included) | **27 MB** | 490 MB | 3.0 ms | 9.7 ms | **54/61** |
+| ours | 1 GB | 23 s | 272 MB | 38 MB | 524 MB | 2.7 ms | 9.6 ms | 54/61 |
+| SQLite FTS5 (`node:sqlite`) | 1 GB | 30 s | 169 MB (no texts to show) | 10 MB | 393 MB | 0.09 ms | 12 ms | 26/61 |
+| MiniSearch 7 | 1 GB | 36 s | 63 MB serialised | 455 MB | 1 199 MB | 11 ms | 544 ms | 36/61 |
 | Orama 3 | 1 GB | – | – | out of memory | – | – | – | – |
-| Orama 3 | 6 GB | 31 s | 416 MB serialised | 1 545 MB | 2 864 MB | 39 ms | 47 900 ms | 53/61 |
-| FlexSearch 0.7 | 1 GB | 24 s | – | 596 MB | 1 033 MB | 0.2 ms | 36 ms | 44/61 |
+| Orama 3 | 6 GB | 49 s | 416 MB serialised | 1 547 MB | 2 807 MB | 60 ms | 71 s | 53/61 |
+| FlexSearch 0.7 | 1 GB | 38 s | 169 MB exported | 593 MB | 1 622 MB | 0.3 ms | 63 ms | 44/61 |
 
 289 213 documents (every searchable unit of 356 acts). Peak RSS includes reading the export's
 acts, which every engine does once. „Queries answered“ counts golden queries with at least one
 result; the others are citations and act names, which only ours reads — FTS5, MiniSearch and
 FlexSearch get the same stemmed words and still miss the typos and Latin spellings. Run
-[51487096856](https://github.com/alethialabs-io/koigonapisa/actions/runs/51487096856).
+[51490686476](https://github.com/alethialabs-io/koigonapisa/actions/runs/51490686476); an earlier run on a
+faster runner ([51487096856](https://github.com/alethialabs-io/koigonapisa/actions/runs/51487096856)) gave the same order with every time about a third lower (ours: build 13 s, p95 5.8 ms).
 
 - **Ours** (`lib/search-disk.ts`): the inverted index the site already had (#137), extended. On
   disk, so the heap holds only the dictionary; the build is part of the data layer's one pass.
@@ -101,7 +102,7 @@ FlexSearch get the same stemmed words and still miss the typos and Latin spellin
   be our code around it, plus a second store of the texts and an experimental Node API.
 - **MiniSearch, Orama, FlexSearch**: in memory. They hold the whole corpus's postings (and
   MiniSearch and Orama their documents) on the heap the pages need, rebuilt or deserialised at
-  every start; with the site's 1 GB heap Orama runs out of memory, and MiniSearch and FlexSearch would take half of it (455–596 MB kept after GC) before the first page is drawn; their p95 on our queries is 36–380 ms. Their typo and prefix features are
+  every start; with the site's 1 GB heap Orama runs out of memory, and MiniSearch and FlexSearch would take half of it (455–593 MB kept after GC) before the first page is drawn; their p95 on our queries is 63–544 ms. Their typo and prefix features are
   what we added in ~200 lines.
 - **Meilisearch, Typesense, Tantivy (as a server)**: a second process or container, its own
   memory (Meilisearch maps the index and wants more RAM than the container has to spare), an
@@ -113,16 +114,16 @@ So we kept the lightest engine that meets the bar: ours, on disk, no dependency.
 
 ## Quality: the golden set
 
-`apps/web/tests/fixtures/search-golden.json`: 61 queries people type — citations (20), abbreviations
-(9), typos (6), transliteration (6), nicknames (7), full text (10), as you type (3) — each with what
+`apps/web/tests/fixtures/search-golden.json`: 62 queries people type — citations (20), abbreviations
+(9), typos (6), transliteration (6), nicknames (7), full text (11), as you type (3) — each with what
 must come first (the jump, the first act, an act among the first hits, the suggestion).
 `tests/search-golden.test.ts` runs them on the certified export in CI (`web.yml`, every push), with
 the warm-path latency: p95 under 100 ms. A case is skipped only when an act it names is not in the
 export.
 
 On the certified export (356 acts, run [51487257482](https://github.com/alethialabs-io/koigonapisa/actions/runs/51487257482)):
-**61 of 61 pass**; the whole engine (all four groups, the ranked-list cache off) answers in
-6.8 ms at the median and 20.4 ms at p95 over 122 queries (each query plain and as typed).
+**all pass**; the whole engine (all four groups, the ranked-list cache off) answers in
+7–9 ms at the median and 20–50 ms at p95 over every query plain and as typed (runner to runner).
 On the site's one vCPU expect about twice that.
 
 ## API

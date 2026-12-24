@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Alethia Labs
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { Search } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container, JsonLd, TierMark } from "@/components/marks";
+import { HomeSearch } from "@/components/search/home-search";
 import { Link } from "@/i18n/navigation";
 import { actHeadline, indexHeadline } from "@/lib/buckets";
 import { brokenAge } from "@/lib/broken-age";
@@ -79,14 +79,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         {t("figure", { count: head.defects })} <span className="text-text-tertiary">{t("figureActs", { count: index.totals.acts })}</span>
       </h1>
 
-      <form action="/tarsene" method="get" role="search" className="mt-4 flex max-w-3xl gap-2">
-        <label className="relative flex-1">
-          <span className="sr-only">{ts("title")}</span>
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" aria-hidden="true" />
-          <input type="search" name="q" maxLength={200} placeholder={t("searchPlaceholder")} className="ui-input ui-input--lg w-full pl-10" />
-        </label>
-        <button type="submit" className="ui-btn ui-btn--primary ui-btn--lg">{ts("submit")}</button>
-      </form>
+      <HomeSearch label={ts("title")} placeholder={t("searchPlaceholder")} submit={ts("submit")} />
       <p className="mt-2 hidden t-meta text-text-tertiary sm:block">
         {t("searchHint")} <kbd>⌘K</kbd>
       </p>

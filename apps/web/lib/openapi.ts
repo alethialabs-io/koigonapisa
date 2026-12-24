@@ -175,14 +175,39 @@ export function openApi(siteUrl: string, demo: boolean) {
       "/api/v1/search": {
         get: {
           operationId: "search",
-          summary: "Full-text search over every version of every provision",
-          description: "Bulgarian light stemming (articles, plurals, final vowels); every term must match. A query that reads as a citation of a covered act also returns `jump`. `historic` marks hits whose words occur only in a version not in force on the dataset date.",
+          summary: "The site's search engine: citation jump, acts, problems and full text",
+          description:
+            "One query, four groups (docs/SEARCH.md). `jump`: the provision a citation names, typed in any order or spelling („чл. 189з ЗДвП“, „189з здвп“, „ЗДвП 189з ал. 2“, „§ 5 ПЗР ЗППЦК“, „chl 45 zzd“); `exact` is false when the act lacks that provision and the jump goes to the closest one above it. `acts`: by abbreviation, title or nickname, with typos and in Latin letters. `findings`: the problems of the cited provision or act, or whose explanation has the words. `hits`: BM25 over the stemmed text of every version of every provision; `marks` are [start, end) offsets of the matched words in `snippet`; `historic` marks hits whose words occur only in a version not in force on the dataset date. `understood` is the query transliterated from Latin letters, `suggestion` a spelling that finds more, `within` the act a query was limited to when it starts or ends with its abbreviation. Groups other than `hits` come with the first page only.",
           parameters: [
-            { name: "q", in: "query", required: true, schema: { type: "string", maxLength: 200 }, example: "срок за обжалване" },
-            { name: "limit", in: "query", required: false, schema: { type: "integer", minimum: 1, maximum: 100 } },
+            { name: "q", in: "query", required: true, schema: { type: "string", maxLength: 200 }, example: "189з здвп" },
+            { name: "limit", in: "query", required: false, schema: { type: "integer", minimum: 1, maximum: 100, default: 20 } },
             { name: "offset", in: "query", required: false, schema: { type: "integer", minimum: 0 } },
+            { name: "page", in: "query", required: false, schema: { type: "integer", minimum: 1 }, description: "Instead of offset: (page − 1) × limit." },
+            { name: "mode", in: "query", required: false, schema: { type: "string", enum: ["instant"] }, description: "Search as you type: complete the last word, five hits by default." },
           ],
-          responses: { "200": json({ type: "object", required: ["query", "hits", "total"], properties: { query: { type: "string" }, total: { type: "integer" }, jump: { type: "object" }, hits: { type: "array", items: { type: "object" } } } }, "Search result") },
+          responses: {
+            "200": json(
+              {
+                type: "object",
+                required: ["query", "acts", "provisions", "findings", "hits", "total"],
+                properties: {
+                  query: { type: "string" },
+                  understood: { type: "string" },
+                  top: { type: "string", enum: ["jump", "act"] },
+                  jump: { type: "object", properties: { act: { type: "string" }, slug: { type: "string" }, label: { type: "string" }, exact: { type: "boolean" }, url: { type: "string" } } },
+                  within: { type: "object" },
+                  acts: { type: "array", items: { type: "object" } },
+                  provisions: { type: "array", items: { type: "object" } },
+                  findings: { type: "array", items: { type: "object" } },
+                  total: { type: "integer" },
+                  partial: { type: "boolean" },
+                  suggestion: { type: "string" },
+                  hits: { type: "array", items: { type: "object", properties: { act: { type: "string" }, slug: { type: "string" }, label: { type: "string" }, snippet: { type: "string" }, marks: { type: "array", items: { type: "array", items: { type: "integer" } } }, historic: { type: "boolean" }, url: { type: "string" } } } },
+                },
+              },
+              "Search result",
+            ),
+          },
         },
       },
       "/api/v1/graph.json": { get: { operationId: "getGraph", summary: "Citation graph", responses: { "200": json(schema("Graph"), "Graph") } } },

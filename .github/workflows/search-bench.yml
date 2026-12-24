@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+# The search engines we weighed (docs/SEARCH.md „Engine choice“) on the certified export: ours
+# (lib/search-disk.ts), SQLite FTS5 (node:sqlite, built into Node), MiniSearch, Orama and
+# FlexSearch, fed the same stemmed documents. Build time, index size, heap, peak RSS and query
+# latency go to the job summary. The JavaScript engines are installed here only, never in the
+# site's lockfile. Measures, never deploys.
+name: search-bench
+on:
+  workflow_dispatch:
+  push:
+    paths: ["apps/web/bench/search-engines.ts", ".github/workflows/search-bench.yml"]
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: The certified export (a release asset named by data/export.json)
+        run: python3 scripts/export-store.py fetch
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: The engines under comparison (not dependencies of the site)
+        run: npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/engines" minisearch@7 @orama/orama@3 flexsearch@0.7
+      - name: Measure
+        working-directory: apps/web
+        env:
+          ENGINES_DIR: ${{ runner.temp }}/engines
+        run: |
+          jiti=$(find ../../node_modules/.pnpm -path '*/node_modules/jiti/lib/jiti-cli.mjs' | head -1)
+          run() { # engine, V8 heap limit in MB
+            NODE_OPTIONS="--expose-gc --max-old-space-size=$2" node --no-warnings "$jiti" bench/search-engines.ts "$1" | tee -a "$RUNNER_TEMP/bench.jsonl" \
+              | jq -r --arg h "$2" '"| \(.engine) | \($h) | \(.docs) | \(.buildSeconds) | \(.indexMB) | \(.heapAfterGcMB) | \(.maxRssMB) | \(.p50) | \(.p95) | \(.answered)/\(.queries) |"' >> "$RUNNER_TEMP/rows.md" \
+              || echo "| $1 | $2 | failed (out of memory or error) | | | | | | | |" >> "$RUNNER_TEMP/rows.md"
+          }
+          run ours 1024
+          run ours 256
+          run fts5 1024
+          run minisearch 1024
+          run minisearch 6144
+          run orama 1024
+          run orama 6144
+          run flexsearch 1024
+          run flexsearch 6144
+          {
+            echo "### Search engines on the certified export"
+            echo
+            echo "| engine | heap limit MB | documents | build s | index MB | heap after GC MB | peak RSS MB | p50 ms | p95 ms | queries answered |"
+            echo "|---|---|---|---|---|---|---|---|---|---|"
+            cat "$RUNNER_TEMP/rows.md"
+          } | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,13 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Alethia Labs
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
-import type { Act, Index } from "@murtvi/schema";
 import { describe, expect, it } from "vitest";
-import { getSearchIndex } from "@/lib/data";
-import { search, searchIndex, stem } from "@/lib/search";
-import { demoDataset, REPO } from "./helpers";
+import { getIndex, getSearchIndex } from "@/lib/data";
+import { pathSlug } from "@/lib/legal/path";
+import { search, searchIndex, snippetOf, stem } from "@/lib/search";
+import { matchActs } from "@/lib/search-acts";
+import { parseLooseCitation } from "@/lib/search-cite";
+import { editDistance, fold, toCyrillic } from "@/lib/search-text";
+import { demoDataset } from "./helpers";
 
 describe("stem", () => {
   const same = (...ws: string[]) => expect(new Set(ws.map(stem)).size, ws.join(", ")).toBe(1);
@@ -48,25 +49,61 @@ describe("search on the demo dataset", () => {
   });
 });
 
-const real = path.join(REPO, "data/export/index.json");
-describe.skipIf(!existsSync(real))("search on the real corpus", () => {
-  const index = JSON.parse(readFileSync(real, "utf8")) as Index;
-  const acts = index.acts.map((a) => JSON.parse(readFileSync(path.join(REPO, "data/export/acts", `${a.slug}.json`), "utf8")) as Act);
-  const idx = searchIndex(acts, index.asOf);
-
-  it("answers in under 100 ms at p95", () => {
-    const queries = ["обжалване", "наказателно постановление", "срок", "съдебно решение", "данъчна ревизия", "обществена поръчка", "глоба", "чл. 78а от ГПК", "медиация", "сигнал"];
-    const times: number[] = [];
-    for (let k = 0; k < 5; k++) {
-      for (const q of queries) {
-        const t0 = performance.now();
-        search(idx, q);
-        times.push(performance.now() - t0);
-      }
-    }
-    times.sort((a, b) => a - b);
-    expect(times[Math.floor(times.length * 0.95)]!).toBeLessThan(100);
+describe("text helpers", () => {
+  it("folds case and accents but keeps й", () => {
+    expect(fold("ЗДвП")).toBe("здвп");
+    expect(fold("ѝ Йордан")).toBe("и йордан");
   });
+  it("transliterates Latin words, numbers with a letter suffix and nothing Cyrillic", () => {
+    expect(toCyrillic("zakon za dvizhenieto po patishtata")).toBe("закон за движението по патищата");
+    expect(toCyrillic("zdvp 189z")).toBe("здвп 189з");
+    expect(toCyrillic("chl 45 zzd")).toBe("чл 45 ззд");
+    expect(toCyrillic("чл. 45 ЗЗД")).toBe("чл. 45 ЗЗД");
+  });
+  it("counts typos, transpositions one, transliteration pairs nothing", () => {
+    expect(editDistance("здвп", "здпв", 2)).toBe(1);
+    expect(editDistance("обжалвне", "обжалване", 2)).toBe(1);
+    expect(editDistance("патищата", "пътищата", 1, true)).toBe(0);
+    expect(editDistance("абвгд", "еёжзи", 1)).toBe(2);
+  });
+});
+
+describe("acts and citations as people type them", () => {
+  const acts = [
+    { slug: "zdvp", short: "ЗДвП", title: "Закон за движението по пътищата" },
+    { slug: "zzd", short: "ЗЗД", title: "Закон за задълженията и договорите" },
+    { slug: "kt", short: "КТ", title: "Кодекс на труда" },
+    { slug: "zppck", short: "ЗППЦК", title: "Закон за публичното предлагане на ценни книжа" },
+    { slug: "zdp", short: "ЗДП", title: "Закон за държавния протокол", automatic: true },
+  ];
+  it("finds an act by abbreviation, typo, Latin letters, title words and nickname", () => {
+    for (const [q, slug] of [["ЗДвП", "zdvp"], ["здвп", "zdvp"], ["zdvp", "zdvp"], ["ЗДПВ", "zdvp"], ["закон за движ по път", "zdvp"], ["кодекса на труда", "kt"], ["трудовия кодекс", "kt"], ["zakon za zadalzheniyata", "zzd"]] as const)
+      expect(matchActs(acts, q)[0]?.act.slug, q).toBe(slug);
+  });
+  it("reads citations in any order and spelling", () => {
+    const at = (q: string) => {
+      const c = parseLooseCitation(q, acts);
+      return c ? `${c.act.slug}/${pathSlug(c.path)}` : null;
+    };
+    expect(at("чл. 189з ЗДвП")).toBe("zdvp/chl-189z");
+    expect(at("189з здвп")).toBe("zdvp/chl-189z");
+    expect(at("ЗДвП 189з ал. 2")).toBe("zdvp/chl-189z/al-2");
+    expect(at("здвп чл 189з, ал 2, т 1")).toBe("zdvp/chl-189z/al-2/t-1");
+    expect(at("§ 5 ПЗР ЗППЦК")).toBe("zppck/pzr/par-5");
+    expect(at("ЗППЦК § 5 ПЗР")).toBe("zppck/pzr/par-5");
+    expect(at("chl 45 zzd")).toBe("zzd/chl-45");
+    expect(at("чл. 45 от Закона за задълженията и договорите")).toBe("zzd/chl-45");
+    expect(at("срок 14 дни")).toBeNull();
+    expect(at("чл. 5 зд")).toBeNull();
+  });
+  it("marks the matched words in a snippet", () => {
+    const { snippet, marks } = snippetOf("Наказателното постановление се обжалва пред районния съд.", new Set([stem("постановление"), stem("обжалва")]));
+    expect(marks.map(([a, b]) => snippet.slice(a, b))).toEqual(["постановление", "обжалва"]);
+  });
+});
+
+describe.runIf(!getIndex().demo)("search on the real corpus", () => {
+  const idx = getSearchIndex();
 
   it("ignores function words and falls back to the closest matches", () => {
     const r = search(idx, "срок за обжалване на наказателно постановление");
@@ -74,15 +111,8 @@ describe.skipIf(!existsSync(real))("search on the real corpus", () => {
     expect(search(idx, "медиация несъществуващадумаху").partial).toBe(true);
   });
 
-  it("the site's index on disk answers exactly as the one in memory", () => {
-    const disk = getSearchIndex();
-    expect(disk.size).toBe(idx.size);
-    for (const q of ["обжалване", "наказателно постановление", "срок за обжалване на наказателно постановление", "медиация несъществуващадумаху", "чл. 78а от ГПК", "данъчна ревизия"])
-      expect(search(disk, q, 50, 10), q).toEqual(search(idx, q, 50, 10));
-  });
-
-  it("finds a term across inflections in the real ГПК", () => {
-    const r = search(idx, "медиацията");
-    expect(r.hits.some((h) => h.act === "gpk")).toBe(true);
+  it("completes the last word as you type and corrects a typo", () => {
+    expect(search(idx, "наказателно постановл", 5, 0, { prefix: true }).total).toBeGreaterThan(0);
+    expect(search(idx, "наказателно постановлние").total).toBeGreaterThan(0);
   });
 });

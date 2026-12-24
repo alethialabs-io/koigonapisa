@@ -473,3 +473,67 @@ Automatic: 307 → 322 acts, probable 410 → 430, signal 192 → 202, reference
 plus all others): **11 of 11** finer and **19 of 19** others are what the finding says, read
 against the ДВ lines; 7 of the 30 cite, in a spent transitional rule, a unit repealed later
 (literally true, left „За проверка“).
+
+## Wave 1c: the правилници before 2003 (24.12.2026)
+
+Wave 1b left 10 правилници held: 9 promulgated before 2003, whose base is only in the issue
+PDF, and ППЗАДС. Wave 1c writes the decree cutter and brings in those that pass the same gates
+as waves 1 and 1b: under 10 % failed steps, every finding read against ДВ before release (AI
+verdicts lift to „Вероятно“ only, never „Потвърдено от юрист“), the curated headline
+unchanged, anything doubtful held.
+
+**The decree cutter** (`pipeline/src/murtvi/bulk/decrees.py`, `bulk regs-pre2003`, scale job
+`regs-pre2003`; texts in `data/dvpdf/regs`, manifest `data/bulk/regs-pre2003.json`). A decree
+is cut from its heading („ПОСТАНОВЛЕНИЕ № 168“ / „ОТ 16 АВГУСТ 1999 Г.“ / its title) to the
+next material of the issue (the next decree, решение, наредба with its title, a ministry's
+section, „МИНИСТЕРСТВА И ДРУГИ ВЕДОМСТВА“); an adopting decree runs on past its signatures
+over the act it adopts, so the base reads as ДВ's HTML prints a правилник since 2003. Its
+lines are set as the HTML sets them („МИНИСТЕРСКИЯТ СЪВЕТ“ / „ПОСТАНОВИ:“, each signature on
+a line of its own, a § cited at a line break joined to its sentence, the closing ornament
+dropped). A form's „Р Е Ш Е Н И Е № ……“ ends nothing. An amending issue of the history
+notes before 2003 is read for the decrees whose title, or one of whose §§, amends the act
+(„§ 6. В Правилника за прилагане на Закона за ветераните от войните, приет … се правят
+следните изменения:“, ДВ бр. 112/1999; a list of acts under „… се заменят … навсякъде в
+следните актове:“, бр. 14/2000). A cut is used only when its articles run 1, 2, 3, … and its
+§§ do so in each zone (the decree's own provisions and the adopted act's numbered apart), the
+Prime Minister's signature is in it and, for a base, every annex its text names is in it;
+otherwise the column order is tried, then the act is held. An amending issue that cannot be
+read holds the act back.
+
+**Scans.** Most issues of 2001 and бр. 99/1994 have no text layer. No OCR text is used: the
+decrees and ВАС rulings on the правилници were read from the page images (scale runs
+51609513095, 51631852121, 51636306217, `job=pre2003`, `show` with `ocr=true` for the page
+images) and set in `data/dvpdf/hand` with `sources.json`, checked word by word against them,
+as for the laws of #138: ПМС № 169/2001 and ВАС Решение № 6288/2001 (ППЗВВ, бр. 61 and
+73/2001), ПМС № 48 and 251/2001 (ППЗСП, бр. 19 and 97/2001), ПМС № 101 and 179/2001 (ППЗП,
+бр. 42 and 62/2001; five pages for the new глава шеста of ПМС № 101).
+
+**The regs index** (`bulk regs-index`, data/bulk/regs-wave1.jsonl rewritten), general fixes,
+each with a test (`pipeline/tests/test_regs_1c.py`):
+
+- a правилник keeps the name its law had when it was amended: the law's census names and
+  former titles count (`lawNames`; ДВ бр. 47/2012 amends the „Правилника за прилагане на
+  Закона за тютюна и тютюневите изделия“, the law renamed by бр. 28/2016): 9 of ППЗТТСТИ's
+  11 unexplained issues explained, and its amending decrees' name is a form of the act;
+- a misprinted decree year with the act's own promulgation in the note („приет с
+  Постановление № 240 … от 2006 г. (обн., ДВ, бр. 84 от 1996 г.; …)“, ПМС № 260/2008 on the
+  ППЗОЗЗ);
+- a law's name ДВ misspells, like the law's (ratio ≥ 0.93) when no law of the census has that
+  name („Закона за семейните помощи за деца“, ВАС Решение № 12921/2014 on the ППЗСПД; „…
+  социалното подпомагане“, ПМС № 98/2000 and 267/2005 on the ППЗСП); a name ends with its
+  sentence („… за деца. Осъжда …“) or at „, изменен с“ / „в редакцията“ (ВАС Решение №
+  11553/2023 on the ППЗЛОД);
+- a decree for every act of the Council at once („В нормативните актове на Министерския
+  съвет: 1. Думите „министърът на земеделието и горите“ … се заменят …“, ПМС № 168/2007 и
+  194/2008, data/bulk/regs-blanket.yaml) explains that issue of a decree-adopted act's note;
+  it is not applied (it names no unit);
+- one more note misprint read against ДВ (data/bulk/regs-note-errors.yaml): ППЗЗКИ „бр. 6 и
+  56 от 2006 г.“ for бр. 6/2004 and 56/2006 in one note;
+- an issue before 2003 explained without being applied (data/bulk/regs-pre2003-explained.yaml):
+  the ППЗСП correction of бр. 100/2000 reads words of чл. 15, which ПМС № 183/2002 replaced
+  whole.
+
+The misspelt-name rule also finds, for ППЗРАСРБ (published since wave 1), ВАС Решение №
+8060/2025 (ДВ бр. 16/2026, idMat=241090): „Отменя чл. 59 от Правилника за прилагане на Закона
+за развитие на академичния състав на Република България, приет с ПМС № 202 от 10.09.2010 г.“
+(the law is „… в Република България“); read on dv.parliament.bg, it is now in the recipe.

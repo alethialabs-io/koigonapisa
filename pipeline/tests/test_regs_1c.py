@@ -386,3 +386,14 @@ def test_every_hand_checked_decree_passes_its_checks() -> None:
     assert len(mats) >= 4
     for m in mats:
         assert dc.check(m.lines, amending=True, signed=m.signed, kind=m.kind) == [], m.act
+
+
+def test_an_articles_number_is_not_a_paragraph_sign_read_as_a_digit() -> None:
+    """ДВ бр. 42/2001, ПМС № 101/2001 on the ППЗП: after „§ 7. Създава се глава шеста:“ the
+    new „Чл. 58. Дейностите …“ is an article; „5“ is no § sign read as a digit there."""
+    from murtvi.amend.ocr import repair
+
+    lines = ["§ 7. Създава се глава шеста:", "„Чл. 57. Дейностите се финансират.",
+             "Чл. 58. Дейностите, свързани с изграждането, се финансират.“",
+             "58. Постановлението влиза в сила."]  # fmt: skip
+    assert repair(lines) == [*lines[:3], "§ 8. Постановлението влиза в сила."]

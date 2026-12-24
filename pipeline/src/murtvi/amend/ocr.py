@@ -74,6 +74,7 @@ def repair_line(line: str) -> str:
 #: the number the act's own §§ have reached
 _SEC_SIGN_RE = re.compile(r"(?:(?<=^)|(?<=[.;:“”]\s))[568]\s?(\d{1,3})\.\s*(?=[А-Я„])")
 _SEC_RE = re.compile(r"^§\s*(\d+)\.")
+_DESIGNATOR_BEFORE_RE = re.compile(r"(?:\b[Чч]л|\bал|\bт|§)\.\s*$")
 
 
 def _sections(lines: list[str]) -> list[str]:
@@ -86,8 +87,13 @@ def _sections(lines: list[str]) -> list[str]:
             if (m := _SEC_RE.match(rest)) is not None:
                 last = int(m.group(1))
             hit = next(
-                (h for h in _SEC_SIGN_RE.finditer(rest) if int(h.group(1)) == last + 1), None
-            )
+                (h for h in _SEC_SIGN_RE.finditer(rest)
+                 if int(h.group(1)) == last + 1
+                 # an article's number, not a § sign: „Чл. 58. Дейностите …“ after „§ 7.
+                 # Създава се глава шеста:“ (ДВ бр. 42/2001, ПМС № 101/2001 on the ППЗП)
+                 and not _DESIGNATOR_BEFORE_RE.search(rest[: h.start()])),
+                None,
+            )  # fmt: skip
             if hit is None or last == 0:
                 out.append(rest)
                 break

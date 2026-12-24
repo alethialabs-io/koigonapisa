@@ -449,6 +449,8 @@ def add_regs(
                     + (" Its base and its amending decrees before 2003 are cut from the issue "
                        "PDFs by the decree cutter (data/bulk/regs-pre2003.json)."
                        if cut is not None else "")
+                    + "".join(f" Issue бр. {x['issue']} ({x['material']}): {x['why']}"
+                              for x in (cut or {}).get("explained") or [])
                     + blank
                 ),
             },

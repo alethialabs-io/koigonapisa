@@ -622,7 +622,9 @@ def regs_pre2003(
     rd = pre.Reader(fx, issues_mod.load(issues_file), text_of=issue_text,
                     text_columns=lambda p: issue_text(p, columns=True), log=typer.echo,
                     known=known, hand=pre.hand_texts(repo_data / "dvpdf" / "hand"))  # fmt: skip
-    cutter = dc.Cutter(rd)
+    ex_path = repo_data / "bulk" / "regs-pre2003-explained.yaml"
+    explained = (yaml.safe_load(ex_path.read_text("utf-8")) or {}) if ex_path.exists() else {}
+    cutter = dc.Cutter(rd, explained)
     results = []
     for e in todo:
         r = cutter.build(e)

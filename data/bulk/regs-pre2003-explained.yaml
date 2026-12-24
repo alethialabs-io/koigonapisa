@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: CC0-1.0
+#
+# Issues before 2003 of a правилник's history notes, read against ДВ, that the decree cutter
+# (bulk regs-pre2003, docs/research-regulations.md „Wave 1c“) takes as explained without
+# applying them, each with the evidence. Key: the census short name.
+ППЗСП:
+  - issue: 100/2000
+    material: Поправка на Министерския съвет в Постановление № 250 от 2000 г.
+    why: >-
+      the correction („в § 1 от Постановление № 250 от 2000 г. … (ДВ, бр. 98 от 2000 г.): в ал.
+      8, 9 и 10 на чл. 15 думата “комисия” да се чете “агенция”“, ДВ бр. 100/2000, неофициален
+      раздел) reads words of чл. 15, which ПМС № 183/2002 (ДВ бр. 81/2002, § 1: „Член 15 се
+      изменя така:“) replaced whole; not applied, it changes nothing after 2002.

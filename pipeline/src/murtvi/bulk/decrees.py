@@ -336,14 +336,21 @@ class Result:
     amendments: list[dict[str, Any]] = field(default_factory=list)
     unresolved: list[tuple[int, int]] = field(default_factory=list)
     problems: dict[str, list[str]] = field(default_factory=dict)
+    #: issues of its notes explained and not applied (data/bulk/regs-pre2003-explained.yaml)
+    explained: list[dict[str, Any]] = field(default_factory=list)
 
 
 class Cutter:
     """The decrees of the issues a правилник's history notes name, read once each."""
 
-    def __init__(self, rd: pre.Reader) -> None:
+    def __init__(
+        self, rd: pre.Reader, explained: dict[str, list[dict[str, Any]]] | None = None
+    ) -> None:
         self.rd = rd
         self.texts: dict[str, str] = {}
+        #: by short name: issues of a правилник's notes read against ДВ and explained without
+        #: being applied, each with the evidence (data/bulk/regs-pre2003-explained.yaml)
+        self.explained = explained or {}
 
     def decrees(self, ip: pre.IssuePdf, v: int = 0) -> tuple[list[str], set[str], list[Material]]:
         if ip.sha256 and (hand := self.rd.hand.get(ip.sha256)):
@@ -417,7 +424,11 @@ class Cutter:
         res.problems.clear()
         res.base = {"pdf": self.keep(ip, base[0], base[1], columns=base[2])}
         todo = sorted((tuple(i) for i in e.get("noteIssues") or []), key=lambda i: (i[1], i[0]))
+        known = {str(x["issue"]): x for x in self.explained.get(e["short"], [])}
         for an, ay in [i for i in todo if i[1] <= 2002 and (i[1], i[0]) > (y, n)]:
+            if (x := known.get(f"{an}/{ay}")) is not None:
+                res.explained.append(x)
+                continue
             aip = self.rd.issue(an, ay)
             if not self.readable(aip):
                 res.unresolved.append((an, ay))

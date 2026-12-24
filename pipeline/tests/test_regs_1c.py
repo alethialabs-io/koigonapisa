@@ -349,3 +349,30 @@ def test_the_hand_checked_decrees_and_rulings_pass_their_checks() -> None:
     vas = next(m for a, m in mats.items() if a.startswith("Решение № 6288"))
     assert vas.kind == "ks" and dc.amends(vas, vas.lines, vv)
     assert dc.check(vas.lines, amending=True, signed=vas.signed, kind="ks") == []
+
+
+def test_an_issue_explained_without_being_applied() -> None:
+    """data/bulk/regs-pre2003-explained.yaml: ДВ бр. 100/2000 corrects words of чл. 15 of the
+    ППЗСП that ПМС № 183/2002 replaced whole; the cutter does not read that issue."""
+    from murtvi.bulk.pre2003 import IssuePdf
+
+    class Reader:
+        def __init__(self) -> None:
+            self.hand: dict[str, Any] = {}
+            self.pdfs: dict[Any, Any] = {}
+
+        def issue(self, n: int, y: int) -> IssuePdf:
+            assert (n, y) == (75, 1999), "only the base is read"
+            return IssuePdf(n, y, "1999-08-24", 1, 2, "x", text_layer=True)
+
+        def variants(self, ip: IssuePdf) -> int:
+            return 1
+
+        def _get(self, ip: IssuePdf, v: int) -> tuple[list[str], set[str], list[Any]]:
+            raw = _raw(ISSUE)
+            return raw, vocabulary(raw), []
+
+    why = {"issue": "100/2000", "material": "Поправка", "why": "superseded"}
+    c = dc.Cutter(Reader(), {"ППЗВВ": [why]})  # type: ignore[arg-type]
+    r = c.build({**_ppzvv(), "noteIssues": [[75, 1999], [100, 2000]]})
+    assert r.status == "ok" and r.explained == [why] and r.amendments == []

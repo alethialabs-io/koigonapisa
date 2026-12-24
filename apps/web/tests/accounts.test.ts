@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Alethia Labs
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -226,7 +226,7 @@ describe("accounts: the lawyer link comes only from a КЕП sign-in", () => {
     const { account } = await signUp();
     const { signInLawyer, accountSession, accountOfHolder } = await A();
     const s = await signInLawyer({ id: "L-1111111111", route: "notary", holder: "H-1111111111111111" }, SECRET, account);
-    expect(s).toEqual({ a: account, l: "L-1111111111", r: "notary" });
+    expect(s).toEqual({ a: account, g: 1, l: "L-1111111111", r: "notary" });
     expect(await accountSession()).toEqual(s);
     expect((await accountOfHolder("H-1111111111111111"))?.id).toBe(account);
   });
@@ -249,9 +249,16 @@ describe("accounts: the lawyer link comes only from a КЕП sign-in", () => {
     const { account } = await signUp();
     const { signInLawyer, accountOfHolder } = await A();
     await signInLawyer({ id: "L-7777777777", route: "advocate", holder: "H-7777777777777777" }, SECRET, account);
-    await signInLawyer({ id: "L-7777777777", route: "advocate", holder: "H-8888888888888888" }, SECRET, account);
+    expect((await accountOfHolder("H-7777777777777777"))?.id).toBe(account);
+    // the account's link changed by other means; the index still names it
+    const file = path.join(dir, "accounts", `${account}.json`);
+    const a = JSON.parse(readFileSync(file, "utf8"));
+    a.lawyer.holder = "H-8888888888888888";
+    writeFileSync(file, JSON.stringify(a));
     expect(await accountOfHolder("H-7777777777777777")).toBeUndefined();
-    expect((await accountOfHolder("H-8888888888888888"))?.id).toBe(account);
+    // and a second lawyer's КЕП never takes over an account that carries another lawyer's link
+    const s = await signInLawyer({ id: "L-8888888888", route: "advocate", holder: "H-9898989898989898" }, SECRET, account);
+    expect(s.a).not.toBe(account);
   });
 
   it("a revoked lawyer: no lawyer powers from a passkey, an old cookie, or a stale link", async () => {

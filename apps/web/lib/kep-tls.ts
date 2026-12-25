@@ -4,8 +4,9 @@
 /**
  * Signing in with a КЕП on a card or USB token, with no document (docs/research-lawyer-auth.md
  * §5). The browser presents the certificate in the TLS handshake to a small gateway on its own
- * subdomain (kep-gateway/), whose Azure ingress requires a client certificate and forwards it in
- * the X-Forwarded-Client-Cert header. The gateway checks the certificate (kep-cert.ts) and hands
+ * subdomain (kep-gateway/), which terminates TLS itself and asks with an empty CA list (an Azure
+ * HTTP ingress named only foreign CAs, so browsers offered no Bulgarian card), and hands the
+ * certificate on in the X-Forwarded-Client-Cert shape (`xfccFromPeer`). The gateway checks the certificate (kep-cert.ts) and hands
  * the main site a sealed, short-lived answer bound to a code the main site issued:
  *
  *   1. main site: a fresh code (nonce), sealed twice: `r` for the gateway (KEP_GATEWAY_SECRET)
@@ -27,7 +28,7 @@ import * as pkijs from "pkijs";
 import { checkClientCert, type KepFailure, type RevocationCheck, type TrustedList } from "./kep-cert.ts";
 import { seal, unseal } from "./seal.ts";
 
-/** The header the Azure Container Apps ingress forwards the client certificate in. */
+/** The header an Envoy ingress forwards the client certificate in (and the shape `xfccFromPeer` writes). */
 export const XFCC = "x-forwarded-client-cert";
 /** The gateway's request (`r`) and the main site's own state (`s`) are valid this long. */
 export const TLS_REQUEST_TTL = 10 * 60 * 1000;

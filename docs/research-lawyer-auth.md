@@ -194,6 +194,13 @@ ingress (Envoy) passes the certificate to the app in `X-Forwarded-Client-Cert`, 
 the app must check the chain. The setting is per app, set by an ARM PATCH (not a CLI flag). The
 page does **not** say whether a header the client sends itself is removed.
 
+**Found 25.12.2026, live:** the ingress's CertificateRequest names 218 acceptable CAs (Envoy's
+default bundle: A-Trust, FNMT, E-Tugra...), no Bulgarian one, and nothing in Container Apps changes
+that list. Browsers offer only certificates issued under a listed CA, so Chrome showed no picker and
+failed with `ERR_BAD_SSL_CLIENT_AUTH_CERT` for an Evrotrust card; curl, which does not filter, had
+passed. The gateway now terminates TLS itself on Azure Container Instances with an empty CA list
+(docs/runbook-kep-gateway.md §0); the header shape and every check below stay.
+
 **Design**
 
 - **Its own app and subdomain.** The mode is per app, so `accept` on the site would show a

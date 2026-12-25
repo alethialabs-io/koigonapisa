@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import bg from "@/messages/bg.json";
+import en from "@/messages/en.json";
 
 /** Every Bulgarian string with its dotted key. */
 function strings(o: unknown, path: string[] = []): [string, string][] {
@@ -12,8 +13,8 @@ function strings(o: unknown, path: string[] = []): [string, string][] {
 const all = strings(bg);
 
 describe("bg.json fixed terms (bulgarian-copy skill, §4)", () => {
-  it("never says „мъртва“ or „находка“", () => {
-    expect(all.filter(([, s]) => /мъртв|находк/i.test(s))).toEqual([]);
+  it("never says „мъртва“ or „находка“, in bg.json or in the Bulgarian strings left in en.json", () => {
+    expect([...all, ...strings(en)].filter(([, s]) => /мъртв|находк/i.test(s))).toEqual([]);
   });
 
   it("says „машинно проверено“, not „ядрото“ / „доказано“, outside the methodology and the licence lines", () => {

@@ -50,3 +50,8 @@ export function localePath(lang: Lang, p: string): string {
   if (lang === "bg") return clean;
   return clean === "/" ? "/en" : `/en${clean}`;
 }
+
+/** A readable example URL („/api/v1/search?q=срок за обжалване“) as a valid href: spaces and Cyrillic percent-encoded, ?&= kept. */
+export function exampleHref(p: string): string {
+  return encodeURI(p);
+}

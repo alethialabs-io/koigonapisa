@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container, JsonLd } from "@/components/marks";
 import { getIndex } from "@/lib/data";
-import { REPO_URL, SITE_URL, localePath } from "@/lib/format";
+import { REPO_URL, SITE_URL, exampleHref, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 import { pageMeta } from "@/lib/meta";
 
@@ -118,7 +118,7 @@ export default async function DataPage({ params }: { params: Promise<{ locale: s
                     <tr key={path}>
                       <td className="w-14 font-mono text-[11.5px] text-text-tertiary">{method}</td>
                       <td className="font-mono text-[12.5px]">
-                        {method === "GET" && !path.includes("{") ? <a href={path} className="hover:underline">{path}</a> : path}
+                        {method === "GET" && !path.includes("{") ? <a href={exampleHref(path)} className="hover:underline">{path}</a> : path}
                       </td>
                       <td className="t-label text-text-secondary">{what}</td>
                     </tr>

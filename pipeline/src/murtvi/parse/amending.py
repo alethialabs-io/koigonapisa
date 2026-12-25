@@ -506,6 +506,16 @@ _SEC_OF_ACT_ZONE_RE = regex.compile(
     r"[^()]*?)\s*\((?:обн|ДВ)",
     regex.IGNORECASE,
 )
+#: "В преходните и заключителните разпоредби на Постановление № 288 на Министерския съвет от
+#: 2016 г. се правят следните изменения …" (ДВ бр. 17/2017, ПМС № 34/2017 on ППЗСП): the
+#: zone of an amending decree, named with no note; its §§ are the decree's, not the act's
+_ZONE_OF_DECREE_RE = regex.compile(
+    r"^(?:Във|В)\s+(?:§\s*\d+[а-я]?(?:,\s*(?:ал|т)\.\s*\d+[а-я]?)*\s+от\s+)?"
+    + ZONE_PHRASE
+    + r"\s+(?:на|към)\s+(?P<act>Постановление\s+№\s*\d+(?:\s+на\s+Министерския\s+съвет)?"
+    r"\s+от\s+\d{4}\s*г\.)",
+    regex.IGNORECASE,
+)
 _SENT_MENTION_RE = regex.compile(
     r"изречени[ея]\s+(?P<w>първо|второ|трето|четвърто|пето|шесто|последно)"
     # "в изречение първо и второ думите „6 месеца“ се заменят с „18 месеца“" (ДВ бр.
@@ -875,6 +885,9 @@ _ANNEX_LIST_RE = regex.compile(
 )
 
 
+_ANNEX_RANGE_RE = regex.compile(r"^[Пп]риложения\s+№\s*(?P<a>\d+)\s*[–-]\s*(?P<b>\d+)\s*$")
+
+
 def _annexes(subject: str) -> list[Path]:
     """ "Приложение № 1 към чл. 100, т. 1 и приложение № 2 към чл. 100, т. 3 и чл. 108,
     ал. 2, т. 1" (ДВ бр. 69/2008, § 6, т. 5 on ЗКПО): the annexes a subject names whole;
@@ -886,6 +899,14 @@ def _annexes(subject: str) -> list[Path]:
     if (pl := _ANNEX_LIST_RE.match(text)) is not None:
         nums = regex.split(r"\s*,\s*(?:и\s+)?|\s+и\s+", pl.group("l"))
         text = ", ".join(f"приложение № {n}" for n in nums)
+    # "Приложения № 8 – 12 се отменят." (ДВ бр. 89/2016, § 37 on ППЗСП): a range of numbers
+    elif (pr := _ANNEX_RANGE_RE.match(text)) is not None and int(pr["a"]) < int(pr["b"]):
+        text = ", ".join(f"приложение № {n}" for n in range(int(pr["a"]), int(pr["b"]) + 1))
+    # "Приложения № 1 към чл. 26, ал. 1, № 1а към чл. 27, ал. 3 … и № 7 към чл. 32, ал. 4 се
+    # отменят." (ДВ бр. 44/2023, § 14 on ППЗСП): each "№" an annex, each attached to its own
+    elif regex.match(r"^[Пп]риложения\s+№\s*\d+[а-я]?\s+към\s", text):
+        text = regex.sub(r"(,\s*(?:и\s+)?|\s+и\s+)(?=№\s*\d)", r"\1приложение ", text)
+        text = regex.sub(r"^[Пп]риложения(?=\s+№)", "приложение", text)
     while pos < len(text):
         if out and (sep := regex.match(r"\s*(?:,\s*(?:и\s+)?|\s+и\s+)", text[pos:])) is not None:
             pos += sep.end()
@@ -1097,6 +1118,14 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
         tail = rest[_skip_parens(rest, rest.find("(", zf.start("act"))) :].strip()
         return _Ctx(act=" ".join(zf.group("act").split()), path=(), zone=None,
                     stacked=False), f"{head} {tail}".strip()  # fmt: skip
+    if (zd := _ZONE_OF_DECREE_RE.match(rest)) is not None:
+        zmd = _ZONE_RX.search(rest, 0, zd.start("act"))
+        ctx = _Ctx(act=" ".join(zd.group("act").split()), path=(),
+                   zone=zone_from_match(zmd) if zmd is not None else None)  # fmt: skip
+        tail = rest[zd.end() :].strip()
+        if tail.startswith("("):
+            tail = tail[_skip_parens(tail, 0) :].strip()
+        return ctx, tail
     if (zo := _ZONE_OF_ACT_RE.match(rest)) is not None:
         # "В преходните и заключителните разпоредби на Закона за изменение … (обн., …)"
         # amends *that* act's provisions, not ours.
@@ -1129,16 +1158,18 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
         zone = cm.zone or ctx.zone
         within = ctx.path
         if (
-            ctx.sole
+            (ctx.sole or ctx.zone == "dr")
             and not ctx.path
             and ctx.zone is not None
             and cm.zone is None
             and cm.targets[-1].start
-            and cm.targets[-1].start[0].t in ("para", "item")
+            and cm.targets[-1].start[0].t in (("para", "item") if ctx.sole else ("item",))
         ):
             # "§ 108. В допълнителната разпоредба се правят следните изменения …: 2. В т. 5
             # думите …" (ДВ бр. 87/2009 on ЗПУ): the points of the sole § of that zone, as
-            # „Точка 16 се отменя.“ of the same § already reads
+            # „Точка 16 се отменя.“ of the same § already reads; a point of the plural
+            # допълнителни разпоредби is of § 1 too ("10. В допълнителните разпоредби: … г)
+            # в т. 47 …", ДВ бр. 98/2020, § 1 on ППЗСП)
             within = (Segment(t="sec", n=1, zone=ctx.zone),)
         many = tuple(_merge(within, _apply_zone(p, zone)) for p in _expand(list(cm.targets)))
         path = _merge(within, _apply_zone(cm.targets[-1].start, zone))
@@ -1210,6 +1241,13 @@ def _resolve(ctx: _Ctx, targets: list[Target]) -> list[Path]:
     if ctx.sole and not ctx.path and ctx.zone is not None:
         one: Path = (Segment(t="sec", n=1, zone=ctx.zone),)
         return [_merge(one, p) if p and p[0].t in ("para", "item") else _apply_zone(p, ctx.zone)
+                for p in _expand(targets)]  # fmt: skip
+    if not ctx.path and ctx.zone == "dr":
+        # "10. В допълнителните разпоредби: а) точка 8 се отменя; б) точки 15 – 36 се
+        # отменят;" (ДВ бр. 98/2020, § 1 on ППЗСП): a point named with no § is of § 1, the
+        # definitions; a point is never a unit of the zone itself
+        dr1: Path = (Segment(t="sec", n=1, zone="dr"),)
+        return [_merge(dr1, p) if p and p[0].t == "item" else _apply_zone(p, ctx.zone)
                 for p in _expand(targets)]  # fmt: skip
     return [_merge(ctx.path, _apply_zone(p, ctx.zone)) for p in _expand(targets)]
 

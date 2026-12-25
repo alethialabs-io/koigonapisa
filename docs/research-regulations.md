@@ -681,7 +681,24 @@ are left: their words are not in the text because an earlier step was not applie
 188/2001 creates a new раздел II in глава пета before it renumbers the old one, which the
 engine applies in print order).
 
-**Results.** RESULTS
+**Results.** Batch on main 7a760e15 with this branch (scale run 51852494572; RELEASE):
+
+| | before (wave 1c) | now |
+|---|---|---|
+| ППЗОЗЗ (ДВ бр. 84/1996) | held: two scanned issues, бр. 78/2006 unexplained | published: 52 of 570 steps not applied, 6 of them applied from gated AI proposals (58 of 570 without them, 10.2 %) |
+| ППЗТТСТИ (ДВ бр. 18/1994) | held: four scanned issues | published: 11 of 155 not applied |
+| ППЗСП | published, 68 of 718 | 59 of 715 |
+| ППЗСПД | published, 41 of 644 | 27 of 643 (with engine round 6) |
+| ППЗЗКИ (ДВ бр. 115/2002) | held | held: annexes № 14, 15, 17–20 are forms printed as images on pp. 89–92, not in the text layer; a cut needs them transcribed and a way to add annexes to a cut from the text layer |
+| ППЗЛОД (ДВ бр. 58/2001) | held | held: its base is a scan of about 20 pages (pp. 2–22), not yet transcribed |
+| ППЗСПЗЗ (ДВ бр. 34/1991) | held | held: its base and most amending issues of 1991–2002 are scans |
+| ППЗАДС | held | held: its 20 forms are only in the issue PDFs (the HTML says „виж приложенията в PDF-а на броя“), so most of its 555 failed steps need them in data/dvpdf/annexes.yaml; and a unit under a § outside any zone |
+
+With wave 1's 16, wave 1b's 15 and wave 1c's 4, **37 правилници за прилагане** are published.
+
+Review against ДВ: ППЗТТСТИ's one finding (§ 7 ПЗР on § 5 ДЗР ЗТТСТИ) is unsettled: the § is the
+same text, its zone renamed in 2000 (data/review/ai/ppzttsti.jsonl). ППЗОЗЗ's findings are not
+yet read; they stay „За проверка“.
 
 **The ДВ watcher (#203).** It flagged „zdds“ for ДВ idObj=12799 (23.12.2026), idMat=248680,
 „Правилник за изменение и допълнение на Правилника за прилагане на Закона за данък върху

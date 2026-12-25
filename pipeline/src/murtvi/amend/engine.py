@@ -2009,11 +2009,11 @@ class ActState:
                 if op.kind == "insert-words" or to_end:
                     op = replace(op, anchor=got)
                 else:
-                    new = op.new
-                    if new and got[:1].isupper() and needle[:1].islower() and new[:1].islower():
+                    cased = op.new
+                    if cased and got[:1].isupper() and needle[:1].islower() and cased[:1].islower():
                         # the words open a sentence there: so do the new ones
-                        new = new[:1].upper() + new[1:]
-                    op = replace(op, old=got, new=new)
+                        cased = cased[:1].upper() + cased[1:]
+                    op = replace(op, old=got, new=cased)
                 needle = got
         if not hits:
             raise StepError(f"text not found: „{needle}“")

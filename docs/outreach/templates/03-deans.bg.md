@@ -36,4 +36,4 @@ free seminar material. Send to the dean's office (деканат), copy the rele
 
 С уважение,
 Борислав Борисов
-koigonapisa.bg · [имейл] · [телефон]
+koigonapisa.bg · inquiry@koigonapisa.bg · [телефон]

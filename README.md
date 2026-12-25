@@ -103,3 +103,5 @@ See [`CITATION.cff`](CITATION.cff), or use GitHub's "Cite this repository" butto
 ---
 
 Made by **Borislav Borisov**, in partnership with [Alethia Labs](https://alethialabs.io) (hosting and support).
+
+Contact: inquiry@koigonapisa.bg · personal data: privacy@koigonapisa.bg · security: security@koigonapisa.bg ([`SECURITY.md`](SECURITY.md)).

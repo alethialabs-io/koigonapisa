@@ -13,7 +13,7 @@ Everyone may have an account; only a verified lawyer may confirm or dispute a pr
   or a КЕП. The lawyers' email route („Нямате КЕП?“, the email link, the sign-in link mailed after
   an approval) is gone: a lawyer becomes one only with a КЕП (card or signed file), and after a
   maintainer's approval signs in again with the same КЕП (`kepSignIn`: `returning`). The team's
-  own notices still go by email (SES sandbox, verified team mailbox).
+  own notices still go by email (see „Mail“ below).
 - **Counting is unchanged.** `collect-reviews` counts only registry entries `by: maintainer` or
   `by: kep`; a verdict counts only for a pseudonym in that registry. A user's account has no
   lawyer pseudonym, so nothing it does can reach `lawyer-verdicts.json`, and the server refuses
@@ -72,3 +72,21 @@ No email, no name, no ЕГН. Public keys are not secret, but the files are pers
    ```
 Until 3 is done `/vhod` says profiles are not on yet, and a КЕП sign-in still opens a lawyer
 session (with no account), as before.
+
+## Mail
+
+Set up on 25.12.2026, when the site moved to koigonapisa.bg.
+
+- **Receiving.** Cloudflare Email Routing forwards `inquiry@`, `privacy@`, `security@`, `abuse@`,
+  `postmaster@` and `noreply@koigonapisa.bg` to the maintainer's inbox. Nothing is stored at
+  Cloudflare. The site and the repository name three of them: `inquiry@` (general, /za-proekta,
+  README, llms.txt, the OpenAPI contact, the outreach templates), `privacy@` (personal data, the
+  privacy text on /za-yuristi) and `security@` (SECURITY.md and `/.well-known/security.txt`,
+  served by `app/.well-known/security.txt/route.ts`, Expires a year after each deploy).
+- **Sending.** Amazon SES in eu-central-1 (Frankfurt), production access granted, domain identity
+  `koigonapisa.bg` with Easy DKIM, custom MAIL FROM `mail.koigonapisa.bg`, SPF and DMARC
+  `p=reject`. The container app's `LAWYER_MAIL_FROM` is `koigonapisa.bg <noreply@koigonapisa.bg>`.
+  SES's account-level suppression list keeps bounce and complaint addresses.
+- **What is sent.** Only transactional mail to the team (`REVIEW_NOTIFY_TO`): a lawyer's details
+  when a maintainer must check them (with the approval link), forum reports, and the /pregled
+  reviewer's private details. Nothing goes to visitors or lawyers, and there is no newsletter.

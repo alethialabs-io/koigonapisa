@@ -225,9 +225,10 @@ Nothing new on Azure beyond settings on the existing container app. Three things
    domain or address in SES (eu-central-1), create an IAM user limited to `ses:SendEmail`, and
    set on the container app:
    `SES_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` (as secrets), `LAWYER_MAIL_FROM`
-   (e.g. `koigonapisa.bg <yuristi@koigonapisa.bg>`), `REVIEW_NOTIFY_TO` (the team mailbox that
-   receives the private details and the approval links). In the SES sandbox, verify the team
-   mailbox: the КЕП sign-in emails only the team, so the sandbox is enough.
+   (`koigonapisa.bg <noreply@koigonapisa.bg>` since 25.12.2026), `REVIEW_NOTIFY_TO` (the team
+   mailbox that receives the private details and the approval links). The КЕП sign-in emails only
+   the team. The full mail setup (SES production access, DKIM, DMARC, the forwarded addresses) is
+   in docs/ACCOUNTS.md „Mail“.
 3. **Repository variable `REVIEW_BOT_LOGIN`**: the GitHub login that owns
    `GITHUB_REVIEW_TOKEN` (today the issues of /pregled come from `bobikenobi12`, which is the
    default). The token needs Issues: read and write on this repository, as now.

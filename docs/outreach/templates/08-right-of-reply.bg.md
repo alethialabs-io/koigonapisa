@@ -30,4 +30,4 @@ ministry, that ministry's published press or public-relations address. Log each 
 
 С уважение,
 Борислав Борисов
-koigonapisa.bg · [имейл] · [телефон]
+koigonapisa.bg · inquiry@koigonapisa.bg · [телефон]

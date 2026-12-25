@@ -33,6 +33,7 @@ export async function SiteFooter() {
           <Link href="/danni#api" className={link}>API</Link>
           <Link href="/danni#ai" className={link}>{nav("ai")}</Link>
           <a href={REPO_URL} className={link}>{t("source")}</a>
+          <Link href="/za-proekta#kontakt" className={link}>{t("contact")}</Link>
         </nav>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <p className="flex items-center gap-2 t-label text-text-secondary">

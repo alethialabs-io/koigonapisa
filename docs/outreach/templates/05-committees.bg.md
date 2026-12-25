@@ -32,4 +32,4 @@ https://koigonapisa.bg/komisii. The example below is for Транспорт и �
 
 С уважение,
 Борислав Борисов
-koigonapisa.bg · [имейл] · [телефон]
+koigonapisa.bg · inquiry@koigonapisa.bg · [телефон]

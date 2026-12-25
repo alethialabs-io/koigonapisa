@@ -31,4 +31,4 @@ reviewers, co-host the review night. Send to the organisation's published addres
 
 Поздрави,
 Борислав Борисов
-koigonapisa.bg · [имейл] · [телефон]
+koigonapisa.bg · inquiry@koigonapisa.bg · [телефон]

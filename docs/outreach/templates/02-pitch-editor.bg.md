@@ -27,4 +27,4 @@ Send from 04.01.2027 to one named person per newsroom, at the address the newsro
 
 Поздрави,
 Борислав Борисов
-koigonapisa.bg · [имейл] · [телефон за медии]
+koigonapisa.bg · inquiry@koigonapisa.bg · [телефон за медии]

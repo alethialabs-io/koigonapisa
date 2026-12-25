@@ -7,6 +7,9 @@ type: software
 authors:
   - given-names: Borislav
     family-names: Borisov
+contact:
+  - name: koigonapisa.bg
+    email: inquiry@koigonapisa.bg
 repository-code: https://github.com/alethialabs-io/koigonapisa
 url: https://koigonapisa.bg
 license: [AGPL-3.0-only, Apache-2.0, CC0-1.0]

@@ -13,6 +13,12 @@ import { supportEnabled } from "@/lib/support";
 
 /** Screenshots of the live site, taken by .github/workflows/screenshots.yml (#72). */
 const SHOTS = ["home", "act", "ranking", "reader", "decree-check"] as const;
+/** Public addresses; Cloudflare Email Routing forwards them to the maintainer (docs/ACCOUNTS.md „Mail“). */
+const CONTACTS = [
+  ["contactGeneral", "inquiry@koigonapisa.bg"],
+  ["contactPrivacy", "privacy@koigonapisa.bg"],
+  ["contactSecurity", "security@koigonapisa.bg"],
+] as const;
 const LOGOS = ["lockup-dark", "lockup-light", "mark-dark", "mark-light"] as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -64,6 +70,19 @@ export default async function About({ params }: { params: Promise<{ locale: stri
             {t("source")}
           </a>
         </p>
+      </section>
+      <section id="kontakt" className="mt-6 max-w-3xl scroll-mt-20 rounded-lg border border-border bg-surface p-5" aria-labelledby="contact-h">
+        <h2 id="contact-h" className="text-[15px] font-medium">{t("contactTitle")}</h2>
+        <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-[14px] sm:grid-cols-[auto_1fr]">
+          {CONTACTS.map(([k, address]) => (
+            <div key={k} className="contents">
+              <dt className="text-text-secondary">{t(k)}</dt>
+              <dd>
+                <a className="mc-link" href={`mailto:${address}`}>{address}</a>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
       <section id="press" className="mt-6 max-w-3xl rounded-lg border border-border bg-surface p-5" aria-labelledby="press-h">
         <h2 id="press-h" className="text-[15px] font-medium">{t("press")}</h2>

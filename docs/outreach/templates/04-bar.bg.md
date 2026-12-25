@@ -33,4 +33,4 @@ write to individual lawyers.
 
 С уважение,
 Борислав Борисов
-koigonapisa.bg · [имейл] · [телефон]
+koigonapisa.bg · inquiry@koigonapisa.bg · [телефон]

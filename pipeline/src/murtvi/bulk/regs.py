@@ -996,11 +996,11 @@ def index_entry(
             ) or (pm and any(x["short"].startswith(f"ПМС {pm.group(1)}/") for x in corrected)):
                 add(r, "correction")
     for ab in abbrevs or []:
-        if (r := by_id.get(int(ab["idMat"]))) is None:
+        if (am := by_id.get(int(ab["idMat"]))) is None:
             continue
-        add(r, "abbreviation")
-        if r["id_mat"] in found:
-            ns = found[r["id_mat"]].setdefault("names", [])
+        add(am, "abbreviation")
+        if am["id_mat"] in found:
+            ns = found[am["id_mat"]].setdefault("names", [])
             if ab["abbr"] not in ns:
                 ns.append(ab["abbr"])
     have = {(x["number"], x["year"]) for x in found.values()} | {base_issue}

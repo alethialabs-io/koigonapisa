@@ -80,8 +80,8 @@ describe("an act on a chosen day is served by its cached day route", () => {
 
 describe("staging is never indexed (SITE_NOINDEX)", () => {
   it("only SITE_NOINDEX=1 hides the server", () => {
-    expect(noindex({ SITE_NOINDEX: "1" } as NodeJS.ProcessEnv)).toBe(true);
-    for (const v of [undefined, "", "0", "true"]) expect(noindex({ SITE_NOINDEX: v } as NodeJS.ProcessEnv), String(v)).toBe(false);
+    expect(noindex({ SITE_NOINDEX: "1" })).toBe(true);
+    for (const v of [undefined, "", "0", "true"]) expect(noindex({ SITE_NOINDEX: v }), String(v)).toBe(false);
   });
   it("disallows every path to every crawler", () => {
     expect(ROBOTS_DISALLOW_ALL).toBe("User-agent: *\nDisallow: /\n");

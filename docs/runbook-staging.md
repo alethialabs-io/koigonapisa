@@ -33,8 +33,10 @@ already runs the new image: look at the step log, then fix forward or roll back 
 
 ## Deploying a branch to staging by hand
 
-Actions → deploy-azure → Run workflow, with `ref` = a branch, tag or commit; or
-`gh workflow run deploy-azure.yml -f ref=my-branch`. This never touches production. A push to main
+Actions → deploy-azure → Run workflow from **main**, with `ref` = a branch, tag or commit; or
+`gh workflow run deploy-azure.yml --ref main -f ref=my-branch`. This never touches production.
+Run it from main: Azure trusts the workflow's OIDC token only for `refs/heads/main`, so a run
+started from another branch builds and smoke-tests the image but cannot log in to Azure. A push to main
 cancels a manual run in progress; a manual run waits for a push deploy to finish.
 
 To re-deploy production, re-run the last push run of deploy-azure.

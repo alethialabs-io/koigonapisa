@@ -17,10 +17,10 @@ ENV NODE_ENV=production PORT=8080 KEP_TRUSTED_LIST=/app/kep-trusted-list.json
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY kep-gateway/package.json ./package.json
-COPY kep-gateway/server.ts ./kep-gateway/server.ts
+COPY kep-gateway/server.ts kep-gateway/acme.ts ./kep-gateway/
 COPY apps/web/lib/kep-tls.ts apps/web/lib/kep-cert.ts apps/web/lib/seal.ts apps/web/lib/safe-fetch.ts apps/web/lib/lawyer-names.ts ./apps/web/lib/
 COPY apps/web/data/kep-trusted-list.json ./kep-trusted-list.json
 USER node
-EXPOSE 8080
+EXPOSE 8080 8443
 HEALTHCHECK --interval=30s --timeout=5s CMD node -e "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node", "kep-gateway/server.ts"]

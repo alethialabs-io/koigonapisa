@@ -2,9 +2,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # The КЕП gateway (kep-gateway/, docs/runbook-kep-gateway.md): build the small image, smoke-test it
-# (no certificate, a client's own X-Forwarded-Client-Cert, a forged request), and on main push it
-# to ghcr.io and roll the container app `koigonapisa-kep` when the repository variable
-# KEP_DEPLOY is `on` (set it once the app exists). Azure login is OIDC, as deploy-azure.yml.
+# (no certificate, a client's own X-Forwarded-Client-Cert, a forged request; and the TLS mode end
+# to end: a certificate from Pebble, Let's Encrypt's test server, and the CA names the handshake
+# asks for). A push to a branch pushes the image tagged with its commit (to try it on a test app);
+# main also tags `latest` and rolls the container app (vars.KEP_APP, else `koigonapisa-kep`) when
+# the repository variable KEP_DEPLOY is `on`. Azure login is OIDC, as deploy-azure.yml.
 name: kep-gateway
 on:
   push:
@@ -57,19 +59,57 @@ jobs:
           if docker run --rm -e KEP_MAIN_ORIGIN=https://x.invalid kep-gateway:test; then exit 1; fi
           if docker run --rm -e KEP_GATEWAY_SECRET=short -e KEP_MAIN_ORIGIN=https://x.invalid kep-gateway:test; then exit 1; fi
           docker logs kep
+      - name: Smoke-test the TLS mode (Pebble)
+        run: |
+          set -x
+          docker network create kepnet
+          docker run -d --name pebble --network kepnet --network-alias pebble -e PEBBLE_VA_NOSLEEP=1 ghcr.io/letsencrypt/pebble:latest
+          curl -sfL -o pebble.minica.pem https://raw.githubusercontent.com/letsencrypt/pebble/main/test/certs/pebble.minica.pem
+          docker run -d --name kept --network kepnet --network-alias kep.test -p 8443:8443 -p 5002:5002 \
+            -v "$PWD/pebble.minica.pem:/pebble.pem:ro" -e NODE_EXTRA_CA_CERTS=/pebble.pem \
+            -e KEP_GATEWAY_SECRET="$(openssl rand -hex 24)" -e KEP_MAIN_ORIGIN=https://zakon.example.invalid \
+            -e KEP_TLS_HOSTS=kep.test -e KEP_ACME_DIRECTORY=https://pebble:14000/dir -e HTTP_PORT=5002 kep-gateway:test
+          ok=
+          for i in $(seq 1 60); do
+            if echo | openssl s_client -connect 127.0.0.1:8443 -servername kep.test 2>/dev/null | grep -q 'BEGIN CERTIFICATE'; then ok=1; break; fi
+            sleep 2
+          done
+          docker logs kept
+          [ -n "$ok" ]
+          # the handshake asks for a client certificate and names no CA
+          echo | openssl s_client -connect 127.0.0.1:8443 -servername kep.test 2>&1 | tee hs.txt | grep -E 'client certificate CA|Acceptable'
+          grep -q 'No client certificate CA names sent' hs.txt
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 1 -subj /CN=test -keyout t.key -out t.pem
+          R="--resolve kep.test:8443:127.0.0.1"
+          a=$(curl -sk $R --cert t.pem --key t.key https://kep.test:8443/xfcc); echo "$a"
+          [ "$a" = '{"lines":1,"elements":1,"cert":true}' ]
+          # a header the client sends is ignored: the handshake's certificate only
+          b=$(curl -sk $R --cert t.pem --key t.key -H 'X-Forwarded-Client-Cert: Hash=x;Cert="forged"' https://kep.test:8443/xfcc); echo "$b"
+          [ "$b" = '{"lines":1,"elements":1,"cert":true}' ]
+          c=$(curl -sk $R -H 'X-Forwarded-Client-Cert: Hash=x;Cert="forged"' https://kep.test:8443/xfcc); echo "$c"
+          [ "$c" = '{"lines":0,"elements":0,"cert":false}' ]
+          [ "$(curl -sk -o /dev/null -w '%{http_code}' $R 'https://kep.test:8443/?r=abc&s=def')" = 400 ]
+          [ "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: kep.test' http://127.0.0.1:5002/x)" = 301 ]
+          curl -sf http://127.0.0.1:5002/healthz
+          # an unknown name gets no certificate
+          if echo | openssl s_client -connect 127.0.0.1:8443 -servername other.test 2>/dev/null | grep -q 'BEGIN CERTIFICATE'; then exit 1; fi
+          # the trusted list's CA names, when asked for
+          docker run -d --name kepl --network kepnet -p 9443:8443 -v "$PWD/pebble.minica.pem:/pebble.pem:ro" -e NODE_EXTRA_CA_CERTS=/pebble.pem \
+            -e KEP_GATEWAY_SECRET="$(openssl rand -hex 24)" -e KEP_MAIN_ORIGIN=https://zakon.example.invalid -e KEP_CA_HINTS=trusted-list \
+            -e KEP_TLS_HOSTS=kep.test -e KEP_ACME_DIRECTORY=https://pebble:14000/dir kep-gateway:test
+          sleep 3; docker logs kepl | grep 'CA names: [1-9]'
       - uses: docker/login-action@v3
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.event_name == 'push'
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Push
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.event_name == 'push'
         run: |
           docker tag kep-gateway:test "$IMAGE:${{ github.sha }}"
-          docker tag kep-gateway:test "$IMAGE:latest"
           docker push "$IMAGE:${{ github.sha }}"
-          docker push "$IMAGE:latest"
+          if [ "$GITHUB_REF" = refs/heads/main ]; then docker tag kep-gateway:test "$IMAGE:latest"; docker push "$IMAGE:latest"; fi
       - uses: azure/login@v2
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.KEP_DEPLOY == 'on'
         with:
@@ -78,4 +118,4 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       - name: Roll the container app
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.KEP_DEPLOY == 'on'
-        run: az containerapp update -g koigonapisa -n koigonapisa-kep --image "$IMAGE:${{ github.sha }}" -o none
+        run: az containerapp update -g koigonapisa -n "${{ vars.KEP_APP || 'koigonapisa-kep' }}" --image "$IMAGE:${{ github.sha }}" -o none

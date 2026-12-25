@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { createHash } from "node:crypto";
+import { createHash, X509Certificate } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,7 +9,7 @@ import * as asn1js from "asn1js";
 import * as pkijs from "pkijs";
 import { describe, expect, it } from "vitest";
 import { checkClientCert, type RevocationCheck, type TrustedList } from "@/lib/kep-cert";
-import { TLS_ASSERTION_TTL, gateway, gatewaySecret, gatewayUrl, parseXfcc, readAssertion, type GatewayEnv, type TlsAssertion } from "@/lib/kep-tls";
+import { TLS_ASSERTION_TTL, clientCaHints, gateway, gatewaySecret, gatewayUrl, parseXfcc, readAssertion, xfccFromPeer, type GatewayEnv, type TlsAssertion } from "@/lib/kep-tls";
 import { seal, unseal } from "@/lib/seal";
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "kep");
@@ -218,5 +218,40 @@ describe("the gateway", () => {
     expect(gatewaySecret({ KEP_GATEWAY_SECRET: "short" } as unknown as NodeJS.ProcessEnv)).toBeUndefined();
     expect(gatewaySecret({ KEP_GATEWAY_SECRET: SECRET, LAWYER_SECRET: SECRET } as unknown as NodeJS.ProcessEnv)).toBeUndefined();
     expect(gatewaySecret({ KEP_GATEWAY_SECRET: SECRET } as unknown as NodeJS.ProcessEnv)).toBe(SECRET);
+  });
+});
+
+describe("TLS in the gateway itself: the handshake's certificate, the CA names it asks for", () => {
+  it("writes the handshake's certificate as the header gateway reads", () => {
+    const [leaf, ...rest] = certsOf("intermediate.p7s");
+    const r = parseXfcc(xfccFromPeer(leaf!, [leaf!, ...rest]));
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(Buffer.from(r.leaf.toSchema().toBER(false)).equals(Buffer.from(leaf!))).toBe(true);
+      expect(r.pool.length).toBe(rest.length);
+    }
+    expect(parseXfcc(xfccFromPeer(signer)).ok).toBe(true);
+  });
+
+  it("no certificate in the handshake: missing", () => {
+    expect(xfccFromPeer(undefined)).toBeUndefined();
+    expect(xfccFromPeer(new Uint8Array())).toBeUndefined();
+    expect(parseXfcc(xfccFromPeer(undefined))).toEqual({ ok: false, reason: "missing" });
+  });
+
+  it("at most five chain certificates", () => {
+    const [leaf, ca] = certsOf("intermediate.p7s");
+    const r = parseXfcc(xfccFromPeer(leaf!, Array.from({ length: 9 }, () => ca!)));
+    expect(r.ok && r.pool.length).toBe(5);
+  });
+
+  it("the CA names: every e-signature service certificate of the trusted list, once, nothing else", () => {
+    const hints = clientCaHints(trusted);
+    const expected = new Set(trusted.services.filter((s) => s.forESig).flatMap((s) => s.certs));
+    expect(hints.length).toBe(expected.size);
+    for (const h of hints) expect(expected.has(derOf(h).toString("base64"))).toBe(true);
+    const real = JSON.parse(readFileSync(path.join(dir, "..", "..", "..", "data", "kep-trusted-list.json"), "utf8")) as TrustedList;
+    const names = clientCaHints(real).map((h) => new X509Certificate(h).subject).join("\n");
+    for (const tsp of ["Evrotrust", "B-Trust", "InfoNotary"]) expect(names).toContain(tsp);
   });
 });

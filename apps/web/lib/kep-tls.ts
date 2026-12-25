@@ -178,6 +178,48 @@ export function parseXfcc(value: string | string[] | undefined | null): XfccResu
   }
 }
 
+// --------------------------------------------------------------------------- TLS in the gateway itself
+
+const pemOf = (der: Uint8Array) => `-----BEGIN CERTIFICATE-----\n${Buffer.from(der).toString("base64").match(/.{1,64}/g)!.join("\n")}\n-----END CERTIFICATE-----\n`;
+
+/**
+ * When the gateway terminates TLS itself (KEP_TLS_HOSTS, kep-gateway/server.ts), the certificate
+ * comes from its own handshake, not from a header: this writes it in the ingress's header shape, so
+ * `gateway` reads both the same way. A header the client sent is never looked at. At most five
+ * certificates of the chain the browser sent, the leaf's own copy dropped.
+ */
+export function xfccFromPeer(leaf: Uint8Array | undefined, chain: Uint8Array[] = []): string | undefined {
+  if (!leaf || !leaf.length) return undefined;
+  const lb = Buffer.from(leaf);
+  const rest = chain.filter((c) => c.length && !Buffer.from(c).equals(lb)).slice(0, 5);
+  const hash = createHash("sha256").update(leaf).digest("hex");
+  return `Hash=${hash};Cert="${encodeURIComponent(pemOf(leaf))}"${rest.length ? `;Chain="${encodeURIComponent(rest.map(pemOf).join(""))}"` : ""}`;
+}
+
+/**
+ * The CA names the gateway's TLS CertificateRequest carries (PEM, for Node's `ca`): the
+ * certificates of the Bulgarian trusted list's e-signature services. Browsers offer only the
+ * client certificates issued under one of these names (Chrome shows no picker at all when none
+ * matches), so this list must hold the issuers of real cards: Evrotrust, B-Trust, InfoNotary...
+ * The chain is still checked against the same list by `gateway`; this is only the browser's hint.
+ */
+export function clientCaHints(tl: TrustedList): string[] {
+  const out = new Set<string>();
+  for (const s of tl.services) {
+    if (!s.forESig) continue;
+    for (const b64 of s.certs) {
+      try {
+        const der = new Uint8Array(Buffer.from(b64, "base64"));
+        pkijs.Certificate.fromBER(der.slice().buffer);
+        out.add(pemOf(der));
+      } catch {
+        // unreadable: no hint
+      }
+    }
+  }
+  return [...out];
+}
+
 // --------------------------------------------------------------------------- the gateway
 
 export interface GatewayRequest {

@@ -10,7 +10,7 @@ app=${1:?app}; image=${2:?image}; rg=${RG:-koigonapisa}
 az containerapp update -g "$rg" -n "$app" --image "$image" -o none
 for _ in $(seq 1 60); do
   read -r latest ready running img < <(az containerapp show -g "$rg" -n "$app" \
-    --query "[properties.latestRevisionName, properties.latestReadyRevisionName, properties.runningStatus, properties.template.containers[0].image]" -o tsv | tr '\n' ' ')
+    --query "[properties.latestRevisionName, properties.latestReadyRevisionName, properties.runningStatus, properties.template.containers[0].image]" -o tsv | tr '\n' ' '; echo)
   echo "$app: latest=$latest ready=$ready status=$running image=$img"
   [ "$img" = "$image" ] && [ "$latest" = "$ready" ] && exit 0
   sleep 10

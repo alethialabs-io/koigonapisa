@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { actDayRedirect, actDayRewrite } from "@/lib/act-day";
 import { cdnCacheable } from "@/lib/cdn-cache";
 import { isLocaleImage } from "@/lib/locale-image";
+import { noindex, ROBOTS_DISALLOW_ALL } from "@/lib/noindex";
 import { englishRedirect } from "@/lib/single-locale";
 
 describe("share-image paths pass the locale proxy as they are", () => {
@@ -74,5 +75,15 @@ describe("an act on a chosen day is served by its cached day route", () => {
     expect(actDayRedirect("/akt/gpk/den/2015-01-01/chl-47/al-7")).toBe("/akt/gpk/chl-47/al-7?den=2015-01-01");
     expect(actDayRedirect("/akt/zsv/chl-201")).toBeNull();
     expect(actDayRedirect("/akt/zsv")).toBeNull();
+  });
+});
+
+describe("staging is never indexed (SITE_NOINDEX)", () => {
+  it("only SITE_NOINDEX=1 hides the server", () => {
+    expect(noindex({ SITE_NOINDEX: "1" } as NodeJS.ProcessEnv)).toBe(true);
+    for (const v of [undefined, "", "0", "true"]) expect(noindex({ SITE_NOINDEX: v } as NodeJS.ProcessEnv), String(v)).toBe(false);
+  });
+  it("disallows every path to every crawler", () => {
+    expect(ROBOTS_DISALLOW_ALL).toBe("User-agent: *\nDisallow: /\n");
   });
 });

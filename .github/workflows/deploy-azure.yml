@@ -2,30 +2,46 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # The site on Azure Container Apps (Alethia Labs subscription, resource group koigonapisa).
-# Every push to main that touches the site or its data builds the image on a runner, pushes it
-# to ghcr.io and rolls the container app to it. Azure login is OIDC (no stored password):
+# Every push to main that touches the site or its data builds the image on a runner, smoke-tests
+# it there, pushes it to ghcr.io, rolls staging (container app koigonapisa-staging, scale to zero,
+# never indexed) and smoke-tests it, and only then rolls production (koigonapisa) and smoke-tests
+# that. Run by hand (workflow_dispatch) it deploys the ref you give to staging only.
+# Runbook: docs/runbook-staging.md. Azure login is OIDC (no stored password):
 # secrets AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID.
 name: deploy-azure
 on:
   push:
     branches: [main]
-    paths: [apps/web/**, packages/**, data/export.json, Dockerfile, pnpm-lock.yaml, .github/workflows/deploy-azure.yml]
+    paths: [apps/web/**, packages/**, data/export.json, Dockerfile, pnpm-lock.yaml, scripts/smoke-site.sh, .github/workflows/deploy-azure.yml]
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit to deploy to staging (never to production)
+        required: true
+        default: main
 permissions:
   contents: read
   packages: write
   id-token: write
+# One deploy at a time (staging is shared). A push to main replaces a deploy in progress; a
+# manual staging deploy waits its turn instead of cancelling one.
 concurrency:
   group: deploy-azure
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 env:
   IMAGE: ghcr.io/alethialabs-io/koigonapisa
+  RG: koigonapisa
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - name: The commit being deployed
+        id: rev
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: The certified export (a release asset named by data/export.json)
         run: python3 scripts/export-store.py fetch
       - uses: docker/setup-buildx-action@v3
@@ -41,7 +57,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ env.IMAGE }}:${{ github.sha }},${{ env.IMAGE }}:latest
+          tags: ${{ env.IMAGE }}:${{ steps.rev.outputs.sha }}${{ github.event_name == 'push' && format(',{0}:latest', env.IMAGE) || '' }}
           build-args: |
             NEXT_PUBLIC_SITE_URL=${{ vars.SITE_URL || 'https://koigonapisa.bg' }}
             NEXT_PUBLIC_FORUM=${{ vars.FORUM || 'off' }}
@@ -49,15 +65,8 @@ jobs:
           cache-to: type=gha,mode=max
       - name: Smoke-test the image
         run: |
-          docker run -d --name site -p 3000:3000 "$IMAGE:${{ github.sha }}"
-          for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 2; done
-          for p in / /akt/zdvp /akt/zdvp/chl-189z /api/v1/index.json /opengraph-image /vklyuchete-se /join.txt /za-yuristi /aktove /api/v1/acts /llms.txt; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:3000$p"); echo "$code $p"
-            [ "$code" = 200 ] || { docker logs site | tail -50; exit 1; }
-          done
-          # Donations are off unless SUPPORT_ENABLED=1 (lib/support.ts).
-          code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/podkrepa); echo "$code /podkrepa"
-          [ "$code" = 404 ] || exit 1
+          docker run -d --name site -p 3000:3000 "$IMAGE:${{ steps.rev.outputs.sha }}"
+          scripts/smoke-site.sh http://localhost:3000 || { docker logs site | tail -50; exit 1; }
           # The image ships the store's cache (Dockerfile): serving pages must not have built another.
           caches=$(docker exec site sh -c 'ls /app/.store-cache' | grep -cE '^[0-9a-f]{64}$')
           echo "store caches: $caches"
@@ -68,6 +77,18 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-      - name: Roll the container app
+      - name: Roll staging
         if: ${{ vars.AZURE_DEPLOY == 'on' }}
-        run: az containerapp update -g koigonapisa -n koigonapisa --image "$IMAGE:${{ github.sha }}" -o none
+        run: scripts/roll-app.sh koigonapisa-staging "$IMAGE:${{ steps.rev.outputs.sha }}"
+      - name: Smoke-test staging
+        if: ${{ vars.AZURE_DEPLOY == 'on' }}
+        run: |
+          fqdn=$(az containerapp show -g "$RG" -n koigonapisa-staging --query properties.configuration.ingress.fqdn -o tsv)
+          # Scaled to zero between deploys: the first answer may take a few minutes.
+          SMOKE_WAIT=300 scripts/smoke-site.sh "https://$fqdn" noindex
+      - name: Roll production
+        if: ${{ vars.AZURE_DEPLOY == 'on' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: scripts/roll-app.sh koigonapisa "$IMAGE:${{ steps.rev.outputs.sha }}"
+      - name: Smoke-test production
+        if: ${{ vars.AZURE_DEPLOY == 'on' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: SMOKE_WAIT=180 scripts/smoke-site.sh "${{ vars.SITE_URL || 'https://koigonapisa.bg' }}" indexed

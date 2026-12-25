@@ -9,6 +9,7 @@ import { isLocaleImage } from "./lib/locale-image";
 import { englishRedirect } from "./lib/single-locale";
 import { removedPageRedirect } from "./lib/redirects";
 import { markdownRewrite } from "./lib/md-route";
+import { noindex, ROBOTS_DISALLOW_ALL, X_ROBOTS_NOINDEX } from "./lib/noindex";
 import { routing } from "./i18n/routing";
 
 const intl = createMiddleware(routing);
@@ -21,7 +22,13 @@ const intl = createMiddleware(routing);
  * 3. Everything else that is a page goes through next-intl (bg unprefixed, en under /en).
  */
 export default function proxy(request: NextRequest) {
+  // Staging (SITE_NOINDEX=1, lib/noindex.ts): disallow every crawler and mark every page noindex.
+  const hidden = noindex();
+  if (hidden && request.nextUrl.pathname === "/robots.txt") {
+    return new NextResponse(ROBOTS_DISALLOW_ALL, { headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": X_ROBOTS_NOINDEX } });
+  }
   const res = route(request);
+  if (hidden) res.headers.set("X-Robots-Tag", X_ROBOTS_NOINDEX);
   // 4. Pages that only change with a deploy may be kept by a CDN and revalidated by the browser.
   if (res.status === 200 && cdnCacheable(request.nextUrl.pathname)) {
     res.headers.set("CDN-Cache-Control", CDN_CACHE);

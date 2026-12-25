@@ -24,6 +24,31 @@ def _short(x: object, n: int = 160) -> str:
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
+def _dump(prep: Path, out: Path) -> None:
+    """Per act: its curation, steps, failed steps not superseded (each with its issue, §,
+    op, reason and ДВ text) and superseded ones; for comparing two runs (engine round 6)."""
+    import json
+
+    acts: dict[str, dict[str, object]] = {}
+    for pk in sorted(prep.glob("*.pkl")):
+        with pk.open("rb") as fh:
+            for p in pickle.load(fh):  # our own pickles, from our own run
+                log = p.c.step_log()
+                bad = [s for s in log if not s["ok"] and not s.get("superseded")]
+                acts[p.c.slug] = {
+                    "curation": p.summary.curation, "steps": len(log), "failed": len(bad),
+                    "superseded": sum(1 for s in log if not s["ok"] and s.get("superseded")),
+                    "failures": [{"dv": s["dv"], "instruction": s["instruction"],
+                                  "kind": s["op"].get("kind"), "reason": str(s["reason"]),
+                                  "raw": s["op"].get("raw"), "url": s["url"]} for s in bad],
+                }  # fmt: skip
+    out.write_text(json.dumps(acts, ensure_ascii=False, indent=0), encoding="utf-8")
+    for cur in ("automatic", "curated"):
+        sel = [v for v in acts.values() if (v["curation"] == "automatic") == (cur == "automatic")]
+        print(f"{cur}: {len(sel)} acts, {sum(int(v['steps']) for v in sel)} steps, "
+              f"{sum(int(v['failed']) for v in sel)} failed")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--prep", type=Path, required=True)
@@ -33,7 +58,12 @@ def main() -> None:
                     help="every automatic act with a failed step, and a ranking by count and share")
     ap.add_argument("--raw", action="store_true", help="the ДВ text of every failed step")
     ap.add_argument("--unit", default="", help="also every step on units under this slug")
+    ap.add_argument("--json", type=Path, default=None,
+                    help="every act's steps and failed steps (not superseded), as JSON, only")
     a = ap.parse_args()
+    if a.json is not None:
+        _dump(a.prep, a.json)
+        return
     want = set(filter(None, a.slugs.split(",")))
     reasons: Counter[str] = Counter()
     ranking: list[tuple[int, int, int, str, str]] = []

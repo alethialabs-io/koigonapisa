@@ -31,6 +31,11 @@
 #           no OCR: a scan is read only from data/dvpdf/hand); publish=true pushes data/dvpdf/regs
 #           and data/bulk/regs-pre2003.json to <ref>. Requested by .github/scale-request.json
 #
+# reprep — the prepare stage of scale run <from_run> again, with <ref>'s engine, on that run's
+#           scale-data (16 shards), and its failed steps against that run's (scripts/failed-steps.py
+#           --json; artifact `reprep`): what an engine change does to the failed steps, without
+#           judging or certifying (engine round 6)
+#
 # step-dossiers — the step dossiers of scale run <from_run> (its artifact `step-dossiers`: the
 #           failed steps the AI step applier has no proposal for in data/review/applier,
 #           docs/AI-STEPS.md) as a release asset of the export release named by <ref>'s
@@ -58,7 +63,7 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [certify, export, batch, compare, sample, pre2003, diagnose, dossiers, step-dossiers]
+        options: [certify, export, batch, compare, sample, pre2003, diagnose, dossiers, step-dossiers, reprep]
       acts:
         description: "export: act slugs, space-separated, in corpus order"
         required: false
@@ -287,6 +292,98 @@ jobs:
         with:
           name: diagnose
           path: scalework/diag
+          retention-days: 14
+
+  # ------------------------------------------------------------------ prepare again (engine round 6)
+  reprep:
+    needs: params
+    if: needs.params.outputs.job == 'reprep'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      MURTVI_DATA: ${{ github.workspace }}/scalework/data
+      MURTVI_REFETCH_MISSING: "1"
+      MURTVI_MIN_INTERVAL: "40"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+            data/registry
+            data/review/applier
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: scale-data
+          path: scalework/data
+          run-id: ${{ needs.params.outputs.from_run }}
+          github-token: ${{ github.token }}
+      - name: Rebuild this shard's acts
+        working-directory: pipeline
+        env:
+          MURTVI_AI_STEPS: ${{ github.workspace }}/data/review/applier
+          MURTVI_AI_REQUESTS: ${{ github.workspace }}/scalework/prep/ai-requests-${{ matrix.shard }}.jsonl
+        run: |
+          set -o pipefail
+          mkdir -p "$W/prep"
+          n=$(jq '.shards | length' "$W/data/export-plan.json")
+          [ "${{ matrix.shard }}" -lt "$n" ] || { echo "no shard ${{ matrix.shard }} in the plan"; exit 0; }
+          uv run python -m murtvi.export.shard prepare --plan "$W/data/export-plan.json" \
+            --shard "${{ matrix.shard }}" --out "$W/prep/${{ matrix.shard }}.pkl" 2>&1 \
+            | { grep -v '^cached' || true; } | tail -40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reprep-prep-${{ matrix.shard }}
+          path: scalework/prep/*.pkl
+          retention-days: 3
+          compression-level: 1
+          if-no-files-found: ignore
+
+  reprep-report:
+    needs: [params, reprep]
+    if: needs.params.outputs.job == 'reprep'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+            scripts
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: reprep-prep-*
+          path: scalework/new
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scale-prep-*
+          path: scalework/old
+          merge-multiple: true
+          run-id: ${{ needs.params.outputs.from_run }}
+          github-token: ${{ github.token }}
+      - name: Failed steps, before and after
+        working-directory: pipeline
+        run: |
+          mkdir -p "$W/reprep"
+          echo "before (scale run ${{ needs.params.outputs.from_run }}):"
+          uv run python ../scripts/failed-steps.py --prep "$W/old" --json "$W/reprep/before.json"
+          echo "after (${{ needs.params.outputs.ref }}):"
+          uv run python ../scripts/failed-steps.py --prep "$W/new" --json "$W/reprep/after.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reprep
+          path: scalework/reprep
           retention-days: 14
 
   # ------------------------------------------------------------------ dossiers for the AI review

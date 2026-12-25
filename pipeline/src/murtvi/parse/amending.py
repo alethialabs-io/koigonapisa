@@ -1085,10 +1085,15 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
         if not rest.startswith("В "):
             return ctx, rest
     if (zf := _SEC_OF_ACT_ZONE_RE.match(rest)) is not None:
-        # the § is that act's, not ours: an amending law's own provisions are no unit of
-        # the act it amended
+        # the § is that act's: an amending law's own provisions are no unit of the act it
+        # amended. Read on without the act's name, as "Параграф 46 от преходните и
+        # заключителните разпоредби се отменя" of that act (its name may be ours: „Параграф
+        # 6 от допълнителните разпоредби на Закона за уреждане на жилищните въпроси …“, ДВ бр.
+        # 90/1993, § 6)
+        head = regex.sub(r"\s+(?:на|към)\s*$", "", rest[: zf.start("act")])
+        tail = rest[_skip_parens(rest, rest.find("(", zf.start("act"))) :].strip()
         return _Ctx(act=" ".join(zf.group("act").split()), path=(), zone=None,
-                    stacked=False), rest  # fmt: skip
+                    stacked=False), f"{head} {tail}".strip()  # fmt: skip
     if (zo := _ZONE_OF_ACT_RE.match(rest)) is not None:
         # "В преходните и заключителните разпоредби на Закона за изменение … (обн., …)"
         # amends *that* act's provisions, not ours.

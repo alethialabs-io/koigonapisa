@@ -33,8 +33,11 @@ def test_a_section_of_an_amending_laws_own_provisions_is_not_ours() -> None:
         "на Закона за примерните препратки (ДВ, бр. 47 от 2011 г.) думите „2012 г.“ се заменят "
         "с „2013 г.“.",
         "§ 3. Параграф 3 от преходните и заключителните разпоредби се отменя.",
+        # ДВ бр. 90/1993, § 6: the act named is ours, its own ДР
+        "§ 4. Параграф 6 от допълнителните разпоредби на Закона за примерните препратки (ДВ, "
+        "бр. 12 от 1993 г.) се отменя.",
     ])  # fmt: skip
-    assert ops == [("repeal", ["pzr/par-3"])]
+    assert ops == [("repeal", ["pzr/par-3"]), ("repeal", ["dr/par-6"])]
 
 
 def test_words_joined_by_a_slash() -> None:
@@ -125,12 +128,15 @@ def test_an_annex_the_text_never_had_replaced_or_repealed() -> None:
 
 
 def test_an_annex_the_text_has_is_not_made_up() -> None:
-    """A point of an annex the text never had is still missing: only the whole annex is."""
+    """A point of an annex the text never had is still missing: only the whole annex is; „В
+    приложението към чл. 6 и 7 Метод 3 се отменя.“ (ДВ бр. 70/2013, § 9 on ЗДНВФК) repeals a
+    part of the annex, not the annex: it fails as before."""
     _st, steps = _run(
         ["Чл. 1. Списъкът е в приложение № 1."],
-        ["§ 1. В приложение № 1 към чл. 1 т. 2 се изменя така:", "„2. Второ.“"],
+        ["§ 1. В приложение № 1 към чл. 1 т. 2 се изменя така:", "„2. Второ.“",
+         "§ 2. В приложението към чл. 1 Метод 3 се отменя."],
     )  # fmt: skip
-    assert [s.ok for s in steps] == [False]
+    assert steps and not any(s.ok for s in steps)
 
 
 def test_an_annex_renumbered_with_the_units_it_is_attached_to() -> None:

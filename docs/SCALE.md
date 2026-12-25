@@ -2348,6 +2348,56 @@ idMat 14797, and on ЗЧРБ, idMat 14778: in the issue PDF only, a cascade of 1
 чл. 13); КС rulings on words; ДВ бр. 48/2006, § 44 on ЗНЗ, whose lines ДВ prints out of order; ЗЗО бр. 107/2002, § 43 (a curated
 recipe, left to its lane).
 
+## Engine round 6 (`scale-engine-6`)
+
+Issue #186, the third item: cut the failed amendment steps where a general rule fixes many at
+once. Main's export `export-2026-12-19-51702287304` (scale run 51702287304) has 1268 failed steps
+not superseded in 326 automatic acts (1458 with the superseded ones) and 644 in 49 curated acts
+(936). Grouped by the op's kind and the engine's reason, read from the export's
+`consolidation/*.json`: „text not found“ (automatic 356), „unparsed“ (182), „target … does not
+exist“ (about 280, mostly a cascade of one miss) and „the words … before the earliest text held
+are unknown“ (180: КТК, ЗОСИ, ЗБСППМН, ЗДТ, ЗА (1988), whose earliest text is not held: nothing
+to apply them to). Each rule below is general and tested (`pipeline/tests/test_engine_round6.py`),
+each read against ДВ; the laws named are where it was found.
+
+- **An amending law's own §§ are not the act's** (ДВ бр. 105/2014, § 34, ЗИД на ЗАДС):
+  „Параграф 46 от преходните и заключителните разпоредби на Закона за изменение и допълнение на
+  Закона за акцизите и данъчните складове (обн., ДВ, бр. 94 от 2010 г.; …) се отменя.“ was read
+  as the act's ПЗР § 46, which does not exist; so were „В § 47, ал. 1 от преходните и
+  заключителните разпоредби към Постановление № 188 …“ (ДВ бр. 74/2017, § 98 on ППЗОВСРБ) and its
+  kind. The § is that law's or decree's: no step of the act (24 automatic, 4 curated failed
+  steps). The consolidated text never carried an amending law's own provisions.
+- **Words joined by a slash** (ДВ бр. 6/2023 on ППЗНЗ, бр. 105/2023 on ЗАДС): „след думите „на
+  общината“ се поставя наклонена черта и се добавя „района““ is „на общината/района“ (read as
+  nothing before).
+- **The law's initials with or without „от“** (ДВ бр. 26/2024 on ППЗНЗ, бр. 29/2020 on ППЗОП):
+  „думите „чл. 26, т. 1, 2 и 5 от ЗНЗ““ in „по чл. 26, т. 1, 2 и 5 ЗНЗ“, and the other way.
+- **„година“ for „г.“** (ДВ бр. 106/2023 on ЗДДФЛ ДР § 1, т. 60 and 61, on ЗКПО): „… от 25 юни
+  2014 година относно …“ in „… от 25 юни 2014 г. относно …“, and the other way.
+- **The quoted words with their case otherwise**, once in the unit and two words or more (ДВ бр.
+  26/2024 on ППЗНЗ: „Закона за управление на средствата на Европейските структурни …“ in „… на
+  европейските структурни …“). One word is never enough: mid-sentence, „Комисията“ is a name of its
+  own, not „комисията“ (`test_amend`).
+- **An annex the act's text never had, replaced or repealed whole** (ДВ бр. 101/2015, § 47 on
+  ЗНЗ: „Приложение № 1 към чл. 74ж, ал. 1 се изменя така: …“; бр. 80/2007, §§ 33 – 35 on ЗАП:
+  „Приложение № 1 … се отменя.“): ДВ's HTML of the base left the annex to the issue PDF, so the
+  text has no unit of it. A new text given whole is the annex from that day (its units marked
+  amended, not inserted); a repeal leaves nothing to close and is applied with a warning. Only for
+  a whole annex with no unit at all, never the sole unnumbered annex under another name, and
+  never in an act whose earliest text is not held; a point of such an annex still fails.
+- **An annex renumbered with the units it is attached to** (ДВ бр. 110/2013, § 27 on ППЗЧРБ:
+  „Досегашното приложение № 7 към чл. 73, ал. 2 става приложение № 8 към чл. 73, ал. 2.“; бр.
+  67/2021, §§ 81 – 101 on ППЗФИ: „… става приложение № 4 към чл. 42, ал. 1, т. 3 и се изменя
+  така:“): the article named after „към“ was taken for the unit renumbered („cannot pair 0 old
+  with 0 new numbers“). The annex is renumbered, and replaced whole when the instruction says so.
+
+**Measuring without a batch**: `scale.yml` has `job=reprep`: the prepare stage of a scale run
+again with the ref's engine on that run's `scale-data` (16 shards, about 10 min), then
+`scripts/failed-steps.py --json` over the old and the new pickles (artifact `reprep`). It judges
+and certifies nothing, so findings are not affected by it; the final batch decides those.
+
+RESULTS_PLACEHOLDER
+
 ## as_of move (runbook)
 
 Every export judges on one day, `asOf` (scale.yml `as_of`, `murtvi export --as-of`). It is

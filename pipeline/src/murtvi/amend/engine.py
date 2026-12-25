@@ -3824,9 +3824,8 @@ class ActState:
         op = self._heading_of_named_articles(op)
         if op.note == "section of no chapter named":
             op = replace(op, targets=[self._chapter_with_section(t) for t in op.targets])
-        if (
-            re.match(r"\s*(?:Приложени(?:е|я|ето)\b|Отменя(?:т)?\s+се\s+приложени)", op.raw)
-            and (never := [t for t in op.targets if self._never_had_annex(t)])
+        if re.match(r"\s*(?:Приложени(?:е|я|ето)\b|Отменя(?:т)?\s+се\s+приложени)", op.raw) and (
+            never := [t for t in op.targets if self._never_had_annex(t)]
         ):
             # "Приложение № 1 към чл. 6, ал. 1, т. 3, буква „а“ се отменя." (ДВ бр. 80/2007, §
             # 33 on ЗАП), an annex the act's text never had: it is gone, as the law says, and

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """docs/PEERS.md B, C and F: a timing case and a basis on every finding, deliberate references
 listed apart from the findings, and the denominators of every act."""

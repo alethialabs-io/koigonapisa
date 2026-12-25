@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: CC0-1.0
 """Test fixtures for the КЕП sign-in (apps/web/tests/lawyer-kep.test.ts). Test keys only: these
 certificates chain to a test CA that only the test trusted list trusts.

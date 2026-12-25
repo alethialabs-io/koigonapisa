@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: AGPL-3.0-only
 #
 # Peak memory of the site's data layer (#137): the old loader (every act kept) against lib/data.ts

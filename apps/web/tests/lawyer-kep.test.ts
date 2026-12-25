@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -18,6 +18,7 @@ import {
   ocspAnswer,
   ocspStatus,
   pdfShowsStatement,
+  signatureOnlyUpdate,
   verifyKep,
   type KepChallenge,
   type RevocationCheck,
@@ -91,6 +92,64 @@ describe("verifyKep: accepted", () => {
 
   it("a base64 text of the signature", async () => {
     expect((await check(new TextEncoder().encode(Buffer.from(file("good.p7s")).toString("base64")))).ok).toBe(true);
+  });
+});
+
+/** `pdf` with an incremental update appended, as a signing service adds after signing. */
+const withUpdate = (pdf: Uint8Array, body: string) => {
+  const update = new TextEncoder().encode(`\r\n${body}\nxref\n0 1\n0000000000 65535 f \ntrailer\n<< /Size 1 /Prev 0 >>\nstartxref\n${pdf.length + 2}\n%%EOF\n`);
+  const out = new Uint8Array(pdf.length + update.length);
+  out.set(pdf);
+  out.set(update, pdf.length);
+  return out;
+};
+const DSS = "17 0 obj\n<< /Certs [18 0 R] /OCSPs [19 0 R] >>\nendobj\n1 0 obj\n<< /Type /Catalog /DSS 17 0 R >>\nendobj";
+const DOC_TIMESTAMP =
+  "20 0 obj\n<< /Type /DocTimeStamp /Filter /Adobe.PPKLite /SubFilter /ETSI.RFC3161 /ByteRange [0 10 20 999999] /Contents <00> >>\nendobj";
+
+describe("verifyKep: data a signing service adds after signing", () => {
+  it("a Document Security Store appended after the signature (Evrotrust, PAdES-LT)", async () => {
+    for (const n of ["good.pdf", "rewrite-full.pdf", "rewrite-objstm.pdf"]) {
+      const r = await check(withUpdate(file(n), DSS));
+      expect(r.ok, n).toBe(true);
+    }
+  });
+
+  it("a document timestamp appended after the signature (PAdES-LTA): the first signature is checked", async () => {
+    expect((await check(withUpdate(withUpdate(file("good.pdf"), DSS), DOC_TIMESTAMP))).ok).toBe(true);
+  });
+
+  it("the text of a re-saved PDF is read from the signed revision only, never from what was added", async () => {
+    const f = file("rewrite-full.pdf");
+    let read: Uint8Array | undefined;
+    const pdfText = async (b: Uint8Array) => {
+      read = b;
+      return true;
+    };
+    expect((await verifyKep(withUpdate(f, DSS), challenge, { trusted, now, revocation: good, pdfText })).ok).toBe(true);
+    expect(read?.length).toBe(f.length);
+  });
+
+  it("refused: the signed part changed, even with an update after it", async () => {
+    const pdf = file("good.pdf");
+    const changed = pdf.slice();
+    flip(changed, pdf.length - 10);
+    expect(await check(withUpdate(changed, DSS))).toEqual({ ok: false, reason: "signature" });
+  });
+
+  it("refused: bytes after the signature that are not an incremental update", async () => {
+    const pdf = file("good.pdf");
+    const junk = new Uint8Array(pdf.length + 6);
+    junk.set(pdf);
+    junk.set(new TextEncoder().encode("\nhello"), pdf.length);
+    expect(await check(junk)).toEqual({ ok: false, reason: "format" });
+  });
+
+  it("refused: the content of another challenge, with an update after it", async () => {
+    expect(await check(withUpdate(file("good.pdf"), DSS), { c: { ...challenge, nonce: "00000000000000000000" } })).toEqual({
+      ok: false,
+      reason: "content",
+    });
   });
 });
 
@@ -283,5 +342,58 @@ describe("PDF.js reads a re-saved PDF only after the signature and certificate h
     expect(await pdfShowsStatement(file("rewrite-full.pdf"), challenge, 1)).toBe(false);
     expect(await pdfShowsStatement(file("rewrite-full.pdf"), challenge)).toBe(true);
     expect(await pdfShowsStatement(new TextEncoder().encode("%PDF-1.7 garbage"), challenge)).toBe(false);
+  });
+});
+
+describe("what lies between our PDF and its signature (signed, but not by the statement)", () => {
+  const latin = (b: Uint8Array) => Buffer.from(b).toString("latin1");
+  const enc = (s: string) => Uint8Array.from(Buffer.from(s, "latin1"));
+
+  it("a signature-only update, as good.pdf has: our PDF as it is", () => {
+    const f = latin(file("good.pdf"));
+    const ours = kepPdf(challenge).length;
+    const b = Number(/\/ByteRange\s*\[\s*0\s+(\d+)/.exec(f)![1]);
+    expect(signatureOnlyUpdate(f.slice(ours, b))).toBe(true);
+  });
+
+  it("an update that replaces the page, its content, its font, or redefines our objects: read as rewritten", () => {
+    const sig = "7 0 obj\n<< /Type /Sig /Filter /Adobe.PPKLite /ByteRange [0 1 2 3] /Contents ";
+    for (const evil of [
+      "3 0 obj\n<< /Type /Page /Parent 2 0 R /Contents 8 0 R >>\nendobj\n",
+      "8 0 obj\n<< /Length 20 >>\nstream\nBT (other) Tj ET\nendstream\nendobj\n",
+      "5 0 obj\n<< /Length 0 >>\nendobj\n",
+      "4 1 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding << /Differences [65 /B] >> >>\nendobj\n",
+      "9 0 obj\n<< /Ty#70e /Pag#65 >>\nendobj\n",
+      "1 0 obj\n<< /Type /Catalog /Pages 10 0 R >>\nendobj\n",
+      "1 0 obj\n<< /Type /Catalog /Pages 2 0 R /OCProperties 11 0 R >>\nendobj\n",
+      "1 0 obj\n<< /Type /Catalog /Pages 2 0 R /OpenAction 12 0 R >>\nendobj\n",
+      "12 0 obj\n<< /Type /XObject /Contents 13 0 R >>\nendobj\n",
+    ]) {
+      expect(signatureOnlyUpdate(evil + sig), evil).toBe(false);
+    }
+    // the placeholder's /Contents only as the last token, once
+    expect(signatureOnlyUpdate(`${sig}<00> /Contents `)).toBe(false);
+    expect(signatureOnlyUpdate("7 0 obj\n<< /Contents <00> /Type /Sig >>")).toBe(false);
+    // a new catalog that names our pages, with an AcroForm: still only a signature
+    expect(signatureOnlyUpdate(`1 0 obj\n<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [8 0 R] /SigFlags 3 >> >>\nendobj\n8 0 obj\n<< /FT /Sig /V 7 0 R /T (Sig1) >>\nendobj\n${sig}`)).toBe(true);
+  });
+
+  it("an injected /ByteRange in data appended after the signed revision: refused", async () => {
+    const good = latin(file("good.pdf"));
+    const update = "\n99 0 obj\n<< /ByteRange [0 10 20 5] >>\nendobj\nxref\n0 1\n0000000000 65535 f \ntrailer\n<< /Size 100 >>\nstartxref\n123\n%%EOF\n";
+    expect(await check(enc(good + update))).toEqual({ ok: false, reason: "format" });
+  });
+
+  it("a signed revision whose signature gap is not hex, behind an appended update: refused", async () => {
+    const head = "%PDF-1.7\n1 0 obj\n<< /Type /Sig /ByteRange [0 BBBBBBBBBB CCCCCCCCCC DDDDDDDDDD] /Contents ";
+    const gap = "<zzzz>";
+    const tail = " >>\nendobj\nstartxref\n9\n%%EOF\n";
+    const b = head.length;
+    const c = b + gap.length;
+    const d = tail.length;
+    let rev = head + gap + tail;
+    rev = rev.replace("BBBBBBBBBB", String(b).padStart(10, "0")).replace("CCCCCCCCCC", String(c).padStart(10, "0")).replace("DDDDDDDDDD", String(d).padStart(10, "0"));
+    const appended = "2 0 obj\n<< >>\nendobj\nstartxref\n1\n%%EOF\n";
+    expect(await check(enc(rev + appended))).toEqual({ ok: false, reason: "format" });
   });
 });

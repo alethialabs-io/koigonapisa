@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
@@ -80,7 +80,7 @@ export function atomFeed(entries: DigestEntry[], lang: Lang, updated: string): s
     `  <link rel="self" href="${xml(self)}"/>`,
     `  <link rel="alternate" href="${xml(`${SITE_URL}${localePath(lang, "/")}`)}"/>`,
     `  <updated>${xml(updated)}</updated>`,
-    `  <author><name>Alethia Labs</name></author>`,
+    `  <author><name>Borislav Borisov</name></author>`,
     `  <rights>CC0-1.0</rights>`,
   ];
   for (const e of entries) {

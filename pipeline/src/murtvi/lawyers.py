@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Lawyers' verdicts on single findings (docs/REVIEW-LAWYERS.md): who counts, when a finding is
 „Потвърдено от юрист“, and the κ / per-kind precision report.

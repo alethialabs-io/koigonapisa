@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Words changed „в изречение първо и второ“ (ДВ бр. 115/2026, § 17, т. 5, б. „з“, ЗЗО
 чл. 45, ал. 29д): one op per sentence, not the first sentence only."""

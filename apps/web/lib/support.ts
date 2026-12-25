@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
@@ -70,7 +70,7 @@ export function checkoutParams(p: { plan: Plan; cents: number }, site: string): 
   f.set("line_items[0][price_data][unit_amount]", String(p.cents));
   f.set("line_items[0][price_data][product_data][name]", PRODUCT[p.plan]);
   // A gift: nothing is supplied in return, so it is not a supply under ЗДДС чл. 2 (#104).
-  f.set("line_items[0][price_data][product_data][description]", "Доброволна подкрепа без насрещна услуга за koigonapisa.bg, проект с отворен код на Alethia Labs.");
+  f.set("line_items[0][price_data][product_data][description]", "Доброволна подкрепа без насрещна услуга за koigonapisa.bg, проект с отворен код на Борислав Борисов.");
   if (every) f.set("line_items[0][price_data][recurring][interval]", every);
   f.set("metadata[project]", "koigonapisa");
   f.set("metadata[plan]", p.plan);

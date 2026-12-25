@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Regulations wave 1c (docs/research-regulations.md): the decree cutter for the правилници
 promulgated before 2003, and the index fixes that explain their history notes, each with the

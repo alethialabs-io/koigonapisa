@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Metadata } from "next";
@@ -13,6 +13,8 @@ import { adjudicating } from "@/lib/lawyer";
 import { buildDossier } from "@/lib/lawyer-dossier";
 import { REGISTRY, decisionFor, queue, verdictsFor } from "@/lib/lawyer-data";
 import { currentSession } from "@/lib/lawyer-session";
+import { accountSession } from "@/lib/accounts";
+import { gatewayOrigin, gatewaySecret } from "@/lib/kep-tls";
 import { signOut, submitVerdict } from "../../actions";
 
 // Per request: the form depends on the lawyer's session cookie.
@@ -34,6 +36,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ locale:
   const tt = await getTranslations("tier");
   const tk = await getTranslations("kind");
   const session = await currentSession();
+  const account = session ? undefined : (await accountSession())?.a;
   const d = decisionFor(f.id);
   const q = queue();
   const pos = q.findIndex((x) => x.finding.id === f.id);
@@ -91,6 +94,8 @@ export default async function VerifyPage({ params }: { params: Promise<{ locale:
           finding={f.id}
           signedIn={session ? { id: session.id, verified: Boolean(REGISTRY[session.id]) } : undefined}
           nextHref={next && next.finding.id !== f.id ? `/za-yuristi/proverka/${next.finding.id}` : undefined}
+          card={Boolean(gatewayOrigin() && gatewaySecret())}
+          account={account}
         />
         {session ? (
           <form action={signOut} className="mt-4">

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
@@ -49,48 +49,56 @@ const form = (o: Record<string, string>) => {
   return f;
 };
 
-describe("the email path never claims a verified number, and never signs in before approval", () => {
-  it("a number already verified for someone: refused, use a КЕП; nothing sent", async () => {
+describe("no email route: only a КЕП makes a lawyer", () => {
+  it("an answer with `how: email` still goes to a КЕП step; nothing is mailed, nothing filed", async () => {
     const { submitVerdict } = await import("@/app/[locale]/za-yuristi/actions");
     const r = await submitVerdict(
       { status: "idle" },
       form({ finding: "f-1", verdict: "confirm", how: "email", name: "Анна Петрова Иванова", route: "advocate", number: "1100012345", email: "x@example.invalid", consent: "on" }),
     );
-    expect(r).toEqual({ status: "use-kep" });
+    expect(r.status).toBe("kep");
     expect(files("mail")).toHaveLength(0);
-  });
-
-  it("confirming the email opens no session and files nothing: the team gets the approval link", async () => {
-    const { confirmEmail } = await import("@/app/[locale]/za-yuristi/actions");
-    const { seal } = await import("@/lib/lawyer-crypto");
-    const identity = { name: "Борис Иванов Петров", route: "advocate", number: "1100099999", email: "typed@example.invalid", publicName: false, consent: true };
-    const t = seal({ identity, verdict: { finding: "f-1", verdict: "confirm", conflict: false } }, "email", SECRET, 60_000);
-    expect(await confirmEmail({ status: "idle" }, form({ t }))).toEqual({ status: "pending" });
-    expect(jar.size).toBe(0);
     expect(files("issue")).toHaveLength(0);
-    const team = files("mail").pop();
-    expect(team.to).toEqual(["team@example.invalid"]);
-    expect(team.text).toContain("/za-yuristi/odobri?t=");
-    // and the same for a number that is already verified
-    const taken = seal({ identity: { ...identity, number: "1100012345" } }, "email", SECRET, 60_000);
-    expect(await confirmEmail({ status: "idle" }, form({ t: taken }))).toEqual({ status: "use-kep" });
+    expect(jar.has("kn_session")).toBe(false);
   });
 
-  it("approval sends the sign-in link only to the address the maintainer entered", async () => {
+  it("a reader's account (no КЕП) can't answer as a lawyer: the form asks who they are, nothing is filed", async () => {
+    const { submitVerdict } = await import("@/app/[locale]/za-yuristi/actions");
+    const { seal } = await import("@/lib/lawyer-crypto");
+    jar.set("kn_session", seal({ a: "U-0123456789" }, "account-v1", SECRET, 60_000));
+    const r = await submitVerdict({ status: "idle" }, form({ finding: "f-1", verdict: "confirm" }));
+    expect(r.status).toBe("invalid");
+    expect(files("issue")).toHaveLength(0);
+    // a forged session (another key, another purpose) is nobody
+    jar.set("kn_session", seal({ a: "U-0123456789", l: TAKEN, r: "advocate" }, "account-v1", "x".repeat(40), 60_000));
+    expect((await submitVerdict({ status: "idle" }, form({ finding: "f-1", verdict: "confirm" }))).status).toBe("invalid");
+    jar.set("kn_session", seal({ a: "U-0123456789", l: TAKEN, r: "advocate" }, "approve", SECRET, 60_000));
+    expect((await submitVerdict({ status: "idle" }, form({ finding: "f-1", verdict: "confirm" }))).status).toBe("invalid");
+    expect(files("issue")).toHaveLength(0);
+    jar.clear();
+  });
+
+  it("a lawyer's session files at once, under the lawyer pseudonym", async () => {
+    const { submitVerdict } = await import("@/app/[locale]/za-yuristi/actions");
+    const { seal } = await import("@/lib/lawyer-crypto");
+    jar.set("kn_session", seal({ a: "U-0123456789", l: TAKEN, r: "advocate" }, "account-v1", SECRET, 60_000));
+    const r = await submitVerdict({ status: "idle" }, form({ finding: "f-1", verdict: "confirm" }));
+    expect(r.status).toBe("filed");
+    expect(files("issue").pop().body).toContain(TAKEN);
+    jar.clear();
+  });
+
+  it("approval files the registry record and the waiting answer, and mails nobody", async () => {
     const { approveLawyer } = await import("@/app/[locale]/za-yuristi/actions");
     const { seal } = await import("@/lib/lawyer-crypto");
     const id = lawyerId("advocate", "1100099999", SECRET);
-    const t = () => seal({ id, route: "advocate", verdict: { finding: "f-1", verdict: "confirm", conflict: false } }, "approve", SECRET, 60_000);
+    const t = seal({ id, route: "advocate", holder: "H-1111111111111111", verdict: { finding: "f-1", verdict: "confirm", conflict: false } }, "approve", SECRET, 60_000);
     const before = files("mail").length;
-    expect((await approveLawyer({ status: "idle" }, form({ t: t() }))).status).toBe("approved");
-    expect(files("mail")).toHaveLength(before); // no address entered: no link
-    expect((await approveLawyer({ status: "idle" }, form({ t: t(), email: "confirmed@example.invalid" }))).status).toBe("approved");
-    const grant = files("mail").pop();
-    expect(grant.to).toEqual(["confirmed@example.invalid"]);
-    expect(grant.text).toContain("/za-yuristi/potvardi?g=");
-    // the registry record and the waiting answer are filed on approval
+    expect((await approveLawyer({ status: "idle" }, form({ t, email: "confirmed@example.invalid" }))).status).toBe("approved");
+    expect(files("mail")).toHaveLength(before);
     const issues = files("issue");
-    expect(issues.some((i) => i.labels.includes("lawyer-registry") && i.body.includes(id))).toBe(true);
+    expect(issues.some((i) => i.labels.includes("lawyer-registry") && i.body.includes(id) && i.body.includes("H-1111111111111111"))).toBe(true);
     expect(issues.some((i) => i.labels.includes("lawyer-verdict") && i.body.includes(id))).toBe(true);
+    expect(jar.size).toBe(0);
   });
 });

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """The census facts (data/bulk/census-facts.yaml): a renamed law is one act under its title
 today, its former titles kept with the ДВ act that renamed each; misprinted promulgations,

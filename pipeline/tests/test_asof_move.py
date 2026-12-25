@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Moving the export's as_of (docs/SCALE.md, „as_of move (runbook)“): a new day must pick up
 the ДВ issues published since, and nothing promulgated after it."""

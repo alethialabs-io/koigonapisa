@@ -23,8 +23,8 @@ Send from 04.01.2027 to one named person per newsroom, at the address the newsro
 Имате ли 15 минути на 7 или 8 януари? Ще покажа случая на живо и ще изпратя материалите под
 ембарго до 10.01, 10:00 ч.
 
-Проблемът: https://zakon.alethialabs.io/nahodka/zdvp-chl-189e-al-13--r4
+Проблемът: https://koigonapisa.bg/nahodka/zdvp-chl-189e-al-13--r4
 
 Поздрави,
-[Име и фамилия]
-Alethia Labs · [имейл] · [телефон за медии]
+Борислав Борисов
+koigonapisa.bg · [имейл] · [телефон за медии]

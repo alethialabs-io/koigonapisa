@@ -1,5 +1,5 @@
 /-
-SPDX-FileCopyrightText: 2026 Alethia Labs
+SPDX-FileCopyrightText: 2026 Borislav Borisov
 SPDX-License-Identifier: Apache-2.0
 
 Calendar dates as day numbers (days since 1879-01-01), computable in the kernel.

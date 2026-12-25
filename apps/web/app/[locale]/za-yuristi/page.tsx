@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Metadata } from "next";
@@ -10,6 +10,8 @@ import { getAllFindings } from "@/lib/data";
 import { acknowledged, queue } from "@/lib/lawyer-data";
 import { hrefWith, pageParam, paginate, type RawQuery } from "@/lib/list-query";
 import { pageMeta } from "@/lib/meta";
+import { gatewayOrigin, gatewaySecret } from "@/lib/kep-tls";
+import { cardSignIn } from "./actions";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -47,11 +49,18 @@ export default async function ForLawyersPage({ params, searchParams }: { params:
         ))}
       </dl>
 
-      {q[0] ? (
-        <Link href={`/za-yuristi/proverka/${q[0].finding.id}`} className={`${BUTTON} mt-8`}>
-          {t("start")}
-        </Link>
-      ) : null}
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        {q[0] ? (
+          <Link href={`/za-yuristi/proverka/${q[0].finding.id}`} className={BUTTON}>
+            {t("start")}
+          </Link>
+        ) : null}
+        {gatewayOrigin() && gatewaySecret() ? (
+          <form action={cardSignIn}>
+            <button type="submit" className="ui-btn ui-btn--secondary ui-btn--lg">{t("signIn")}</button>
+          </form>
+        ) : null}
+      </div>
 
       <div className="mt-14 grid gap-12 lg:grid-cols-2">
         <section aria-labelledby="why">

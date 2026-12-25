@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Round 8 of precision (`scale-precision-8`): the false or misdated findings of sample 12
 (seed 20261231) and its signal pool, each as a general rule."""

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Precision round 11 (`scale-precision-11`, docs/SCALE.md): the commonest causes of the
 automatic laws' failed amendment steps, each with the ДВ wording that called for it."""

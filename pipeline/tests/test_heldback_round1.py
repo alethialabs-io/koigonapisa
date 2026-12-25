@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Engine causes of the held-back automatic laws, round 1 (`scale-heldback-1`, docs/SCALE.md).
 

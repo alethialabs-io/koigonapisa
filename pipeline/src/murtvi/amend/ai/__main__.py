@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """``python -m murtvi.amend.ai …``: step dossiers out, proposals checked (docs/AI-STEPS.md).
 Nothing here calls an API."""

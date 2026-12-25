@@ -4,7 +4,7 @@ Meaning: here is the list of dead references in the acts your committee leads, w
 that broke each; would you like it after every new issue? Send to the committee's published
 address (`contacts.csv`, segment `parliament`), after the right-of-reply letter (08) to the same
 committee. Take the hook and the counts from the committee's own list on
-https://zakon.alethialabs.io/komisii. The example below is for Транспорт и съобщения (3808).
+https://koigonapisa.bg/komisii. The example below is for Транспорт и съобщения (3808).
 
 ---
 
@@ -13,7 +13,7 @@ https://zakon.alethialabs.io/komisii. The example below is for Транспор�
 Уважаеми г-н/г-жо Председател,
 Уважаеми членове на Комисията по [транспорт и съобщения],
 
-Alethia Labs направи безплатен сайт, който проверява всяка препратка в българските закони. За
+Направихме безплатен сайт, който проверява всяка препратка в българските закони. За
 всяка постоянна комисия той събира мъртвите препратки в законите, по които тя е водеща.
 
 Пример от Закона за движението по пътищата. Чл. 189е, ал. 13 (от 01.01.2019) препраща към
@@ -24,12 +24,12 @@ Alethia Labs направи безплатен сайт, който провер
 който я е счупил, и с връзка към доказателствата. Нивото им е „Вероятно“: машинно проверено и
 сверено с Държавен вестник, но още непотвърдено от юрист.
 
-Списъкът: https://zakon.alethialabs.io/komisii
-Същият като данни: https://zakon.alethialabs.io/api/v1/digest?committee=[id]
+Списъкът: https://koigonapisa.bg/komisii
+Същият като данни: https://koigonapisa.bg/api/v1/digest?committee=[id]
 
 Искате ли да получавате списъка след всеки нов брой на Държавен вестник? Ако да, на кой адрес?
 Ще се радваме и на бележка, ако някоя от препратките е умишлена.
 
 С уважение,
-[Име и фамилия]
-Alethia Labs · [имейл] · [телефон]
+Борислав Борисов
+koigonapisa.bg · [имейл] · [телефон]

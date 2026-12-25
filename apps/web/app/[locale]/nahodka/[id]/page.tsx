@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Metadata } from "next";
@@ -11,6 +11,7 @@ import { FindingDayNote } from "@/components/finding-day";
 import { FindingOpinionsSection } from "@/components/finding-opinions";
 import { FindingPanel } from "@/components/inspector";
 import { FindingLawyers } from "@/components/lawyer/finding-lawyers";
+import { forumOn } from "@/lib/forum";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
@@ -63,6 +64,7 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
   const tt = await getTranslations("tier");
   const tk = await getTranslations("kind");
   const ts = await getTranslations("scrubber");
+  const tforum = await getTranslations("forum");
   const tr = await getTranslations("review");
   const ref = findReference(f.reference);
   const act = getAct(f.act)!;
@@ -111,7 +113,7 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
       isPartOf: { "@type": "Legislation", name: act.summary.title, legislationIdentifier: act.summary.short, url: `${SITE_URL}${localePath(lang, `/akt/${act.summary.slug}`)}` },
     },
     ...(f.anchors.find((a) => a.source === "dv") ? { isBasedOn: f.anchors.find((a) => a.source === "dv")!.url } : {}),
-    author: { "@type": "Organization", name: "Alethia Labs", url: "https://alethialabs.io" },
+    author: { "@type": "Person", name: "Borislav Borisov" },
     ...(index.demo ? { disambiguatingDescription: "DEMO: fictional finding. Not Bulgarian law." } : {}),
   };
 
@@ -146,6 +148,7 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
           <Link href={reviewHref} className="ui-btn ui-btn--primary">{tr("action")}</Link>
           <a href="#cite" className="ui-btn">{t("citeTitle")}</a>
           <FindingLawyers f={f} />
+          {forumOn() ? <Link href={`/forum/problem/${f.id}`} className="ui-btn ui-btn--ghost">{tforum("problemLink")}</Link> : null}
           <DayLink className="ui-btn ui-btn--ghost" href={`/akt/${f.src.act}/${f.src.slug}`}>{t("openInspector")}</DayLink>
         </div>
 

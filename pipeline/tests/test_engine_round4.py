@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Engine round 4 (docs/SCALE.md): annex tables as rows, columns and cells, amended cell by
 cell (ДВ бр. 31/2018, § 21 on the zones' table of ЗУЗСО)."""

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
 "use client";
@@ -27,8 +27,8 @@ const BUTTON =
 /**
  * „Вярно / Невярно / Не мога да преценя“ with an optional note and legal reading. Without a
  * session (`signedIn` unset) it also asks who the lawyer is; they prove it with a КЕП-signed
- * statement (step 2, KepStep), or, behind „Нямате КЕП?“, with the email link; the answer waits
- * for either. The form checks itself before sending (the same parser as the server): nothing is
+ * statement (step 2, KepStep) or with a card through the КЕП gateway; the answer waits for
+ * either. There is no email route. The form checks itself before sending (the same parser as the server): nothing is
  * sent while a field is wrong, a summary at the top lists what to fix and the first wrong field
  * takes the focus. The server checks again and decides whether the answer is a third reviewer's.
  */
@@ -37,18 +37,29 @@ export function LawyerVerifyForm({
   finding,
   signedIn,
   nextHref,
+  card = false,
+  account,
 }: {
   action: Action;
   finding: string;
   /** The pseudonym of the signed-in lawyer, and whether the register check is done. */
   signedIn?: { id: string; verified: boolean };
   nextHref?: string;
+  /** Whether the card route (the КЕП gateway, lib/kep-tls.ts) is configured. */
+  card?: boolean;
+  /** The signed-in reader's account, which the КЕП will join. */
+  account?: string;
 }) {
   const t = useTranslations("lawyers");
   const [state, formAction, pending] = useActionState(action, { status: "idle" } as VerdictState);
   const errors = state.status === "invalid" ? state.errors : {};
   const values: Record<string, string> = state.status === "invalid" ? state.values : {};
   const key = state.status === "invalid" ? JSON.stringify(values) : "fresh";
+  // the card route: on to the gateway, which asks the browser for the certificate
+  const cardUrl = state.status === "card" ? state.url : undefined;
+  useEffect(() => {
+    if (cardUrl) window.location.assign(cardUrl);
+  }, [cardUrl]);
 
   if (state.status === "filed" && state.number > 0) {
     return (
@@ -64,17 +75,10 @@ export function LawyerVerifyForm({
   if (state.status === "kep") {
     return <KepStep token={state.token} statement={state.statement} pdf={state.pdf} code={state.code} nextHref={nextHref} />;
   }
-  if (state.status === "use-kep") {
+  if (state.status === "card") {
     return (
       <div role="status" className="mc-panel p-6">
-        <p>{t("useKep")}</p>
-      </div>
-    );
-  }
-  if (state.status === "check-email") {
-    return (
-      <div role="status" className="mc-panel p-6">
-        <p>{t("checkEmail", { email: state.email })}</p>
+        <p>{t("proofHints.card")}</p>
       </div>
     );
   }
@@ -86,6 +90,8 @@ export function LawyerVerifyForm({
       pending={pending}
       finding={finding}
       signedIn={signedIn}
+      card={card}
+      account={account}
       values={values}
       serverErrors={errors}
       notice={
@@ -113,6 +119,8 @@ function VerdictFields({
   pending,
   finding,
   signedIn,
+  card,
+  account,
   values,
   serverErrors,
   notice,
@@ -121,13 +129,15 @@ function VerdictFields({
   pending: boolean;
   finding: string;
   signedIn?: { id: string; verified: boolean };
+  card: boolean;
+  account?: string;
   values: Record<string, string>;
   serverErrors: LawyerErrors;
   notice?: string;
 }) {
   const t = useTranslations("lawyers");
   const [errors, setErrors] = useState<LawyerErrors>(serverErrors);
-  const [how, setHow] = useState<Proof>(values.how === "email" ? "email" : "kep");
+  const [how, setHow] = useState<Proof>(values.how === "kep" || !card ? "kep" : "card");
   const [route, setRoute] = useState(values.route ?? "");
   const showEmail = emailNeeded(how, route);
 
@@ -256,8 +266,25 @@ function VerdictFields({
           <div>
             <p className="text-[15px] font-medium">{t("identityTitle")}</p>
             <p className={hint}>{t("identityLede")}</p>
+            {account ? <p className="mt-1 text-[13px]">{t("joinAccount", { id: account })}</p> : null}
           </div>
           <input type="hidden" name="how" value={how} />
+          {card ? (
+            <fieldset>
+              <legend className="text-[14px] font-medium">{t("proofTitle")}</legend>
+              <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                {(["card", "kep"] as const).map((p) => (
+                  <label key={p} className={`${choice} items-start`}>
+                    <input type="radio" name="proof" value={p} checked={how === p} onChange={() => setHow(p)} className="mt-1 accent-[var(--ink)]" />
+                    <span>
+                      {t(`proofs.${p}`)}
+                      <span className="block text-[12.5px] text-text-tertiary">{t(`proofHints.${p}`)}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="name">{t("name")}</Label>
@@ -293,7 +320,7 @@ function VerdictFields({
               <div>
                 <Label htmlFor="email">{t("email")}</Label>
                 <Input id="email" name="email" type="email" defaultValue={values.email} maxLength={LAWYER_LIMITS.email} autoComplete="email" required aria-invalid={errors.email ? true : undefined} aria-describedby={`email-hint${errors.email ? " email-err" : ""}`} className="mt-1.5" />
-                <p id="email-hint" className={hint}>{how === "email" ? t("emailHintLink") : t("emailHint")}</p>
+                <p id="email-hint" className={hint}>{t("emailHint")}</p>
                 {err("email")}
               </div>
             ) : null}
@@ -324,16 +351,11 @@ function VerdictFields({
       </div>
 
       <div>
-        {signedIn ? null : <p className="mb-3 text-[13px] text-text-secondary">{how === "kep" ? t("kepNext") : t("emailNext")}</p>}
+        {signedIn || how === "card" ? null : <p className="mb-3 text-[13px] text-text-secondary">{t("kepNext")}</p>}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <button type="submit" disabled={pending} className={BUTTON}>
-            {pending ? t("submitting") : signedIn || how === "email" ? t("submit") : t("submitKep")}
+            {pending ? t("submitting") : signedIn ? t("submit") : how === "card" ? t("submitCard") : t("submitKep")}
           </button>
-          {signedIn ? null : (
-            <button type="button" onClick={() => setHow(how === "kep" ? "email" : "kep")} className="mc-link text-[13px] text-text-secondary hover:text-text-primary">
-              {how === "kep" ? t("noKep") : t("withKep")}
-            </button>
-          )}
         </div>
       </div>
     </form>

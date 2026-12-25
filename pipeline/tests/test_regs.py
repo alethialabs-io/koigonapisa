@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """murtvi.bulk.regs: titles and texts of подзаконови актове, on lines shaped like ДВ's
 (no network), and the wave-1 census entries in data/bulk."""

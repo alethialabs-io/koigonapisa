@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """The gated AI step applier (docs/AI-STEPS.md): for a step the engine could not apply, an
 AI proposal written from the step's dossier and committed to the repository; a deterministic

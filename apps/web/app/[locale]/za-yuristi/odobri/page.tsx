@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Metadata } from "next";
@@ -44,7 +44,7 @@ export default async function ApprovePage({
             {peek.name ? ` · ${peek.name}` : ""}
           </p>
           <div className="mt-8 max-w-2xl">
-            <TokenButton action={approveLawyer} token={token} label={t("approveButton")} kind="approve" />
+            <TokenButton action={approveLawyer} token={token} label={t("approveButton")} />
           </div>
         </>
       ) : (

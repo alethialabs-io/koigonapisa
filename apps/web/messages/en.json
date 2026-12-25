@@ -2,8 +2,8 @@
   "meta": {
     "title": "koigonapisa.bg",
     "tagline": "Where does the law lead?",
-    "description": "Every cross-reference in Bulgarian legislation, checked with Lean 4 proofs. Open source by Alethia Labs.",
-    "notOfficial": "An independent open-source project by Alethia Labs. This is not an official government website.",
+    "description": "Every cross-reference in Bulgarian legislation, checked with Lean 4 proofs. Open source by Borislav Borisov.",
+    "notOfficial": "An independent open-source project by Borislav Borisov. This is not an official government website.",
     "notOfficialSource": "The official text of the law is in the State Gazette"
   },
   "nav": {
@@ -37,7 +37,7 @@
     "detail": "Nothing on this site is a claim about real Bulgarian law."
   },
   "footer": {
-    "builtBy": "Built by",
+    "builtBy": "Borislav Borisov, in partnership with",
     "license": "Code: AGPL-3.0 · Kernel and schema: Apache-2.0 · Data: CC0-1.0",
     "source": "Source code",
     "markdown": "Markdown of this page"
@@ -370,8 +370,8 @@
       "p1": "Bulgarian laws refer to one another thousands of times. When a provision is repealed, renumbered or declared unconstitutional, the references to it stay. The reader follows a path that leads nowhere.",
       "p2": "This project checks every reference automatically, from the official texts in the State Gazette, and proves every finding in Lean 4. The code, the data and the proofs are open.",
       "p3": "It is inspired by dvns-law for Italian law and extends its model with time intervals, Constitutional Court rulings and blame by State Gazette issue.",
-      "builtBy": "Built by Alethia Labs",
-      "builtByText": "Alethia Labs builds tools that show the truth about complex systems. koigonapisa.bg is an open project of the company.",
+      "builtBy": "Who makes it",
+      "builtByText": "Borislav Borisov makes it, in partnership with Alethia Labs, which provides hosting and support.",
       "license": "The web app is AGPL-3.0-only; the kernel, pipeline and schema are Apache-2.0; data and docs are CC0-1.0.",
       "source": "Source code on GitHub",
       "press": "Press",

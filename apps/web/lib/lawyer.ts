@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
@@ -52,8 +52,11 @@ const flag = z
   .optional()
   .transform((v) => ["on", "yes", "true", "1"].includes(v ?? ""));
 
-/** How a lawyer proves who they are the first time: a КЕП-signed statement, or an email link. */
-export const PROOFS = ["kep", "email"] as const;
+/**
+ * How a lawyer proves who they are the first time, always with a КЕП: a signed statement (`kep`)
+ * or a card or token presented to the gateway (`card`, kep-tls.ts). There is no email route.
+ */
+export const PROOFS = ["kep", "card"] as const;
 export type Proof = (typeof PROOFS)[number];
 
 const identityFields = {
@@ -65,9 +68,7 @@ const identityFields = {
   consent: z.literal(true),
 };
 
-/** The email link's identity: the email is required. */
-export const IdentityInput = z.object({ ...identityFields, email: text(LAWYER_LIMITS.email).pipe(z.email()) });
-/** The КЕП's identity: no email needed (the signature proves the person). */
+/** The lawyer's identity: no email needed (the КЕП proves the person), except for routes no register can be looked up for. */
 export const KepIdentityInput = z.object({
   ...identityFields,
   email: text(LAWYER_LIMITS.email)
@@ -75,6 +76,7 @@ export const KepIdentityInput = z.object({
     .transform((v) => (v ? v : undefined))
     .pipe(z.email().optional()),
 });
+export const IdentityInput = KepIdentityInput;
 export type IdentityInput = z.infer<typeof KepIdentityInput>;
 
 export const VerdictInput = z.object({
@@ -116,7 +118,8 @@ export const LOOKUP_ROUTES: readonly Route[] = ["advocate", "notary"];
  * can be looked up automatically (magistrates, academics), so the team can write after checking.
  */
 export function emailNeeded(how: Proof, route: string | undefined): boolean {
-  return how === "email" || !LOOKUP_ROUTES.includes(route as Route);
+  void how;
+  return !LOOKUP_ROUTES.includes(route as Route);
 }
 
 /** The form's fields in the order a reader meets them: the first one with an error gets the focus. */
@@ -144,9 +147,9 @@ export function parseLawyerForm(
     note: get("note"),
     conflict: on("conflict"),
   });
-  const how: Proof = get("how") === "kep" ? "kep" : "email";
+  const how: Proof = get("how") === "card" ? "card" : "kep";
   const id = identity
-    ? (how === "email" ? IdentityInput : KepIdentityInput).safeParse({
+    ? KepIdentityInput.safeParse({
         name: get("name"),
         route: get("route"),
         number: get("number"),

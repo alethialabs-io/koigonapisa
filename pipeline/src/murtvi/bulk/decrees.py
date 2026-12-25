@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Правилници за прилагане promulgated before ДВ was published as HTML (2003), cut from the
 issue PDFs: the decree cutter (docs/research-regulations.md, „Wave 1c“).

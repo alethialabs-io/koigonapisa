@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Pre-2003 ДВ issue PDFs (parse.dvpdf): the lines are from ДВ бр. 20/1999 (ЗДвП)."""
 

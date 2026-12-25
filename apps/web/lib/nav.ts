@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
 export interface NavItem {
@@ -37,6 +37,10 @@ export const PLACES: Place[] = [
   { key: "review", href: "/pregled" },
   { key: "join", href: "/vklyuchete-se" },
   { key: "support", href: "/podkrepa" },
+  // accounts (lib/accounts.ts): footer only, no clutter in the bar
+  { key: "account", href: "/profil", also: ["/vhod"] },
+  // the forum (lib/forum.ts), only when it is switched on at build time
+  ...(process.env.NEXT_PUBLIC_FORUM === "on" ? [{ key: "forum", href: "/forum" }] : []),
 ];
 
 export function places(filter: (p: Place) => boolean = () => true): Place[] {

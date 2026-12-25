@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: AGPL-3.0-only
 #
 # The site as one container: Next.js standalone server plus the static export it reads.
@@ -16,8 +16,11 @@ RUN pnpm install --frozen-lockfile --filter web...
 # prerendering and shipped in the image, so a new container does not read every act before its
 # first answer (about a minute at 340 acts).
 ENV NEXT_OUTPUT=standalone NEXT_TELEMETRY_DISABLED=1 MURTVI_CACHE_DIR=/repo/.store-cache
-ARG NEXT_PUBLIC_SITE_URL=https://zakon.alethialabs.io
+ARG NEXT_PUBLIC_SITE_URL=https://koigonapisa.bg
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+# The forum (docs/FORUM.md) is off unless the build says `on` (repository variable FORUM).
+ARG NEXT_PUBLIC_FORUM=off
+ENV NEXT_PUBLIC_FORUM=$NEXT_PUBLIC_FORUM
 RUN pnpm --filter web build
 # PDF.js for the КЕП sign-in (lib/lawyer-kep.ts runs it in a worker thread, resolved from the
 # server's working directory): only the two files it loads, dereferenced from pnpm's store.

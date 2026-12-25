@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: Apache-2.0
 """Another act's provisions read as the citing act's own: the patterns of the precision
 sample of 2026-12-15 (docs/SCALE.md, seed 20261215), each from the ДВ text it was found in."""

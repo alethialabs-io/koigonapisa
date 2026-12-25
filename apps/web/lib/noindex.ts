@@ -6,7 +6,7 @@
  * with SITE_NOINDEX=1. Read at request time (proxy.ts), so one image serves both: every page then
  * carries `X-Robots-Tag: noindex, nofollow` and /robots.txt disallows everything.
  */
-export function noindex(env: { SITE_NOINDEX?: string } = process.env): boolean {
+export function noindex(env: Record<string, string | undefined> = process.env): boolean {
   return env.SITE_NOINDEX === "1";
 }
 

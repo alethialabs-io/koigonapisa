@@ -60,10 +60,36 @@ def _norm(s: str) -> str:
     return normalize_inline(s).lower()
 
 
+#: a law named as the object of another act's name: „… на Правилника за прилагане на Закона
+#: за …“ amends the правилник, not the law
+_OF_ANOTHER_ACT = re.compile(r"\bза\s+прилагане\s+на\s*$")
+
+
 def title_hits(title: str, acts: list[Tracked]) -> list[Tracked]:
-    """Acts a material's title names: „Закон за изменение … на Закона за движението по пътищата“."""
+    """Acts a material's title names: „Закон за изменение … на Закона за движението по пътищата“.
+
+    A name inside another act's name is not that act: „Правилник за изменение и допълнение на
+    Правилника за прилагане на Закона за данък върху добавената стойност“ (ДВ of 23.12.2026, idObj=12799,
+    idMat=248680) amends ППЗДДС, not ЗДДС, whether or not the правилник is tracked."""
     t = _norm(title)
-    return [a for a in acts if _norm(a.genitive) in t]
+    spans: list[tuple[int, int, Tracked]] = []
+    for a in acts:
+        g = _norm(a.genitive)
+        if not g:
+            continue
+        for m in re.finditer(re.escape(g), t):
+            spans.append((m.start(), m.end(), a))
+    out: list[Tracked] = []
+    for s, e, a in spans:
+        if a in out:
+            continue
+        inside = any(
+            (s2 <= s and e <= e2) and (e2 - s2) > (e - s) for s2, e2, _ in spans
+        )
+        if inside or _OF_ANOTHER_ACT.search(t[:s]):
+            continue
+        out.append(a)
+    return [a for a in acts if a in out]
 
 
 _LAW = re.compile(r"^(?:Закон|Кодекс)\b")

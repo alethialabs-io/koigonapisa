@@ -5,8 +5,8 @@
 # (no certificate, a client's own X-Forwarded-Client-Cert, a forged request; and the TLS mode end
 # to end: a certificate from Pebble, Let's Encrypt's test server, and the CA names the handshake
 # asks for). A push to a branch pushes the image tagged with its commit (to try it on a test app);
-# main also tags `latest` and rolls the container app (vars.KEP_APP, else `koigonapisa-kep`) when
-# the repository variable KEP_DEPLOY is `on`. Azure login is OIDC, as deploy-azure.yml.
+# main also tags `latest` and, when the repository variable KEP_DEPLOY is `on`, rolls the gateway:
+# the container group (kep-gateway/aci-deploy.sh) when KEP_RUNTIME is `aci`, else the old container app. Azure login is OIDC, as deploy-azure.yml.
 name: kep-gateway
 on:
   push:
@@ -64,7 +64,8 @@ jobs:
           set -x
           docker network create kepnet
           docker run -d --name pebble --network kepnet --network-alias pebble -e PEBBLE_VA_NOSLEEP=1 ghcr.io/letsencrypt/pebble:latest
-          curl -sfL -o pebble.minica.pem https://raw.githubusercontent.com/letsencrypt/pebble/main/test/certs/pebble.minica.pem
+          docker cp pebble:/test/certs/pebble.minica.pem pebble.minica.pem \
+            || curl -sfL --retry 5 --retry-all-errors -o pebble.minica.pem https://raw.githubusercontent.com/letsencrypt/pebble/main/test/certs/pebble.minica.pem
           docker run -d --name kept --network kepnet --network-alias kep.test -p 8443:8443 -p 5002:5002 \
             -v "$PWD/pebble.minica.pem:/pebble.pem:ro" -e NODE_EXTRA_CA_CERTS=/pebble.pem \
             -e KEP_GATEWAY_SECRET="$(openssl rand -hex 24)" -e KEP_MAIN_ORIGIN=https://zakon.example.invalid \
@@ -118,4 +119,6 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       - name: Roll the container app
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.KEP_DEPLOY == 'on'
-        run: az containerapp update -g koigonapisa -n "${{ vars.KEP_APP || 'koigonapisa-kep' }}" --image "$IMAGE:${{ github.sha }}" -o none
+        run: |
+          if [ "${{ vars.KEP_RUNTIME }}" = aci ]; then bash kep-gateway/aci-deploy.sh "$IMAGE:${{ github.sha }}"
+          else az containerapp update -g koigonapisa -n koigonapisa-kep --image "$IMAGE:${{ github.sha }}" -o none; fi

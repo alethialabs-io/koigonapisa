@@ -2,63 +2,70 @@
 # SPDX-FileCopyrightText: 2026 Borislav Borisov
 # SPDX-License-Identifier: AGPL-3.0-only
 #
-# Creates the КЕП gateway's container app next to the site (docs/runbook-kep-gateway.md). Run by
-# the owner, once, step by step: it prints what it does and stops before each DNS step.
+# Creates the КЕП gateway next to the site (docs/runbook-kep-gateway.md). Run by the owner, once,
+# step by step: it prints what it does and stops before each DNS step.
 #   bash kep-gateway/azure-setup.sh
-# Consumption plan, scale to zero, 0.25 vCPU / 0.5 GiB, at most one replica: idle costs nothing,
-# a sign-in uses a few vCPU-seconds, far inside the plan's monthly free grant.
+#
+# Azure Container Instances, not Container Apps: the Container Apps HTTP ingress asks browsers for
+# a client certificate under a fixed list of 200+ foreign CAs with no Bulgarian one, and Chrome then
+# offers no card certificate at all; its TCP ingress cannot use ports 80 and 443. The container
+# group terminates TLS itself on 443 (Let's Encrypt, http-01 on 80) and asks with an empty CA list.
+# 0.25 vCPU / 0.5 GiB, always on (about 12 USD a month of credits), plus a storage account of a
+# few kilobytes for the certificates and the gateway secret (cents).
 set -euo pipefail
 
 RG=${RG:-koigonapisa}
+LOCATION=${LOCATION:-germanywestcentral}
 MAIN_APP=${MAIN_APP:-koigonapisa}
-APP=${APP:-koigonapisa-kep}
 HOST=${HOST:-kep.koigonapisa.bg}
-MAIN_ORIGIN=${MAIN_ORIGIN:-https://koigonapisa.bg}
+LABEL=${LABEL:-koigonapisa-kep}
+SA=${SA:-koigonapisakepcerts}
+CONTAINER=kep-certs
 IMAGE=${IMAGE:-ghcr.io/alethialabs-io/koigonapisa-kep:latest}
-API=2025-01-01
+FQDN="${LABEL}.${LOCATION}.azurecontainer.io"
+STORE="https://${SA}.blob.core.windows.net/${CONTAINER}"
+HERE=$(cd "$(dirname "$0")" && pwd)
 
 pause() { read -r -p "$1 [Enter to go on] " _; }
 
-ENV_ID=$(az containerapp show -g "$RG" -n "$MAIN_APP" --query properties.managedEnvironmentId -o tsv)
-ENV_NAME=${ENV_ID##*/}
-echo "environment: $ENV_NAME"
+# 1. The store: no shared keys, no public access; only managed identities and the owner, by role.
+az storage account create -g "$RG" -n "$SA" -l "$LOCATION" --sku Standard_LRS --kind StorageV2 --min-tls-version TLS1_2 \
+  --allow-blob-public-access false --allow-shared-key-access false --https-only true -o none
+SA_ID=$(az storage account show -g "$RG" -n "$SA" --query id -o tsv)
+SCOPE="${SA_ID}/blobServices/default/containers/${CONTAINER}"
+az rest --method put --url "https://management.azure.com${SCOPE}?api-version=2023-05-01" --body '{}' -o none
+ME=$(az ad signed-in-user show --query id -o tsv)
+az role assignment create --assignee-object-id "$ME" --assignee-principal-type User --role "Storage Blob Data Contributor" --scope "$SCOPE" -o none
+echo "store: $STORE (role assignments can take a few minutes)"
 
-# 1. The shared gateway secret: new, random, never LAWYER_SECRET. Held only in the two apps' secrets.
+# 2. The gateway, first only on its Azure name (HOSTS without $HOST: no certificate attempts for a
+#    name whose DNS still points elsewhere). Its identity may read and write the store.
+HOSTS="$FQDN" bash "$HERE/aci-deploy.sh" "$IMAGE" --role "Storage Blob Data Contributor" --scope "$SCOPE"
+
+# 3. The shared gateway secret: new, random, never LAWYER_SECRET. Held only in the store and in the
+#    main site's secrets; never printed.
 GSECRET=$(openssl rand -hex 32)
+until az rest --method put --url "${STORE}/gateway-secret" --resource https://storage.azure.com \
+  --headers x-ms-blob-type=BlockBlob x-ms-version=2023-11-03 Content-Type=text/plain --body @<(printf %s "$GSECRET") -o none 2>/dev/null; do
+  echo "waiting for the store's role assignment..."; sleep 20
+done
+az container restart -g "$RG" -n koigonapisa-kep-aci -o none
 
-# 2. The gateway app. External ingress on 8080, no replicas while idle.
-az containerapp create -g "$RG" -n "$APP" --environment "$ENV_ID" --image "$IMAGE" \
-  --ingress external --target-port 8080 --transport http \
-  --min-replicas 0 --max-replicas 1 --cpu 0.25 --memory 0.5Gi \
-  --secrets kep-gateway-secret="$GSECRET" \
-  --env-vars KEP_GATEWAY_SECRET=secretref:kep-gateway-secret KEP_MAIN_ORIGIN="$MAIN_ORIGIN" -o none
-FQDN=$(az containerapp show -g "$RG" -n "$APP" --query properties.configuration.ingress.fqdn -o tsv)
-VERIFY=$(az containerapp show -g "$RG" -n "$APP" --query properties.customDomainVerificationId -o tsv)
-echo "gateway: https://$FQDN"
+pause "Wait a minute, then run the checks in docs/runbook-kep-gateway.md §3 against https://${FQDN}. Go on only if they pass; otherwise press Ctrl-C."
 
-# 3. The hostname, with a free managed certificate (TXT validation: no HTTP challenge, which the
-#    client-certificate requirement would block).
+# 4. The hostname: DNS only (Cloudflare's grey cloud: the proxy would end TLS and drop the client certificate).
 echo "DNS for ${HOST}:"
-echo "  CNAME ${HOST}            -> ${FQDN}"
-echo "  TXT   asuid.${HOST}      -> ${VERIFY}"
-pause "Create both records, wait until they resolve."
-az containerapp hostname add -g "$RG" -n "$APP" --hostname "$HOST" -o none
-az containerapp hostname bind -g "$RG" -n "$APP" --hostname "$HOST" --environment "$ENV_NAME" --validation-method TXT -o table || true
-echo "If the bind printed a _dnsauth TXT value: create TXT _dnsauth.${HOST} with it, then run the bind again:"
-echo "  az containerapp hostname bind -g $RG -n $APP --hostname $HOST --environment $ENV_NAME --validation-method TXT"
-pause "The hostname shows a certificate (az containerapp hostname list -g $RG -n $APP)."
-
-# 4. Require a client certificate at the ingress (not an option of the CLI: a PATCH).
-APP_ID=$(az containerapp show -g "$RG" -n "$APP" --query id -o tsv)
-az rest --method patch --url "https://management.azure.com${APP_ID}?api-version=${API}" \
-  --body '{"properties":{"configuration":{"ingress":{"clientCertificateMode":"require"}}}}' -o none
-az containerapp show -g "$RG" -n "$APP" --query properties.configuration.ingress.clientCertificateMode -o tsv
-
-pause "Run the header check (docs/runbook-kep-gateway.md §3) now. Go on only if it passes; otherwise press Ctrl-C."
+echo "  CNAME ${HOST} -> ${FQDN}   (DNS only, no proxy; remove any old asuid/_dnsauth TXT records later)"
+pause "Change the record, wait until it resolves to $(az container show -g "$RG" -n koigonapisa-kep-aci --query ipAddress.ip -o tsv)."
+bash "$HERE/aci-deploy.sh" "$IMAGE"
+echo "The first visit to https://${HOST} gets its certificate within a few seconds:"
+echo "  echo | openssl s_client -connect ${HOST}:443 -servername ${HOST} | grep -E 'CN|client certificate CA'"
+pause "https://${HOST}/healthz answers."
 
 # 5. The main site: where the gateway is, and the same secret. This turns the card route on.
 az containerapp secret set -g "$RG" -n "$MAIN_APP" --secrets kep-gateway-secret="$GSECRET" -o none
 az containerapp update -g "$RG" -n "$MAIN_APP" \
   --set-env-vars KEP_GATEWAY_URL="https://${HOST}" KEP_GATEWAY_SECRET=secretref:kep-gateway-secret -o none
 unset GSECRET
-echo "Done. Last: gh variable set KEP_DEPLOY --body on --repo alethialabs-io/koigonapisa"
+echo "Done. Last: gh variable set KEP_RUNTIME --body aci --repo alethialabs-io/koigonapisa"
+echo "          gh variable set KEP_DEPLOY --body on --repo alethialabs-io/koigonapisa"

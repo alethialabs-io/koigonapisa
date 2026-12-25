@@ -2002,6 +2002,19 @@ class ActState:
                 op = replace(op, anchor=got)
             else:
                 op = replace(op, old=got)
+        if not hits and not op.everywhere and (got := _case_otherwise(scope, needle, op)):
+            hits = self._occurrences(scope, got, op)
+            if hits:
+                step.warnings.append(f"„{needle}“ read as „{got}“ (case otherwise)")
+                if op.kind == "insert-words" or to_end:
+                    op = replace(op, anchor=got)
+                else:
+                    new = op.new
+                    if new and got[:1].isupper() and needle[:1].islower() and new[:1].islower():
+                        # the words open a sentence there: so do the new ones
+                        new = new[:1].upper() + new[1:]
+                    op = replace(op, old=got, new=new)
+                needle = got
         if not hits:
             raise StepError(f"text not found: „{needle}“")
         if op.kind == "insert-words" and len(hits) > 1:
@@ -2618,6 +2631,16 @@ class ActState:
                 self.nodes[node.slug] = node
                 step.touched.append(node.slug)
 
+    def _never_had_annex(self, t: Path) -> bool:
+        """An annex of which the act's text has no unit at all, live or not, and which is not
+        the sole annex under another name („Приложение № 1“ for „Приложението“)."""
+        if len(t) != 1 or t[0].t != "annex" or self.unknown_base:
+            return False
+        if any(n.path[:1] == t for n in self.nodes.values()):
+            return False
+        sole = path_slug((Segment(t="annex", n=0),))
+        return not (t[0].n == 1 and not t[0].s and sole in self.nodes)
+
     def _whole_annex(self, op: AmendOp, change: Change, step: Step, payload: list[str]) -> None:
         """ "Приложение № 2 към чл. 6, ал. 1, т. 2 и 3 се изменя така: „…“", "Създава се
         приложение № 2а към чл. 35а: „…“" (ДВ бр. 94/2007, §§ 61 – 65, ЗБР): the annex with
@@ -2631,7 +2654,12 @@ class ActState:
         t = op.targets[0]
         old = self.live(t)
         if op.kind == "replace" and old is None:
-            raise StepError(f"target {path_slug(t)} does not exist")
+            if not self._never_had_annex(t):
+                raise StepError(f"target {path_slug(t)} does not exist")
+            # "Приложение № 1 към чл. 74ж, ал. 1 се изменя така: …" (ДВ бр. 101/2015, § 47 on
+            # ЗНЗ), an annex the act's text never had (ДВ's HTML of the base left it to the
+            # PDF): its new text is whole, so the annex reads it from this day (engine round 6)
+            step.warnings.append(f"{path_slug(t)} not in the text before; replaced whole")
         if op.kind == "insert" and old is not None:
             raise StepError(f"{old.slug} already exists")
         lines = [x.strip() for x in strip_outer_quotes(payload) if x.strip()]
@@ -2650,6 +2678,7 @@ class ActState:
         new = {u.slug for u in units}
         step.touched += [s for s in before if s not in new]
         enact = self._enact()
+        anew = op.kind == "replace" and old is None  # an annex the text never had
         for u in units:
             prev = before.get(u.slug)
             node = Node(
@@ -2658,7 +2687,7 @@ class ActState:
                 heading=u.heading,
                 lineage=prev.lineage if prev else self._fresh(),
                 consolidation="derived",
-                change=replace(change, type="amended" if prev else "inserted"),
+                change=replace(change, type="amended" if prev or anew else "inserted"),
                 parent=u.parent,
                 enactment=enact,
                 since=prev.since if prev else self.today,
@@ -3794,6 +3823,15 @@ class ActState:
         op = self._heading_of_named_articles(op)
         if op.note == "section of no chapter named":
             op = replace(op, targets=[self._chapter_with_section(t) for t in op.targets])
+        if never := [t for t in op.targets if self._never_had_annex(t)]:
+            # "Приложение № 1 към чл. 6, ал. 1, т. 3, буква „а“ се отменя." (ДВ бр. 80/2007, §
+            # 33 on ЗАП), an annex the act's text never had: it is gone, as the law says, and
+            # there was nothing of it to close (engine round 6)
+            step.warnings.append(", ".join(path_slug(t) for t in never)
+                                 + " not in the text before; nothing to repeal")  # fmt: skip
+            op = replace(op, targets=[t for t in op.targets if t not in never])
+            if not op.targets:
+                return
         for t in op.targets:
             n = self.get(t)
             if n is None:
@@ -4213,7 +4251,43 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     # 32, ЗМВР чл. 142, ал. 3, т. 3): a compound the text writes with a hyphen
     for m in re.finditer(r"(?<=[а-я]{4}) (?=[а-я]{4})", needle):
         out.append((needle[: m.start()] + "-" + needle[m.end() :], op.new, "a hyphen"))
+    # "думите „чл. 26, т. 1, 2 и 5 от ЗНЗ“ се заменят с …" (ДВ бр. 26/2024, § 14 on ППЗНЗ чл.
+    # 20, ал. 1) in "по чл. 26, т. 1, 2 и 5 ЗНЗ": the law's initials after the number, with
+    # or without „от“ (engine round 6)
+    abbr = r"(?=[А-Я]{2,}[а-я]?[А-Я]*\b)"
+    if (bare := re.sub(r"(?:(?<=\d)|(?<=\d[а-я])) от " + abbr, " ", needle)) != needle:
+        out.append((bare, op.new, "the law's initials without „от“"))
+    elif (with_ot := re.sub(r"(?:(?<=\d)|(?<=\d[а-я])) " + abbr, " от ", needle)) != needle:
+        out.append((with_ot, op.new, "the law's initials with „от“"))
+    # "„Регламент (ЕС) № 702/2014 на Комисията от 25 юни 2014 година относно …“" (ДВ бр.
+    # 106/2023, § 18 on ЗДДФЛ ДР § 1, т. 60) in "… от 25 юни 2014 г. относно …": the year
+    # written short in the text, or the other way
+    if (short_y := re.sub(r"(?<=\d{4}) година\b", " г.", needle)) != needle:
+        out.append((short_y, op.new, "„г.“ for „година“"))
+    elif (long_y := re.sub(r"(?<=\d{4}) г\.(?=\s|,|;|$)", " година", needle)) != needle:
+        out.append((long_y, op.new, "„година“ for „г.“"))
     return out
+
+
+def _case_otherwise(scope: list[Node], needle: str, op: AmendOp) -> str | None:
+    """The quoted words in the unit with their letters' case otherwise, once: "думите „Закона
+    за управление на средствата на Европейските структурни и инвестиционни фондове“" in "…
+    на европейските структурни …" (ДВ бр. 26/2024, § 6 on ППЗНЗ чл. 12а, ал. 2), „Социално
+    подпомагане“ in "Агенцията за социално подпомагане" (ДВ бр. 34/2009, § 4 on ППЗСПД). Only
+    letters differ; a word of two letters or fewer is not enough to tell (engine round 6)."""
+    if len(needle) < 4 or not re.search(r"\w{3}", needle):
+        return None
+    low = needle.lower()
+    found: list[str] = []
+    for n in scope:
+        text = (n.heading or "") if op.heading else n.text
+        k = text.lower().find(low)
+        while k >= 0:
+            found.append(text[k : k + len(needle)])
+            k = text.lower().find(low, k + 1)
+    if len(found) != 1 or found[0] == needle or len(found[0]) != len(needle):
+        return None
+    return found[0]
 
 
 def _opens_sentence(text: str, i: int) -> bool:

@@ -490,7 +490,20 @@ _ZONE_OF_ACT_RE = regex.compile(
     r"^(?:Във|В)\s+(?:§\s*\d+[а-я]?(?:,\s*(?:ал|т)\.\s*\d+[а-я]?)*\s+от\s+)?"
     + ZONE_PHRASE
     + r"\s+(?:на|към)\s+(?P<act>(?:Закона|Кодекса|Правилника|"
-    r"Наредбата)[^()]*?)\s*\((?:обн|ДВ)",
+    # "В § 47, ал. 1 от преходните и заключителните разпоредби към Постановление № 188 на
+    # Министерския съвет от 2011 г. за изменение и допълнение на Правилника … (ДВ, …)" (ДВ
+    # бр. 74/2017, § 98 on ППЗОВСРБ): the decree's own provisions (engine round 6)
+    r"Наредбата|Постановление)[^()]*?)\s*\((?:обн|ДВ)",
+    regex.IGNORECASE,
+)
+#: "Параграф 46 от преходните и заключителните разпоредби на Закона за изменение и допълнение
+#: на Закона за акцизите и данъчните складове (обн., ДВ, бр. 94 от 2010 г.; …) се отменя." (ДВ
+#: бр. 105/2014, § 34): a § of that act's own provisions, named first (engine round 6)
+_SEC_OF_ACT_ZONE_RE = regex.compile(
+    r"^(?:Параграф|§)\s*\d+[а-я]?(?:,\s*(?:ал\.|алинея|т\.|точка)\s*\d+[а-я]?)*\s+от\s+"
+    + ZONE_PHRASE
+    + r"\s+(?:на|към)\s+(?P<act>(?:Закона|Кодекса|Правилника|Наредбата|Постановление)"
+    r"[^()]*?)\s*\((?:обн|ДВ)",
     regex.IGNORECASE,
 )
 _SENT_MENTION_RE = regex.compile(
@@ -1071,6 +1084,11 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
         rest = regex.sub(r"^в\s+", "В ", rest)
         if not rest.startswith("В "):
             return ctx, rest
+    if (zf := _SEC_OF_ACT_ZONE_RE.match(rest)) is not None:
+        # the § is that act's, not ours: an amending law's own provisions are no unit of
+        # the act it amended
+        return _Ctx(act=" ".join(zf.group("act").split()), path=(), zone=None,
+                    stacked=False), rest  # fmt: skip
     if (zo := _ZONE_OF_ACT_RE.match(rest)) is not None:
         # "В преходните и заключителните разпоредби на Закона за изменение … (обн., …)"
         # amends *that* act's provisions, not ours.
@@ -1210,6 +1228,16 @@ def extract_in_force(act: ParsedAct) -> list[AmendOp]:
 #: A conjunction put after a list item's new comma: the item no longer ends the list
 _CONJ_ONLY = regex.compile(r"и|или|както\s+и")
 _PUNCT_REWRITES: list[tuple[regex.Pattern[str], Any]] = [
+    # "В ал. 3 след думите „на общината“ се поставя наклонена черта и се добавя „района“" (ДВ
+    # бр. 6/2023, § 5 on ППЗНЗ чл. 14): the words joined to the anchor by a slash, „на
+    # общината/района“ (engine round 6)
+    (
+        regex.compile(
+            r"след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+се\s+поставя\s+наклонена\s+черта\s+и\s+"
+            r"се\s+добавя\s+„(?P<y>[^„“]+)“"
+        ),
+        r"думите „\g<x>“ се заменят с „\g<x>/\g<y>“",
+    ),
     # "думата „информация“ и запетаята след нея се заменят с „информацията в нея, както и“"
     (
         regex.compile(

@@ -621,3 +621,71 @@ pool; read against the ДВ lines, **9 of 9** settled ones are what the finding 
 "<branch>", "from_run": "49656831806", "publish": true}` on a `scale-*` branch (run
 51641492780); the regs index: `bulk regs-index` on the artifact `bulk-regs` of bulk run
 51161885841; the batch: `scale.yml job=batch from_run=49656831806 as_of=2026-12-19`.
+
+## Wave 2: the six held правилници and ППЗСП's rebuild errors (25.12.2026)
+
+Wave 1c left six правилници held (ППЗЗКИ, ППЗОЗЗ, ППЗТТСТИ, ППЗЛОД, ППЗСПЗЗ, ППЗАДС) and
+published ППЗСП with three rebuild errors the review found. Same gates as before: under 10 %
+failed steps (not superseded), automatic findings capped („За проверка“; AI verdicts lift to
+„Вероятно“ only), the curated headline unchanged.
+
+**Scans read by hand** (`data/dvpdf/hand`, `sources.json`). The issue PDFs were fetched from
+dv.parliament.bg (sha256 as in `data/bulk/regs-pre2003.json`), rendered at 300 dpi and read
+column by column from the page images; each text was then compared word for word with the OCR
+of the same pages (scale run 51822070519, `job=pre2003`, `show`, `ocr=true`), which found no
+difference but the OCR's own misreadings. Misprints are kept and listed in `sources.json`.
+
+- ППЗОЗЗ: ПМС № 100/2001 (бр. 41/2001, pp. 26–27; its § 3) and ПМС № 188/2001 (бр. 66/2001,
+  pp. 35–43, 55 §§).
+- ППЗТТСТИ: ПМС № 280/1994 (бр. 99/1994, p. 3), ПМС № 178/2001 (бр. 62/2001, pp. 15–20, 38
+  §§; the annexes printed after the signatures with no § to put them in left out, as for the
+  laws), ПМС № 202/2001 (бр. 78/2001, p. 1) and ПМС № 245/2001 (бр. 96/2001, pp. 16–17).
+
+The decree cutter (scale runs 51832773648, 51834202867, `job=regs-pre2003`, `publish=true`)
+now cuts both: ППЗОЗЗ with 6 amending decrees before 2003, ППЗТТСТИ with 9.
+
+**The regs index.** ПМС № 254/2006 (бр. 78/2006, idMat=2588) names the ППЗОЗЗ in its § 11
+„… (ППЗОЗЗ), приет с …“ and amends it in § 12 by that abbreviation: „В чл. 53 ал. 4 от ППЗОЗЗ
+се изменя така:“. Read on dv.parliament.bg and recorded in `data/bulk/regs-abbrevs.yaml`:
+the regs index takes the material as an amendment (`via: abbreviation`), the abbreviation
+becomes one of the act's names (`forms`), and the parser reads „от ППЗ…“ after a citation as
+that правилник (only an abbreviation starting „ПП“, never followed by a note). бр. 78/2006 is
+no longer unexplained.
+
+**Parser fixes**, each with a test (`pipeline/tests/test_regs_2.py`):
+
+- a point named under the plural „В допълнителните разпоредби:“ with no § is of § 1, the
+  definitions („а) точка 8 се отменя; б) точки 15 – 36 се отменят;“, ДВ бр. 98/2020, ПМС №
+  306/2020, § 1, т. 10 on ППЗСП); before, it was read as a point of no §;
+- annexes repealed in a list, each „№ N към чл. …“ („Приложения № 1 към чл. 26, ал. 1, № 1а
+  към чл. 27, ал. 3, … и № 7 към чл. 32, ал. 4 се отменят.“, ДВ бр. 44/2023, § 14), and in a
+  range („Приложения № 8 – 12 се отменят.“, ДВ бр. 89/2016, § 37);
+- the zone of an amending decree named with no note is the decree's, not the act's („В
+  преходните и заключителните разпоредби на Постановление № 288 на Министерския съвет от 2016
+  г. се правят …“, ПМС № 34/2017): its § 43 no longer lands in the ППЗСП;
+- „запетаята и думите „ал. 1 и 2“ след думите „чл. 7“ се заличават“ (ДВ бр. 29/2023, ПМС №
+  46/2023, § 5, т. 6 on ППЗСПД чл. 17, ал. 11) strikes „, ал. 1 и 2“, not „чл. 7“.
+
+Of ППЗСП's three rebuild errors, two are fixed: the points 8, 15 – 36 and 39 – 46 of § 1 ДР
+are repealed, and § 43 of ПМС № 288/2016 is no longer in the правилник. The annexes' repeal now
+parses, but one of them (приложение № 1а, created by бр. 26/2009 in a step the engine does not
+apply) is missing, so the step still fails and приложение № 2 stays; its finding stays false
+by verdict (out of the counts).
+
+**AI step proposals** (`data/review/applier/ppzozz.jsonl`, gate v1, docs/AI-STEPS.md): ППЗОЗЗ
+came out at 58 of 570 steps not applied (10.2 %, one over the bar; scale run 51834689426). Of
+its 30 step dossiers, six are written as proposals where the words differ only as the brief
+allows (a ministry's earlier name, „и за“ for „и“, „за земя“ for „на земя“, the abbreviations
+as quoted, a fund's name whose legal reference ДВ printed outside its quote in 2001); the rest
+are left: their words are not in the text because an earlier step was not applied (ПМС №
+188/2001 creates a new раздел II in глава пета before it renumbers the old one, which the
+engine applies in print order).
+
+**Results.** RESULTS
+
+**The ДВ watcher (#203).** It flagged „zdds“ for ДВ idObj=12799 (23.12.2026), idMat=248680,
+„Правилник за изменение и допълнение на Правилника за прилагане на Закона за данък върху
+добавената стойност“: the law's name inside the правилник's. `watch.title_hits` now leaves out
+an act whose name sits inside a longer tracked act's name, or follows „за прилагане на“;
+`pipeline/tests/test_watch.py`, and `test_asof_move.py` (бр. 115/2026: a правилник's amendment
+is not its law's). The 23.12 amendment itself is not applied: data stay as of 19.12.2026 (#182).

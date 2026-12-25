@@ -836,7 +836,13 @@ def regs_index(
         e.pop("noteMisprints", None)
         e.pop("blanket", None)
         x = regs.index_entry(
-            e, rows, rd, by_issue=by_issue, misprints=mis, laws=law_keys, blanket=blanket,
+            e,
+            rows,
+            rd,
+            by_issue=by_issue,
+            misprints=mis,
+            laws=law_keys,
+            blanket=blanket,
             abbrevs=abbrevs.get(e["short"]),
         )
         done.append(x)

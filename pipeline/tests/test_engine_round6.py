@@ -96,7 +96,7 @@ def test_the_quoted_words_with_their_case_otherwise() -> None:
 
 def test_case_otherwise_needs_one_occurrence() -> None:
     """The words found twice with another case: which is meant is not said; the step fails."""
-    st, steps = _run(
+    _st, steps = _run(
         ["Чл. 1. Агенцията и агенцията по заетостта."],
         ["§ 1. В чл. 1 думите „АГЕНЦИЯТА“ се заменят с „министерството“."],
     )  # fmt: skip
@@ -125,7 +125,7 @@ def test_an_annex_the_text_never_had_replaced_or_repealed() -> None:
 
 def test_an_annex_the_text_has_is_not_made_up() -> None:
     """A point of an annex the text never had is still missing: only the whole annex is."""
-    st, steps = _run(
+    _st, steps = _run(
         ["Чл. 1. Списъкът е в приложение № 1."],
         ["§ 1. В приложение № 1 към чл. 1 т. 2 се изменя така:", "„2. Второ.“"],
     )  # fmt: skip

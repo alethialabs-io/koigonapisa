@@ -19,6 +19,29 @@ def test_title_names_the_amended_act() -> None:
     assert watch.title_hits("Закон за местните данъци и такси", [ZDVP, GPK]) == []
 
 
+ZDDS = watch.Tracked("zdds", "ЗДДС", "Закона за данък върху добавената стойност")
+PPZDDS = watch.Tracked(
+    "ppzdds", "ППЗДДС", "Правилника за прилагане на Закона за данък върху добавената стойност"
+)
+
+
+def test_a_law_named_inside_its_pravilnik_is_not_amended() -> None:
+    # ДВ idObj=12799 (23.12.2026), idMat=248680: amends ППЗДДС; ЗДДС is not amended (#203)
+    t = (
+        "Правилник за изменение и допълнение на Правилника за прилагане на Закона за данък"
+        " върху добавената стойност"
+    )
+    assert watch.title_hits(t, [ZDDS, PPZDDS]) == [PPZDDS]
+    # the правилник not tracked: the law is still only the object of its name
+    assert watch.title_hits(t, [ZDDS]) == []
+    # the law amended alongside its правилник is still the law's hit
+    both = (
+        "Закон за изменение на Закона за данък върху добавената стойност и на Правилника за"
+        " прилагане на Закона за данък върху добавената стойност"
+    )
+    assert watch.title_hits(both, [ZDDS, PPZDDS]) == [ZDDS, PPZDDS]
+
+
 def test_new_issues_leave_out_known_ones() -> None:
     items = dv.parse_rss(fixture_bytes("dv/rss_newspaper.xml"))
     ids = {i.id_obj for i in items if i.id_obj}

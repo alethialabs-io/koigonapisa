@@ -14,9 +14,13 @@ export const SITEMAP_PART = 40_000;
 
 const STATIC = ["/", "/aktove", "/metodologia", "/danni", "/pokritie", "/popravki", "/komisii", "/proveri", "/proveri/np", "/za-proekta", "/pregled", "/za-yuristi", "/vklyuchete-se"];
 
-/** Every page path, in a stable order: the static pages, then act by act, then the findings. */
+/**
+ * Every page path, in a stable order: the static pages, then act by act, then the findings. Each
+ * path once: one ДВ issue can carry several amendments of the same act (several timeline events),
+ * but it has one /izmenenia/<year>-<number> page.
+ */
 export function sitemapPaths(): string[] {
-  return [
+  return dedupe([
     ...STATIC,
     ...(supportEnabled() ? ["/podkrepa"] : []),
     ...getActsLight().flatMap((a) => [
@@ -27,7 +31,12 @@ export function sitemapPaths(): string[] {
       ...(getSkeleton(a.summary.slug)?.units ?? []).map((u) => `/akt/${a.summary.slug}/${u.slug}`),
     ]),
     ...getAllFindings().map((f) => `/nahodka/${f.id}`),
-  ];
+  ]);
+}
+
+/** The paths in their first order, each once. */
+export function dedupe(paths: string[]): string[] {
+  return [...new Set(paths)];
 }
 
 export function sitemapParts(total: number): number {

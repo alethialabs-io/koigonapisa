@@ -265,5 +265,5 @@ checked and only the name is taken from it; the signed file, the certificate and
 are not kept. To recognise the same person next time we keep only a keyed hash of the personal
 number in the certificate (and the name), never the number itself. Public: the answer, the note and the pseudonym; the name only with consent. The
 CC0 data has no personal data. The cookie holds only the sealed pseudonym. Deletion: reply to
-our email; the answers stay under the pseudonym. Controller: Alethia Labs; basis: consent
-(GDPR Art. 6(1)(a)).
+our email; the answers stay under the pseudonym. Controller: Borislav Borisov
+personally (privacy@koigonapisa.bg); basis: consent (GDPR Art. 6(1)(a)).

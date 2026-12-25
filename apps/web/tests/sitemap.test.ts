@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, it } from "vitest";
-import { SITEMAP_PART, sitemapIndexXml, sitemapPartXml, sitemapParts } from "@/lib/sitemap";
+import { SITEMAP_PART, dedupe, sitemapIndexXml, sitemapPartXml, sitemapParts, sitemapPaths } from "@/lib/sitemap";
 
 describe("sitemap", () => {
   const paths = ["/", ...Array.from({ length: SITEMAP_PART + 5 }, (_, i) => `/akt/x/chl-${i}`)];
@@ -16,6 +16,13 @@ describe("sitemap", () => {
     expect(urls[0]).toBe("https://k.bg");
     expect(new Set(urls).size).toBe(paths.length);
     expect(sitemapPartXml("https://k.bg", paths, 2, "2026-12-21")).toBeUndefined();
+  });
+
+  it("lists every page once, though one ДВ issue may amend an act several times", () => {
+    expect(dedupe(["/", "/akt/gpk/izmenenia/2023-11", "/akt/gpk/izmenenia/2023-11", "/akt/gpk"])).toEqual(["/", "/akt/gpk/izmenenia/2023-11", "/akt/gpk"]);
+    const all = sitemapPaths();
+    expect(all.length).toBeGreaterThan(0);
+    expect(new Set(all).size).toBe(all.length);
   });
 
   it("indexes the parts", () => {

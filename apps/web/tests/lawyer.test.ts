@@ -273,4 +273,13 @@ describe("messages", () => {
   it("say „неработеща“, never „мъртва“, and never „находка“", () => {
     expect(JSON.stringify(bg.lawyers)).not.toMatch(/мъртв|находк/i);
   });
+
+  it("name Борислав Борисов as the data controller, with only the privacy@ address", () => {
+    const privacy = (bg.lawyers.privacy as string[]).join("\n");
+    expect(privacy).toContain("Администратор на данните е Борислав Борисов");
+    expect(privacy).toContain("privacy@koigonapisa.bg");
+    expect(privacy).not.toMatch(/Alethia/);
+    const emails = privacy.match(/[\w.+-]+@[\w.-]+\.\w+/g) ?? [];
+    for (const e of emails) expect(e).toMatch(/@koigonapisa\.bg$/);
+  });
 });

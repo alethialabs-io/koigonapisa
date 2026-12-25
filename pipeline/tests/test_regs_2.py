@@ -110,20 +110,20 @@ def test_a_pravilnik_amended_by_the_abbreviation_a_material_gives_it() -> None:
     rows.append(_mrow(701, "other", "Постановление № 2 от 1 август 2020 г. за Z", 70, 2020,
                       "2020-08-07"))  # fmt: skip
     assert regs.index_entry(e, rows, reads)["unresolved"] == ["59/2019"]
-    ab = [{"idMat": 700, "issue": "59/2019", "abbr": "ППЗX", "evidence": "§ 11, § 12"}]
+    ab = [{"idMat": 700, "issue": "59/2019", "abbr": "ППЗИКС", "evidence": "§ 11, § 12"}]
     x = regs.index_entry(e, rows, reads, abbrevs=ab)
     assert x["unresolved"] == []
     assert [(a["idMat"], a["via"], a["names"]) for a in x["amendments"]] == [
-        (700, ["abbreviation"], ["ППЗX"])
+        (700, ["abbreviation"], ["ППЗИКС"])
     ]
     gen = "Правилника за прилагане на Закона за X"
     forms = dryrun._reg_forms(gen, x["amendments"])
-    assert forms == [gen, "ППЗX"]
+    assert forms == [gen, "ППЗИКС"]
     lines = [
         "§ 11. Незавършените производства по чл. 53, ал. 4 от Правилника за прилагане на Закона "
-        "за X (ППЗX), приет с Постановление № 73 на Министерския съвет от 2016 г. (обн., ДВ, бр. "
+        "за X (ППЗИКС), приет с Постановление № 73 на Министерския съвет от 2016 г. (обн., ДВ, бр. "
         "28 от 2016 г.), се довършват по досегашния ред.",
-        "§ 12. В чл. 53 ал. 4 от ППЗX се изменя така:",
+        "§ 12. В чл. 53 ал. 4 от ППЗИКС се изменя така:",
         "„(4) Застроената земя се оценява по реда на чл. 90.“",
         "§ 13. В чл. 7, ал. 1 от ЗДС думите „чл. 97“ се заменят с „чл. 90“.",
     ]

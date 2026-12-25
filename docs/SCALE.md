@@ -2396,7 +2396,33 @@ again with the ref's engine on that run's `scale-data` (16 shards, about 10 min)
 `scripts/failed-steps.py --json` over the old and the new pickles (artifact `reprep`). It judges
 and certifies nothing, so findings are not affected by it; the final batch decides those.
 
-RESULTS_PLACEHOLDER
+**Before and after** (reprep run 51824714289 on scale run 51702287304's data; failed steps not
+superseded):
+
+| family | automatic (published) | ППЗАДС (held) | curated |
+|---|---:|---:|---:|
+| an amending law's own §§ | −22 | | −4 |
+| words joined by a slash | −9 | −1 | |
+| initials, „година“, case otherwise | −18 | −1 | −5 |
+| an annex the text never had (and the steps on it since, or superseded by its repeal) | −65 | −130 | −14 |
+| an annex renumbered | −5 | −18 | |
+| new failures | +2 | +6 | |
+| **total** | **1268 → 1152** | **542 → 391** | **644 → 620** |
+
+The two new failures were an act's own § named in a list with no verb of its own („Отменят се:
+1. Параграф 6 от допълнителните разпоредби на Закона за уреждане на жилищните въпроси …“, бр. 90/1993 and
+бр. 33/1998), fixed after the run (left as before). ППЗАДС stays held back: 391 of 1802 steps (21.7 %),
+mostly its forms (приложения), which ДВ prints in the PDF only, and the steps on them. No published
+act was near the bar; ППЗНЗ goes from 20 to 3, ЗЗ (2001) from 6 to 1, ЗРА from 14 to 7, ППЗСПД from
+33 to 20, ППЗФИ from 13 to 8. A failed step on an annex the text never
+had now counts as superseded when a later law repeals the annex, as any step on a unit a later
+step repealed whole (docs/AI-STEPS.md).
+
+Left: the earliest text not held (КТК, ЗОСИ, ЗБСППМН, ЗДТ, ЗА (1988)); annexes in the PDF only
+(ППЗАДС, ППЗДДС's forms, ЗБР and ЗЛОД species lists, ППЗДАНС's classified annexes); КС rulings that
+void several provisions in part („… в частта „…“; чл. 168 … в частта „…““, ИК, ЗПП, ЗАРИДСНПНП:
+never guessed, `parse/ks.py`); triple-letter lists („ааа)“, ЗПФИ, ЗКФН tables); the long tail of
+words ДВ quotes differently from the text it amends.
 
 ## as_of move (runbook)
 

@@ -506,7 +506,10 @@ decrees and ВАС rulings on the правилници were read from the page i
 images) and set in `data/dvpdf/hand` with `sources.json`, checked word by word against them,
 as for the laws of #138: ПМС № 169/2001 and ВАС Решение № 6288/2001 (ППЗВВ, бр. 61 and
 73/2001), ПМС № 48 and 251/2001 (ППЗСП, бр. 19 and 97/2001), ПМС № 101 and 179/2001 (ППЗП,
-бр. 42 and 62/2001; five pages for the new глава шеста of ПМС № 101).
+бр. 42 and 62/2001; five pages for the new глава шеста of ПМС № 101). A decree that adopts
+another act keeps only its own provisions in the transcription (ПМС № 179/2001 and its
+Наредба); an annex printed after the signatures with no § to put it in is left out, as for
+the laws (ПМС № 169/2001, приложение № 3).
 
 **The regs index** (`bulk regs-index`, data/bulk/regs-wave1.jsonl rewritten), general fixes,
 each with a test (`pipeline/tests/test_regs_1c.py`):
@@ -537,3 +540,84 @@ The misspelt-name rule also finds, for ППЗРАСРБ (published since wave 1)
 8060/2025 (ДВ бр. 16/2026, idMat=241090): „Отменя чл. 59 от Правилника за прилагане на Закона
 за развитие на академичния състав на Република България, приет с ПМС № 202 от 10.09.2010 г.“
 (the law is „… в Република България“); read on dv.parliament.bg, it is now in the recipe.
+
+**Engine and parser**, general fixes found on the new acts, each with a test:
+
+- an article's number after „Чл.“ is no § sign read as a digit („§ 7. Създава се глава
+  шеста:“ / „Чл. 58. …“ became „§ 8.“ in the OCR repair of PDF amendments; ДВ бр. 42/2001 on
+  the ППЗП);
+- words replaced in two annexes at once („В приложение № 1 към чл. 4, ал. 1 и в приложение №
+  2 към чл. 4, ал. 1 думите …“, ДВ бр. 112/1999 on the ППЗВВ) were read as a чл. 4, ал. 1 of
+  the first annex;
+- a глава created with its title alone („Създава се глава единадесета с наименование:“, ДВ
+  бр. 53/2012 on the ППЗВВ);
+- new text opened with “ as the HTML of 2006–2008 sets it („“(1) Пътуването …”“, ДВ бр.
+  37/2008 on the ППЗВВ);
+- раздели of no глава named go in the one глава that has them („Раздели VI, VII и VIII се
+  отменят.“, ДВ бр. 18/2006 on the ППЗП: глава шеста of ПМС № 101/2001), and a zone's one §
+  replaced whole („Допълнителната разпоредба се изменя така:“, same decree).
+
+Elsewhere these change one step each of ППЗДДС (curated; ДВ бр. 3/2007, § 12) and ЗТТСТИ
+(automatic; Закон за търговския регистър, ДВ бр. 34/2006, § 26, т. 2), read before as a чл.
+113, ал. 3 (чл. 37, ал. 1) of the first annex: each is now two steps, one on each annex, both
+still not applied (the annexes are forms the rebuild does not model). In the curated headline
+that is steps 31,302 → 31,303 and failed steps 935 → 936, nothing else.
+
+**Results.** Release **export-2026-12-19-51702287304** (scale run 51702287304, data/export.json
+on this branch). Of the 10 held:
+
+| | |
+|---|---|
+| ППЗВВ (ветераните от войните, ДВ бр. 75/1999) | published: 5 of 61 steps not applied; no findings |
+| ППЗП (пътищата, ДВ бр. 98/2000) | published: 19 of 271 steps not applied; 7 findings, 3 „Вероятно“ by verdict |
+| ППЗСП (социално подпомагане, ДВ бр. 133/1998) | published: 68 of 718 steps not applied; its 5 findings are false (read against ДВ) and out of the counts |
+| ППЗСПД (семейни помощи за деца, ДВ бр. 67/2002) | published: 41 of 644 steps not applied; 7 findings, 2 „Вероятно“, 3 „За проверка“ (spent transitional rules), 2 false |
+| ППЗЗКИ (ДВ бр. 115/2002) | held: annexes № 14, 15, 17–20, which its text names, are not in the issue's text layer in either reading order (forms; references to them would read as missing units) |
+| ППЗОЗЗ (ДВ бр. 84/1996) | held: ПМС № 41 and 66/2001 amend it in scanned issues (бр. 41 and 66/2001; the second runs over nine pages), not transcribed; бр. 78/2006 amends it by its abbreviation („В чл. 53 ал. 4 от ППЗОЗЗ се изменя така“, ПМС № 254/2006, § 12), which the regs index does not read |
+| ППЗТТСТИ (ДВ бр. 18/1994) | held: four amending issues are scans (бр. 99/1994, 62, 78 and 96/2001; ПМС № 178/2001 runs over six pages), not transcribed; ПМС № 280/1994 is read from its page image but not used while the others are missing |
+| ППЗЛОД (ДВ бр. 58/2001) | held: its base issue is a scan (no OCR) |
+| ППЗСПЗЗ (ДВ бр. 34/1991) | held: its base issue is a scan (no OCR) |
+| ППЗАДС | held: 542 of 1,802 steps not applied (not superseded), 467 of them name its annexes (declaration forms the rebuild does not model); the other 75 are 6.4 % of its 1,179 other steps. Leaving the forms out of the bar would be a corpus-wide change of the 10 % rule (it would publish other held laws too), so it is not made here; and a unit sits under a § outside any zone (§ 83), which holds it either way |
+
+With wave 1's 16 and wave 1b's 15, **35 правилници за прилагане** are published.
+
+**Review against ДВ** (data/review/ai; dossiers run 51701396143 on release
+export-2026-12-19-51682166553). Every finding of the four new acts was read against the ДВ
+lines, and the three of ППЗРАСРБ, whose recipe now has ВАС Решение № 8060/2025: **13 hold, 6
+false, 3 unsettled**. The false ones are rebuild errors the review found:
+
+- ППЗСП § 1, ал. 1, т. 15 ДР (2 findings): ПМС № 306/2020 (ДВ бр. 98/2020, § 1, т. 10, б.
+  „б“) repealed т. 15 – 36 („точки 15 – 36 се отменят“ under „В допълнителните разпоредби:“),
+  a step the engine did not apply;
+- ППЗСП приложение № 2 (1): ПМС № 74/2023 (ДВ бр. 44/2023, § 14) repealed the annexes in a
+  list, each „№ N към чл. …“, a step the engine did not apply;
+- ППЗСП § 43 ПЗР (2): ПМС № 34/2017 creates § 43 in the ПЗР of ПМС № 288/2016, not of the
+  правилник; the engine put it in the правилник;
+- ППЗСПД чл. 17, ал. 11 (2): ПМС № 46/2023 strikes „, ал. 1 и 2“ after „чл. 7“; the engine
+  struck „чл. 7“.
+
+The three unsettled cite, in spent transitional rules of the ППЗСПД („До 1 януари 2004 г.“),
+чл. 4, ал. 2 КЗОО, repealed later: literally true, left „За проверка“. None of the verdicts is
+„Потвърдено от юрист“.
+
+**Against main** (export-2026-12-19-51541196143): the curated headline is unchanged (proven 0,
+probable 190, signal 106, 49 acts, 62,542 references; inScope, outside and wholeAct too);
+steps 31,302 → 31,303 and failed steps 935 → 936 (ППЗДДС, above). Existing acts' findings:
+ППЗРАСРБ's three „За проверка“ are now „Вероятно“ by verdict (read against ДВ: чл. 13а, ал. 2
+on ал. 1, т. 3, repealed by ПМС № 17/2025; чл. 29, ал. 1 on чл. 28, ал. 2, renumbered by ПМС №
+122/2018; чл. 5, ал. 1 on чл. 3, ал. 2 ЗРАСРБ, renumbered by ДВ бр. 56/2022); no other act's
+findings change. Automatic: 322 → 326 acts, probable 430 → 438, signal 202 → 206, references
+98,974 → 99,876.
+
+**Precision sample** (scale run 51716533814, seed 20261225, the four new правилници, pool finer
+plus all others): the finer pool is empty, and all **12** published findings are in the other
+pool; read against the ДВ lines, **9 of 9** settled ones are what the finding says (ППЗП чл. 20,
+ал. 1 on ЗП чл. 12, 13, 15 – 17, repealed by the Закон за концесиите, ДВ бр. 36/2006; ППЗП чл.
+41, т. 9 and ППЗСПД чл. 30а, ал. 1, т. 1 after a renumbering; ППЗП чл. 49, ал. 1 and ППЗСПД
+чл. 14, ал. 3 on a repealed unit); 3 cite, in a spent transitional rule, a unit repealed later
+(literally true, left „За проверка“).
+
+**Reproduce.** The cut: `.github/scale-request.json` `{"job": "regs-pre2003", "ref":
+"<branch>", "from_run": "49656831806", "publish": true}` on a `scale-*` branch (run
+51641492780); the regs index: `bulk regs-index` on the artifact `bulk-regs` of bulk run
+51161885841; the batch: `scale.yml job=batch from_run=49656831806 as_of=2026-12-19`.

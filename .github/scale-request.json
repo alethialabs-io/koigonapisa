@@ -1,1 +1,1 @@
-{"job": "sample", "from_run": "51189951676", "data_run": "51189951676", "seed": "20261251", "n": "40", "pool": "finer", "n_signal": "20"}
+{"job": "sample", "acts": "ppzvv1998 ppzp ppzsp ppzspd", "from_run": "51702287304", "data_run": "51702287304", "seed": "20261225", "n": "40", "pool": "finer", "n_signal": "40"}

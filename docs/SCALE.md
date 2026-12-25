@@ -2418,6 +2418,21 @@ act was near the bar; ППЗНЗ goes from 20 to 3, ЗЗ (2001) from 6 to 1, З�
 had now counts as superseded when a later law repeals the annex, as any step on a unit a later
 step repealed whole (docs/AI-STEPS.md).
 
+**Final batch** on this branch (scale run 51826181789, `export-2026-12-19-51826181789`, as of
+19.12.2026; compare run 51847818263 against main's `export-2026-12-19-51702287304`): 375 acts
+published, held back ППЗАДС (391 of 1802, 21.7 %) and ЗДЛ, as on main. Failed steps counting
+superseded: automatic 1458 → 1356, curated 936 → 911 (superseded automatic 190 → 206). **0 new
+findings in any act; 22 healed**, all in ППЗНЗ: its citations of ЗНЗ (чл. 29, 50, 51, 52) that
+ДВ бр. 26/2024 rewrote („… от ЗНЗ“ quoted, „… ЗНЗ“ in the text) now read the new articles; the
+old ones were repealed. Changed: ППЗНИ чл. 66, ал. 5 → чл. 66, ал. 1, т. 8 (absent) „За
+проверка“ → „Вероятно“ (a current AI verdict now matches it); ЗВЕРБ чл. 43 → ЗКПО ДР § 1, т. 36
+„Вероятно“ → „За проверка“: the target's text of 2024 now applied („Ваучери за храна на хартиен
+носител“, ДВ бр. 106/2023) changed the verdict's fingerprint; read again against ДВ (repealed by
+бр. 26/2025, § 27, т. 50, б. „в“) it holds, recorded in `data/review/ai/zverb.jsonl` after the
+batch: the next export lifts it back. Texts changed with no finding changed: ЗЛОД (31 provisions,
+its приложение № 2), ЗРА (11), ППЗФИ, ППЗОВСРБ (6 each), ЗНЗ, ППЗСП, ЗТИП (4 each) and a
+provision or three in ППЗЧРБ, ППЗСПД, ЗООС, ЗДДФЛ, ЗКПО, ЗОВСРБ, ЗСПЗЗ, ЗЗ (2001), ППЗДС (1996).
+
 Left: the earliest text not held (КТК, ЗОСИ, ЗБСППМН, ЗДТ, ЗА (1988)); annexes in the PDF only
 (ППЗАДС, ППЗДДС's forms, ЗБР and ЗЛОД species lists, ППЗДАНС's classified annexes); КС rulings that
 void several provisions in part („… в частта „…“; чл. 168 … в частта „…““, ИК, ЗПП, ЗАРИДСНПНП:

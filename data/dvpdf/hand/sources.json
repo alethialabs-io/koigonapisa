@@ -325,5 +325,34 @@
   ],
   "title": "Постановление № 179 от 4 юли 2001 г. за приемане на Наредба за специално ползване на пътищата",
   "from": "the decree, to its signatures, read from the page image of p. 25 (a scan without a text layer) and checked word by word against it (regs wave 1c); its Параграф единствен amends the ППЗП; the Наредба it adopts, printed after the signatures, left out (not an act of this recipe)"
+ },
+ "2001-041-pms100-ppzozz.txt": {
+  "issue": "бр. 41/2001",
+  "idFileAtt": 136117,
+  "sha256": "86e5244f5032b3e049c901fa1bb74d1ec539c8253b606a0c5bd76d9b4832fac1",
+  "pages": [
+   26,
+   27
+  ],
+  "title": "Постановление № 100 от 13 април 2001 г. за приемане на Устройствен правилник на Изпълнителната агенция по почвените ресурси към министъра на земеделието и горите",
+  "from": "the decree, to its signatures, read from the page images of pp. 26–27 (a scan without a text layer; the PDF rendered at 300 dpi) and checked word by word against them (regs wave 2); its § 3 amends the ППЗОЗЗ; the Устройствен правилник it adopts, printed after the signatures, left out (not an act of this recipe)"
+ },
+ "2001-066-pms188-ppzozz.txt": {
+  "issue": "бр. 66/2001",
+  "idFileAtt": 136510,
+  "sha256": "15c1f8f3ba6b73686bc5adad68851ac859f73ba49b0651a18a74cd8f82fb2fb1",
+  "pages": [
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43
+  ],
+  "title": "Постановление № 188 от 12 юли 2001 г. за изменение и допълнение на Правилника за прилагане на Закона за опазване на земеделските земи, приет с Постановление № 240 на Министерския съвет от 1996 г.",
+  "from": "read from the page images of pp. 35–43 (a scan without a text layer; the PDF rendered at 300 dpi) and checked word by word against them, then against the OCR of the same pages word for word (regs wave 2); one paragraph a line; the spaced „Г л а в а  о с м а“ set as „Глава осма“; its misprints kept: § 5 opens a quote it does not close, „зесегнатите“ (чл. 30, ал. 4), „подобрен устройствен план“ (чл. 37, ал. 4, т. 4), „Постановление № 116 … от 1998 г.“ for № 118 (чл. 53, ал. 4)"
  }
 }

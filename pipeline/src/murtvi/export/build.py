@@ -3973,7 +3973,7 @@ def timeline(c: Consolidated) -> list[TimelineEntry]:
             TimelineEntry(
                 dv=c.base.dv,
                 change=f"Начален текст (seed): {c.base.title}. Не е прочетен от ДВ; "
-                "находките са най-много „Вероятно“.",
+                "проблемите са най-много „Вероятно“.",
             )
         )
     seen: dict[str, list[str]] = {}

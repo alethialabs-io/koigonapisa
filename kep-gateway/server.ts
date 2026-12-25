@@ -131,6 +131,11 @@ if (!tlsHosts.length) {
     },
   );
   limits(server as unknown as ReturnType<typeof createServer>);
+  const fatal = (e: Error) => {
+    console.error(`kep-gateway: ${e.message}`);
+    process.exit(1);
+  };
+  server.on("error", fatal);
   server.listen(Number(process.env.TLS_PORT ?? 8443), () => console.log(`kep-gateway: TLS for ${tlsHosts.join(", ")}, CA names: ${hints ? hints.length : "none"}, posting to ${main}`));
 
   // port 80: Let's Encrypt's challenges, a health check, and a redirect for the rest
@@ -156,5 +161,6 @@ if (!tlsHosts.length) {
       res.end();
     }),
   );
+  http.on("error", fatal);
   http.listen(Number(process.env.HTTP_PORT ?? 8080));
 }

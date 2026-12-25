@@ -45,12 +45,15 @@ export function blobStore(containerUrl: string, env: NodeJS.ProcessEnv = process
   let token: { value: string; until: number } | undefined;
   async function bearer(): Promise<string> {
     if (token && token.until > Date.now() + 60_000) return token.value;
+    // Container Apps and App Service: IDENTITY_ENDPOINT; Container Instances and VMs: the instance metadata service
     const endpoint = env.IDENTITY_ENDPOINT;
     const header = env.IDENTITY_HEADER;
-    if (!endpoint || !header) throw new Error("no managed identity (IDENTITY_ENDPOINT)");
-    const q = new URLSearchParams({ resource: "https://storage.azure.com/", "api-version": "2019-08-01" });
+    const q = new URLSearchParams({ resource: "https://storage.azure.com/", "api-version": endpoint && header ? "2019-08-01" : "2018-02-01" });
     if (env.KEP_IDENTITY_CLIENT_ID) q.set("client_id", env.KEP_IDENTITY_CLIENT_ID);
-    const r = await fetch(`${endpoint}?${q}`, { headers: { "X-IDENTITY-HEADER": header } });
+    const r =
+      endpoint && header
+        ? await fetch(`${endpoint}?${q}`, { headers: { "X-IDENTITY-HEADER": header } })
+        : await fetch(`http://169.254.169.254/metadata/identity/oauth2/token?${q}`, { headers: { Metadata: "true" } });
     if (!r.ok) throw new Error(`identity: ${r.status}`);
     const j = (await r.json()) as { access_token: string; expires_on: string | number };
     token = { value: j.access_token, until: Number(j.expires_on) * 1000 };

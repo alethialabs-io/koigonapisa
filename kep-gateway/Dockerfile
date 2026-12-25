@@ -20,6 +20,10 @@ COPY kep-gateway/package.json ./package.json
 COPY kep-gateway/server.ts kep-gateway/acme.ts ./kep-gateway/
 COPY apps/web/lib/kep-tls.ts apps/web/lib/kep-cert.ts apps/web/lib/seal.ts apps/web/lib/safe-fetch.ts apps/web/lib/lawyer-names.ts ./apps/web/lib/
 COPY apps/web/data/kep-trusted-list.json ./kep-trusted-list.json
+# Azure Container Instances maps no ports: the TLS mode listens on 443 and 80 itself, as user node
+RUN apt-get update && apt-get install -y --no-install-recommends libcap2-bin \
+  && setcap cap_net_bind_service=+ep /usr/local/bin/node \
+  && apt-get purge -y libcap2-bin && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
 USER node
 EXPOSE 8080 8443
 HEALTHCHECK --interval=30s --timeout=5s CMD node -e "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"

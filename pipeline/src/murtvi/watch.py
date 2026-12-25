@@ -69,8 +69,8 @@ def title_hits(title: str, acts: list[Tracked]) -> list[Tracked]:
     """Acts a material's title names: „Закон за изменение … на Закона за движението по пътищата“.
 
     A name inside another act's name is not that act: „Правилник за изменение и допълнение на
-    Правилника за прилагане на Закона за данък върху добавената стойност“ (ДВ of 23.12.2026, idObj=12799,
-    idMat=248680) amends ППЗДДС, not ЗДДС, whether or not the правилник is tracked."""
+    Правилника за прилагане на Закона за данък върху добавената стойност“ (ДВ of 23.12.2026,
+    idObj=12799, idMat=248680) amends ППЗДДС, not ЗДДС, whether or not the правилник is tracked."""
     t = _norm(title)
     spans: list[tuple[int, int, Tracked]] = []
     for a in acts:
@@ -83,9 +83,7 @@ def title_hits(title: str, acts: list[Tracked]) -> list[Tracked]:
     for s, e, a in spans:
         if a in out:
             continue
-        inside = any(
-            (s2 <= s and e <= e2) and (e2 - s2) > (e - s) for s2, e2, _ in spans
-        )
+        inside = any(s2 <= s and e <= e2 and e2 - s2 > e - s for s2, e2, _ in spans)
         if inside or _OF_ANOTHER_ACT.search(t[:s]):
             continue
         out.append(a)

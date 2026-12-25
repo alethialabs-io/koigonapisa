@@ -354,5 +354,51 @@
   ],
   "title": "Постановление № 188 от 12 юли 2001 г. за изменение и допълнение на Правилника за прилагане на Закона за опазване на земеделските земи, приет с Постановление № 240 на Министерския съвет от 1996 г.",
   "from": "read from the page images of pp. 35–43 (a scan without a text layer; the PDF rendered at 300 dpi) and checked word by word against them, then against the OCR of the same pages word for word (regs wave 2); one paragraph a line; the spaced „Г л а в а  о с м а“ set as „Глава осма“; its misprints kept: § 5 opens a quote it does not close, „зесегнатите“ (чл. 30, ал. 4), „подобрен устройствен план“ (чл. 37, ал. 4, т. 4), „Постановление № 116 … от 1998 г.“ for № 118 (чл. 53, ал. 4)"
+ },
+ "1994-099-pms280-ppzttsti.txt": {
+  "issue": "бр. 99/1994",
+  "idFileAtt": 247404,
+  "sha256": "62dd51d6df7afdfb5eaaa35367b210d805524a42df1059c4750943229c039e3f",
+  "pages": [
+   3
+  ],
+  "title": "Постановление № 280 от 29 ноември 1994 г. за изменение на Правилника за прилагане на Закона за тютюна и тютюневите изделия, приет с Постановление № 39 на Министерския съвет от 1994 г.",
+  "from": "read from the page image of p. 3 (a scan without a text layer; the PDF rendered at 300 dpi) and checked word by word against it (regs wave 2)"
+ },
+ "2001-062-pms178-ppzttsti.txt": {
+  "issue": "бр. 62/2001",
+  "idFileAtt": 136505,
+  "sha256": "942a940daef9c3fb5c0c84e77927dc8b4d2f456f8f354d8d4bab2f48854bc470",
+  "pages": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "title": "Постановление № 178 от 4 юли 2001 г. за изменение и допълнение на Правилника за прилагане на Закона за тютюна и тютюневите изделия, приет с Постановление № 39 на Министерския съвет от 1994 г.",
+  "from": "the decree, to its signatures, read from the page images of pp. 15–20 (a scan without a text layer; the PDF rendered at 300 dpi) and checked word by word against them, then against the OCR of the same pages word for word (regs wave 2); one paragraph a line; the spaced „Г л а в а  ш е с т а“ set as „Глава шеста“, „ал.1“ as „ал. 1“; its misprint kept: „се заменят „с данъчното подразделение““ (§ 26, т. 2); the annexes printed after the signatures with no § to put them in left out, as for the laws"
+ },
+ "2001-078-pms202-ppzttsti.txt": {
+  "issue": "бр. 78/2001",
+  "idFileAtt": 137709,
+  "sha256": "f58bcc6e7186e6c5da8aa926253ad7349f8f858bfb1a7623c4aac7526f424392",
+  "pages": [
+   1
+  ],
+  "title": "Постановление № 202 от 29 август 2001 г. за изменение и допълнение на Правилника за прилагане на Закона за тютюна и тютюневите изделия, приет с Постановление № 39 на Министерския съвет от 1994 г.",
+  "from": "read from the page image of p. 1 (a scan without a text layer; the PDF rendered at 300 dpi) and checked word by word against it (regs wave 2); its note's misprint „бр. 60 и 144 от 1999 г.“ kept"
+ },
+ "2001-096-pms245-ppzttsti.txt": {
+  "issue": "бр. 96/2001",
+  "idFileAtt": 138927,
+  "sha256": "6dae8a57c97a915f3635c883b28916d2f05e6c04eef220e8440758f70fd47929",
+  "pages": [
+   16,
+   17
+  ],
+  "title": "Постановление № 245 от 31 октомври 2001 г. за изменение на Правилника за прилагане на Закона за тютюна и тютюневите изделия, приет с Постановление № 39 на Министерския съвет от 1994 г.",
+  "from": "read from the page images of pp. 16–17 (a scan without a text layer; the PDF rendered at 300 dpi) and checked word by word against them (regs wave 2)"
  }
 }

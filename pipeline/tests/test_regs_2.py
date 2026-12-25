@@ -64,3 +64,26 @@ def test_the_zone_of_an_amending_decree_is_not_the_acts() -> None:
     assert sub.act == "Постановление № 288 на Министерския съвет от 2016 г."
     ops, _ = classify_text("Създава се § 43:", sub, unit="3", payload=["„§ 43. До влизането …“"])
     assert ops and all(o.act == sub.act for o in ops)
+
+
+def test_the_comma_and_words_after_an_anchor_struck() -> None:
+    """ДВ бр. 29/2023, ПМС № 46/2023, § 5, т. 6 on the ППЗСПД чл. 17, ал. 11: „запетаята и
+    думите „ал. 1 и 2“ след думите „чл. 7“ се заличават“ strikes „, ал. 1 и 2“, not „чл. 7“."""
+    from murtvi.amend.engine import ActState
+    from murtvi.parse.structure import parse_structure
+    from tests.test_decrees import DECREE, TITLE, _apply, _text
+
+    lines = [
+        *DECREE[: DECREE.index("ТАРИФА")],
+        "Чл. 9. Помощите по чл. 7, ал. 1 и 2 от закона и по ал. 6, т. 1, ал. 7 и 8 се изплащат "
+        "извън системата на министерството.",
+    ]
+    act = next(a for a in parse_structure(lines) if a.title == TITLE)
+    st = ActState.from_parsed(act, "base")
+    zid = [
+        "§ 5. В чл. 9 думите „ал. 6, т. 1, ал. 7 и 8“ се заменят с „ал. 6 – 8“, запетаята и "
+        "думите „ал. 1 и 2“ след думите „чл. 7“ се заличават, а думите „извън системата на "
+        "министерството“ се заменят с „по ал. 4“."
+    ]
+    assert _apply(st, zid) == []
+    assert _text(st, "chl-9") == "Помощите по чл. 7 от закона и по ал. 6 – 8 се изплащат по ал. 4."

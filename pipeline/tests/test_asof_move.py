@@ -217,9 +217,9 @@ def test_a_decree_that_names_a_curated_act_is_no_amendment(tmp_path: Path, monke
     fx, sent = _fetcher(tmp_path, [_TEXT])
     zsch = watch.Tracked("zsch", "ЗСч", "Закона за счетоводството")
     rep = watch.scan_issue(fx, 12765, "2026-12-22", [zsch])
-    # the КС decision, and the правилник's amendment (its title names the act too: a person
-    # reads it), never the decree
-    assert [h.id_mat for h in rep.hits] == [248600, 248601] and not sent
+    # the КС decision; never the decree, nor the правилник's amendment, whose title names the
+    # law only inside the правилник's name (#203: ДВ idMat=248680 amends ППЗДДС, not ЗДДС)
+    assert [h.id_mat for h in rep.hits] == [248600] and not sent
 
 
 def test_a_run_that_names_no_day_keeps_the_published_one(tmp_path: Path, monkeypatch) -> None:

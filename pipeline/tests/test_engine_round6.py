@@ -95,10 +95,11 @@ def test_the_quoted_words_with_their_case_otherwise() -> None:
 
 
 def test_case_otherwise_needs_one_occurrence() -> None:
-    """The words found twice with another case: which is meant is not said; the step fails."""
+    """The words found twice with another case: which is meant is not said; the step fails.
+    One word is never enough: „Комисията“, mid-sentence, is a name of its own (test_amend)."""
     _st, steps = _run(
-        ["Чл. 1. Агенцията и агенцията по заетостта."],
-        ["§ 1. В чл. 1 думите „АГЕНЦИЯТА“ се заменят с „министерството“."],
+        ["Чл. 1. Агенцията по заетостта и агенцията по заетостта."],
+        ["§ 1. В чл. 1 думите „АГЕНЦИЯТА ПО ЗАЕТОСТТА“ се заменят с „министерството“."],
     )  # fmt: skip
     assert [s.ok for s in steps] == [False]
 

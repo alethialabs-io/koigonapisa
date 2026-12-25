@@ -2528,7 +2528,8 @@ class ActState:
                                          "that does not exist yet")  # fmt: skip
                     self._insert(replace(op, kind="insert"), change, step)
                     return
-                raise StepError(f"target {path_slug(t)} does not exist")
+                if not (op.note == "whole annex" and self._never_had_annex(t)):
+                    raise StepError(f"target {path_slug(t)} does not exist")
         payload = self._payload(op)
         if not payload:
             raise StepError("no new text")
@@ -4274,8 +4275,9 @@ def _case_otherwise(scope: list[Node], needle: str, op: AmendOp) -> str | None:
     за управление на средствата на Европейските структурни и инвестиционни фондове“" in "…
     на европейските структурни …" (ДВ бр. 26/2024, § 6 on ППЗНЗ чл. 12а, ал. 2), „Социално
     подпомагане“ in "Агенцията за социално подпомагане" (ДВ бр. 34/2009, § 4 on ППЗСПД). Only
-    letters differ; a word of two letters or fewer is not enough to tell (engine round 6)."""
-    if len(needle) < 4 or not re.search(r"\w{3}", needle):
+    letters differ, in two words or more (engine round 6)."""
+    if len(needle.split()) < 2 or not re.search(r"\w{3}", needle):
+        # one word may be a name of its own in capitals: „Комисията“ is not „комисията“
         return None
     low = needle.lower()
     found: list[str] = []

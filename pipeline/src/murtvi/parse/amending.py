@@ -516,6 +516,8 @@ _ZONE_OF_DECREE_RE = regex.compile(
     r"\s+от\s+\d{4}\s*г\.)",
     regex.IGNORECASE,
 )
+#: a правилник за прилагане by its abbreviation („от ППЗОЗЗ“), never followed by its note
+_PPZ_ABBR_RE = regex.compile(r"^от\s+(?P<ab>ПП[А-Я]{2,}[а-я]?[А-Я]*)(?![\w-])(?!\s*\()")
 _SENT_MENTION_RE = regex.compile(
     r"изречени[ея]\s+(?P<w>първо|второ|трето|четвърто|пето|шесто|последно)"
     # "в изречение първо и второ думите „6 месеца“ се заменят с „18 месеца“" (ДВ бр.
@@ -1187,6 +1189,14 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
             ctx.act = " ".join(ma.group("act").split())
             paren = tail.find("(")
             rest = tail[_skip_parens(tail, paren) :].strip()
+            if sent is not None:
+                rest = f"{sent.group(1)} {rest}"
+        elif (mab := _PPZ_ABBR_RE.match(tail)) is not None:
+            # "§ 12. В чл. 53 ал. 4 от ППЗОЗЗ се изменя така:" (ДВ бр. 78/2006, ПМС № 254/2006,
+            # its § 11 naming the правилник „… (ППЗОЗЗ), приет с …“): a правилник за прилагане
+            # by the abbreviation the material gave it
+            ctx.act = mab.group("ab")
+            rest = tail[mab.end() :].strip()
             if sent is not None:
                 rest = f"{sent.group(1)} {rest}"
         # "1. В чл. 194, в ал. 1:" (ДВ бр. 7/2018, § 65): the context goes on

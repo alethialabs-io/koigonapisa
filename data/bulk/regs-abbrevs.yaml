@@ -1,0 +1,14 @@
+# Materials that amend a правилник за прилагане by an abbreviation they give it, by the act's
+# short name: read on dv.parliament.bg (bulk regs-index; murtvi.bulk.regs.index_entry). The
+# material is one of the act's amendments and the abbreviation one of its names, so its §§
+# are read as the act's („В чл. 53 ал. 4 от ППЗОЗЗ се изменя така:“).
+ППЗОЗЗ:
+  - idMat: 2588
+    issue: 78/2006
+    abbr: ППЗОЗЗ
+    evidence: >-
+      ПМС № 254 от 15 септември 2006 г. за приемане на Правилник за прилагане на Закона за
+      държавната собственост (ДВ бр. 78/2006), § 11: „… по чл. 53, ал. 4 от Правилника за
+      прилагане на Закона за опазване на земеделските земи (ППЗОЗЗ), приет с Постановление №
+      240 на Министерския съвет от 1996 г. (обн., ДВ, бр. 84 от 1996 г.; …)“; § 12: „В чл. 53
+      ал. 4 от ППЗОЗЗ се изменя така: „(4) Застроената земя, …““

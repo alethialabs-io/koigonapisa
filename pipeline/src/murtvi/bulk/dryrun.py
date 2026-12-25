@@ -320,6 +320,12 @@ def _reg_forms(
         # социално подпомагане и на Правилника за прилагане на Закона за закрила на детето“
         parts = re.split(r"\s+и\s+на\s+(?=Правилника\s)", a.get("title") or "")
         for n in [*(ppz_name(p) for p in parts), *(a.get("names") or [])]:
+            if n and key(n) not in seen and re.fullmatch(r"ПП[А-Я]{2,}[а-я]?[А-Я]*", n):
+                # the abbreviation a material gives it („ППЗОЗЗ“, ПМС № 254/2006; the regs
+                # index, data/bulk/regs-abbrevs.yaml)
+                seen.add(key(n))
+                forms.append(n)
+                continue
             if not n or key(n) in seen or not n.startswith("Правилника"):
                 continue
             # the same law's name, as ДВ misspells or shortens it („домашно“ for „домашното“,

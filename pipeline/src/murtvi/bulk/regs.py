@@ -889,6 +889,7 @@ def index_entry(
     misprints: dict[tuple[int, int, int], str] | None = None,
     laws: frozenset[str] | None = None,
     blanket: dict[tuple[int, int], list[dict[str, Any]]] | None = None,
+    abbrevs: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Wave 0b for one правилник за прилагане: every ДВ material since its base that amends
     it (its own amending materials by title; a § of another decree that opens „В Правилника
@@ -901,7 +902,11 @@ def index_entry(
     change words in every act of the Council („В нормативните актове на Министерския съвет:
     1. Думите „министърът на земеделието и горите“ … се заменят …“, ПМС № 168/2007 § 6),
     read against ДВ (data/bulk/regs-blanket.yaml): such an issue of a decree-adopted act's
-    note is explained (``blanket``), not applied."""
+    note is explained (``blanket``), not applied. ``abbrevs``: materials that amend the act
+    by an abbreviation they give it („§ 11. … на Правилника за прилагане на Закона за опазване
+    на земеделските земи (ППЗОЗЗ), приет с …“ / „§ 12. В чл. 53 ал. 4 от ППЗОЗЗ се изменя
+    така:“, ПМС № 254/2006, ДВ бр. 78/2006), read against ДВ (data/bulk/regs-abbrevs.yaml):
+    the material amends it, the abbreviation one of its names."""
     base = e["base"]
     base_issue = (base["number"], base["year"])
     since = base.get("date") or ""
@@ -990,6 +995,14 @@ def index_entry(
                 and (f"ПМС № {pm.group(1)}/" in e["adoptedBy"])
             ) or (pm and any(x["short"].startswith(f"ПМС {pm.group(1)}/") for x in corrected)):
                 add(r, "correction")
+    for ab in abbrevs or []:
+        if (r := by_id.get(int(ab["idMat"]))) is None:
+            continue
+        add(r, "abbreviation")
+        if r["id_mat"] in found:
+            ns = found[r["id_mat"]].setdefault("names", [])
+            if ab["abbr"] not in ns:
+                ns.append(ab["abbr"])
     have = {(x["number"], x["year"]) for x in found.values()} | {base_issue}
     unresolved = sorted(
         i for i in notes - have if i[1] >= 2003 and (not since or i[1] >= base["year"])

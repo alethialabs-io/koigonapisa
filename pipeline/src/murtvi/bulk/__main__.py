@@ -817,6 +817,9 @@ def regs_index(
         blanket[(n_, y_)].append(
             {"idMat": int(x["idMat"]), "act": x["act"], "evidence": x["evidence"]}
         )
+    # materials that amend a правилник by an abbreviation they give it, read against ДВ
+    ab_path = wave1_file.parent / "regs-abbrevs.yaml"
+    abbrevs = (yaml.safe_load(ab_path.read_text("utf-8")) or {}) if ab_path.exists() else {}
     law_keys = frozenset(regs._law_key(n) for ns in law_names.values() for n in ns) or None
     done = []
     for e in entries:
@@ -833,7 +836,8 @@ def regs_index(
         e.pop("noteMisprints", None)
         e.pop("blanket", None)
         x = regs.index_entry(
-            e, rows, rd, by_issue=by_issue, misprints=mis, laws=law_keys, blanket=blanket
+            e, rows, rd, by_issue=by_issue, misprints=mis, laws=law_keys, blanket=blanket,
+            abbrevs=abbrevs.get(e["short"]),
         )
         done.append(x)
         via = Counter(v for a in x["amendments"] for v in a["via"])

@@ -6,7 +6,11 @@ for it."""
 
 from __future__ import annotations
 
+from typing import Any
+
+from murtvi.bulk import dryrun, regs
 from murtvi.parse.amending import AmendOp, _Ctx, classify_text
+from tests.test_regs import _entry, _mrow
 
 
 def _paths(ops: list[AmendOp]) -> list[list[list[tuple[str, int, str | None]]]]:
@@ -87,3 +91,45 @@ def test_the_comma_and_words_after_an_anchor_struck() -> None:
     ]
     assert _apply(st, zid) == []
     assert _text(st, "chl-9") == "Помощите по чл. 7 от закона и по ал. 6 – 8 се изплащат по ал. 4."
+
+
+def test_a_pravilnik_amended_by_the_abbreviation_a_material_gives_it() -> None:
+    """ПМС № 254/2006 (ДВ бр. 78/2006), § 11: „… от Правилника за прилагане на Закона за
+    опазване на земеделските земи (ППЗОЗЗ), приет с …“; § 12: „В чл. 53 ал. 4 от ППЗОЗЗ се
+    изменя така:“ (data/bulk/regs-abbrevs.yaml): the material amends the ППЗОЗЗ, its §§ read
+    as the act's by that name."""
+    from murtvi.amend.instructions import ops_for_act, split_instructions
+
+    e = _entry()
+    rows = [_mrow(700, "other", "Постановление № 1 от 1 юли 2019 г. за Y", 59, 2019,
+                  "2019-07-28")]  # fmt: skip
+    mention = {"name": "Правилника за прилагане на Закона за X", "role": "ref",
+               "note": "(обн., ДВ, бр. 28 от 2016 г.; изм., бр. 59 от 2019 г.)",
+               "issues": [[28, 2016], [59, 2019]], "text": ""}  # fmt: skip
+    reads: dict[int, dict[str, Any]] = {701: {"mentions": [mention]}}
+    rows.append(_mrow(701, "other", "Постановление № 2 от 1 август 2020 г. за Z", 70, 2020,
+                      "2020-08-07"))  # fmt: skip
+    assert regs.index_entry(e, rows, reads)["unresolved"] == ["59/2019"]
+    ab = [{"idMat": 700, "issue": "59/2019", "abbr": "ППЗX", "evidence": "§ 11, § 12"}]
+    x = regs.index_entry(e, rows, reads, abbrevs=ab)
+    assert x["unresolved"] == []
+    assert [(a["idMat"], a["via"], a["names"]) for a in x["amendments"]] == [
+        (700, ["abbreviation"], ["ППЗX"])
+    ]
+    gen = "Правилника за прилагане на Закона за X"
+    forms = dryrun._reg_forms(gen, x["amendments"])
+    assert forms == [gen, "ППЗX"]
+    lines = [
+        "§ 11. Незавършените производства по чл. 53, ал. 4 от Правилника за прилагане на Закона "
+        "за X (ППЗX), приет с Постановление № 73 на Министерския съвет от 2016 г. (обн., ДВ, бр. "
+        "28 от 2016 г.), се довършват по досегашния ред.",
+        "§ 12. В чл. 53 ал. 4 от ППЗX се изменя така:",
+        "„(4) Застроената земя се оценява по реда на чл. 90.“",
+        "§ 13. В чл. 7, ал. 1 от ЗДС думите „чл. 97“ се заменят с „чл. 90“.",
+    ]
+    located, _ = ops_for_act(split_instructions(lines), own=False,
+                             target_title="Правилник за прилагане на Закона за X",
+                             target_genitive=gen, aliases=forms)  # fmt: skip
+    assert [(o.op.kind, [[(s.t, s.n) for s in t] for t in o.op.targets]) for o in located] == [
+        ("replace", [[("art", 53), ("para", 4)]])
+    ]

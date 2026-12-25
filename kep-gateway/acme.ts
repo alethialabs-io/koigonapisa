@@ -262,12 +262,22 @@ export const needsRenewal = (c: HostCert | undefined, now = Date.now()) => !c ||
  * Keeps a certificate for each host: loads it from the store, issues or renews it when due and
  * calls `onCert` with each one in use. Checks again every 12 hours; after a failure, in 30 minutes.
  */
-export function keepCertificates(hosts: string[], o: AcmeOptions, onCert: (host: string, c: HostCert) => void): { stop: () => void; ready: Promise<void> } {
+export function keepCertificates(
+  hosts: string[],
+  o: AcmeOptions,
+  onCert: (host: string, c: HostCert) => void,
+): { stop: () => void; ready: Promise<void>; kick: (host: string) => void } {
   const acme = new Acme(o);
   const log = o.log ?? (() => {});
   const timers = new Map<string, NodeJS.Timeout>();
+  const running = new Set<string>();
+  const last = new Map<string, number>();
   const name = (h: string) => `cert-${h}.json`;
   async function run(host: string): Promise<void> {
+    if (running.has(host)) return;
+    running.add(host);
+    clearTimeout(timers.get(host));
+    last.set(host, Date.now());
     let next = 12 * 60 * 60 * 1000;
     try {
       let c = read(await o.store.get(name(host)));
@@ -284,9 +294,18 @@ export function keepCertificates(hosts: string[], o: AcmeOptions, onCert: (host:
     } catch (e) {
       log(`acme: ${host}: ${e instanceof Error ? e.message : String(e)}`);
       next = 30 * 60 * 1000;
+    } finally {
+      running.delete(host);
     }
     timers.set(host, setTimeout(() => void run(host), next).unref());
   }
   const ready = Promise.all(hosts.map(run)).then(() => {});
-  return { ready, stop: () => timers.forEach(clearTimeout) };
+  return {
+    ready,
+    stop: () => timers.forEach(clearTimeout),
+    // a visitor asked for a host that has no certificate yet (its DNS just moved here): try now, at most once a minute
+    kick: (host) => {
+      if (hosts.includes(host) && Date.now() - (last.get(host) ?? 0) > 60_000) void run(host);
+    },
+  };
 }

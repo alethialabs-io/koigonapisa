@@ -30,7 +30,12 @@ import { blobStore, dirStore, keepCertificates } from "./acme.ts";
 import { clientCaHints, gateway, gatewaySecret, xfccFromPeer, type GatewayEnv } from "../apps/web/lib/kep-tls.ts";
 import type { TrustedList } from "../apps/web/lib/kep-cert.ts";
 
-const secret = gatewaySecret();
+/** The secret: KEP_GATEWAY_SECRET, else the blob `gateway-secret` in KEP_CERT_STORE (so a Container Instances definition holds no secret). */
+const secret =
+  gatewaySecret() ??
+  (process.env.KEP_CERT_STORE
+    ? gatewaySecret({ KEP_GATEWAY_SECRET: (await blobStore(process.env.KEP_CERT_STORE).get("gateway-secret").catch(() => undefined))?.trim(), LAWYER_SECRET: process.env.LAWYER_SECRET } as NodeJS.ProcessEnv)
+    : undefined);
 const main = (() => {
   try {
     const u = new URL(process.env.KEP_MAIN_ORIGIN ?? "");
@@ -40,7 +45,7 @@ const main = (() => {
   }
 })();
 if (!secret || !main) {
-  console.error("kep-gateway: set KEP_GATEWAY_SECRET (32+ characters, not LAWYER_SECRET) and KEP_MAIN_ORIGIN (https)");
+  console.error("kep-gateway: set KEP_GATEWAY_SECRET (32+ characters, not LAWYER_SECRET; or the blob gateway-secret in KEP_CERT_STORE) and KEP_MAIN_ORIGIN (https)");
   process.exit(1);
 }
 const trusted = JSON.parse(readFileSync(process.env.KEP_TRUSTED_LIST ?? new URL("./kep-trusted-list.json", import.meta.url), "utf8")) as TrustedList;
@@ -102,7 +107,7 @@ if (!tlsHosts.length) {
   const challenges = new Map<string, string>();
   const dir = process.env.KEP_ACME_DIRECTORY ?? "https://acme-v02.api.letsencrypt.org/directory";
   const store = process.env.KEP_CERT_STORE ? blobStore(process.env.KEP_CERT_STORE) : dirStore(process.env.KEP_CERT_DIR ?? "/tmp/kep-certs");
-  keepCertificates(tlsHosts, { directory: dir, store, challenges, log: (m) => console.log(`kep-gateway: ${m}`) }, (host, c) => {
+  const certs = keepCertificates(tlsHosts, { directory: dir, store, challenges, log: (m) => console.log(`kep-gateway: ${m}`) }, (host, c) => {
     contexts.set(host, createSecureContext({ key: c.key, cert: c.cert, ...(hints ? { ca: hints } : {}), minVersion: "TLSv1.2", sigalgs }));
   });
 
@@ -115,6 +120,7 @@ if (!tlsHosts.length) {
       sigalgs,
       SNICallback: (name, cb) => {
         const ctx = contexts.get(name.toLowerCase());
+        if (!ctx) certs.kick(name.toLowerCase());
         cb(ctx ? null : new Error("unknown host"), ctx);
       },
     },

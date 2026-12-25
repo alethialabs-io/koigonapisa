@@ -3,9 +3,10 @@
 
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
 import { Container } from "@/components/marks";
 import { SupportForm } from "@/components/support-form";
-import { loadSupporters, stripeReady, TIERS } from "@/lib/support";
+import { loadSupporters, stripeReady, supportEnabled, TIERS } from "@/lib/support";
 import { pageMeta } from "@/lib/meta";
 
 /** Rendered per request so "payments open" follows the key; Stripe reads are still cached hourly. */
@@ -13,6 +14,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  if (!supportEnabled()) return {};
   const t = await getTranslations({ locale, namespace: "pages.support" });
   return pageMeta({ title: t("title"), description: t("lede"), path: "/podkrepa" });
 }
@@ -23,6 +25,7 @@ const NOT = ["not1", "not2", "not3", "not4"] as const;
 
 export default async function Support({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  if (!supportEnabled()) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("pages.support");
   const open = stripeReady();

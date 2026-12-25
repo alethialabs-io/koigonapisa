@@ -143,8 +143,8 @@ no fill, sentence case.
   typing. It finds acts by abbreviation or name, goes to a page, opens a finding by its id, and
   offers „Търсене в текстовете“ for the words typed. Keyboard: ↑/↓ move, Enter opens, Esc
   closes and returns focus. Without JavaScript the button is a link to /tarsene.
-- **Footer**: one row of secondary links (За проекта, Поправки, Преглед, Включете се, Подкрепа,
-  API, изходен код) and the credit „Борислав Борисов в партньорство с“ followed by the Alethia Labs lockup. No columns.
+- **Footer**: one row of secondary links (За проекта, Поправки, Преглед, Включете се, Подкрепа
+  only with `SUPPORT_ENABLED=1`, API, изходен код) and the credit „Борислав Борисов в партньорство с“ followed by the Alethia Labs lockup. No columns.
 - **„За юристи“** (the lawyer-verification flow) follows „Проверка“ in the bar.
 
 ## Patterns
@@ -271,7 +271,7 @@ link from before the redo keeps working.
 | `/pregled` | Kept | Community review; linked from each finding. |
 | `/vklyuchete-se` | Kept, absorbs /prinos | The open tasks from GitHub become its second section. |
 | `/prinos` | **Merged** into /vklyuchete-se | 308 → `/vklyuchete-se#zadachi`. |
-| `/podkrepa`, `/podkrepa/blagodarim` | Kept | |
+| `/podkrepa`, `/podkrepa/blagodarim` | Off (404) unless `SUPPORT_ENABLED=1` | Donations off since 25.12.2026 |
 | `/za-ai` | Already a 308 to `/danni#ai` | Moves to the redirect table in `lib/redirects.ts`. |
 | `/labirint` | Removed in #146 | Its 308s stay. |
 

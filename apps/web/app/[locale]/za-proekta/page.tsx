@@ -9,6 +9,7 @@ import { CopyButton } from "@/components/copy-button";
 import { Container } from "@/components/marks";
 import { REPO_URL } from "@/lib/format";
 import { pageMeta } from "@/lib/meta";
+import { supportEnabled } from "@/lib/support";
 
 /** Screenshots of the live site, taken by .github/workflows/screenshots.yml (#72). */
 const SHOTS = ["home", "act", "ranking", "reader", "decree-check"] as const;
@@ -34,17 +35,21 @@ export default async function About({ params }: { params: Promise<{ locale: stri
       </div>
       <section id="pomognete" aria-labelledby="help-h" className="mt-12 max-w-5xl scroll-mt-20">
         <h2 id="help-h" className="t-heading">{t("helpTitle")}</h2>
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
-          {([
-            ["/pregled", "helpLawyer"],
-            ["/vklyuchete-se", "helpCode"],
-            ["/podkrepa", "helpMoney"],
-          ] as const).map(([href, k]) => (
-            <Link key={href} href={href} className="block rounded-lg border border-border bg-surface p-4 hover:bg-surface-muted">
-              <h3 className="t-body font-medium">{t(k)}</h3>
-              <p className="mt-2 text-[14px] text-text-secondary">{t(`${k}Text`)}</p>
-            </Link>
-          ))}
+        <div className={`mt-5 grid gap-4 ${supportEnabled() ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+          {(
+            [
+              ["/pregled", "helpLawyer"],
+              ["/vklyuchete-se", "helpCode"],
+              ["/podkrepa", "helpMoney"],
+            ] as const
+          )
+            .filter(([href]) => href !== "/podkrepa" || supportEnabled())
+            .map(([href, k]) => (
+              <Link key={href} href={href} className="block rounded-lg border border-border bg-surface p-4 hover:bg-surface-muted">
+                <h3 className="t-body font-medium">{t(k)}</h3>
+                <p className="mt-2 text-[14px] text-text-secondary">{t(`${k}Text`)}</p>
+              </Link>
+            ))}
         </div>
       </section>
       <section className="mt-10 max-w-3xl rounded-lg border border-border bg-surface p-5" aria-labelledby="alethia-h">

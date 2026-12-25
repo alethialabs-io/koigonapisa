@@ -3,12 +3,13 @@
 
 import { SITE_URL } from "@/lib/format";
 import { LIMITS, limited } from "@/lib/rate-limit";
-import { checkoutParams, parseCheckout } from "@/lib/support";
+import { checkoutParams, parseCheckout, supportEnabled } from "@/lib/support";
 
 export const dynamic = "force-dynamic";
 
-/** POST {plan, amount?} → {url} of a Stripe Checkout page. 503 until the key is configured. */
+/** POST {plan, amount?} → {url} of a Stripe Checkout page. 404 while donations are off, 503 until the key is configured. */
 export const POST = limited(LIMITS.checkout, async (req: Request) => {
+  if (!supportEnabled()) return Response.json({ error: "not-found" }, { status: 404 });
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return Response.json({ error: "not-configured" }, { status: 503 });
   const parsed = parseCheckout(await req.json().catch(() => null));

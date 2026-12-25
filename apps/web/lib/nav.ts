@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { supportEnabled } from "./support";
+
 export interface NavItem {
   href: string;
   label: string;
@@ -21,6 +23,8 @@ export interface Place {
   primary?: boolean;
   /** Set false to hide a place without removing it. */
   enabled?: boolean;
+  /** Shown only while this returns true: a server-side switch, read per request. */
+  when?: () => boolean;
 }
 
 export const PLACES: Place[] = [
@@ -36,7 +40,8 @@ export const PLACES: Place[] = [
   { key: "corrections", href: "/popravki" },
   { key: "review", href: "/pregled" },
   { key: "join", href: "/vklyuchete-se" },
-  { key: "support", href: "/podkrepa" },
+  // donations: off unless SUPPORT_ENABLED=1 (lib/support.ts)
+  { key: "support", href: "/podkrepa", when: supportEnabled },
   // accounts (lib/accounts.ts): footer only, no clutter in the bar
   { key: "account", href: "/profil", also: ["/vhod"] },
   // the forum (lib/forum.ts), only when it is switched on at build time
@@ -44,7 +49,7 @@ export const PLACES: Place[] = [
 ];
 
 export function places(filter: (p: Place) => boolean = () => true): Place[] {
-  return PLACES.filter((p) => p.enabled !== false && filter(p));
+  return PLACES.filter((p) => p.enabled !== false && (p.when?.() ?? true) && filter(p));
 }
 
 /** Whether `pathname` is inside the section `item` stands for. */

@@ -1,8 +1,35 @@
 // SPDX-FileCopyrightText: 2026 Borislav Borisov
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { describe, expect, it } from "vitest";
-import { checkoutParams, parseCheckout, supportersFrom } from "@/lib/support";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { places } from "@/lib/nav";
+import { checkoutParams, loadSupporters, parseCheckout, stripeReady, supportEnabled, supportersFrom } from "@/lib/support";
+
+describe("donations switch (SUPPORT_ENABLED)", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("is off by default, even with the Stripe key set: no link, no supporters, checkout is 404", async () => {
+    vi.stubEnv("SUPPORT_ENABLED", "");
+    vi.stubEnv("STRIPE_SECRET_KEY", "rk_test_x");
+    expect(supportEnabled()).toBe(false);
+    expect(stripeReady()).toBe(false);
+    expect(places().map((p) => p.href)).not.toContain("/podkrepa");
+    expect(await loadSupporters()).toEqual([]);
+    const { POST } = await import("@/app/api/support/checkout/route");
+    const r = await POST(new Request("http://x/api/support/checkout", { method: "POST", body: JSON.stringify({ plan: "once", amount: 25 }) }));
+    expect(r.status).toBe(404);
+  });
+
+  it("turns on only with SUPPORT_ENABLED=1", () => {
+    vi.stubEnv("SUPPORT_ENABLED", "true");
+    expect(supportEnabled()).toBe(false);
+    vi.stubEnv("SUPPORT_ENABLED", "1");
+    vi.stubEnv("STRIPE_SECRET_KEY", "rk_test_x");
+    expect(supportEnabled()).toBe(true);
+    expect(stripeReady()).toBe(true);
+    expect(places().map((p) => p.href)).toContain("/podkrepa");
+  });
+});
 
 describe("support checkout", () => {
   it("accepts any amount in range; organisation tiers are not sold through Checkout (#104)", () => {

@@ -9,7 +9,14 @@
  * The secret is STRIPE_SECRET_KEY (a restricted key: Checkout Sessions read and write is
  * enough), a container-app secret, never in the repo. Without it the page shows the tiers
  * and says payments are not open yet.
+ *
+ * Donations are off (25.12.2026): the site is Borislav Borisov's, and money must not go to
+ * Alethia Labs. Everything here stays, behind one server-side switch, SUPPORT_ENABLED=1; with
+ * it unset the page, the checkout API and every link to them are gone, whatever the key.
  */
+
+/** Whether donations are on: only when SUPPORT_ENABLED is "1"; off by default. */
+export const supportEnabled = () => process.env.SUPPORT_ENABLED === "1";
 
 export type Plan = "once" | "monthly" | "supporter" | "sponsor" | "principal";
 
@@ -128,11 +135,11 @@ export function supportersFrom(sessions: StripeSession[]): Supporter[] {
   return out;
 }
 
-export const stripeReady = () => Boolean(process.env.STRIPE_SECRET_KEY);
+export const stripeReady = () => supportEnabled() && Boolean(process.env.STRIPE_SECRET_KEY);
 
 export async function loadSupporters(): Promise<Supporter[]> {
   const key = process.env.STRIPE_SECRET_KEY;
-  if (!key) return [];
+  if (!key || !supportEnabled()) return [];
   try {
     const r = await fetch("https://api.stripe.com/v1/checkout/sessions?limit=100&status=complete", {
       headers: { Authorization: `Bearer ${key}` },

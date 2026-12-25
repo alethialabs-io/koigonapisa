@@ -1674,6 +1674,16 @@ _ANNEX_RETITLED_RE = regex.compile(
     r"^[Зз]аглавието\s+„Приложение\s+(?:№\s*(?P<a>\d+)\s+)?към\s[^„“]*“\s+се\s+заменя\s+с\s+"
     r"„Приложение\s+№\s*(?P<b>\d+)\s+към\s[^„“]*“(?:\s+и\s+(?P<rest>.*))?$"
 )
+#: "Досегашното приложение № 7 към чл. 73, ал. 2 става приложение № 8 към чл. 73, ал. 2." (ДВ
+#: бр. 110/2013, § 27 on ППЗЧРБ); "Досегашното приложение № 4 към чл. 42, ал. 1, т. 2 става
+#: приложение № 4 към чл. 42, ал. 1, т. 3 и се изменя така:" (ДВ бр. 67/2021, § 81 on ППЗФИ):
+#: an annex renumbered, the units it is attached to named on both sides (engine round 6)
+_ANNEX_RENUMBER_RE = regex.compile(
+    r"^[Дд]осегашното\s+приложение\s+№\s*(?P<a>\d+)\s*(?P<as>[а-я])?(?:\s+към\s+[^„“]*?)?"
+    r"\s+става\s+приложение\s+№\s*(?P<b>\d+)\s*(?P<bs>[а-я])?(?:\s+към\s+[^„“]*?)?"
+    r"(?P<rest>\s+и\s+(?:се\s|в\s|във\s|думите\s|думата\s|наименованието\s|заглавието\s).*)?"
+    r"\s*\.?\s*$"
+)
 _ZONE_NAMED_RE = regex.compile(r"^\s*[Вв]\s+раздел(?:а)?\s+„(?P<z>[^„“]*разпоредб[аи])“\s+(?=\S)")
 _ZONE_RETITLED_RE = regex.compile(
     r"^(?:\d+\.\s*)?(?:[Дд]осегашн(?:ите|ата|ият)\s+„(?P<a>[^„“]*разпоредб[аи])“\s+(?:разпоредби\s+)?"
@@ -2038,6 +2048,26 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     # "В приложението към чл. 3, ал. 1 „Списък на търговските дружества …“ в раздел IX …": the
     # annex's title, quoted after it, names nothing more
     text = _ANNEX_TITLE_QUOTED_RE.sub(r"\1", text)
+    if (an := _ANNEX_RENUMBER_RE.match(text.strip())) is not None:
+        src_a = Segment(t="annex", n=int(an["a"]), s=letter_index(an["as"]) if an["as"] else 0)
+        dst_a = Segment(t="annex", n=int(an["b"]), s=letter_index(an["bs"]) if an["bs"] else 0)
+        rest = (an["rest"] or "").strip()[2:].strip()  # past the „и“
+        ops1: list[AmendOp] = []
+        if src_a != dst_a:
+            ops1.append(AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act,
+                                targets=[(src_a,)], to=[(dst_a,)]))  # fmt: skip
+        if (ch := regex.match(r"се\s+изменя\s+така\s*:?\s*", rest)) is not None:
+            label = f"{an['b']}{an['bs'] or ''}"
+            inline = rest[ch.end() :].strip()
+            more, _ = classify_text(f"Приложение № {label} се изменя така:", ctx, unit=unit,
+                                    payload=payload or ([inline] if inline else []))  # fmt: skip
+            return ops1 + [replace(o, raw=text) for o in more], ctx
+        if rest:
+            more, _ = classify_text(rest[:1].upper() + rest[1:], replace(ctx, path=(dst_a,)),
+                                    unit=unit, payload=payload)  # fmt: skip
+            return ops1 + more, ctx
+        if ops1:
+            return ops1, ctx
     if (mr := _ANNEX_RETITLED_RE.match(text.strip())) is not None:
         # "Заглавието „Приложение към чл. 3, ал. 1“ се заменя с „Приложение № 1 към чл. 3, ал.
         # 1“ и в „I Министерство …“ се създава т. 39:" (ДВ бр. 20/2003, § 4, ЗПСК): the annex

@@ -71,7 +71,10 @@ if (!anchor) fail(`no ДВ anchor for the repeal of ${tgt.label}`);
 // The scale: the site's own headline (proven + probable), and the acts that have any.
 const t = index.totals;
 const dead = t.proven + t.probable;
-const actsWith = index.acts.filter((a) => a.health.findings.proven + a.health.findings.probable > 0).length;
+// totals count the curated acts only (docs/SCALE.md); index.acts lists the automatic ones too.
+const curation = (a) => a.curation ?? read(`acts/${a.slug}.json`).summary?.curation;
+const actsWith = index.acts.filter((a) => curation(a) !== "automatic" && a.health.findings.proven + a.health.findings.probable > 0).length;
+if (actsWith > t.acts) fail(`${actsWith} acts with problems, but only ${t.acts} acts in the totals`);
 
 const article = (u) => u.label; // "чл. 130, ал. 5"
 const deadWord = dead === 1 ? "неработеща препратка" : "неработещи препратки";

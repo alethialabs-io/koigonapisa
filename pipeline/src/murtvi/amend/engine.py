@@ -1089,7 +1089,13 @@ class ActState:
             return " ".join(n.text for n in self.subtree(path) if n.status == "live")
 
         def pick(t: Path) -> Path | None:
-            if len(t) < 2 or t[0].t != "annex" or t[1].t != "item" or self.live(t) is not None:
+            if (
+                len(t) < 2
+                or t[0].t != "annex"
+                or t[1].t != "item"
+                or self.live(t) is not None
+                or self._has_table(t[:1])
+            ):
                 return None
             rs = rows(t[0])
             if not rs:

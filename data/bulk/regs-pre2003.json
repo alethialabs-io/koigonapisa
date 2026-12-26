@@ -138,8 +138,42 @@
   "2001-58:правилник за прилагане на закона за лова и опазване на дивеча": {
    "id": "2001-58:правилник за прилагане на закона за лова и опазване на дивеча",
    "short": "ППЗЛОД",
-   "status": "held",
-   "reason": "base issue бр. 58/2001: a scan without a text layer",
+   "status": "ok",
+   "reason": null,
+   "base": {
+    "pdf": {
+     "idFileAtt": 136491,
+     "sha256": "ac22c9f13e1caeb744eb84cfc0810aadeec33b8ebfe30a3441bd634eb516feaa",
+     "year": 2001,
+     "number": 58,
+     "date": "2001-06-29",
+     "idObj": 3787,
+     "text": "dvpdf/regs/2001-058-pms151.txt",
+     "textSha256": "5b25a5f1ec134d6bf4077b114c5a699b65602a385455cf62090d20ff90bb7aef",
+     "checked": "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
+    }
+   },
+   "amendments": [
+    {
+     "short": "Решение № 3722 на ВАС",
+     "act": "Решение № 3722 от 15 април 2002 г. по административно дело № 10265 от 2001 г.",
+     "names": [
+      "Правилника за прилагане на Закона за лова и опазване на дивеча"
+     ],
+     "ks": true,
+     "pdf": {
+      "idFileAtt": 131184,
+      "sha256": "c3fe2d5c1b0687b803c4f2b352b5ed1dede02b367872c174edc6bda5f3c3c249",
+      "year": 2002,
+      "number": 43,
+      "date": "2002-04-26",
+      "idObj": 3589,
+      "text": "dvpdf/regs/2002-043-pms3722.txt",
+      "textSha256": "57c69d9967280f7798b74ae94193cd3c8402f664439b85f3f26b4e6a039ad94a",
+      "checked": "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
+     }
+    }
+   ],
    "unresolved": [],
    "problems": {},
    "explained": []
@@ -903,9 +937,23 @@
    "letters": 1744,
    "cyrillic": 0.093,
    "text_layer": false,
+   "ocr": true,
+   "hand": true,
+   "error": null
+  },
+  "2002-43": {
+   "number": 43,
+   "year": 2002,
+   "date": "2002-04-26",
+   "id_obj": 3589,
+   "id_file_att": 131184,
+   "sha256": "c3fe2d5c1b0687b803c4f2b352b5ed1dede02b367872c174edc6bda5f3c3c249",
+   "letters": 811993,
+   "cyrillic": 0.997,
+   "text_layer": true,
    "ocr": false,
-   "hand": false,
-   "error": "a scan without a text layer"
+   "hand": true,
+   "error": null
   },
   "1996-84": {
    "number": 84,

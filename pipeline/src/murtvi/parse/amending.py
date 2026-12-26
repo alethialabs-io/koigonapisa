@@ -755,6 +755,11 @@ def _merge(ctx: Path, local: Path) -> Path:
             # "10. В приложението към чл. 3: … в) в буква „е“: … бб) в т. 1 буква „б“ се
             # отменя" (ДВ бр. 16/2018, § 4, ЗПИПИАОИ): an annex's буква that holds points
             return (*ctx, *local)
+        if local[0].t == "item" and ctx[-1] == NAMED_ROW:
+            # "1. В подразделението „… прилагам следните документи:“ се правят следните
+            # допълнения: а) в т. 7 накрая се добавя …" (ДВ бр. 25/2019, § 28 on ППЗАДС): a
+            # point of that list of the form
+            return (*ctx, *local)
         return (*[s for s in ctx if seg_rank(s) < r], *local)
     if r >= 0:
         keep = [s for s in ctx if 0 <= seg_rank(s) < r]
@@ -992,6 +997,10 @@ _TABLE_RE = _rx(
     # "колона 6" under a point that named the row
     + r"|"
     + _COLUMN.replace("<c>", "<c4>")
+    # "в секция „Прилагам следните документи:“", "В подразделението „…“" (ДВ бр. 80/2017,
+    # §§ 3 – 12 and бр. 25/2019, §§ 32 – 46 on ППЗАДС): a list of a form, named by the line
+    # that leads it (murtvi.parse.structure._form_lists)
+    + r"|(?:секция(?:та)?|подразделение(?:то)?)\s+(?P<q2>„(?:[^„“]++|(?&qq))*+“)"
     + r")(?![а-я\d])\s*,?"
 )
 
@@ -1026,8 +1035,8 @@ def _read_table(rest: str, ctx: _Ctx) -> tuple[_Ctx, str] | None:
         return None
     row: Path | None = None
     name: str | None = None
-    if m["q"]:
-        name = _unquote(m["q"])
+    if m["q"] or m["q2"]:
+        name = _unquote(m["q"] or m["q2"])
         row = (*annex, NAMED_ROW)
     elif m["r"]:
         row = (*base, Segment(t="item", n=int(m["r"]), s=letter_index(m["rs"]) if m["rs"] else 0))
@@ -2634,6 +2643,21 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     text = regex.sub(
         r"(?<=\b[Бб]укв[аи]\s+„)[aeopcxyk](?=“)", lambda m: "аеорсхук"["aeopcxyk".index(m[0])], text
     )
+    # "В т. 7 към приложение № 7в към чл. 37б, ал. 1 след думите …", "Точка 14 към
+    # приложение № 5 към чл. 27, ал. 1 се изменя така:" (ДВ бр. 7/2012, §§ 10 – 13 on
+    # ППЗАДС): the point of the annex, the annex named after it
+    text = regex.sub(
+        r"^(\s*(?:\d+\.\s*)?)(?:(?P<in>[Вв])\s+т\.|(?P<pt>[Тт]очка))\s*(?P<n>\d+[а-я]?)\s+към\s+"
+        r"(?P<an>приложение\s*№\s*\d+[а-я]?(?:\s+към\s+чл\.\s*\d+[а-я]?(?:,\s*ал\.\s*\d+)?"
+        r"(?:,\s*т\.\s*\d+)?)?)(?=\s+(?:след|пред|в\s|думите|се\s))",
+        lambda m: (
+            f"{m[1]}В {m['an']}, в т. {m['n']}" if m["in"] else f"{m[1]}В {m['an']} точка {m['n']}"
+        ),
+        text,
+    )
+    # "Вчл. 30 се правят следните изменения" (ДВ бр. 78/2010, §§ 12 and 26, бр. 59/2024, § 2
+    # on ППЗАДС): the preposition glued to the unit
+    text = regex.sub(r"^(\s*(?:\d+\.\s*|[а-я]\)\s*)?)(В|в)(?=(?:чл|ал|т)\.\s*\d)", r"\1\2 ", text)
     # "Създава се нова ал. 3: ,,(3) В срока по ал. 1 …“" (ДВ бр. 24/2018 on ЗБЛД, бр. 97/2017
     # on ЗТМТМ): two commas typed for the opening quote
     text = _COMMAS_QUOTE_RE.sub("„", text)
@@ -2758,6 +2782,45 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         ops.append(o)
         return o
 
+    if in_annex(ctx.path) and regex.match(
+        r"^\s*(?:\d+\.\s*)?Текстът\s+(?:след|преди)\s+(?:секция|подразделение|думите|реда?)\s",
+        rest,
+        regex.I,
+    ):
+        # "1. Текстът след секция „Моля да бъда регистриран …:“ се изменя така:" (ДВ бр.
+        # 2/2016, § 62 on ППЗАДС, приложение № 7а): a stretch of a form's words, no unit; not
+        # the whole form
+        op("unparsed", targets=[ctx.path[:1]], note="part of a form")
+        return ops, ctx
+    m_after = regex.match(
+        r"^\s*(?:[а-я]\)\s*|\d+\.\s*)?след\s+т\.\s*(?P<n>\d+)(?P<s>[а-я])?\s+се\s+добавя\s*:\s*$",
+        rest,
+        regex.I,
+    )
+    if (
+        in_annex(ctx.path)
+        and m_after is not None
+        and payload
+        and not regex.match(r"^\s*„?\s*\d+[а-я]?\.\s", payload[0])
+    ):
+        # "г) след т. 11 се добавя: „Предоставям следната информация относно …:“." (ДВ бр.
+        # 25/2019, §§ 28 – 58 on ППЗАДС): words of the form after the point and before the
+        # next, no point of their own; they go on after the point's words, where the form's
+        # lines between its points are read (murtvi.parse.structure._form_lists)
+        after_words = " ".join(x.strip() for x in payload).strip()
+        after_words = regex.sub(r"[;.]\s*$", "", after_words).strip()
+        if after_words.startswith("„") and after_words.endswith("“"):
+            after_words = after_words[1:-1].strip()
+        after = Segment(
+            t="item", n=int(m_after["n"]), s=letter_index(m_after["s"]) if m_after["s"] else 0
+        )
+        op(
+            "append-words",
+            targets=[_merge(ctx.path, (after,))],
+            new=after_words,
+            note="after the point",
+        )
+        return ops, ctx
     in_chapter = len(ctx.path) == 1 and ctx.path[0].t == "chapter"
     hd = regex.match(r"наименованието\s+„(?P<h>Раздел\s+[^“]+)“\s+се\s+заличава\b", rest)
     if in_chapter and hd is not None and (h := parse_heading(hd.group("h"))) is not None:
@@ -3607,7 +3670,18 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         # "в буква „д“ т. 2.2 и т. 3 се отменят" (ДВ бр. 16/2018, § 4, ЗПИПИАОИ): a point
         # numbered "2.2" is no unit of ours; read as т. 2 it would strike the whole point
         for o in ops:
-            if o.targets and o.kind not in ("unparsed", "provision"):
+            if (
+                in_annex(o.targets[0] if o.targets else ())
+                and o.kind in ("replace-words", "delete-words", "insert-words")
+                and len(o.targets) == 1
+                and o.targets[0][-1].t == "item"
+                and (o.old or o.anchor)
+            ):
+                # "В приложение № 14 … в т. 2.5 на обяснителните бележки думите „Когато се
+                # издава е-АДД …“ се заменят …" (ДВ бр. 28/2014, § 8 on ППЗАДС): an annex's
+                # point „2.5.“ is words of its т. 2; the words, if т. 2 has them once
+                o.note = "; ".join(x for x in (o.note, "decimal point") if x)
+            elif o.targets and o.kind not in ("unparsed", "provision"):
                 o.kind, o.note = "unparsed", "decimal point"
     mh = _EVERYWHERE_IN_RE.match(text)
     in_heads = _heading_list(mh.group("h")) if mh is not None else None

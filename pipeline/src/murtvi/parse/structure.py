@@ -1002,6 +1002,10 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
                 and seg.n == 1
                 and not seg.s
                 and ((letter.text_lines or [""])[-1].rstrip().endswith(":"))
+                # its own words lead the points, not a line below it („ж) ред, начин …;“
+                # then „Прилагам следните документи:“, a form's second list: ДВ бр. 25/2013,
+                # § 113 on ППЗАДС, приложение № 7ж)
+                and len(letter.text_lines) == 1
             ):
                 lead = letter
             item = add(seg, lead or (heads[-1] if heads else root), m.group(3), k)
@@ -1024,7 +1028,128 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
     if _is_list(units):
         return units
     root.text_lines = list(annex.lines)
-    return [root]
+    form = _form_lists(root, annex)
+    return _blank_lists(form) if form else [root]
+
+
+#: "ЧАСТ Б", "Раздел I": a part of an annex, which a form's lists never are
+_FORM_PART_RE = re.compile(r"^(?:ЧАСТ|Част|РАЗДЕЛ|Раздел)\s+\S{1,6}$")
+
+
+def _form_lists(root: ParsedUnit, annex: Annex) -> list[ParsedUnit] | None:
+    """A form with two or more numbered lists, each from „1.“ (ДВ бр. 25/2013, § 109 on
+    ППЗАДС, приложение № 7в: „1. Точно местонахождение …“ … „6. Други промени …“, then
+    „Прилагам следните документи …:“ and „1. свидетелство за съдимост …“ … „10. …“): each
+    list is a row of the form without a number, its words the line that leads it, by which
+    ДВ names it („В подразделението „Прилагам следните документи:“ т. 8 се отменя“, бр.
+    25/2019, § 41), and its points are under it (``pril-7v/red-2/t-8``). An amendment that
+    names a point alone („В т. 1 думите „свидетелство за съдимост …“ се заменят …“, бр.
+    60/2018, § 34) is read in the list whose point holds its words (the engine's
+    ``_form_point``). Lines before the first list are the form's own; the lines between
+    the points are their words. None when the lines are not such lists in order."""
+    whole = root.text_lines
+    root.text_lines = []
+    units: list[ParsedUnit] = [root]
+    loose: list[str] = root.text_lines  # where a line that is no point goes
+    row: ParsedUnit | None = None
+    item: ParsedUnit | None = None
+    letter: ParsedUnit | None = None
+    rows = 0
+
+    def add(seg: Segment, parent: ParsedUnit, text: str, k: int) -> ParsedUnit:
+        u = ParsedUnit(path=(*parent.path, seg), parent=parent.slug, line=annex.line + 1 + k)
+        if text:
+            u.text_lines.append(text)
+        units.append(u)
+        return u
+
+    for k, line in enumerate(annex.lines):
+        m = _ITEM_RE.match(line)
+        if m is not None and int(m.group(1)) == 1 and not m.group(2):
+            # a new list: the line before it, when it is no point's own, leads it
+            if rows and any(_FORM_PART_RE.match(x) for x in loose[-3:]):
+                # a list from „1.“ again under a part of the annex the parser does not read
+                # (ЗОП, приложение № 4: „ЧАСТ Б“ and its title): no form's list
+                root.text_lines = whole
+                return None
+            lead = loose.pop() if loose and loose[-1].rstrip().endswith(":") else None
+            rows += 1
+            row = add(Segment(t="row", n=rows), root, lead or "", k)
+            item = add(Segment(t="item", n=1), row, m.group(3), k)
+            letter = None
+            loose = item.text_lines
+            continue
+        if m is not None and item is not None and row is not None:
+            seg = Segment(t="item", n=int(m.group(1)), s=_suffix(m.group(2)))
+            last = item.path[-1]
+            if not ((seg.n, seg.s) > (last.n, last.s) and seg.n <= last.n + 1):
+                root.text_lines = whole
+                return None
+            item = add(seg, row, m.group(3), k)
+            letter = None
+            loose = item.text_lines
+            continue
+        if m is not None:
+            root.text_lines = whole
+            return None
+        ml = _LETTER_RE.match(cyrillic_letter(line)) if item is not None else None
+        if ml is not None and item is not None:
+            n = letter_index(ml.group(1))
+            if n == (letter.path[-1].n + 1 if letter is not None else 1):
+                letter = add(Segment(t="letter", n=n), item, ml.group(2), k)
+                loose = letter.text_lines
+                continue
+        loose.append(line)
+    if rows < 2:
+        root.text_lines = whole
+        return None
+    return units
+
+
+#: "1. ......................." (ДВ бр. 25/2013, § 142 on ППЗАДС, приложение № 19а, under
+#: „Доставчици:“): a numbered blank of a form, no point
+_BLANK_POINT_RE = re.compile(r"^[\s.…_]*$")
+
+
+def _blank_lists(units: list[ParsedUnit]) -> list[ParsedUnit]:
+    """A form's lists without the lists of blanks (:data:`_BLANK_POINT_RE`), whose lines go
+    back to the line before them; when one list is left, its points are the form's own
+    (``pril-19a/t-1``)."""
+    root = units[0]
+    kids = {u.slug: [v for v in units if v.parent == u.slug] for u in units}
+    rows = [u for u in units if u.parent == root.slug and u.path[-1].t == "row"]
+    blank = [
+        r
+        for r in rows
+        if all(_BLANK_POINT_RE.match(" ".join(i.text_lines[:1])) for i in kids[r.slug])
+    ]
+    if not blank:
+        return units
+    keep = [r for r in rows if r not in blank]
+    out: list[ParsedUnit] = [root]
+    prev: ParsedUnit = root  # the last unit kept: a blank list's lines are its words
+    for r in rows:
+        if r in blank:
+            prev.text_lines.extend(r.text_lines)
+            for i in kids[r.slug]:
+                prev.text_lines.append(f"{i.path[-1].n}. " + " ".join(i.text_lines))
+            continue
+        sub = [u for u in units if u.slug.startswith(r.slug + "/")]
+        if len(keep) == 1:
+            # the one list left: its points are the form's own
+            prev.text_lines.extend(r.text_lines)
+            for u in sub:
+                u.path = (*root.path, *u.path[len(r.path) :])
+                u.parent = (
+                    root.slug
+                    if u.parent == r.slug or u.parent is None
+                    else u.parent.replace(r.slug, root.slug, 1)
+                )
+            out.extend(sub)
+        else:
+            out.extend([r, *sub])
+        prev = out[-1]
+    return out
 
 
 # --------------------------------------------------------------------------- annex tables

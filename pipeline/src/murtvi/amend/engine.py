@@ -825,6 +825,20 @@ class ActState:
         if not cols and not named:
             return op
         annex = op.targets[0][:1]
+        if named and not cols and op.row_after is None and not self._has_table(annex):
+            # "в секция „Прилагам следните документи:“ … 2. Точка 4 се отменя." (ДВ бр.
+            # 80/2017, § 7 on ППЗАДС): a list of a form, named by the line that leads it; a
+            # section of a form that is no list („В секция „Идентификационен номер“ след
+            # думите …“, бр. 2/2016, § 83) is a place in the form's words
+            try:
+                row: Segment | None = self._form_row(annex, op)
+            except StepError:
+                row = None
+            return replace(
+                op,
+                targets=[tuple(s for s in (row if s == NAMED_ROW else s for s in x) if s)
+                         for x in op.targets],
+            )  # fmt: skip
         if not self._has_table(annex):
             if named:
                 raise StepError(f"{path_slug(annex)} has no table with a row named so")
@@ -845,6 +859,33 @@ class ActState:
             op,
             targets=[tuple(row if s == NAMED_ROW else s for s in x) for x in op.targets],
         )
+
+    def _form_rows(self, annex: Path) -> list[Node]:
+        """The lists of a form (:func:`murtvi.parse.structure._form_lists`): its rows
+        without a number, in order."""
+        return sorted((n for n in self.nodes.values() if n.status == "live"
+                       and len(n.path) == len(annex) + 1 and n.path[: len(annex)] == annex
+                       and n.path[-1].t == "row"), key=lambda n: n.path[-1].n)  # fmt: skip
+
+    def _form_row(self, annex: Path, op: AmendOp) -> Segment:
+        """The list of a form named by the line that leads it: that line as ДВ quotes it,
+        or one it begins („секция „Прилагам следните документи:““ for „Прилагам следните
+        документи съгласно чл. 57б, ал. 6 ЗАДС:“), or that begins it."""
+        want = _row_key(op.row or "")
+        rows = self._form_rows(annex)
+        keys = [(_row_key(n.text), n) for n in rows]
+        hits = [n for k, n in keys if k == want]
+        if not hits and want:
+            hits = [n for k, n in keys if k and (k.startswith(want) or want.startswith(k))]
+        if not hits and want:
+            # "Прилагам следните документи:" for "Прилагам съгласно чл. 58г, ал. 2 следните
+            # документи:" (ДВ бр. 25/2019, § 44): every word of the name, in order
+            words = want.split()
+            hits = [n for k, n in keys
+                    if k and regex_words(words).search(k) is not None]  # fmt: skip
+        if len(hits) != 1:
+            raise StepError(f"list „{op.row}“ found {len(hits)}× in {path_slug(annex)}")
+        return hits[0].path[-1]
 
     def _named_row(self, annex: Path, op: AmendOp, change: Change) -> Segment:
         rows = self.table_rows(annex)
@@ -977,6 +1018,7 @@ class ActState:
             zoned = self._zoned(zoned, change)
             zoned = self._parted(zoned)
             zoned = self._sectioned(zoned)
+            zoned = self._form_point(zoned)
             if self.unknown_base:
                 if self.assume:
                     self._assume(zoned)
@@ -1003,6 +1045,53 @@ class ActState:
                 and n.change.type in ("inserted", "renumbered")
             )  # fmt: skip
         return step
+
+    def _form_point(self, op: AmendOp) -> AmendOp:
+        """„В т. 1 думите „свидетелство за съдимост …“ се заменят …“ in a form with two
+        numbered lists, each a row named by the line that leads it
+        (:func:`murtvi.parse.structure._form_lists`; ДВ бр. 60/2018, § 34 on ППЗАДС,
+        приложение № 7в): the point of the list that has it, or, when both have it, of the
+        one whose point holds the words; a new point goes after the last of the list that
+        has the point before it and not this one. Else the op is left as it is."""
+        if not op.targets or op.kind == "renumber" and not op.to:
+            return op
+
+        def rows(annex: Segment) -> list[Path]:
+            return [n.path for n in self.nodes.values()
+                    if n.status == "live" and len(n.path) == 2 and n.path[0] == annex
+                    and n.path[1].t == "row"]  # fmt: skip
+
+        def text(path: Path) -> str:
+            return " ".join(n.text for n in self.subtree(path) if n.status == "live")
+
+        def pick(t: Path) -> Path | None:
+            if len(t) < 2 or t[0].t != "annex" or t[1].t != "item" or self.live(t) is not None:
+                return None
+            rs = rows(t[0])
+            if len(rs) < 2:
+                return None
+            if op.kind == "insert" and len(t) == 2:
+                prev = (t[1].n, t[1].s - 1) if t[1].s else (t[1].n - 1, 0)
+                cands = [r for r in rs if self.live((*r, *t[1:])) is None and any(
+                    (n.path[-1].n, n.path[-1].s) == prev for n in self.nodes.values()
+                    if n.status == "live" and n.path[:-1] == r and n.path[-1].t == "item")]
+            else:
+                cands = [r for r in rs if self.live((*r, *t[1:])) is not None]
+            words = [w for w in (op.old, op.anchor) if w]
+            if len(cands) > 1 and words:
+                cands = [r for r in cands if all(w in text((*r, *t[1:])) for w in words)]
+            return (*cands[0], *t[1:]) if len(cands) == 1 else None
+
+        got = [pick(t) for t in op.targets]
+        if not any(got):
+            return op
+        targets = [g or t for g, t in zip(got, op.targets, strict=True)]
+        to = op.to
+        if op.kind == "renumber" and len(op.to) == len(op.targets):
+            # "Досегашните т. 4 – 6 стават съответно т. 3 – 5" in the list of the old ones
+            to = [(*g[:2], *d[1:]) if g and len(d) >= 2 and d[0] == g[0] else d
+                  for g, d in zip(got, op.to, strict=True)]  # fmt: skip
+        return replace(op, targets=targets, to=to)
 
     def _sectioned(self, op: AmendOp) -> AmendOp:
         """„Досегашният раздел IV … става раздел V.“ with no глава named (ДВ бр. 24/2004, § 44
@@ -3988,6 +4077,11 @@ def _is_cell_text(op: AmendOp) -> bool:
         and not op.sentence
         and ((op.kind == "insert" and op.note == "cell text") or op.kind == "replace")
     )
+
+
+def regex_words(words: list[str]) -> re.Pattern[str]:
+    """Every word, in order, with any words between."""
+    return re.compile(r"\b" + r"\b.*\b".join(re.escape(w) for w in words) + r"(?!\w)")
 
 
 def _row_key(name: str) -> str:

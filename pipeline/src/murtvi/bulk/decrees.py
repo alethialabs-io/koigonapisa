@@ -375,8 +375,10 @@ class Cutter:
                 elif blocks:
                     blocks[-1][1].append(x)
             for n, block in blocks:
-                at = next((i for i, x in enumerate(lines)
-                           if (m := _ANNEX_HEAD_RE.match(x)) and int(m[1]) > n), len(lines))  # fmt: skip
+                heads = [
+                    (i, int(m[1])) for i, x in enumerate(lines) if (m := _ANNEX_HEAD_RE.match(x))
+                ]
+                at = next((i for i, k in heads if k > n), len(lines))
                 lines = [*lines[:at], *block, *lines[at:]]
         return lines
 
@@ -394,9 +396,7 @@ class Cutter:
         return self.rd.variants(ip)
 
     def readable(self, ip: pre.IssuePdf) -> bool:
-        return ip.error is None and (
-            ip.text_layer or bool(ip.sha256 and self._hand(ip))
-        )
+        return ip.error is None and (ip.text_layer or bool(ip.sha256 and self._hand(ip)))
 
     def keep(
         self, ip: pre.IssuePdf, mat: Material, lines: list[str], *, columns: bool = False

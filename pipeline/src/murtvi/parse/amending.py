@@ -1784,6 +1784,7 @@ _ANNEXES_WHOLE_RE = regex.compile(
     r"|(?P<rep>[Пп]риложени[ея]\s*(?:№\s*)?.+?)\s+се\s+изменя(?:т)?(?:\s+така|,?\s+както\s+следва))"
     r"\s*[:.]?\s*$"
 )
+_LATIN_ANNEX_A_RE = regex.compile(r"^(„?\s*Приложение\s*№\s*\d+)a(?=\s|към|$)")
 _ANNEX_DESIG_RE = regex.compile(r"(?<![\w])(\d+)\s?([а-яa])?(?![\w])")
 #: an annex's heading in the new text: „Приложение № 9a към …“, „Приложение № 9бкъм …“
 _ANNEX_HEAD_RE = regex.compile(
@@ -1814,9 +1815,7 @@ def _annex_list(words: str) -> list[Segment] | None:
     return out or None
 
 
-def _annexes_whole(
-    text: str, payload: list[str], unit: str, ctx: _Ctx
-) -> list[AmendOp] | None:
+def _annexes_whole(text: str, payload: list[str], unit: str, ctx: _Ctx) -> list[AmendOp] | None:
     """Annexes created or replaced whole where :func:`_whole_annex` does not read them
     (ДВ бр. 8/2007 – 65/2022 on ППЗАДС): several at once, each from its own heading in the
     new text on; and an annex whose text is in the issue's PDF only (the editor's note in
@@ -2331,6 +2330,18 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # to be redrawn; no words of the act change
         return [AmendOp(kind="provision", unit=unit, raw=text, act=ctx.act,
                         note="graphic image")], ctx  # fmt: skip
+    if payload and (_whole_annex(text) is not None or _ANNEXES_WHOLE_RE.match(text.strip())):
+        # „Приложение № 1a към чл. 20, ал. 2“ with a Latin „a“ (ДВ бр. 26/2009, ПМС № 69, §
+        # 27 on ППЗСП; бр. 8/2007, § 71 on ППЗАДС): the new annex's heading names the Cyrillic
+        # one; „Приложение № 9бкъм чл. 56д“ (бр. 8/2007): its words set apart
+        payload = [
+            regex.sub(
+                r"^(„?\s*Приложение\s*№\s*\d+[а-я]?)към\b",
+                r"\1 към",
+                _LATIN_ANNEX_A_RE.sub(r"\1а", x),
+            )
+            for x in payload
+        ]
     if (aops := _annexes_whole(text, payload or [], unit, ctx)) is not None:
         return aops, ctx
     if payload and (mw2 := _WHOLE_ANNEXES_RE.match(text.strip())) is not None:

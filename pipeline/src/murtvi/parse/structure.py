@@ -1032,6 +1032,10 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
     return _blank_lists(form) if form else [root]
 
 
+#: "ЧАСТ Б", "Раздел I": a part of an annex, which a form's lists never are
+_FORM_PART_RE = re.compile(r"^(?:ЧАСТ|Част|РАЗДЕЛ|Раздел)\s+\S{1,6}$")
+
+
 def _form_lists(root: ParsedUnit, annex: Annex) -> list[ParsedUnit] | None:
     """A form with two or more numbered lists, each from „1.“ (ДВ бр. 25/2013, § 109 on
     ППЗАДС, приложение № 7в: „1. Точно местонахождение …“ … „6. Други промени …“, then
@@ -1063,6 +1067,11 @@ def _form_lists(root: ParsedUnit, annex: Annex) -> list[ParsedUnit] | None:
         m = _ITEM_RE.match(line)
         if m is not None and int(m.group(1)) == 1 and not m.group(2):
             # a new list: the line before it, when it is no point's own, leads it
+            if rows and any(_FORM_PART_RE.match(x) for x in loose[-3:]):
+                # a list from „1.“ again under a part of the annex the parser does not read
+                # (ЗОП, приложение № 4: „ЧАСТ Б“ and its title): no form's list
+                root.text_lines = whole
+                return None
             lead = loose.pop() if loose and loose[-1].rstrip().endswith(":") else None
             rows += 1
             row = add(Segment(t="row", n=rows), root, lead or "", k)

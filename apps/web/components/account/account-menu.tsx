@@ -53,7 +53,8 @@ export function AccountMenu() {
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
       setOpen(true);
     };
-    check();
+    // on arrival too, but off the effect's own turn
+    void Promise.resolve().then(check);
     window.addEventListener("hashchange", check);
     return () => window.removeEventListener("hashchange", check);
   }, []);

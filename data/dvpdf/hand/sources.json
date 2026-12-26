@@ -443,5 +443,17 @@
   ],
   "title": "Постановление № 151 от 13 юни 2001 г. за приемане на Правилник за прилагане на Закона за лова и опазване на дивеча",
   "from": "read from the page images of pp. 2–21 (a scan whose text layer is not text: its fonts map to no letters; rendered at 220–300 dpi, each column read in crops) and checked word by word against them in a second, separate reading (regs wave 4); the print's misprints kept („ръзвъждане“ in чл. 8, ал. 2; „(приложение № 2)“ in чл. 112, ал. 1, т. 2 for the protocol printed as приложение № 3; the German misprints of приложение № 3); the formula of чл. 65, ал. 3 written on one line with its indices as subscripts; the tables of приложения № 2 and 3 one row a line, cells parted by „ | “"
+ },
+ "2002-043-vas3722-ppzlod.txt": {
+  "issue": "бр. 43/2002",
+  "idFileAtt": 131184,
+  "sha256": "c3fe2d5c1b0687b803c4f2b352b5ed1dede02b367872c174edc6bda5f3c3c249",
+  "pages": [
+   41,
+   43
+  ],
+  "title": "Решение № 3722 от 15 април 2002 г. по административно дело № 10265 от 2001 г.",
+  "kind": "ks",
+  "from": "the Върховен административен съд's ruling on the ППЗЛОД (5-членен състав): its title, operative part and signature, from the PDF's text layer (cp1251 read as Latin-1; its „є“ is the font's „ѝ“) checked word by word against the page image of p. 43 (regs wave 4); the print's “…” as „…“; the reasons left out; the issue's other materials are not cut from this PDF"
  }
 }

@@ -378,6 +378,33 @@ class Cutter:
                 heads = [
                     (i, int(m[1])) for i, x in enumerate(lines) if (m := _ANNEX_HEAD_RE.match(x))
                 ]
+                if (own := next((i for i, k in heads if k == n), None)) is not None:
+                    # an annex the layer gives with its body read before its heading (ДВ бр.
+                    # 115/2002, приложение № 21 on p. 93: its heading at the page's top right):
+                    # the block replaces the layer's heading line, and the body the block
+                    # quotes verbatim goes from where the layer put it
+                    end = next((i for i, _ in heads if i > own), len(lines))
+                    # the longest run of the block's lines the layer has elsewhere, verbatim
+                    best = (0, 0, 0)  # length, start in the block, start in the cut
+                    for j in range(1, len(block)):
+                        for i in (i for i, x in enumerate(lines) if x == block[j]):
+                            k = 0
+                            while (
+                                j + k < len(block)
+                                and i + k < len(lines)
+                                and not own <= i + k < end
+                                and lines[i + k] == block[j + k]
+                            ):
+                                k += 1  # fmt: skip
+                            best = max(best, (k, j, i))
+                    if best[0] < 3:
+                        continue  # another reading of the layer (the column order is tried)
+                    body, run = block[best[1] : best[1] + best[0]], best[2]
+                    lines = [*lines[:own], *block, *lines[end:]]
+                    if run > own:
+                        run += len(block) - (end - own)
+                    lines = [*lines[:run], *lines[run + len(body) :]]
+                    continue
                 at = next((i for i, k in heads if k > n), len(lines))
                 lines = [*lines[:at], *block, *lines[at:]]
         return lines

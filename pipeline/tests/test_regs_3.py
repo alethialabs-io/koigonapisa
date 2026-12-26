@@ -147,4 +147,26 @@ def test_the_hand_read_annexes_of_ppzzki_are_on_file() -> None:
     root = Path(__file__).resolve().parents[2] / "data" / "dvpdf" / "hand"
     hs = [h for v in hand_texts(root).values() for h in v if h.kind == "annexes"]
     heads = [x for h in hs for x in h.text.splitlines() if x.startswith("Приложение №")]
-    assert heads == [f"Приложение № {n}" for n in (14, 15, 17, 18, 19, 20)]
+    assert heads == [f"Приложение № {n}" for n in (14, 15, 17, 18, 19, 20, 21)]
+
+
+def test_an_annex_body_the_layer_read_before_its_heading_goes_under_it() -> None:
+    """ДВ бр. 115/2002, p. 93 (ППЗЗКИ, приложение № 21): the layer reads the form's body
+    before its heading, at the end of приложение № 16; the hand-read block quotes those lines
+    verbatim, and they move under the heading."""
+    block = "Приложение № 21\nкъм чл. 163, ал. 1\nИСКАНЕ\n1. Молител\n2. Име\nПодпис:\n"
+    hand = HandText("x.txt", "Постановление № 276 от 2 декември 2002 г. за …", block, "annexes")
+
+    class Reader:
+        def __init__(self) -> None:
+            self.hand: dict[str, Any] = {"s": [hand]}
+
+    c = dc.Cutter(Reader())  # type: ignore[arg-type]
+    ip = IssuePdf(115, 2002, "2002-12-10", 1, 2, "s", text_layer=True)
+    mat = dc.Material(276, "2 декември 2002", "за …", 0, 0, True)
+    cut = ["Приложение № 16 към чл. 153", "БЛАНКА", "ИСКАНЕ", "1. Молител", "2. Име",
+           "Приложение № 21 към чл. 163, ал. 1 Подпис:", "Приложение № 22"]  # fmt: skip
+    assert c.annexes(ip, mat, cut) == [
+        "Приложение № 16 към чл. 153", "БЛАНКА", "Приложение № 21", "към чл. 163, ал. 1",
+        "ИСКАНЕ", "1. Молител", "2. Име", "Подпис:", "Приложение № 22",
+    ]  # fmt: skip

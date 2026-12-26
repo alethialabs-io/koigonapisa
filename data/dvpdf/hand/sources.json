@@ -408,10 +408,11 @@
   "pages": [
    89,
    91,
-   92
+   92,
+   93
   ],
   "title": "Постановление № 276 от 2 декември 2002 г. за приемане на Правилник за прилагане на Закона за защита на класифицираната информация",
   "kind": "annexes",
-  "from": "приложения № 14, 15, 17, 18, 19 and 20 of the Правилник, printed as images (no text layer on pp. 89, 91, 92): read from the page images (110 and 220 dpi) and checked word by word against them; put into the text layer’s cut of the decree, № 14 and 15 before приложение № 16 and № 17 – 20 after it (decrees.Cutter.annexes). Rows of dots or underscores to fill in are set as one run each, their length not kept; the boxes for the ЕГН in приложение № 17 left out; table cells parted by „|“, the empty rows of the forms left out; приложение № 20's specimen row kept as printed"
+  "from": "приложения № 14, 15, 17, 18, 19 and 20 of the Правилник, printed as images (no text layer on pp. 89, 91, 92): read from the page images (110 and 220 dpi) and checked word by word against them; put into the text layer’s cut of the decree, № 14 and 15 before приложение № 16 and № 17 – 20 after it (decrees.Cutter.annexes). Rows of dots or underscores to fill in are set as one run each, their length not kept; the boxes for the ЕГН in приложение № 17 left out; table cells parted by „|“, the empty rows of the forms left out; приложение № 20's specimen row kept as printed; приложение № 21 (p. 93) has a text layer, which reads its body before its heading (the heading at the page's top right), so the cut put the body at the end of приложение № 16: its body is set here as the layer's lines, verbatim (checked against the page image), and the cutter moves those lines under its heading"
  }
 }

@@ -656,6 +656,9 @@ class ActState:
     #: Zones retitled to another kind (ДЗР → ПЗР): a § named in the old zone is in the new one
     zone_alias: dict[str, str] = field(default_factory=dict)
     created: set[str] = field(default_factory=set)
+    #: The list of a form (its row) an op of an amending § last named a point of, by the
+    #: form and the §: its next point named alone is of the same list (:meth:`_form_point`)
+    _form_list: dict[tuple[str, str, str], Path] = field(default_factory=dict)
     #: Words a replacement without „навсякъде“ changed at the first of several occurrences
     #: in a unit (slug -> [(old, new)]), for a later „навсякъде“ that reads them as changed
     first_only: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
@@ -833,6 +836,12 @@ class ActState:
             try:
                 row: Segment | None = self._form_row(annex, op)
             except StepError:
+                if op.kind in ("replace", "insert", "repeal", "renumber") and all(
+                    x[-1] == NAMED_ROW for x in op.targets
+                ):
+                    # "Текстът след секция „Моля да бъда регистриран …:“ се изменя така:"
+                    # (ДВ бр. 2/2016, § 62 on ППЗАДС): a part of the form's words, not the form
+                    raise
                 row = None
             return replace(
                 op,
@@ -876,13 +885,25 @@ class ActState:
         keys = [(_row_key(n.text), n) for n in rows]
         hits = [n for k, n in keys if k == want]
         if not hits and want:
-            hits = [n for k, n in keys if k and (k.startswith(want) or want.startswith(k))]
+            # the name as ДВ quotes it may hold the line before the list's own („На основание
+            # чл. 57в, ал. 1 ЗАДС моля да бъда регистриран … Предоставям Ви следната
+            # информация:“, ДВ бр. 25/2019, § 41), or the start of it
+            hits = [n for k, n in keys if k and (k in want or want in k)]
         if not hits and want:
             # "Прилагам следните документи:" for "Прилагам съгласно чл. 58г, ал. 2 следните
             # документи:" (ДВ бр. 25/2019, § 44): every word of the name, in order
             words = want.split()
             hits = [n for k, n in keys
                     if k and regex_words(words).search(k) is not None]  # fmt: skip
+        if not hits and want:
+            # the name as it stood before an edit of the same § („думите „съгласно чл. 58а,
+            # ал. 1“ се заменят със „съгласно чл. 58а, ал. 2“ и …“, ДВ бр. 25/2019, § 43): the
+            # list whose words are most of the name's, by far
+            w = set(want.split())
+            score = sorted(((len(w & set(k.split())) / len(w), n) for k, n in keys),
+                           key=lambda x: -x[0])  # fmt: skip
+            if score and score[0][0] >= 0.8 and (len(score) < 2 or score[1][0] < 0.5):
+                hits = [score[0][1]]
         if len(hits) != 1:
             raise StepError(f"list „{op.row}“ found {len(hits)}× in {path_slug(annex)}")
         return hits[0].path[-1]
@@ -1018,7 +1039,7 @@ class ActState:
             zoned = self._zoned(zoned, change)
             zoned = self._parted(zoned)
             zoned = self._sectioned(zoned)
-            zoned = self._form_point(zoned)
+            zoned = self._form_point(zoned, change)
             if self.unknown_base:
                 if self.assume:
                     self._assume(zoned)
@@ -1046,7 +1067,7 @@ class ActState:
             )  # fmt: skip
         return step
 
-    def _form_point(self, op: AmendOp) -> AmendOp:
+    def _form_point(self, op: AmendOp, change: Change) -> AmendOp:
         """„В т. 1 думите „свидетелство за съдимост …“ се заменят …“ in a form with two
         numbered lists, each a row named by the line that leads it
         (:func:`murtvi.parse.structure._form_lists`; ДВ бр. 60/2018, § 34 on ППЗАДС,
@@ -1057,9 +1078,12 @@ class ActState:
             return op
 
         def rows(annex: Segment) -> list[Path]:
+            # a form's lists, or the раздели of an annex whose points they hold („В
+            # приложение № 9д, т. 2 след думите …“, ДВ бр. 13/2017, § 31 on ППЗАДС, where т.
+            # 2 is in раздел I „Задължение на поръчителя“)
             return [n.path for n in self.nodes.values()
                     if n.status == "live" and len(n.path) == 2 and n.path[0] == annex
-                    and n.path[1].t == "row"]  # fmt: skip
+                    and n.path[1].t in ("row", "section")]  # fmt: skip
 
         def text(path: Path) -> str:
             return " ".join(n.text for n in self.subtree(path) if n.status == "live")
@@ -1068,7 +1092,7 @@ class ActState:
             if len(t) < 2 or t[0].t != "annex" or t[1].t != "item" or self.live(t) is not None:
                 return None
             rs = rows(t[0])
-            if len(rs) < 2:
+            if not rs:
                 return None
             if op.kind == "insert" and len(t) == 2:
                 prev = (t[1].n, t[1].s - 1) if t[1].s else (t[1].n - 1, 0)
@@ -1080,8 +1104,21 @@ class ActState:
             words = [w for w in (op.old, op.anchor) if w]
             if len(cands) > 1 and words:
                 cands = [r for r in cands if all(w in text((*r, *t[1:])) for w in words)]
-            return (*cands[0], *t[1:]) if len(cands) == 1 else None
+            last = self._form_list.get((change.source, change.by_label, path_slug(t[:1])))
+            if len(cands) > 1 and last in cands:
+                # "1. В т. 1 думите „свидетелство за съдимост …“ се заменят … 2. Точка 9 се
+                # отменя." (ДВ бр. 60/2018, § 30 on ППЗАДС, приложение № 5): the list the §
+                # has just named a point of
+                cands = [last]
+            if len(cands) != 1:
+                return None
+            self._form_list[(change.source, change.by_label, path_slug(t[:1]))] = cands[0]
+            return (*cands[0], *t[1:])
 
+        for t in op.targets:
+            if len(t) >= 3 and t[0].t == "annex" and t[1].t == "row" and t[1] != NAMED_ROW:
+                # a list named by its words: the next point named alone is of it too
+                self._form_list[(change.source, change.by_label, path_slug(t[:1]))] = t[:2]
         got = [pick(t) for t in op.targets]
         if not any(got):
             return op
@@ -1948,6 +1985,9 @@ class ActState:
         # one occurrence once, though two targets reach it (ЗВЕРБ § 37, т. 16 named ЗДДС чл.
         # 152, ал. 5, т. 1 twice: its lead-in and the point)
         hits = list({(n.slug, i): (n, i) for n, i in self._occurrences(scope, needle, op)}.values())
+        if op.note and "decimal point" in op.note.split("; ") and len(hits) > 1:
+            # words of a point „2.5.“ read in its т. 2: only where т. 2 has them once
+            raise StepError(f"„{needle}“ found {len(hits)}× in the point")
         if (
             not hits
             and not op.heading

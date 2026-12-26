@@ -1024,7 +1024,72 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
     if _is_list(units):
         return units
     root.text_lines = list(annex.lines)
-    return [root]
+    return _form_lists(root, annex) or [root]
+
+
+def _form_lists(root: ParsedUnit, annex: Annex) -> list[ParsedUnit] | None:
+    """A form with two or more numbered lists, each from „1.“ (ДВ бр. 25/2013, § 109 on
+    ППЗАДС, приложение № 7в: „1. Точно местонахождение …“ … „6. Други промени …“, then
+    „Прилагам следните документи …:“ and „1. свидетелство за съдимост …“ … „10. …“): each
+    list is a row of the form without a number, its words the line that leads it, by which
+    ДВ names it („В подразделението „Прилагам следните документи:“ т. 8 се отменя“, бр.
+    25/2019, § 41), and its points are under it (``pril-7v/red-2/t-8``). An amendment that
+    names a point alone („В т. 1 думите „свидетелство за съдимост …“ се заменят …“, бр.
+    60/2018, § 34) is read in the list whose point holds its words (the engine's
+    ``_form_point``). Lines before the first list are the form's own; the lines between
+    the points are their words. None when the lines are not such lists in order."""
+    whole = root.text_lines
+    root.text_lines = []
+    units: list[ParsedUnit] = [root]
+    loose: list[str] = root.text_lines  # where a line that is no point goes
+    row: ParsedUnit | None = None
+    item: ParsedUnit | None = None
+    letter: ParsedUnit | None = None
+    rows = 0
+
+    def add(seg: Segment, parent: ParsedUnit, text: str, k: int) -> ParsedUnit:
+        u = ParsedUnit(path=(*parent.path, seg), parent=parent.slug, line=annex.line + 1 + k)
+        if text:
+            u.text_lines.append(text)
+        units.append(u)
+        return u
+
+    for k, line in enumerate(annex.lines):
+        m = _ITEM_RE.match(line)
+        if m is not None and int(m.group(1)) == 1 and not m.group(2):
+            # a new list: the line before it, when it is no point's own, leads it
+            lead = loose.pop() if loose and loose[-1].rstrip().endswith(":") else None
+            rows += 1
+            row = add(Segment(t="row", n=rows), root, lead or "", k)
+            item = add(Segment(t="item", n=1), row, m.group(3), k)
+            letter = None
+            loose = item.text_lines
+            continue
+        if m is not None and item is not None and row is not None:
+            seg = Segment(t="item", n=int(m.group(1)), s=_suffix(m.group(2)))
+            last = item.path[-1]
+            if not ((seg.n, seg.s) > (last.n, last.s) and seg.n <= last.n + 1):
+                root.text_lines = whole
+                return None
+            item = add(seg, row, m.group(3), k)
+            letter = None
+            loose = item.text_lines
+            continue
+        if m is not None:
+            root.text_lines = whole
+            return None
+        ml = _LETTER_RE.match(cyrillic_letter(line)) if item is not None else None
+        if ml is not None and item is not None:
+            n = letter_index(ml.group(1))
+            if n == (letter.path[-1].n + 1 if letter is not None else 1):
+                letter = add(Segment(t="letter", n=n), item, ml.group(2), k)
+                loose = letter.text_lines
+                continue
+        loose.append(line)
+    if rows < 2:
+        root.text_lines = whole
+        return None
+    return units
 
 
 # --------------------------------------------------------------------------- annex tables

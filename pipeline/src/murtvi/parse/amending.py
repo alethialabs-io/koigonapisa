@@ -755,6 +755,11 @@ def _merge(ctx: Path, local: Path) -> Path:
             # "10. В приложението към чл. 3: … в) в буква „е“: … бб) в т. 1 буква „б“ се
             # отменя" (ДВ бр. 16/2018, § 4, ЗПИПИАОИ): an annex's буква that holds points
             return (*ctx, *local)
+        if local[0].t == "item" and ctx[-1] == NAMED_ROW:
+            # "1. В подразделението „… прилагам следните документи:“ се правят следните
+            # допълнения: а) в т. 7 накрая се добавя …" (ДВ бр. 25/2019, § 28 on ППЗАДС): a
+            # point of that list of the form
+            return (*ctx, *local)
         return (*[s for s in ctx if seg_rank(s) < r], *local)
     if r >= 0:
         keep = [s for s in ctx if 0 <= seg_rank(s) < r]
@@ -992,6 +997,10 @@ _TABLE_RE = _rx(
     # "колона 6" under a point that named the row
     + r"|"
     + _COLUMN.replace("<c>", "<c4>")
+    # "в секция „Прилагам следните документи:“", "В подразделението „…“" (ДВ бр. 80/2017,
+    # §§ 3 – 12 and бр. 25/2019, §§ 32 – 46 on ППЗАДС): a list of a form, named by the line
+    # that leads it (murtvi.parse.structure._form_lists)
+    + r"|(?:секция(?:та)?|подразделение(?:то)?)\s+(?P<q2>„(?:[^„“]++|(?&qq))*+“)"
     + r")(?![а-я\d])\s*,?"
 )
 
@@ -1026,8 +1035,8 @@ def _read_table(rest: str, ctx: _Ctx) -> tuple[_Ctx, str] | None:
         return None
     row: Path | None = None
     name: str | None = None
-    if m["q"]:
-        name = _unquote(m["q"])
+    if m["q"] or m["q2"]:
+        name = _unquote(m["q"] or m["q2"])
         row = (*annex, NAMED_ROW)
     elif m["r"]:
         row = (*base, Segment(t="item", n=int(m["r"]), s=letter_index(m["rs"]) if m["rs"] else 0))

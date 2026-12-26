@@ -2103,6 +2103,10 @@ def table_label(path: Path, versions: dict[str, list[Any]]) -> str:
         return label
     recs = versions.get(path_slug(path[: k + 1])) or []
     name = recs[-1].node.heading if recs else None
+    if not name and recs and k == 1 and recs[-1].node.text.rstrip().endswith(":"):
+        # a list of a form, named by the line that leads it („ред „Прилагам следните
+        # документи:““, murtvi.parse.structure._form_lists)
+        name = recs[-1].node.text
     if not name:
         return label
     name = " ".join(name.split())

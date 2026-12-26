@@ -414,5 +414,34 @@
   "title": "Постановление № 276 от 2 декември 2002 г. за приемане на Правилник за прилагане на Закона за защита на класифицираната информация",
   "kind": "annexes",
   "from": "приложения № 14, 15, 17, 18, 19 and 20 of the Правилник, printed as images (no text layer on pp. 89, 91, 92): read from the page images (110 and 220 dpi) and checked word by word against them; put into the text layer’s cut of the decree, № 14 and 15 before приложение № 16 and № 17 – 20 after it (decrees.Cutter.annexes). Rows of dots or underscores to fill in are set as one run each, their length not kept; the boxes for the ЕГН in приложение № 17 left out; table cells parted by „|“, the empty rows of the forms left out; приложение № 20's specimen row kept as printed; приложение № 21 (p. 93) has a text layer, which reads its body before its heading (the heading at the page's top right), so the cut put the body at the end of приложение № 16: its body is set here as the layer's lines, verbatim (checked against the page image), and the cutter moves those lines under its heading"
+ },
+ "2001-058-pms151-ppzlod.txt": {
+  "issue": "бр. 58/2001",
+  "idFileAtt": 136491,
+  "sha256": "ac22c9f13e1caeb744eb84cfc0810aadeec33b8ebfe30a3441bd634eb516feaa",
+  "pages": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "title": "Постановление № 151 от 13 юни 2001 г. за приемане на Правилник за прилагане на Закона за лова и опазване на дивеча",
+  "from": "read from the page images of pp. 2–21 (a scan whose text layer is not text: its fonts map to no letters; rendered at 220–300 dpi, each column read in crops) and checked word by word against them in a second, separate reading (regs wave 4); the print's misprints kept („ръзвъждане“ in чл. 8, ал. 2; „(приложение № 2)“ in чл. 112, ал. 1, т. 2 for the protocol printed as приложение № 3; the German misprints of приложение № 3); the formula of чл. 65, ал. 3 written on one line with its indices as subscripts; the tables of приложения № 2 and 3 one row a line, cells parted by „ | “"
  }
 }

@@ -735,6 +735,10 @@ def parse_heading(text: str) -> tuple[Segment, str] | None:
             n = from_roman(mr.group(1))
             s = letter_index(mr.group(2).lower().replace("a", "а")) if mr.group(2) else 0
             rest = rest[mr.end() :]
+            if not s and (ml := re.fullmatch(r"([а-яa])", rest.strip())) is not None:
+                # "Раздел IV a" on a line of its own, its title below (ДВ бр. 24/2010, § 41
+                # on ППЗАДС: „… се създават раздели ІVа, ІVб и ІVв“): the letter set apart
+                s, rest = letter_index(ml[1].replace("a", "а")), ""
         except ValueError:
             n = None
     if n is None and (md := _DIGITS_RE.match(rest)):

@@ -2439,6 +2439,42 @@ void several provisions in part („… в частта „…“; чл. 168 …
 never guessed, `parse/ks.py`); triple-letter lists („ааа)“, ЗПФИ, ЗКФН tables); the long tail of
 words ДВ quotes differently from the text it amends.
 
+## AI review round 11 (`ai-review-11`)
+
+Dossiers run 51869340226, pool `unreviewed` of `export-2026-12-19-51852494572`: 65 findings in 6
+правилници, all „За проверка“; ППЗОЗЗ чл. 30, ал. 6 (r2) was read before (main, holds). The other 64
+were read by Claude against the dossiers' ДВ lines and, where they did not settle it, the
+dv.parliament.bg page or issue PDF (the reason names the §; quotes stay within the dossier):
+**55 hold, 9 false, none unsettled.** ППЗПП (2019) 44 / 0, ППЗИНЗС 6 / 1, ППЗДС (1996) 3 / 1,
+ППЗОЗЗ 1 / 4, ППЗРВСРБ 1 / 2, ППЗНЗ 0 / 1.
+
+- Hold: ППЗПП (2019) чл. 55, ал. 2, т. 4 → ЗОНПИ чл. 6, ал. 1, т. 1 – 38, 41 – 45 ×43 (ДВ бр. 84/2023,
+  § 3, т. 7 of the new ЗПК: „Член 6 се отменя.“; its § 66 moved ЗПП to the new ЗПК, the правилник
+  was left; range members, they stay „За проверка“) and чл. 37, ал. 5 (ДВ бр. 11/2023 renumbered ал.
+  3 to 4); ППЗИНЗС чл. 128, ал. 3 → чл. 122 (ДВ бр. 14/2017, § 69), чл. 38, ал. 1 and 7 → ЗИНЗС чл.
+  60, ал. 2 (no алинеи since ДВ бр. 13/2017), чл. 45 → чл. 64, ал. 7 (now чл. 64а, ал. 4), чл. 49, ал.
+  4 and чл. 50 → чл. 67, ал. 3 (now ал. 5); ППЗДС (1996) чл. 54а, ал. 4 → чл. 43, ал. 7, т. 5, б. „а“
+  (ал. 7 has т. 1 and 2 only, wrong since ДВ бр. 77/2019), чл. 63, ал. 5 and чл. 71, ал. 3 (ДВ бр.
+  61/2011's renumbering not followed); ППЗОЗЗ ПЗР § 5 → ЗОЗЗ чл. 31, ал. 3 (spent; ДВ бр. 14/2000,
+  § 10, read in the issue PDF); ППЗРВСРБ чл. 51а, ал. 2 → чл. 57а (ДВ бр. 109/2020, §§ 18 – 19: the new
+  глава трета „а“ has no чл. 57а; the правилник of ДВ бр. 21/2021 still names it).
+- False, for the precision lane: **rebuild missed a step**: ППЗОЗЗ чл. 37, ал. 6 → ал. 4, т. 1, 5, 6,
+  7 (the new чл. 37 of ДВ бр. 66/2001, an issue PDF, not applied; the 1996 text is kept). **Another
+  act named in the text**: ППЗИНЗС чл. 57, ал. 1 („чл. 446 от Гражданско-процесуалния кодекс“);
+  ППЗРВСРБ чл. 40, ал. 1 and 3 („чл. 60д, ал. 1 и по чл. 78 от Закона за отбраната и въоръжените
+  сили“). **Point named without its алинея**: ППЗНЗ чл. 45, ал. 7 („чл. 30а, т. 16 ЗНЗ“ is ал. 1, т.
+  16). **Renumbering that mended the citation**: ППЗДС (1996) чл. 81, ал. 3 („чл. 63, ал. 5 и 6“ had
+  ал. 6 dangling in 2006; since ДВ бр. 61/2011 they are the two rules on a price difference).
+
+Next batch: 12 lift to „Вероятно“, 43 hold as range members, 9 go to the rejected lists. Left:
+ППЗТТСТИ ПЗР § 7 → ЗТТСТИ ДЗР § 5 (unsettled since round 10's lane: the zone was renamed ПЗР in 2000,
+the issue not read).
+
+Precision sample (seed 20261260, sample run 51871165298 on scale run 51852494572's data, 40 of the
+finer pool's 174, 20 of the 463 signals): **39 of 40 and 19 of 20 carry a current „holds“ verdict**
+(13 of the 40 from this round), none false; ППЗЧРБ ПЗР § 6 (r2) and ППЗСПД ПЗР § 5, ал. 1 (r4) carry
+an „unsettled“ one, not read again.
+
 ## as_of move (runbook)
 
 Every export judges on one day, `asOf` (scale.yml `as_of`, `murtvi export --as-of`). It is

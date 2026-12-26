@@ -103,8 +103,7 @@ def _next_sec(line: str, prev: str, stack: list[Instruction]) -> bool:
         # holds no §, so the next § that reads as an instruction ends it
         stack[-1].payload
         and stack[-1].payload[0].lstrip("„").startswith("Чл.")
-        and re.match(r"^§\s*\d+[а-я]?\.\s+(?:В\s+|Създава|Член\s+\d|Чл\.\s*\d|Досегашн)",
-                     line)
+        and re.match(r"^§\s*\d+[а-я]?\.\s+(?:В\s+|Създава|Член\s+\d|Чл\.\s*\d|Досегашн)", line)
     ):
         return False
     top = stack[0].path[0] if stack[0].path else None

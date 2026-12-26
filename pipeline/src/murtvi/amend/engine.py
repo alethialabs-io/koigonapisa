@@ -1074,7 +1074,7 @@ class ActState:
         приложение № 7в): the point of the list that has it, or, when both have it, of the
         one whose point holds the words; a new point goes after the last of the list that
         has the point before it and not this one. Else the op is left as it is."""
-        if not op.targets or op.kind == "renumber" and not op.to:
+        if not op.targets or (op.kind == "renumber" and not op.to):
             return op
 
         def rows(annex: Segment) -> list[Path]:
@@ -1096,9 +1096,16 @@ class ActState:
                 return None
             if op.kind == "insert" and len(t) == 2:
                 prev = (t[1].n, t[1].s - 1) if t[1].s else (t[1].n - 1, 0)
-                cands = [r for r in rs if self.live((*r, *t[1:])) is None and any(
-                    (n.path[-1].n, n.path[-1].s) == prev for n in self.nodes.values()
-                    if n.status == "live" and n.path[:-1] == r and n.path[-1].t == "item")]
+                cands = [
+                    r
+                    for r in rs
+                    if self.live((*r, *t[1:])) is None
+                    and any(
+                        (n.path[-1].n, n.path[-1].s) == prev
+                        for n in self.nodes.values()
+                        if n.status == "live" and n.path[:-1] == r and n.path[-1].t == "item"
+                    )
+                ]
             else:
                 cands = [r for r in rs if self.live((*r, *t[1:])) is not None]
             words = [w for w in (op.old, op.anchor) if w]

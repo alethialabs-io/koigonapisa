@@ -1118,8 +1118,11 @@ def _blank_lists(units: list[ParsedUnit]) -> list[ParsedUnit]:
     root = units[0]
     kids = {u.slug: [v for v in units if v.parent == u.slug] for u in units}
     rows = [u for u in units if u.parent == root.slug and u.path[-1].t == "row"]
-    blank = [r for r in rows
-             if all(_BLANK_POINT_RE.match(" ".join(i.text_lines[:1])) for i in kids[r.slug])]
+    blank = [
+        r
+        for r in rows
+        if all(_BLANK_POINT_RE.match(" ".join(i.text_lines[:1])) for i in kids[r.slug])
+    ]
     if not blank:
         return units
     keep = [r for r in rows if r not in blank]
@@ -1137,8 +1140,11 @@ def _blank_lists(units: list[ParsedUnit]) -> list[ParsedUnit]:
             prev.text_lines.extend(r.text_lines)
             for u in sub:
                 u.path = (*root.path, *u.path[len(r.path) :])
-                u.parent = root.slug if u.parent == r.slug else u.parent.replace(
-                    r.slug, root.slug, 1)
+                u.parent = (
+                    root.slug
+                    if u.parent == r.slug or u.parent is None
+                    else u.parent.replace(r.slug, root.slug, 1)
+                )
             out.extend(sub)
         else:
             out.extend([r, *sub])

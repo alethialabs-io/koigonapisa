@@ -1,1 +1,1 @@
-{"job": "sample", "from_run": "51189951676", "data_run": "51189951676", "seed": "20261251", "n": "40", "pool": "finer", "n_signal": "20"}
+{"job": "regs-pre2003", "ref": "regs-4", "from_run": "49656831806", "publish": "true", "note": "2"}

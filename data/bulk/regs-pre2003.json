@@ -115,17 +115,24 @@
   "2002-115:правилник за прилагане на закона за защита на класифицираната информация": {
    "id": "2002-115:правилник за прилагане на закона за защита на класифицираната информация",
    "short": "ППЗЗКИ",
-   "status": "held",
-   "reason": "base issue бр. 115/2002: no reliable cut (2002-115: the adopted act's heading not found; 2002-115c: annexes named but not in the cut: 14, 15, 17, 18, 19, 20)",
-   "unresolved": [],
-   "problems": {
-    "2002-115": [
-     "the adopted act's heading not found"
-    ],
-    "2002-115c": [
-     "annexes named but not in the cut: 14, 15, 17, 18, 19, 20"
-    ]
+   "status": "ok",
+   "reason": null,
+   "base": {
+    "pdf": {
+     "idFileAtt": 142379,
+     "sha256": "89c947d7609206edf35afce6617e73488ee17465a8bd00c8a8b79587b4b57d84",
+     "year": 2002,
+     "number": 115,
+     "date": "2002-12-10",
+     "idObj": 3986,
+     "text": "dvpdf/regs/2002-115-pms276.txt",
+     "textSha256": "ce7409837c09d5c8f20cb44f7664275864a39da331638a3f21d84b6ebf40f237",
+     "order": "columns"
+    }
    },
+   "amendments": [],
+   "unresolved": [],
+   "problems": {},
    "explained": []
   },
   "2001-58:правилник за прилагане на закона за лова и опазване на дивеча": {

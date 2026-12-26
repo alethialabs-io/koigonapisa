@@ -681,7 +681,7 @@ are left: their words are not in the text because an earlier step was not applie
 188/2001 creates a new раздел II in глава пета before it renumbers the old one, which the
 engine applies in print order).
 
-**Results.** Batch on main 7a760e15 with this branch (scale run 51852494572; RELEASE):
+**Results.** Batch on main 7a760e15 with this branch (scale run 51852494572, release **export-2026-12-19-51852494572**, data/export.json on this branch):
 
 | | before (wave 1c) | now |
 |---|---|---|
@@ -697,8 +697,15 @@ engine applies in print order).
 With wave 1's 16, wave 1b's 15 and wave 1c's 4, **37 правилници за прилагане** are published.
 
 Review against ДВ: ППЗТТСТИ's one finding (§ 7 ПЗР on § 5 ДЗР ЗТТСТИ) is unsettled: the § is the
-same text, its zone renamed in 2000 (data/review/ai/ppzttsti.jsonl). ППЗОЗЗ's findings are not
-yet read; they stay „За проверка“.
+same text, its zone renamed in 2000 (data/review/ai/ppzttsti.jsonl). Of ППЗОЗЗ's 6 findings one is read
+(чл. 30, ал. 6 on чл. 30, ал. 1, т. 2, б. „б“, which ДВ бр. 34/2016 replaced without букви:
+holds, data/review/ai/ppzozz.jsonl; dossiers run 51869340226); the other five are not yet
+read and stay „За проверка“. The verdicts take effect in the next batch.
+
+**Against main** (compare run 51869107424): no curated act's findings change; automatic: ЗВЕРБ
+чл. 43 on § 1, т. 36 ДР ЗКПО is „Вероятно“ instead of „За проверка“ (that point of the plural ДР
+is now repealed in the rebuild of ЗКПО, the point rule above); new acts ППЗОЗЗ (9.1 % steps not
+applied, 6 findings „За проверка“) and ППЗТТСТИ (7.1 %, 1 finding).
 
 **The ДВ watcher (#203).** It flagged „zdds“ for ДВ idObj=12799 (23.12.2026), idMat=248680,
 „Правилник за изменение и допълнение на Правилника за прилагане на Закона за данък върху

@@ -693,7 +693,16 @@
     "fromLink": "This check was opened from a link. The link holds only the cited provisions and the dates, not the decree's text.",
     "decreeNo": "Penalty decree No. {no}",
     "decreeNoLabel": "Decree number (optional)",
-    "decreeNoHint": "Only for the printout and the copied text. Not in the link, never sent anywhere."
+    "decreeNoHint": "Only for the printout and the downloaded text. Not in the link, never sent anywhere.",
+    "savePdf": "Save as PDF",
+    "savePdfHint": "In the print dialog, choose PDF as the printer.",
+    "downloadText": "Download as text",
+    "backToCheck": "Back to the check",
+    "reportLoading": "Loading the report…",
+    "reportMissing": "No check to show. Check a decree and open the report from there.",
+    "colProvision": "Provision",
+    "colResult": "Result",
+    "colSource": "Source"
   },
   "coverage": {
     "eyebrow": "Coverage",

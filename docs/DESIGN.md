@@ -199,11 +199,49 @@ Geist's Multi Select, built on `<details>` so it works without JavaScript.
 
 1. Trail (`ЗЗД / чл. 45`), then the `h1`.
 2. One meta line (`t-label`, items joined by „ · “).
-3. A toolbar of 32 px controls: the day (time machine), the views (Текст, Изменения), the
-   share/cite actions.
-4. A row of figures (`t-figure`), each with its mark and word.
-5. The content: findings, structure, text. Sections get a `t-heading`, never an eyebrow.
-6. At the bottom: the formats (JSON, Markdown, share card) in one `t-meta` row.
+3. A toolbar of 32 px controls: the day (time machine), the views, the share/cite actions.
+4. The content: findings, structure, text. Sections get a `t-heading`, never an eyebrow.
+5. At the bottom: the formats (JSON, Markdown, share card) in one `t-meta` row.
+
+Every button says what it does („Прочетете текста“, „Копирайте цитата“), and no control appears
+twice on a page.
+
+### Act page
+
+- Trail, `h1`, one meta line (kind · status · last amendment), the figures in one inline row
+  (figure, then its mark and word), „Машинна проверка“ folded under them.
+- **One toolbar row, sticky under the bar from `md`**: „Прочетете текста“ (primary), the day,
+  and in-page jumps (Проблеми · Структура · Умишлени · Изменения в ДВ, each with its count).
+- **Problems first.** One row per citing provision, kind, tier and cited act
+  (`lib/problem.ts` `groupProblems`): 43 points of one law cited from one provision are one row
+  („т. 1 … т. 45 · 43 препратки“, the members behind „Покажете всички 43“). The first 12 rows
+  show; the rest sit behind „Покажете още n“.
+- **Structure**: chapters fold, a chapter with a problem on the day starts open; a provision
+  carries one mark for all its problems (the strongest tier, „3 проблема“).
+- **Deliberate references** fold behind their heading and count.
+- **Amendments**: the latest 6 ДВ issues, newest first, one row each with „Какво промени“ and
+  „Текстът към <дата>“; „Всички изменения (n)“ opens /izmenenia.
+
+### Problem page (`/nahodka/<id>`)
+
+The first screen answers everything, with no scrolling on a laptop and little on a phone:
+
+1. Trail (`ППЗПП (2019) / чл. 37, ал. 5`) and the `h1`: the problem in one plain sentence
+   (`lib/plain.ts`, with the page's own act dropped from the labels).
+2. One line: the tier mark and word, „проверено срещу ДВ“ when the AI check holds, the kind, and
+   the ДВ issue since which it does not work.
+3. **The words against the target** (`components/problem-compare.tsx`, `lib/problem.ts`
+   `problemView`): „Текстът“ (the citing provision with the quoted words marked), „Сочи към“
+   (the cited provision: what it says now, or since when it is repealed, voided, pending, or
+   that it never existed) and, after a renumbering, „Трябва да сочи към“ (where the text the
+   legislator meant sits now, by its lineage). Each label links to its provision.
+4. **One primary action**: „Проверете като юрист“ while the problem waits for a lawyer
+   („Оспорете или потвърдете“ once it is „Потвърдено от юрист“), then „Копирайте цитата“ and,
+   with the forum on, „Обсъдете“.
+5. **„Как го знаем“**, folded: the precise explanation, the cited provision's history with its
+   ДВ issues, the sources, the machine check in two sentences (the theorem one more click away),
+   and the cite box.
+6. The lawyers' opinions (an open review is offered there), then the formats row.
 
 ### Tabs
 
@@ -336,8 +374,9 @@ without touching its logic or server actions.
 
 - **Nav**: „За юристи“ after „Проверка“ in the bar, the phone menu and the palette
   (`lib/nav.ts`).
-- **Finding page**: „Проверете като юрист“ sits in the finding's toolbar, a secondary button
-  beside the primary „Оспорете или потвърдете“; the lawyers' line follows it once there is one.
+- **Finding page**: „Проверете като юрист“ is the page's one primary button while the problem
+  waits for a lawyer; the open review („Дайте вашето →“) sits with the opinions; the lawyers'
+  line follows the buttons once there is one.
   „Потвърдено от юрист“ stays the only tier a lawyer can set; the AI check never sets it.
 
 ## Decisions

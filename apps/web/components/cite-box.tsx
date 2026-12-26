@@ -14,13 +14,13 @@ export interface CiteLine {
  * „Цитирайте“ (docs/DESIGN.md „Cite box“): what a lawyer, a journalist or an AI needs to cite a
  * finding or a provision, one fact per line, and the whole as plain text to copy.
  */
-export async function CiteBox({ lines, text, id = "cite" }: { lines: CiteLine[]; text: string; id?: string }) {
+export async function CiteBox({ lines, text, id = "cite", copy = true }: { lines: CiteLine[]; text: string; id?: string; /** Off where the page already has „Копирайте цитата“. */ copy?: boolean }) {
   const t = await getTranslations("finding");
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="ui-cite scroll-mt-20 p-3.5">
       <div className="flex items-center justify-between gap-3">
         <h2 id={`${id}-h`} className="font-sans t-label font-medium text-text-primary">{t("citeTitle")}</h2>
-        <CopyButton text={text} label={t("copyCitation")} done={t("copied")} failed={t("copyFailed")} />
+        {copy ? <CopyButton text={text} label={t("copyCitation")} done={t("copied")} failed={t("copyFailed")} /> : null}
       </div>
       <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[9rem_1fr]">
         {lines.map((l) => (

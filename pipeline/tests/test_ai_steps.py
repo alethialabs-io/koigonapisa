@@ -150,14 +150,15 @@ def test_quotes_reads_nested_quotes_whole() -> None:
 # --------------------------------------------------------------------------- the engine's hook
 
 BASE = ["ЗАКОН", "за примерните препратки",
-        "Чл. 1. Годишният процент не може да е по-висок от лихвата в левове и в чуждестранна "
-        "валута, определена от Министерския съвет.",
+        "Чл. 1. Годишният процент не може да е по-висок от лихвата в левове, както и в "
+        "чуждестранна валута, определена от Министерския съвет.",
         "Чл. 2. Глобата е от 100 до 500 лв.",
         "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
         "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен вестник“."]  # fmt: skip
 AMEND = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
          "(обн., ДВ, бр. 12 от 2019 г.)",
-         # ЗКНИП бр. 70/2024, § 23: the quote lacks a „в“
+         # after ЗКНИП бр. 70/2024, § 23, whose quote lacks a „в“ (the engine now reads that
+         # one itself): the quote lacks „, както“ and „в“
          "§ 1. В чл. 1 думите „в левове и чуждестранна валута“ се заличават.",
          "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА", "§ 2. Законът влиза в сила от 1 юли 2023 г.",
          "Законът е приет от 49-ото Народно събрание на 1 юни 2023 г."]  # fmt: skip
@@ -207,9 +208,9 @@ def test_an_accepted_proposal_applies_the_step_as_ai(tmp_path: Path) -> None:
     store, reqs = ProposalStore(tmp_path / "ai-steps"), tmp_path / "requests.jsonl"
     _build(store, reqs)
     (req,) = read_requests([reqs])
-    _put(store, req, {"applicable": True, "note": "the quote lacks „в“",
-                      "edits": [{"unit": "chl-1", "old": " в левове и в чуждестранна "
-                                 "валута", "new": ""}]})  # fmt: skip
+    _put(store, req, {"applicable": True, "note": "the quote lacks „, както“ and „в“",
+                      "edits": [{"unit": "chl-1", "old": " в левове, както и в "
+                                 "чуждестранна валута", "new": ""}]})  # fmt: skip
     c = _build(store, tmp_path / "none.jsonl")
     assert not (tmp_path / "none.jsonl").exists()
     assert not c.failed
@@ -234,7 +235,8 @@ def test_a_refused_proposal_leaves_the_step_failed_with_its_record(tmp_path: Pat
     _build(store, reqs)
     (req,) = read_requests([reqs])
     wrong = {"applicable": True, "note": "", "edits": [
-        {"unit": "chl-1", "old": "в левове и в чуждестранна валута", "new": ""}]}  # fmt: skip
+        {"unit": "chl-1", "old": "в левове, както и в чуждестранна валута",
+         "new": ""}]}  # fmt: skip
     _put(store, req, wrong)
     c = _build(store, tmp_path / "none.jsonl")
     (step,) = c.failed
@@ -332,9 +334,9 @@ def test_a_finding_on_an_ai_written_unit_is_a_signal_and_stays_one() -> None:
 # --------------------------------------------------------------------------- dossiers, dry run
 
 GOOD = {"applicable": True, "note": "", "edits": [
-    {"unit": "chl-1", "old": " в левове и в чуждестранна валута", "new": ""}]}  # fmt: skip
+    {"unit": "chl-1", "old": " в левове, както и в чуждестранна валута", "new": ""}]}  # fmt: skip
 BAD = {"applicable": True, "note": "", "edits": [
-    {"unit": "chl-1", "old": "в левове и в чуждестранна валута", "new": ""}]}  # fmt: skip
+    {"unit": "chl-1", "old": "в левове, както и в чуждестранна валута", "new": ""}]}  # fmt: skip
 
 
 def test_dossiers_for_the_authors_and_the_dry_run(tmp_path: Path) -> None:

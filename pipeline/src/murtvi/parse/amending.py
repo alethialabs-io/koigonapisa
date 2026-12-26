@@ -2643,6 +2643,18 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     text = regex.sub(
         r"(?<=\b[Бб]укв[аи]\s+„)[aeopcxyk](?=“)", lambda m: "аеорсхук"["aeopcxyk".index(m[0])], text
     )
+    # "В т. 7 към приложение № 7в към чл. 37б, ал. 1 след думите …", "Точка 14 към
+    # приложение № 5 към чл. 27, ал. 1 се изменя така:" (ДВ бр. 7/2012, §§ 10 – 13 on
+    # ППЗАДС): the point of the annex, the annex named after it
+    text = regex.sub(
+        r"^(\s*(?:\d+\.\s*)?)(?:(?P<in>[Вв])\s+т\.|(?P<pt>[Тт]очка))\s*(?P<n>\d+[а-я]?)\s+към\s+"
+        r"(?P<an>приложение\s*№\s*\d+[а-я]?(?:\s+към\s+чл\.\s*\d+[а-я]?(?:,\s*ал\.\s*\d+)?"
+        r"(?:,\s*т\.\s*\d+)?)?)(?=\s+(?:след|пред|в\s|думите|се\s))",
+        lambda m: (
+            f"{m[1]}В {m['an']}, в т. {m['n']}" if m["in"] else f"{m[1]}В {m['an']} точка {m['n']}"
+        ),
+        text,
+    )
     # "Вчл. 30 се правят следните изменения" (ДВ бр. 78/2010, §§ 12 and 26, бр. 59/2024, § 2
     # on ППЗАДС): the preposition glued to the unit
     text = regex.sub(r"^(\s*(?:\d+\.\s*|[а-я]\)\s*)?)(В|в)(?=(?:чл|ал|т)\.\s*\d)", r"\1\2 ", text)

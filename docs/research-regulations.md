@@ -713,3 +713,39 @@ applied, 6 findings „За проверка“) and ППЗТТСТИ (7.1 %, 1 
 an act whose name sits inside a longer tracked act's name, or follows „за прилагане на“;
 `pipeline/tests/test_watch.py`, and `test_asof_move.py` (бр. 115/2026: a правилник's amendment
 is not its law's). The 23.12 amendment itself is not applied: data stay as of 19.12.2026 (#182).
+
+## Wave 3: ППЗАДС, ППЗЗКИ and ППЗСП приложение № 1а (26.12.2026)
+
+Wave 2 left four правилници held (ППЗЗКИ, ППЗЛОД, ППЗСПЗЗ, ППЗАДС). Same gates as before:
+under 10 % failed steps (not superseded), automatic findings capped („За проверка“; AI verdicts
+lift to „Вероятно“ only), AI step proposals only through the gate, the curated headline
+unchanged.
+
+**ППЗЗКИ (ДВ бр. 115/2002, ПМС № 276).** Its приложения № 14, 15 and 17 – 20 are printed as
+images (pp. 89, 91, 92, no text layer). They were read from the page images and checked word
+by word against them (`data/dvpdf/hand/2002-115-pms276-annexes.txt`, `sources.json`, kind
+„annexes“). The decree cutter now puts such annexes into the text layer's cut, each before the
+first annex of a higher number the layer gives (`decrees.Cutter.annexes`); a text of kind
+„annexes“ does not make the issue a hand-read one (the layer's cut, in column order, stays).
+Приложение № 21 (p. 93) has a text layer that reads its body before its heading, so the cut
+had the body at the end of приложение № 16: the hand file quotes those lines verbatim under the
+heading and the cutter moves them there. Cut by scale runs 51872282004 and 51887374015.
+
+**Parser fixes** (`pipeline/tests/test_regs_3.py`), found on ППЗАДС, whose forms are created
+and replaced whole again and again:
+
+- annexes created or replaced whole that the single-annex rule did not read: several at once
+  („Създават се приложения № 7ж, 7з, 7и и 7к:“, „№ 36 – 46“, „приложение № 14а към … и
+  приложение № 14б към …“), each from its own heading in the new text; „приложение№ 4б“,
+  „приложение 12б“;
+- an annex whose text is only in the issue's PDF (the editor's note on the instruction's line
+  or below, unquoted: „Приложение № 1а се изменя така:“ / „Забележка на редакцията: виж
+  приложението в PDF-а на броя“) is made with its heading, as for a quoted heading in precision
+  round 12; the minister's signature run on into the last § is no part of it;
+- a new annex's heading with a Latin „a“ („Приложение № 1a“, ДВ бр. 26/2009, § 27 on ППЗСП —
+  the step wave 2 left; бр. 8/2007 on ППЗАДС) or glued to „към“ („№ 9бкъм“);
+- „Раздел IV a“ on a line of its own (Latin, set apart; ДВ бр. 24/2010, § 41): раздел IVа, so
+  раздели IVа – IVв and their чл. 55а – 55и are created;
+- „… с траен надпис „природен газ за битови нужди“." then „§ 83. В чл. 111:“ (ДВ бр. 25/2013,
+  § 82): the amending act's next § ends the new text whose outer closing quote is missing; § 83
+  stood as a § of the правилник outside any zone, a build error that held ППЗАДС either way.

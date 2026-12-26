@@ -139,9 +139,18 @@
    "id": "2001-58:правилник за прилагане на закона за лова и опазване на дивеча",
    "short": "ППЗЛОД",
    "status": "held",
-   "reason": "base issue бр. 58/2001: a scan without a text layer",
-   "unresolved": [],
-   "problems": {},
+   "reason": "amending issues before 2003 not read: бр. 43/2002",
+   "unresolved": [
+    [
+     43,
+     2002
+    ]
+   ],
+   "problems": {
+    "2002-43": [
+     "no decree amends it"
+    ]
+   },
    "explained": []
   },
   "1996-84:правилник за прилагане на закона за опазване на земеделските земи": {
@@ -903,9 +912,23 @@
    "letters": 1744,
    "cyrillic": 0.093,
    "text_layer": false,
+   "ocr": true,
+   "hand": true,
+   "error": null
+  },
+  "2002-43": {
+   "number": 43,
+   "year": 2002,
+   "date": "2002-04-26",
+   "id_obj": 3589,
+   "id_file_att": 131184,
+   "sha256": "c3fe2d5c1b0687b803c4f2b352b5ed1dede02b367872c174edc6bda5f3c3c249",
+   "letters": 811993,
+   "cyrillic": 0.997,
+   "text_layer": true,
    "ocr": false,
    "hand": false,
-   "error": "a scan without a text layer"
+   "error": null
   },
   "1996-84": {
    "number": 84,

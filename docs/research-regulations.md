@@ -749,3 +749,37 @@ and replaced whole again and again:
 - „… с траен надпис „природен газ за битови нужди“." then „§ 83. В чл. 111:“ (ДВ бр. 25/2013,
   § 82): the amending act's next § ends the new text whose outer closing quote is missing; § 83
   stood as a § of the правилник outside any zone, a build error that held ППЗАДС either way.
+
+The same rules give other acts versions they lacked (compare run 51914779824): ППЗЗДН's
+приложения № 1 – 5 (ДВ бр. 74/2024), ППЗСПД's № 7 – 9 (бр. 73/2013), ППЗСП's № 1а and № 9 – 12,
+ППЗТМТМ's № 5 – 7 (replaced in бр. 43/2018 by forms printed in the PDF only: now their heading,
+where the old text stood on), ЗБР's № 8 (бр. 88/2005), ЗЕЗ and ЗФИ.
+
+**Results.** Batch on main d303eb24 with this branch (scale run 51898706647, release
+**export-2026-12-19-51898706647**, data/export.json on this branch):
+
+| | before (wave 2, run 51852494572) | now |
+|---|---|---|
+| ППЗЗКИ (ДВ бр. 115/2002) | held: annexes printed as images | **published**: 13 of 135 steps not applied (9.6 %); 2 findings read against ДВ: 1 holds („Вероятно“, чл. 182а, ал. 1, т. 3 on чл. 90, repealed by ПМС № 251/2020), 1 false (form text the text layer glues to § 6 ПЗР) |
+| ППЗАДС | held: 437 of 1,802 (24.3 %), a § outside any zone | held: 296 of 1,828 (16.2 %); the § outside any zone is gone |
+| ППЗСП (published) | 59 of 715 | 57 of 718; приложение № 1а is created, the annexes' repeal of бр. 44/2023 applies |
+| ППЗЛОД (ДВ бр. 58/2001) | held | held: its base is a scan of about 20 dense pages (pp. 2 – 22), not transcribed |
+| ППЗСПЗЗ (ДВ бр. 34/1991) | held | held: base and most amending issues of 1991 – 2002 are scans |
+
+With wave 1's 16, wave 1b's 15, wave 1c's 4 and wave 2's 2, **38 правилници за прилагане** are
+published.
+
+ППЗАДС's 296: 112 name a point of a form whose text the rebuild keeps whole (a form with two
+numbered lists, „1. … 8.“ and „Прилагам следните документи: 1. …“, is no list the annex parser
+reads, so „В т. 9 думата …“ has no т. 9); 74 the parser does not read (rows, columns, cells and
+„поредни №“ of tables; „След т. 14 се добавя:“ in a form's section); the rest words not found
+in forms whose text is only in the PDF (made with their heading) or that the base's 20 forms
+(only in the PDF of бр. 42/2006, not transcribed) would hold. Even all 112 would leave it at
+10.1 %: publishing it needs the forms modelled (two lists, sections, tables) and the base's
+forms transcribed.
+
+**Against main** (compare run 51914779824 against export-2026-12-19-51852494572): the curated
+headline is unchanged (proven 0, probable 190, signal 106, 49 acts, 62,545 references), steps
+31,296 → 31,297 and failed steps 910 → 911 (one annex step more read, not applied); no curated
+act's findings change. Automatic: 328 → 329 acts; the finding changes are AI review round 11's
+verdicts (main e5398fb6) taking effect and ППЗЗКИ's two.

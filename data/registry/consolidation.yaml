@@ -3474,8 +3474,26 @@ acts:
       # бр. 101 от 2006 г., … и бр. 54 от 2024 г.)“) names every material above and no other;
       # the contents of ДВ бр. 112–116/2026 (every page, read 26.12.2026) list no other
       # material that amends the Правилник.
-      - {idMat: 248680, idObj: 12799, parliament: null, published: "2026-12-23", short: ПИД на ППЗДДС,
-         act: "Правилник за изменение и допълнение на Правилника за прилагане на Закона за данък върху добавената стойност"}
+      - idMat: 248680
+        idObj: 12799
+        parliament: null
+        published: "2026-12-23"
+        short: ПИД на ППЗДДС
+        act: "Правилник за изменение и допълнение на Правилника за прилагане на Закона за данък върху добавената стойност"
+        overrides:
+          # § 5, т. 5 quotes чл. 73, ал. 9 without its „от закона“ (as_of rehearsal 26.12.2026, #182)
+          - instruction: "§ 5, т. 5"
+            quoted: "Член 96, ал. 9 не се прилага"
+            old: "Член 96, ал. 9 от закона не се прилага"
+            new: "Член 96, ал. 3 и 4 от закона не се прилагат"
+            reason: >-
+              „В ал. 9 думите „Член 96, ал. 9 не се прилага“ се заменят с „Член 96, ал. 3 и 4
+              не се прилагат““ (ДВ бр. 116/2026, idMat=248680). Чл. 73, ал. 9 was created by
+              § 12 of the ПИД of ДВ бр. 27/2021 (idMat=156949) as „Член 96, ал. 9 от закона не
+              се прилага само за доставките, за които …“; § 17, т. 1 of бр. 59/2022
+              (idMat=175010) struck only „и 157а“ from its end, and no later amendment touches
+              it. The § changes the provision of the law and the verb; „от закона“ between
+              them, which it does not name, stays.
     complete:
       through: "2026-12-11"
       evidence: >-

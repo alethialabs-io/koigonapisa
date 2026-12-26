@@ -2015,6 +2015,18 @@ class ActState:
                         cased = cased[:1].upper() + cased[1:]
                     op = replace(op, old=got, new=cased)
                 needle = got
+        if not hits and (got := _preposition_repeated(scope, needle, op)):
+            # "думите „игралните зали и игралните казина“" in "В игралните зали и в
+            # игралните казина …" (ДВ бр. 115/2026, § 31, т. 1, ЗХ чл. 45, ал. 2): the
+            # preposition the text repeats after "и", once in the unit
+            hits = self._occurrences(scope, got, op)
+            if hits:
+                step.warnings.append(f"„{needle}“ read as „{got}“ (a preposition repeated)")
+                if op.kind == "insert-words" or to_end:
+                    op = replace(op, anchor=got)
+                else:
+                    op = replace(op, old=got)
+                needle = got
         if not hits:
             raise StepError(f"text not found: „{needle}“")
         if op.kind == "insert-words" and len(hits) > 1:
@@ -3926,6 +3938,40 @@ def _spaced_otherwise(scope: list[Node], needle: str, op: AmendOp) -> str | None
             ):
                 continue
             found.append(n.text[m.start() : m.end()])
+    if len(found) != 1 or found[0] == needle:
+        return None
+    return found[0]
+
+
+#: Prepositions a text repeats after "и"/"или" that a quote may leave out
+_REPEATED_PREP = r"(?:в|във|на|за|от|с|със|по|към|при|до|без|между|срещу)"
+
+
+def _preposition_repeated(scope: list[Node], needle: str, op: AmendOp) -> str | None:
+    """The words of ``needle`` where the text repeats a preposition after "и"/"или" that the
+    quote leaves out: „игралните зали и игралните казина“ in "В игралните зали и в
+    игралните казина не се допуска …" (ДВ бр. 115/2026, § 31, т. 1, ЗХ чл. 45, ал. 2). Only
+    found once in scope, at word boundaries; the text's own words are returned."""
+    if op.everywhere or op.heading or not re.search(r"\s(?:и|или)\s", needle):
+        return None
+    parts = re.split(r"(\s(?:и|или)\s)", needle)
+    pat = re.compile(
+        "".join(
+            re.escape(p) + rf"(?:{_REPEATED_PREP}\s+)?" if i % 2 else re.escape(p)
+            for i, p in enumerate(parts)
+        )
+    )
+    nodes = scope
+    if op.note and "lead text" in op.note:
+        nodes = [n for n in scope if any(n.path == t for t in op.targets)]
+    found: list[str] = []
+    for n in nodes:
+        for m in pat.finditer(n.text):
+            if (m.start() > 0 and n.text[m.start() - 1].isalnum()) or (
+                m.end() < len(n.text) and n.text[m.end()].isalnum()
+            ):
+                continue
+            found.append(m.group(0))
     if len(found) != 1 or found[0] == needle:
         return None
     return found[0]

@@ -414,6 +414,12 @@ RE_DELETE_SENTENCES = _rx(
 _HEADING_OF_RE = regex.compile(
     r"(?:наименованието|заглавието)(?:\s+(?:на|към)\s+(?P<of>.*?))?[\s,]*$", regex.IGNORECASE
 )
+#: "В заглавието на чл. 77а и в ал. 1 …": an article's heading and one of its own units
+_HEADING_AND_UNIT_RE = regex.compile(
+    r"(?:в|във)\s+(?:заглавието|наименованието)\s+(?:на|към)\s+(?:чл\.|член)\s*\d+\S*"
+    r"\s+и\s+(?:в|във)\s+(?:ал\.|алинея|т\.|точка)\s*\d",
+    regex.IGNORECASE,
+)
 RE_REPLACE = _rx(r"се\s+изменя(?:т)?(?:\s+и\s+допълва(?:т)?)?\s+така\s*:")
 RE_INSERT = _rx(
     # "В § 16 … се добавя изречение второ:" (ДВ бр. 45/1995, § 27, ЗСПЗЗ): a sentence added
@@ -3337,6 +3343,21 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                 # "В глава петдесет и шеста наименованието на раздел I …": the раздел of
                 # that глава
                 kw["targets"] = [_merge(ctx.path, hp)]
+        if (
+            kw.get("heading")
+            and len(kw.get("targets") or []) == 2
+            and _HEADING_AND_UNIT_RE.search(seg) is not None
+            and kw["targets"][0]
+            and kw["targets"][0][-1].t == "art"
+            and kw["targets"][1]
+            and kw["targets"][1][0].t in ("para", "item")
+        ):
+            # "В заглавието на чл. 77а и в ал. 1 думите „чл. 96, ал. 9“ се заменят с „…“"
+            # (ДВ бр. 116/2026, § 9, ППЗДДС): the words in the article's heading and in its
+            # ал. 1, two edits
+            art, local = kw["targets"]
+            op(kind, **{**kw, "targets": [art]})
+            kw["targets"], kw["heading"] = [_merge(art, local)], False
         o = op(kind, **kw)
         if also is not None:
             # the same words in the other sentence: words changed in one sentence leave the

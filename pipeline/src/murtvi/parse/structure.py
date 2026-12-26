@@ -1002,6 +1002,10 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
                 and seg.n == 1
                 and not seg.s
                 and ((letter.text_lines or [""])[-1].rstrip().endswith(":"))
+                # its own words lead the points, not a line below it („ж) ред, начин …;“
+                # then „Прилагам следните документи:“, a form's second list: ДВ бр. 25/2013,
+                # § 113 on ППЗАДС, приложение № 7ж)
+                and len(letter.text_lines) == 1
             ):
                 lead = letter
             item = add(seg, lead or (heads[-1] if heads else root), m.group(3), k)
@@ -1024,7 +1028,8 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
     if _is_list(units):
         return units
     root.text_lines = list(annex.lines)
-    return _form_lists(root, annex) or [root]
+    form = _form_lists(root, annex)
+    return _blank_lists(form) if form else [root]
 
 
 def _form_lists(root: ParsedUnit, annex: Annex) -> list[ParsedUnit] | None:
@@ -1090,6 +1095,46 @@ def _form_lists(root: ParsedUnit, annex: Annex) -> list[ParsedUnit] | None:
         root.text_lines = whole
         return None
     return units
+
+
+#: "1. ......................." (ДВ бр. 25/2013, § 142 on ППЗАДС, приложение № 19а, under
+#: „Доставчици:“): a numbered blank of a form, no point
+_BLANK_POINT_RE = re.compile(r"^[\s.…_]*$")
+
+
+def _blank_lists(units: list[ParsedUnit]) -> list[ParsedUnit]:
+    """A form's lists without the lists of blanks (:data:`_BLANK_POINT_RE`), whose lines go
+    back to the line before them; when one list is left, its points are the form's own
+    (``pril-19a/t-1``)."""
+    root = units[0]
+    kids = {u.slug: [v for v in units if v.parent == u.slug] for u in units}
+    rows = [u for u in units if u.parent == root.slug and u.path[-1].t == "row"]
+    blank = [r for r in rows
+             if all(_BLANK_POINT_RE.match(" ".join(i.text_lines[:1])) for i in kids[r.slug])]
+    if not blank:
+        return units
+    keep = [r for r in rows if r not in blank]
+    out: list[ParsedUnit] = [root]
+    prev: ParsedUnit = root  # the last unit kept: a blank list's lines are its words
+    for r in rows:
+        if r in blank:
+            prev.text_lines.extend(r.text_lines)
+            for i in kids[r.slug]:
+                prev.text_lines.append(f"{i.path[-1].n}. " + " ".join(i.text_lines))
+            continue
+        sub = [u for u in units if u.slug.startswith(r.slug + "/")]
+        if len(keep) == 1:
+            # the one list left: its points are the form's own
+            prev.text_lines.extend(r.text_lines)
+            for u in sub:
+                u.path = (*root.path, *u.path[len(r.path) :])
+                u.parent = root.slug if u.parent == r.slug else u.parent.replace(
+                    r.slug, root.slug, 1)
+            out.extend(sub)
+        else:
+            out.extend([r, *sub])
+        prev = out[-1]
+    return out
 
 
 # --------------------------------------------------------------------------- annex tables

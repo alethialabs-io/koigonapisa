@@ -2767,6 +2767,36 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         ops.append(o)
         return o
 
+    if in_annex(ctx.path) and regex.match(
+        r"^\s*(?:\d+\.\s*)?Текстът\s+(?:след|преди)\s+(?:секция|подразделение|думите|реда?)\s",
+        rest, regex.I,
+    ):
+        # "1. Текстът след секция „Моля да бъда регистриран …:“ се изменя така:" (ДВ бр.
+        # 2/2016, § 62 on ППЗАДС, приложение № 7а): a stretch of a form's words, no unit; not
+        # the whole form
+        op("unparsed", targets=[ctx.path[:1]], note="part of a form")
+        return ops, ctx
+    ma = regex.match(
+        r"^\s*(?:[а-я]\)\s*|\d+\.\s*)?след\s+т\.\s*(?P<n>\d+)(?P<s>[а-я])?\s+се\s+добавя\s*:\s*$",
+        rest, regex.I,
+    )
+    if (
+        in_annex(ctx.path)
+        and ma is not None
+        and payload
+        and not regex.match(r"^\s*„?\s*\d+[а-я]?\.\s", payload[0])
+    ):
+        # "г) след т. 11 се добавя: „Предоставям следната информация относно …:“." (ДВ бр.
+        # 25/2019, §§ 28 – 58 on ППЗАДС): words of the form after the point and before the
+        # next, no point of their own; they go on after the point's words, where the form's
+        # lines between its points are read (murtvi.parse.structure._form_lists)
+        words = " ".join(x.strip() for x in payload).strip()
+        words = regex.sub(r"[;.]\s*$", "", words).strip()
+        if words.startswith("„") and words.endswith("“"):
+            words = words[1:-1].strip()
+        seg = Segment(t="item", n=int(ma["n"]), s=letter_index(ma["s"]) if ma["s"] else 0)
+        op("append-words", targets=[_merge(ctx.path, (seg,))], new=words, note="after the point")
+        return ops, ctx
     in_chapter = len(ctx.path) == 1 and ctx.path[0].t == "chapter"
     hd = regex.match(r"наименованието\s+„(?P<h>Раздел\s+[^“]+)“\s+се\s+заличава\b", rest)
     if in_chapter and hd is not None and (h := parse_heading(hd.group("h"))) is not None:
@@ -3616,7 +3646,18 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         # "в буква „д“ т. 2.2 и т. 3 се отменят" (ДВ бр. 16/2018, § 4, ЗПИПИАОИ): a point
         # numbered "2.2" is no unit of ours; read as т. 2 it would strike the whole point
         for o in ops:
-            if o.targets and o.kind not in ("unparsed", "provision"):
+            if (
+                in_annex(o.targets[0] if o.targets else ())
+                and o.kind in ("replace-words", "delete-words", "insert-words")
+                and len(o.targets) == 1
+                and o.targets[0][-1].t == "item"
+                and (o.old or o.anchor)
+            ):
+                # "В приложение № 14 … в т. 2.5 на обяснителните бележки думите „Когато се
+                # издава е-АДД …“ се заменят …" (ДВ бр. 28/2014, § 8 on ППЗАДС): an annex's
+                # point „2.5.“ is words of its т. 2; the words, if т. 2 has them once
+                o.note = "; ".join(x for x in (o.note, "decimal point") if x)
+            elif o.targets and o.kind not in ("unparsed", "provision"):
                 o.kind, o.note = "unparsed", "decimal point"
     mh = _EVERYWHERE_IN_RE.match(text)
     in_heads = _heading_list(mh.group("h")) if mh is not None else None

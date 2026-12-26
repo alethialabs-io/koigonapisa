@@ -16,6 +16,16 @@ async function send(body: unknown): Promise<{ ok: boolean; reason?: string; view
   return res.json();
 }
 
+/** Who is signed in (GET /api/account); undefined when offline or the server does not answer. */
+async function fetchView(): Promise<AccountView | undefined> {
+  try {
+    const res = await fetch("/api/account", { credentials: "same-origin", cache: "no-store" });
+    return res.ok ? ((await res.json()) as AccountView) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * The profile in the top bar (docs/DESIGN.md „Navigation“): an avatar that opens a modal
  * <dialog> with everything /profil and /vhod had: sign in or make an account with a passkey, the
@@ -34,17 +44,20 @@ export function AccountMenu() {
   const button = useRef<HTMLButtonElement>(null);
 
   const load = useCallback(async () => {
-    try {
-      const res = await fetch("/api/account", { credentials: "same-origin", cache: "no-store" });
-      if (res.ok) setView((await res.json()) as AccountView);
-    } catch {
-      // offline or no server: the avatar stays a sign-in button
-    }
+    const next = await fetchView();
+    if (next) setView(next);
   }, []);
 
+  // who is signed in: asked once after load, answered off the effect's own turn
   useEffect(() => {
-    void load();
-  }, [load]);
+    let live = true;
+    void fetchView().then((next) => {
+      if (live && next) setView(next);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   // `#profil` (and the old `#vhod`) opens the dialog, on arrival and on a click on such a link
   useEffect(() => {

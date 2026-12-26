@@ -33,7 +33,7 @@ describe("the profile dialog (components/account/account-menu.tsx)", () => {
 
   it("the old pages redirect to a fragment that opens it", () => {
     for (const from of ["/profil", "/vhod"]) {
-      const to = MERGED[from];
+      const to = MERGED[from] ?? "";
       expect(to.startsWith("/")).toBe(true);
       expect(opensAccount(to.slice(to.indexOf("#")))).toBe(true);
     }

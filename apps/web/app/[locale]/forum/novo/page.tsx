@@ -23,7 +23,7 @@ export default async function NewThreadPage({ params, searchParams }: { params: 
   if (!forumOn()) notFound();
   const { locale } = await params;
   setRequestLocale(locale);
-  if (!(await me())) redirect("/vhod");
+  if (!(await me())) redirect("/forum#profil");
   const t = await getTranslations("forum");
   const e = one((await searchParams).e, 30);
   return (

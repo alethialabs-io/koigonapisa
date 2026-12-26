@@ -57,7 +57,7 @@ export async function ThreadView({ thread, threadId, title, problem, back, error
           </div>
         ) : !viewer ? (
           <p className="mb-6 text-[13px] text-text-secondary">
-            {t("signIn")} <Link href="/vhod" className="mc-link">{t("signInLink")}</Link>
+            {t("signIn")} <a href="#profil" className="mc-link">{t("signInLink")}</a>
           </p>
         ) : null}
         {thread && thread.posts.length ? (

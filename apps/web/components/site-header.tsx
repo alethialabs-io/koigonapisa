@@ -4,12 +4,14 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { places } from "@/lib/nav";
+import { AccountMenu } from "./account/account-menu";
 import { PaletteButton } from "./command-palette-button";
 import { NavLinks, NavMenu } from "./nav-links";
 
 /**
  * The top bar (docs/DESIGN.md „Navigation“): 48 px, the name, the primary places, and the search
- * button that opens the command palette (⌘K). On a phone: the name, search and „Меню“.
+ * button that opens the command palette (⌘K), and the profile avatar (a dialog, no page). On a
+ * phone: the name, search, the avatar and „Меню“.
  */
 export async function SiteHeader() {
   const t = await getTranslations("nav");
@@ -43,6 +45,7 @@ export async function SiteHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <PaletteButton places={[...primary, ...rest].map((p) => ({ href: p.href, label: p.label }))} labels={labels} />
+          <AccountMenu />
           <NavMenu label={t("menu")} groups={[primary, rest]} />
         </div>
       </div>

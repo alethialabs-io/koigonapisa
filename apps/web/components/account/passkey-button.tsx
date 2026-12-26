@@ -17,7 +17,7 @@ async function post(body: unknown): Promise<{ ok: boolean; reason?: string; opti
   return res.json();
 }
 
-/** Runs one passkey ceremony in the browser, then reloads into `next`. */
+/** Runs one passkey ceremony in the browser. */
 async function ceremony(kind: Kind): Promise<{ ok: boolean; reason?: string }> {
   if (!window.PublicKeyCredential) return { ok: false, reason: "unsupported" };
   const start = await post({ step: "options", kind });
@@ -52,8 +52,8 @@ async function ceremony(kind: Kind): Promise<{ ok: boolean; reason?: string }> {
   return post({ step: "create", kind, credential: { id: cred.id, clientDataJSON: toB64u(r.clientDataJSON), attestationObject: toB64u(r.attestationObject) } });
 }
 
-/** „Влезте с ключ за достъп“ / „Създайте профил“ / „Добавете ключ“. */
-export function PasskeyButton({ kind, label, next, primary = false }: { kind: Kind; label: string; next: string; primary?: boolean }) {
+/** „Влезте с ключ за достъп“ / „Създайте профил“ / „Добавете ключ“; then `onDone`, or a load of `next`. */
+export function PasskeyButton({ kind, label, next, onDone, primary = false }: { kind: Kind; label: string; next?: string; onDone?: () => void; primary?: boolean }) {
   const t = useTranslations("account");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -69,7 +69,10 @@ export function PasskeyButton({ kind, label, next, primary = false }: { kind: Ki
           try {
             const r = await ceremony(kind);
             if (r.ok) {
-              window.location.assign(next);
+              if (onDone) {
+                setBusy(false);
+                onDone();
+              } else window.location.assign(next ?? window.location.pathname);
               return;
             }
             setError(r.reason ?? "failed");

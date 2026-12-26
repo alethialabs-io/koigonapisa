@@ -305,7 +305,9 @@ details.ui-ms[open] > summary { border-color: var(--border-strong); background: 
 .ui-table .zero { color: var(--text-tertiary); }
 
 /* Tabs: links, the current one underlined. */
-.ui-tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--border); font-size: 13px; overflow-x: auto; }
+/* Tabs wrap instead of scrolling sideways: every tab is visible at any width from 320 px. */
+.ui-tabs { display: flex; flex-wrap: wrap; column-gap: 20px; row-gap: 2px; border-bottom: 1px solid var(--border); font-size: 13px; }
+@media (max-width: 380px) { .ui-tabs { column-gap: 14px; } }
 .ui-tabs a { margin-bottom: -1px; padding: 6px 0 9px; border-bottom: 1px solid transparent; color: var(--text-secondary); white-space: nowrap; }
 .ui-tabs a:hover { color: var(--text-primary); }
 .ui-tabs a[aria-current="page"] { color: var(--text-primary); border-bottom-color: var(--text-primary); }

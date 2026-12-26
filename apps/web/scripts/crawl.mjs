@@ -25,7 +25,7 @@ const done = () => fetched >= LIMIT || Date.now() > DEADLINE;
 const UNITS_PER_ACT = 4;
 const VARIANTS_PER_PATH = 4;
 
-const SEEDS = ["/", "/aktove", "/komisii", "/pokritie", "/pokritie?izgled=znamenateli", "/pokritie?izgled=umishleni", "/metodologia", "/danni", "/popravki", "/proveri", "/proveri/np", "/tarsene?q=%D1%81%D1%80%D0%BE%D0%BA", "/za-proekta", "/pregled", "/vklyuchete-se", "/prinos", "/robots.txt", "/sitemap.xml", "/feed.xml", "/llms.txt"];
+const SEEDS = ["/", "/aktove", "/komisii", "/pokritie", "/pokritie?izgled=znamenateli", "/pokritie?izgled=umishleni", "/metodologia", "/danni", "/popravki", "/proveri", "/proveri/np", "/tarsene?q=%D1%81%D1%80%D0%BE%D0%BA", "/za-proekta", "/pregled", "/vklyuchete-se", "/prinos", "/profil", "/robots.txt", "/sitemap.xml", "/feed.xml", "/llms.txt"];
 
 /** url → { status, location?, from } */
 const seen = new Map();

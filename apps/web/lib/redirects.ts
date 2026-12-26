@@ -10,10 +10,17 @@
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 const UNIT = /^[a-z0-9][a-z0-9-]*(\/[a-z0-9][a-z0-9.-]*)+$/;
 
-/** Pages merged into another in the site redo (docs/DESIGN.md „Redirects“). */
-const MERGED: Record<string, string> = {
-  "/prinos": "/vklyuchete-se#zadachi",
+/**
+ * Pages merged into another (docs/DESIGN.md „Redirects“): in the site redo, then in the 26.12
+ * navigation cut (fewer pages to travel). The profile is a dialog in the top bar now: its old
+ * URLs land on the home page with `#profil`, which opens it (lib/account-view.ts).
+ */
+export const MERGED: Record<string, string> = {
+  "/prinos": "/za-proekta#zadachi",
+  "/vklyuchete-se": "/za-proekta#zadachi",
   "/za-ai": "/danni#ai",
+  "/profil": "/#profil",
+  "/vhod": "/#profil",
 };
 
 /**

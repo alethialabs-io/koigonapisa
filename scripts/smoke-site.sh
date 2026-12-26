@@ -18,7 +18,7 @@ until [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base/" || true
   sleep 5
 done
 fail=0
-for p in / /akt/zdvp /akt/zdvp/chl-189z /api/v1/index.json /opengraph-image /vklyuchete-se /join.txt /za-yuristi /aktove /api/v1/acts /llms.txt; do
+for p in / /akt/zdvp /akt/zdvp/chl-189z /api/v1/index.json /opengraph-image /za-proekta /join.txt /za-yuristi /aktove /api/v1/acts /llms.txt; do
   code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "$base$p"); echo "$code $p"
   [ "$code" = 200 ] || fail=1
 done

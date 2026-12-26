@@ -135,16 +135,22 @@ no fill, sentence case.
 - **Top bar**, 48 px, sticky, translucent with a hairline under it. Left: the name. Then the
   primary places, in this order: **Актове, Комисии, Покритие, Проверка, Методология, Данни**.
   The bar's places: Актове, Комисии, Покритие, Проверка, За юристи, Методология, Данни.
-  Right: the search button, „Търсене“ with its `⌘K` hint, which opens the command palette.
+  Right: the search button, „Търсене“ with its `⌘K` hint, which opens the command palette, then
+  the profile avatar (`components/account/account-menu.tsx`): a circle, the chosen name's first
+  letter when signed in, else an icon. It opens a modal dialog with everything an account does
+  (sign in or make one with a passkey, the lawyer link, passkeys, the forum name, sign out,
+  delete). No profile page: a link to `#profil` on any page opens the dialog, and /profil and
+  /vhod redirect to `/#profil`. Who is signed in comes from `/api/account` after load, so no
+  page reads the session cookie and every page stays cacheable.
   The current place is primary text with an underline and `aria-current="page"`.
-- On a phone: the name, the search button (icon) and „Меню“, a disclosure that lists the same
+- On a phone: the name, the search button (icon), the avatar and „Меню“, a disclosure that lists the same
   places plus the footer's. No second row.
 - **Command palette** (`components/command-palette.tsx`), ⌘K or Ctrl+K anywhere, `/` when not
   typing. It finds acts by abbreviation or name, goes to a page, opens a finding by its id, and
   offers „Търсене в текстовете“ for the words typed. Keyboard: ↑/↓ move, Enter opens, Esc
   closes and returns focus. Without JavaScript the button is a link to /tarsene.
-- **Footer**: one row of secondary links (За проекта, Поправки, Преглед, Включете се, Подкрепа
-  only with `SUPPORT_ENABLED=1`, API, изходен код) and the credit „Борислав Борисов в партньорство с“ followed by the Alethia Labs lockup. No columns.
+- **Footer**: one row of secondary links (За проекта, Поправки, Преглед, Подкрепа
+  only with `SUPPORT_ENABLED=1`, API, За AI, изходен код, контакт) and the credit „Борислав Борисов в партньорство с“ followed by the Alethia Labs lockup. No columns.
 - **„За юристи“** (the lawyer-verification flow) follows „Проверка“ in the bar.
 
 ## Patterns
@@ -247,7 +253,8 @@ The first screen answers everything, with no scrolling on a laptop and little on
 
 For two to four views of one thing (/proveri: цитат / наказателно постановление;
 /pokritie: източник / знаменатели / умишлени). Links, so the view is in the URL; 32 px; the
-current one underlined; ←/→ move between them.
+current one underlined; ←/→ move between them. Never a sideways scroll: labels are one or two
+words and the row wraps if it must, so every tab shows at 320 px.
 
 ### Cite box (finding, provision)
 
@@ -304,11 +311,12 @@ link from before the redo keeps working.
 | `/proveri`, `/proveri/np` | Kept | One page with two tabs (citation, decree); each keeps its URL. |
 | `/metodologia` | Kept, rebuilt | One-line title, the text, a table of contents at the side from `lg`. |
 | `/danni` | Kept, rebuilt | Data, API (`/api/v1`, OpenAPI), MCP, llms.txt, Markdown twins. |
-| `/za-proekta` | Kept, rebuilt | |
+| `/za-proekta` | Kept, absorbs /vklyuchete-se (26.12) | „Как да помогнете“, then `#zadachi`: the line for an agent and the open tasks from GitHub. |
 | `/popravki` | Kept | Linked from /metodologia and the footer. |
 | `/pregled` | Kept | Community review; linked from each finding. |
-| `/vklyuchete-se` | Kept, absorbs /prinos | The open tasks from GitHub become its second section. |
-| `/prinos` | **Merged** into /vklyuchete-se | 308 → `/vklyuchete-se#zadachi`. |
+| `/vklyuchete-se` | **Merged** into /za-proekta (26.12) | 308 → `/za-proekta#zadachi`. It was reachable only from the footer and repeated /danni (API, MCP, llms.txt) and join.txt (the steps). |
+| `/prinos` | **Merged** (into /vklyuchete-se, now /za-proekta) | 308 → `/za-proekta#zadachi`. |
+| `/profil`, `/vhod` | **Removed** (26.12): the profile is a dialog in the top bar | 308 → `/#profil`, which opens it. `/za-yuristi/vhod` (КЕП) stays a page. |
 | `/podkrepa`, `/podkrepa/blagodarim` | Off (404) unless `SUPPORT_ENABLED=1` | Donations off since 25.12.2026 |
 | `/za-ai` | Already a 308 to `/danni#ai` | Moves to the redirect table in `lib/redirects.ts`. |
 | `/labirint` | Removed in #146 | Its 308s stay. |
@@ -324,7 +332,9 @@ carried along.
 | `/labirint?from=<act>` | `/akt/<act>` |
 | `/labirint?from=<act>/<provision path>` | `/akt/<act>/<provision path>` |
 | `/labirint?from=<finding id>` | `/nahodka/<finding id>` |
-| `/prinos` | `/vklyuchete-se#zadachi` |
+| `/prinos` | `/za-proekta#zadachi` |
+| `/vklyuchete-se` | `/za-proekta#zadachi` |
+| `/profil`, `/vhod` | `/#profil` (opens the profile dialog) |
 | `/za-ai` | `/danni#ai` |
 | `/komisii#k-<id>` | `/komisii?komisia=<id>` (in the browser: a fragment never reaches the server) |
 | `/en/…` | `/…` |
@@ -387,7 +397,8 @@ without touching its logic or server actions.
 3. **Filters apply when the multi-select closes**, not on every tick: one navigation per choice.
 4. **Comma-separated values** in the URLs the site writes; repeated values are read too.
 5. **No section tabs** between the three act lists: they are three places in the top bar.
-6. **/prinos merges into /vklyuchete-se**: both answer „how do I help“.
+6. **/prinos and /vklyuchete-se merge into /za-proekta#zadachi**: they answer „how do I help“,
+   which /za-proekta already asked (26.12: fewer pages to travel).
 7. **The film stays**, below the lists on the home page, never autoplaying.
 8. **Ministry is still not a filter**: the export has no issuing ministry yet. When it does, it
    joins `komisia` as one „Отговорен орган“ filter.

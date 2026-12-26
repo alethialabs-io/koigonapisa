@@ -11,8 +11,8 @@ import { CopyButton } from "./copy-button";
 const KINDS: WorkKind[] = ["act", "review", "pipeline", "first"];
 
 /**
- * The open work from GitHub and who did what (was /prinos; merged into /vklyuchete-se in the redo,
- * docs/DESIGN.md „Pages“). The page that renders it revalidates hourly.
+ * The open work from GitHub and who did what (was /prinos, then /vklyuchete-se; on /za-proekta#zadachi
+ * since 26.12, docs/DESIGN.md „Pages“). The page that renders it revalidates hourly.
  */
 export async function OpenWork() {
   const t = await getTranslations("pages.contribute");

@@ -24,9 +24,20 @@ describe("/labirint is gone (#146): every old link lands on the page that answer
     expect(go("/labirint", "from=//evil.example")).toBe("/aktove");
   });
   it("sends pages merged in the redo to the page that took them in", () => {
-    expect(go("/prinos")).toBe("/vklyuchete-se#zadachi");
-    expect(go("/prinos/")).toBe("/vklyuchete-se#zadachi");
+    expect(go("/prinos")).toBe("/za-proekta#zadachi");
+    expect(go("/prinos/")).toBe("/za-proekta#zadachi");
     expect(go("/za-ai")).toBe("/danni#ai");
+  });
+  it("sends the pages cut on 26.12 to the place that answers them now", () => {
+    expect(go("/vklyuchete-se")).toBe("/za-proekta#zadachi");
+    expect(go("/vklyuchete-se/")).toBe("/za-proekta#zadachi");
+    // the profile is a dialog: the home page with #profil opens it
+    expect(go("/profil")).toBe("/#profil");
+    expect(go("/vhod")).toBe("/#profil");
+    expect(go("/vhod", "deleted=1")).toBe("/#profil");
+    // the lawyers' own sign-in is a page and stays one
+    expect(go("/za-yuristi/vhod")).toBeNull();
+    expect(go("/profili")).toBeNull();
   });
   it("leaves other paths alone", () => {
     expect(go("/aktove")).toBeNull();

@@ -5,7 +5,7 @@ Everyone may have an account; only a verified lawyer may confirm or dispute a pr
 | Role | How | May |
 |---|---|---|
 | reader | no account | read everything |
-| user | a passkey (`/vhod`, „Създайте профил“) | read, follow, take part in the forum when it is on |
+| user | a passkey (the profile dialog in the top bar, „Създайте профил“) | read, follow, take part in the forum when it is on |
 | verified lawyer | an account a КЕП sign-in linked to a register number the register or a maintainer confirmed (docs/REVIEW-LAWYERS.md §3) | answer problems: their answers count toward „Потвърдено от юрист“ |
 | maintainer | a lawyer pseudonym or account id in `MAINTAINERS` (forum moderation) | hide and delete forum posts |
 
@@ -20,7 +20,7 @@ Everyone may have an account; only a verified lawyer may confirm or dispute a pr
   to file an answer without a lawyer session (`submitVerdict`). AI review never counts.
 - **A КЕП makes an account.** A КЕП sign-in that opens a lawyer session puts the lawyer link on the
   signed-in account, or on the account the same КЕП holder linked before, or on a new account. A
-  lawyer can then add a passkey on `/profil` and sign in without the card.
+  lawyer can then add a passkey in the profile dialog and sign in without the card.
 
 ## Storage (no database)
 
@@ -34,7 +34,7 @@ each other. Reads by path are direct (no search index).
 | `holders/H-xxxxxxxxxxxxxxxx.json` | which account a КЕП holder key belongs to |
 
 No email, no name, no ЕГН. Public keys are not secret, but the files are personal data
-(pseudonymous), so the repository is private. `/profil` deletes an account and its holder entry
+(pseudonymous), so the repository is private. The profile dialog deletes an account and its holder entry
 (the public answers stay under the lawyer pseudonym).
 
 ## Sessions and checks
@@ -70,7 +70,7 @@ No email, no name, no ЕГН. Public keys are not secret, but the files are pers
    az containerapp update -g koigonapisa -n koigonapisa \
      --set-env-vars ACCOUNTS_REPO=alethialabs-io/koigonapisa-accounts ACCOUNTS_TOKEN=secretref:accounts-token
    ```
-Until 3 is done `/vhod` says profiles are not on yet, and a КЕП sign-in still opens a lawyer
+Until 3 is done the profile dialog says profiles are not on yet, and a КЕП sign-in still opens a lawyer
 session (with no account), as before.
 
 ## Mail

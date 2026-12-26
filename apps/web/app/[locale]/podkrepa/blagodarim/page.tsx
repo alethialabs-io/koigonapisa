@@ -28,7 +28,7 @@ export default async function Thanks({ params }: { params: Promise<{ locale: str
       <p className="mt-3 max-w-2xl text-[17px] text-text-secondary">{t("doneText")}</p>
       <p className="mt-8 flex gap-6 text-[14px]">
         <Link href="/aktove" className="mc-link">{t("doneActs")}</Link>
-        <Link href="/vklyuchete-se" className="mc-link">{t("doneJoin")}</Link>
+        <Link href="/za-proekta#zadachi" className="mc-link">{t("doneJoin")}</Link>
       </p>
     </Container>
   );

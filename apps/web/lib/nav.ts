@@ -36,14 +36,13 @@ export const PLACES: Place[] = [
   { key: "lawyers", href: "/za-yuristi", primary: true },
   { key: "method", href: "/metodologia", also: ["/popravki"], primary: true },
   { key: "data", href: "/danni", primary: true },
+  // takes in „Включете се“ (#zadachi) since 26.12
   { key: "about", href: "/za-proekta" },
   { key: "corrections", href: "/popravki" },
   { key: "review", href: "/pregled" },
-  { key: "join", href: "/vklyuchete-se" },
   // donations: off unless SUPPORT_ENABLED=1 (lib/support.ts)
   { key: "support", href: "/podkrepa", when: supportEnabled },
-  // accounts (lib/accounts.ts): footer only, no clutter in the bar
-  { key: "account", href: "/profil", also: ["/vhod"] },
+  // accounts (lib/accounts.ts): no place; the avatar in the bar opens a dialog (components/account/account-menu.tsx)
   // the forum (lib/forum.ts), only when it is switched on at build time
   ...(process.env.NEXT_PUBLIC_FORUM === "on" ? [{ key: "forum", href: "/forum" }] : []),
 ];

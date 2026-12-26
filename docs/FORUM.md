@@ -13,7 +13,7 @@ the problem pages that link to it are prerendered).
   („Обсъдете“); made by its first reply.
 - Anyone reads. Writing, points and reports need an account (a passkey or a КЕП). A verified
   lawyer's posts carry the mark „юрист“; nothing else about the person is shown: the pseudonym
-  `U-…`, or a name the account holder chose to show on `/profil` (never a pseudonym's shape).
+  `U-…`, or a name the account holder chose to show in the profile dialog (never a pseudonym's shape).
 - Text is plain: http(s) links become links (`rel="nofollow ugc noopener"`), paragraphs whose
   lines start with „>“ are quotes. No HTML, no Markdown, no images, no avatars.
 - Limits per account and hour: 3 threads, 20 replies, 120 points, 20 reports. One point per
@@ -39,5 +39,5 @@ the newest 3000 threads. Enough for launch; past it, a real database is the next
 ## Turning it on
 
 1. Accounts set up (docs/ACCOUNTS.md, Owner setup).
-2. `FORUM_MAINTAINERS=U-…` on the container app (the maintainers' account ids from `/profil`).
+2. `FORUM_MAINTAINERS=U-…` on the container app (the maintainers' account ids from the profile dialog).
 3. `gh variable set FORUM --body on --repo alethialabs-io/koigonapisa`, then a deploy.

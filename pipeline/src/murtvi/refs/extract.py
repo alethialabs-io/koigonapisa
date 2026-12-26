@@ -319,6 +319,18 @@ class RefMatch:
 _ALL_ZONES = ("dr", "pr", "zr", "pzr", "pdr", "dzr")
 
 
+def _in_form_list(src: Path) -> bool:
+    """A unit of a form's list: a row without a number of the annex, and a point under it
+    (``pril-7a/red-1/t-8``), no table's (its rows hold no lists of their own but notes)."""
+    return (
+        len(src) >= 3
+        and src[0].t == "annex"
+        and src[1].t == "row"
+        and src[2].t == "item"
+        and not any(s.t == "col" for s in src)
+    )
+
+
 def _complete(src: Path, cited: Path) -> Path:
     """Complete a same-act relative citation from the citing unit's path."""
     if not cited or not src:
@@ -337,6 +349,11 @@ def _complete(src: Path, cited: Path) -> Path:
         # point beside the citing one, under the буква that holds them both
         if cited[0].t == "item" and len(src) > 1 and src[-1].t == "item" and src[-2].t == "letter":
             keep = list(src[:-1])
+        if cited[0].t == "item" and _in_form_list(src):
+            # "… в недопустимите сектори, посочени в т. 1 – 11 от настоящата декларация"
+            # (ППЗФИ, приложение № 7а): a point of the form's list that holds the citing one
+            # (murtvi.parse.structure._form_lists)
+            keep = list(src[:2])
         return (*keep, *cited)
     prefix = [s for s in src if 0 <= seg_rank(s) < r]
     if not prefix:
@@ -1769,7 +1786,17 @@ def extract_refs(
                             RefMatch(start, end, text[start:end], kind, target_act, act_text, q)
                         )
                     continue
-                if same_act and in_annex(path) and len(src) == 1 and path != p:
+                if (
+                    same_act
+                    and in_annex(path)
+                    and path != p
+                    and (
+                        len(src) == 1
+                        # a form's list (ППЗФИ, приложение № 16а, ред 2, т. 3: „т. 8“): a
+                        # point the form's lists do not have, as in a form read as one unit
+                        or (_in_form_list(src) and exists is not None and not exists(path))
+                    )
+                ):
                     # "… т. 6, 9 и 11" in the text of an annex read as one unit (ЗОП,
                     # приложение № 5, a table): points of it we do not have, not missing ones
                     continue

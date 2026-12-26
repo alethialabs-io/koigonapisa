@@ -199,3 +199,28 @@ def test_the_hand_read_base_of_ppzlod_is_on_file() -> None:
     assert [s for s in tops if s.startswith("chl-")] == [f"chl-{n}" for n in range(1, 118)]
     assert [s for s in tops if s.startswith("pril")] == ["pril-1", "pril-2", "pril-3"]
     assert hs["2002-043-vas3722-ppzlod.txt"].kind == "ks"
+
+
+def test_a_point_a_forms_list_cites_is_of_that_list() -> None:
+    """ППЗФИ, приложение № 7а, т. 8: „… в недопустимите сектори, посочени в т. 1 – 11 от
+    настоящата декларация“: the points of the form's list that holds т. 8, not the law's
+    (no unit of ЗФИ); a point the lists do not have is not cited, as in a form read as one
+    unit."""
+    from murtvi.legal.paths import parse_slug
+    from murtvi.refs.extract import extract_refs
+    from murtvi.refs.registry import load_registry
+
+    have = {f"pril-7a/red-1/t-{n}" for n in range(1, 12)}
+    refs = extract_refs(
+        "в недопустимите сектори, посочени в т. 1 – 3 от настоящата декларация",
+        act="ppzfi", src=parse_slug("pril-7a/red-1/t-8"), registry=load_registry(),
+        exists=lambda p: path_slug(p) in have or len(p) < 3,
+    )  # fmt: skip
+    assert {(r.act, path_slug(r.path)) for r in refs} == {
+        ("ppzfi", f"pril-7a/red-1/t-{n}") for n in (1, 2, 3)
+    }
+    refs = extract_refs(
+        "данните по т. 14", act="ppzfi", src=parse_slug("pril-7a/red-1/t-8"),
+        registry=load_registry(), exists=lambda p: path_slug(p) in have or len(p) < 3,
+    )  # fmt: skip
+    assert [r for r in refs if r.act == "ppzfi"] == []

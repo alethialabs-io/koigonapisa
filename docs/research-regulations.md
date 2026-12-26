@@ -762,7 +762,7 @@ where the old text stood on), ЗБР's № 8 (бр. 88/2005), ЗЕЗ and ЗФИ.
 |---|---|---|
 | ППЗЗКИ (ДВ бр. 115/2002) | held: annexes printed as images | **published**: 13 of 135 steps not applied (9.6 %); 2 findings read against ДВ: 1 holds („Вероятно“, чл. 182а, ал. 1, т. 3 on чл. 90, repealed by ПМС № 251/2020), 1 false (form text the text layer glues to § 6 ПЗР) |
 | ППЗАДС | held: 437 of 1,802 (24.3 %), a § outside any zone | held: 296 of 1,828 (16.2 %); the § outside any zone is gone |
-| ППЗСП (published) | 59 of 715 | 57 of 718; приложение № 1а is created, the annexes' repeal of бр. 44/2023 applies |
+| ППЗСП (published) | 59 of 715 | 57 of 718; приложение № 1а (бр. 26/2009) is created |
 | ППЗЛОД (ДВ бр. 58/2001) | held | held: its base is a scan of about 20 dense pages (pp. 2 – 22), not transcribed |
 | ППЗСПЗЗ (ДВ бр. 34/1991) | held | held: base and most amending issues of 1991 – 2002 are scans |
 

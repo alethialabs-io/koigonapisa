@@ -30,12 +30,13 @@ export function DecreeReportView({ lang, acts, seeds = {} }: { lang: Lang; acts:
   const [decreeNo, setDecreeNo] = useState("");
 
   useEffect(() => {
+    const ctrl = new AbortController();
     const link = readDecreeFragment(window.location.hash);
+    // no link: nothing to fetch, but still answer off the effect's own turn
     if (!link) {
-      setState("missing");
+      void Promise.resolve().then(() => setState("missing"));
       return;
     }
-    const ctrl = new AbortController();
     fetch("/api/v1/check-decree", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

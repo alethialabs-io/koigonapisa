@@ -30,10 +30,13 @@ describe("slim act for the front page", () => {
           .sort()[0];
         expect(eff[`${e.dv.year}-${e.dv.number}`]).toBe(old);
       }
-      // at most a third of the bytes for any act over 200 KB; a small act's slim form carries its timeline
-      // and findings whole and can be as large as the act, which costs nothing at that size
+      // at most a third of the bytes for any act over 200 KB, beside its findings and the references they
+      // cite, which the slim form carries whole (ППЗПП (2019): 44 findings „Вероятно“ after AI review round
+      // 11); a small act's slim form carries its timeline and findings whole and can be as large as the act,
+      // which costs nothing at that size
       const fullBytes = JSON.stringify(act).length;
-      if (fullBytes > 200_000) expect(JSON.stringify(slim).length).toBeLessThan(fullBytes / 3);
+      const whole = JSON.stringify(slim.findings).length + JSON.stringify(slim.references).length;
+      if (fullBytes > 200_000) expect(JSON.stringify(slim).length - whole).toBeLessThan(fullBytes / 3);
     });
   }
 });

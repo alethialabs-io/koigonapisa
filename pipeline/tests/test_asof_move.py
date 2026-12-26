@@ -233,3 +233,18 @@ def test_a_run_that_names_no_day_keeps_the_published_one(tmp_path: Path, monkeyp
     monkeypatch.setattr(config, "repo_root", lambda: tmp_path / "none")
     (tmp_path / "export.json").unlink()
     assert config.pinned_as_of() is None and len(config.default_as_of()) == 10
+
+
+def test_an_amendment_published_after_the_day_waits_for_the_move() -> None:
+    """ДВ бр. 116/23.12.2026 amends the ППЗДДС (idMat=248680, #182): it is in the recipe
+    before the move, marked ``published``, and an export judged on 19.12.2026 (the published
+    one) leaves it out, so that export stays as it was, byte for byte."""
+    from murtvi.export.build import Recipe, load_recipes, on_day
+
+    r = Recipe("x", {"idMat": 1}, [{"idMat": 2}, {"idMat": 3, "published": "2026-12-23"}])
+    assert [a["idMat"] for a in on_day(r, "2026-12-19").amendments] == [2]
+    assert [a["idMat"] for a in on_day(r, "2026-12-22").amendments] == [2]
+    assert on_day(r, "2026-12-23") is r and on_day(r, "2027-01-05") is r
+    pp = load_recipes()["ppzdds"]
+    assert any(a.get("idMat") == 248680 for a in pp.amendments)
+    assert all(a.get("idMat") != 248680 for a in on_day(pp, "2026-12-19").amendments)

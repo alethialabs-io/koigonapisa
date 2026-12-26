@@ -24,7 +24,7 @@ from typing import Annotated
 import typer
 
 from murtvi import config
-from murtvi.export.build import Prepared, judge_all, load_recipes, prepare_all
+from murtvi.export.build import Prepared, judge_all, load_recipes, on_day, prepare_all
 from murtvi.model import HeldBack
 from murtvi.refs.registry import Registry, load_registry
 from murtvi.sources.dv import issue_pdf_url, material_url
@@ -74,10 +74,11 @@ def plan(
     missing = [s for s in slugs if s not in recipes]
     if missing:
         raise typer.BadParameter(f"no consolidation recipe for {missing}")
-    weights = {s: 4 + len(recipes[s].amendments) for s in slugs}
+    day = as_of or config.default_as_of()
+    weights = {s: 4 + len(on_day(recipes[s], day).amendments) for s in slugs}
     parts = cut(slugs, load_registry(), weights, shards)
     doc = {
-        "asOf": as_of or config.default_as_of(),
+        "asOf": day,
         "order": slugs,
         "shards": parts,
         "weights": [sum(weights[s] for s in p) for p in parts],
@@ -99,7 +100,7 @@ def prefetch(
                  PoliteClient(min_interval=interval), refetch_missing=True)  # fmt: skip
     urls: list[str] = []
     for slug in doc["order"]:
-        r = recipes[slug]
+        r = on_day(recipes[slug], doc["asOf"])
         for spec in [r.base, *r.amendments]:
             if "pdf" in spec:
                 urls.append(issue_pdf_url(int(spec["pdf"]["idFileAtt"])))

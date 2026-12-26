@@ -8,6 +8,8 @@
 #               entry into force). `act` names the amending act; for an amendment made
 #               in the ПЗР of another act the engine finds the § by the target's name.
 #   complete    how completeness was established. The engine never infers it.
+#   published   (on an amendment, optional) its ДВ issue's day: an export judged on an
+#               earlier day leaves it out (an as_of move prepared ahead, docs/SCALE.md).
 #
 # Join path, all official: parliament.bg /api/v1/act/{id} → L_Act_dv_ID (= ДВ idObj)
 # → ДВ issue TOC → idMat. No commercial consolidation (lex.bg, APIS, Ciela) is used.
@@ -3462,6 +3464,17 @@ acts:
          act: "Правилник за допълнение на Правилника за прилагане на Закона за данък върху добавената стойност"}
       # бр. 54/2024
       - {idMat: 219200, idObj: 11684, parliament: null, short: ПИД на ППЗДДС,
+         act: "Правилник за изменение и допълнение на Правилника за прилагане на Закона за данък върху добавената стойност"}
+      # бр. 116/2026 (извънреден, 23.12.2026), as_of intake for the move of ~5.1.2027 (#182, #203):
+      # §§ 1–37, no in-force clause, so in force three days after promulgation (27.12.2026,
+      # ЗНА чл. 40, ал. 1); §§ 35–36 create приложения № 49 and 50 („ВИЖ приложението“, annexes
+      # not modelled). `published` keeps it out of an export judged before 23.12.2026: the
+      # published export (as_of 2026-12-19) is unchanged. On the move, `complete` below goes
+      # to D with this evidence: its history note („(обн., ДВ, бр. 76 от 2006 г.; изм. и доп.,
+      # бр. 101 от 2006 г., … и бр. 54 от 2024 г.)“) names every material above and no other;
+      # the contents of ДВ бр. 112–116/2026 (every page, read 26.12.2026) list no other
+      # material that amends the Правилник.
+      - {idMat: 248680, idObj: 12799, parliament: null, published: "2026-12-23", short: ПИД на ППЗДДС,
          act: "Правилник за изменение и допълнение на Правилника за прилагане на Закона за данък върху добавената стойност"}
     complete:
       through: "2026-12-11"

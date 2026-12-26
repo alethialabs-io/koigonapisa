@@ -188,6 +188,19 @@ def load_recipes(path: FsPath | None = None) -> dict[str, Recipe]:
     }
 
 
+def on_day(recipe: Recipe, as_of: str) -> Recipe:
+    """The recipe as it stands on ``as_of``: an amendment marked ``published`` (its ДВ
+    issue's day, ISO) is left out of an export that judges on an earlier day. An as_of move
+    is prepared in the recipes before it is made (docs/SCALE.md, „as_of move (runbook)“):
+    the ППЗДДС amendment of ДВ бр. 116/23.12.2026 is in the recipe while the published
+    export stays on 19.12.2026, unchanged byte for byte. An entry without ``published`` is
+    always read."""
+    kept = [a for a in recipe.amendments if str(a.get("published") or "") <= as_of]
+    if len(kept) == len(recipe.amendments):
+        return recipe
+    return replace(recipe, amendments=kept)
+
+
 def _source_slug(short: str, dv: DvIssue) -> str:
     s = transliterate(short.replace(" на ", " "))
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
@@ -4800,7 +4813,7 @@ def prepare_all(
         if slug not in recipes:
             raise KeyError(f"no consolidation recipe for '{slug}' in consolidation.yaml")
         try:
-            c = consolidate(slug, fetcher, registry, recipes[slug])
+            c = consolidate(slug, fetcher, registry, on_day(recipes[slug], as_of))
             # a правилник after its law in the list reads its law's units (the full list
             # orders every law before its правилник)
             basis = next((a.basis for a in registry.acts if a.slug == slug), None)
@@ -4944,6 +4957,7 @@ __all__ = [
     "health",
     "judge_all",
     "load_recipes",
+    "on_day",
     "prepare_act",
     "prepare_all",
     "validate",

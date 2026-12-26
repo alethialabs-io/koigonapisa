@@ -2643,6 +2643,9 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     text = regex.sub(
         r"(?<=\b[Бб]укв[аи]\s+„)[aeopcxyk](?=“)", lambda m: "аеорсхук"["aeopcxyk".index(m[0])], text
     )
+    # "Вчл. 30 се правят следните изменения" (ДВ бр. 78/2010, §§ 12 and 26, бр. 59/2024, § 2
+    # on ППЗАДС): the preposition glued to the unit
+    text = regex.sub(r"^(\s*(?:\d+\.\s*|[а-я]\)\s*)?)(В|в)(?=(?:чл|ал|т)\.\s*\d)", r"\1\2 ", text)
     # "Създава се нова ал. 3: ,,(3) В срока по ал. 1 …“" (ДВ бр. 24/2018 on ЗБЛД, бр. 97/2017
     # on ЗТМТМ): two commas typed for the opening quote
     text = _COMMAS_QUOTE_RE.sub("„", text)

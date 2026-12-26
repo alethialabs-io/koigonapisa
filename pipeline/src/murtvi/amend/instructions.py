@@ -95,7 +95,17 @@ def _next_sec(line: str, prev: str, stack: list[Instruction]) -> bool:
     more than it closed (ДВ бр. 96/2015, § 8, ЗЗРН раздел Iа: „„Раздел Іа“ / „„Финансиране
     …“ without its own closing quote); „… с траен надпис „природен газ за битови нужди“."
     (ДВ бр. 25/2013, § 82 on ППЗАДС): the inner quote closed, the outer one left out."""
-    if not stack or not prev.rstrip(".;").endswith(("“", "”")) or not (m := _SEC_RE.match(line)):
+    if not stack or not (m := _SEC_RE.match(line)):
+        return False
+    if not prev.rstrip(".;").endswith(("“", "”")) and not (
+        # "§ 39. Член 88 се изменя така: „Чл. 88. … д) количеството … за друга цел.“ left
+        # unclosed, then "§ 40. В чл. 89:" (ДВ бр. 2/2016 on ППЗАДС): an article's new text
+        # holds no §, so the next § that reads as an instruction ends it
+        stack[-1].payload
+        and stack[-1].payload[0].lstrip("„").startswith("Чл.")
+        and re.match(r"^§\s*\d+[а-я]?\.\s+(?:В\s+|Създава|Член\s+\d|Чл\.\s*\d|Досегашн)",
+                     line)
+    ):
         return False
     top = stack[0].path[0] if stack[0].path else None
     return (

@@ -180,3 +180,22 @@ def test_a_point_named_alone_is_of_the_list_that_holds_its_words() -> None:
     assert st.apply(r, ch).ok
     assert st.nodes["pril-5/red-2/t-9"].status == "repealed"
     assert st.nodes["pril-5/red-1/t-9"].status == "live"
+
+
+def test_the_hand_read_base_of_ppzlod_is_on_file() -> None:
+    """ДВ бр. 58/2001, pp. 2 – 21 (ПМС № 151/2001), a scan whose text layer is no text: the
+    Правилник read by hand from the page images, чл. 1 – 117, § 1 ДР, §§ 2 – 9 ПЗР and
+    приложения № 1 – 3; and the ВАС ruling on it in бр. 43/2002 (kind „ks“)."""
+    from pathlib import Path
+
+    from murtvi.bulk.pre2003 import hand_texts
+    from murtvi.parse.structure import parse_structure
+
+    root = Path(__file__).resolve().parents[2] / "data" / "dvpdf" / "hand"
+    hs = {h.name: h for v in hand_texts(root).values() for h in v}
+    lines = hs["2001-058-pms151-ppzlod.txt"].text.splitlines()
+    (act,) = parse_structure(lines[lines.index("ПРАВИЛНИК") :])
+    tops = [u.slug for u in act.units if len(u.path) == 1]
+    assert [s for s in tops if s.startswith("chl-")] == [f"chl-{n}" for n in range(1, 118)]
+    assert [s for s in tops if s.startswith("pril")] == ["pril-1", "pril-2", "pril-3"]
+    assert hs["2002-043-vas3722-ppzlod.txt"].kind == "ks"

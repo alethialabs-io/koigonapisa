@@ -36,7 +36,7 @@ from typing import Any, Literal
 
 import regex
 
-from murtvi.legal.alphabet import letter_index
+from murtvi.legal.alphabet import letter_index, suffix_text
 from murtvi.legal.ordinals import parse_ordinal_prefix
 from murtvi.legal.paths import (
     ANNEX_RE,
@@ -1772,6 +1772,106 @@ _WHOLE_ANNEX_RE = regex.compile(
 )
 
 
+#: "(Забележка на редакцията: виж приложението в PDF-а на броя)", "… виж този материал в
+#: PDF-а на броя": the annex's text is in the issue's PDF only
+_PDF_NOTE_RE = regex.compile(r"„?\(?Забележка\s+на\s+редакцията\s*:?[^)“]*PDF[^)“]*\)?“?")
+#: "Създават се приложения № 7ж, 7з, 7и и 7к:", "Създават се приложения № 36 – 46:",
+#: "Създават се приложение № 14а към чл. 80а, ал. 1 и приложение № 14б към чл. 80г, ал. 2:",
+#: "Създава се приложение№ 4б:", "Създава се приложение 12б:", "Приложение № 1а се изменя
+#: така:" (ДВ бр. 8/2007 – 65/2022 on ППЗАДС): annexes created or replaced whole
+_ANNEXES_WHOLE_RE = regex.compile(
+    r"^(?:(?:[Сс]ъздава(?:т)?\s*се|[Сс]е\s+създава(?:т)?)\s+(?:нов[ои]?\s+)?(?P<ins>.+?)"
+    r"|(?P<rep>[Пп]риложени[ея]\s*(?:№\s*)?.+?)\s+се\s+изменя(?:т)?(?:\s+така|,?\s+както\s+следва))"
+    r"\s*[:.]?\s*$"
+)
+_ANNEX_DESIG_RE = regex.compile(r"(?<![\w])(\d+)\s?([а-яa])?(?![\w])")
+#: an annex's heading in the new text: „Приложение № 9a към …“, „Приложение № 9бкъм …“
+_ANNEX_HEAD_RE = regex.compile(
+    r"^„?\s*Приложение\s*№\s*(\d+)\s?([а-яa])?(?:(?=към)|(?![\dа-я]))", regex.I
+)
+
+
+def _annex_list(words: str) -> list[Segment] | None:
+    """„приложения № 7ж, 7з, 7и и 7к“, „приложения № 36 – 46“, „приложение № 14а към чл.
+    80а, ал. 1 и приложение № 14б към …“ → the annexes; None if the words name anything else."""
+    w = regex.sub(r"\s+към\s+(?:чл\.|§).*?(?=\s+и\s+приложение|$)", "", words.strip())
+    w = regex.sub(r"\s+към\s+(?:чл\.|§).*$", "", w)
+    if not regex.match(r"^[Пп]риложени[ея]\b", w):
+        return None
+    body = regex.sub(r"[Пп]риложени[ея]\s*№?", " ", w)
+    if regex.search(r"[^\d\sа-яa,–\-]|\b(?!и\b)[а-я]{2,}", body.replace(" и ", " , ")):
+        return None
+    out: list[Segment] = []
+    rng = regex.fullmatch(r"\s*(\d+)\s*[–-]\s*(\d+)\s*", body)
+    if rng is not None:
+        a, b = int(rng[1]), int(rng[2])
+        if not a < b <= a + 30:
+            return None
+        return [Segment(t="annex", n=n) for n in range(a, b + 1)]
+    for m in _ANNEX_DESIG_RE.finditer(body):
+        suf = (m[2] or "").replace("a", "а")
+        out.append(Segment(t="annex", n=int(m[1]), s=letter_index(suf) if suf else 0))
+    return out or None
+
+
+def _annexes_whole(
+    text: str, payload: list[str], unit: str, ctx: _Ctx
+) -> list[AmendOp] | None:
+    """Annexes created or replaced whole where :func:`_whole_annex` does not read them
+    (ДВ бр. 8/2007 – 65/2022 on ППЗАДС): several at once, each from its own heading in the
+    new text on; and an annex whose text is in the issue's PDF only (the editor's note in
+    its place, on the instruction's line or below): made with its heading, the note being
+    no text of the act, as for a single quoted heading (precision round 12)."""
+    t = text.strip()
+    noted = _PDF_NOTE_RE.search(t) is not None
+    t = _PDF_NOTE_RE.sub("", t).strip()
+    t = regex.sub(r"\s*Министър\s*:.*$", "", t).strip()  # the signature run on (бр. 70/2006)
+    m = _ANNEXES_WHOLE_RE.match(t)
+    if m is None:
+        return None
+    words = m["ins"] or m["rep"]
+    segs = _annex_list(words)
+    if not segs:
+        return None
+    body = [x for x in payload if x.strip(" „“")]
+    notes = [x for x in body if _PDF_NOTE_RE.fullmatch(x.strip())]
+    body = [x for x in body if not _PDF_NOTE_RE.fullmatch(x.strip())]
+    noted = noted or bool(notes)
+    kind: OpKind = "insert" if m["ins"] else "replace"
+    if len(segs) == 1 and (not noted or len(body) > 1) and _whole_annex(text) is not None:
+        return None  # one annex with its text: _whole_annex's
+    if not body and not noted:
+        return None
+    heads: list[tuple[int, Segment]] = []
+    for i, x in enumerate(body):
+        if (h := _ANNEX_HEAD_RE.match(x.strip())) is not None:
+            suf = (h[2] or "").replace("a", "а").replace("A", "а").lower()
+            heads.append((i, Segment(t="annex", n=int(h[1]), s=letter_index(suf) if suf else 0)))
+    if body and [(s.n, s.s) for _, s in heads] != [(s.n, s.s) for s in segs]:
+        return None
+    if body and heads[0][0] != 0:
+        return None
+    ops: list[AmendOp] = []
+    for k, seg in enumerate(segs):
+        if body:
+            a, b = heads[k][0], heads[k + 1][0] if k + 1 < len(heads) else len(body)
+            chunk = body[a:b]
+            if noted and len(chunk) == 1:
+                chunk = ["„" + chunk[0].strip().strip("„“") + "“"]
+        else:
+            # the heading the instruction gives it: „Приложение № 14а към чл. 80а, ал. 1“
+            mm = regex.search(
+                rf"№\s*{seg.n}\s?{suffix_text(seg.s)}(?![\dа-я])"
+                r"(\s+към\s+(?:(?!\s+и\s+приложение).)+)?",
+                words,
+            )
+            tail = mm[1].rstrip() if mm is not None and mm[1] else ""
+            chunk = [f"„Приложение № {seg.n}{suffix_text(seg.s)}{tail}“"]
+        ops.append(AmendOp(kind=kind, unit=unit, raw=text, act=ctx.act, targets=[(seg,)],
+                           payload=chunk, note="whole annex"))  # fmt: skip
+    return ops
+
+
 def _whole_annex(text: str) -> tuple[OpKind, Segment] | None:
     """An annex replaced or created whole, its new text below: (op kind, annex segment)."""
     m = _WHOLE_ANNEX_RE.match(text.strip())
@@ -2231,6 +2331,8 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # to be redrawn; no words of the act change
         return [AmendOp(kind="provision", unit=unit, raw=text, act=ctx.act,
                         note="graphic image")], ctx  # fmt: skip
+    if (aops := _annexes_whole(text, payload or [], unit, ctx)) is not None:
+        return aops, ctx
     if payload and (mw2 := _WHOLE_ANNEXES_RE.match(text.strip())) is not None:
         # "Приложения № 1 и 2 към чл. 8, ал. 1 се изменят, както следва: „Приложение № 1 … /
         # Приложение № 2 …“" (ДВ бр. 28/2000, § 14, ЗЗТ): each annex whole, its new text from

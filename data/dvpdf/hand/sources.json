@@ -400,5 +400,18 @@
   ],
   "title": "Постановление № 245 от 31 октомври 2001 г. за изменение на Правилника за прилагане на Закона за тютюна и тютюневите изделия, приет с Постановление № 39 на Министерския съвет от 1994 г.",
   "from": "read from the page images of pp. 16–17 (a scan without a text layer; the PDF rendered at 300 dpi) and checked word by word against them (regs wave 2)"
+ },
+ "2002-115-pms276-annexes.txt": {
+  "issue": "бр. 115/2002",
+  "idFileAtt": 142379,
+  "sha256": "89c947d7609206edf35afce6617e73488ee17465a8bd00c8a8b79587b4b57d84",
+  "pages": [
+   89,
+   91,
+   92
+  ],
+  "title": "Постановление № 276 от 2 декември 2002 г. за приемане на Правилник за прилагане на Закона за защита на класифицираната информация",
+  "kind": "annexes",
+  "from": "приложения № 14, 15, 17, 18, 19 and 20 of the Правилник, printed as images (no text layer on pp. 89, 91, 92): read from the page images (110 and 220 dpi) and checked word by word against them; put into the text layer’s cut of the decree, № 14 and 15 before приложение № 16 and № 17 – 20 after it (decrees.Cutter.annexes). Rows of dots or underscores to fill in are set as one run each, their length not kept; the boxes for the ЕГН in приложение № 17 left out; table cells parted by „|“, the empty rows of the forms left out; приложение № 20's specimen row kept as printed"
  }
 }

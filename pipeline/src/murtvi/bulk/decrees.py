@@ -352,8 +352,36 @@ class Cutter:
         #: being applied, each with the evidence (data/bulk/regs-pre2003-explained.yaml)
         self.explained = explained or {}
 
+    def _hand(self, ip: pre.IssuePdf) -> list[pre.HandText]:
+        """The issue's materials transcribed by hand; annexes read by hand to go with the
+        text layer's cut (:meth:`annexes`) are not among them."""
+        return [h for h in self.rd.hand.get(ip.sha256 or "", []) if h.kind != "annexes"]
+
+    def annexes(self, ip: pre.IssuePdf, mat: Material, lines: list[str]) -> list[str]:
+        """The cut with the annexes the issue prints as images (forms) put in, each before
+        the first annex of a higher number the text layer gives, or at its end: read by hand
+        from the page images (data/dvpdf/hand, kind „annexes“, the decree named in its
+        title; ДВ бр. 115/2002, ПМС № 276, приложения № 14, 15, 17 – 20 on pp. 89 – 92)."""
+        for h in self.rd.hand.get(ip.sha256 or "", []):
+            t = re.match(r"^Постановление\s+№\s*(\d+)\s", h.title)
+            if h.kind != "annexes" or t is None or int(t[1]) != mat.number:
+                continue
+            blocks: list[tuple[int, list[str]]] = []
+            for x in (y.strip() for y in h.text.splitlines()):
+                if not x:
+                    continue
+                if (m := _ANNEX_HEAD_RE.match(x)) is not None:
+                    blocks.append((int(m[1]), [x]))
+                elif blocks:
+                    blocks[-1][1].append(x)
+            for n, block in blocks:
+                at = next((i for i, x in enumerate(lines)
+                           if (m := _ANNEX_HEAD_RE.match(x)) and int(m[1]) > n), len(lines))  # fmt: skip
+                lines = [*lines[:at], *block, *lines[at:]]
+        return lines
+
     def decrees(self, ip: pre.IssuePdf, v: int = 0) -> tuple[list[str], set[str], list[Material]]:
-        if ip.sha256 and (hand := self.rd.hand.get(ip.sha256)):
+        if ip.sha256 and (hand := self._hand(ip)):
             return [], set(), hand_materials(hand)
         raw, vocab, _ = self.rd._get(ip, v)
         return raw, vocab, materials(raw)
@@ -361,13 +389,13 @@ class Cutter:
     def variants(self, ip: pre.IssuePdf) -> int:
         """pdftotext's reading order, then the column order (:meth:`pre2003.Reader.variants`),
         read only when the first gives a cut that fails its checks."""
-        if ip.sha256 and self.rd.hand.get(ip.sha256):
+        if ip.sha256 and self._hand(ip):
             return 1
         return self.rd.variants(ip)
 
     def readable(self, ip: pre.IssuePdf) -> bool:
         return ip.error is None and (
-            ip.text_layer or bool(ip.sha256 and self.rd.hand.get(ip.sha256))
+            ip.text_layer or bool(ip.sha256 and self._hand(ip))
         )
 
     def keep(
@@ -412,6 +440,8 @@ class Cutter:
                     *(m.act[:120] for m in mats)][:12]  # fmt: skip
                 continue
             lines = text_of(found[0], raw, vocab)
+            if not found[0].hand:
+                lines = self.annexes(ip, found[0], lines)
             if probs := check(lines, amending=False, signed=found[0].signed):
                 res.problems[f"{y}-{n}" + ("c" if v else "")] = probs
                 continue

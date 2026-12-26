@@ -93,8 +93,9 @@ def _next_sec(line: str, prev: str, stack: list[Instruction]) -> bool:
     """„§ 9. (1) …“ right after a quoted text that ends with a closing quote, numbered next
     after the § open: the amending act's next §, the quoted text having opened one quote
     more than it closed (ДВ бр. 96/2015, § 8, ЗЗРН раздел Iа: „„Раздел Іа“ / „„Финансиране
-    …“ without its own closing quote)."""
-    if not stack or not prev.endswith(("“", "”")) or not (m := _SEC_RE.match(line)):
+    …“ without its own closing quote); „… с траен надпис „природен газ за битови нужди“."
+    (ДВ бр. 25/2013, § 82 on ППЗАДС): the inner quote closed, the outer one left out."""
+    if not stack or not prev.rstrip(".;").endswith(("“", "”")) or not (m := _SEC_RE.match(line)):
         return False
     top = stack[0].path[0] if stack[0].path else None
     return (

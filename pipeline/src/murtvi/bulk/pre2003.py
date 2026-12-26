@@ -1024,7 +1024,9 @@ class Reader:
             ip.letters, ip.cyrillic, ip.text_layer = cyr, round(share, 3), layer
             key = (ip.number, ip.year)
             self._path[key] = path
-            if (hand := self.hand.get(f.sha256)) is not None:
+            # annexes read by hand go with the text layer's cut (decrees.Cutter.annexes)
+            hand = [h for h in self.hand.get(f.sha256, []) if h.kind != "annexes"] or None
+            if hand is not None:
                 # the materials of an issue transcribed from OCR and checked by hand against
                 # the page images (data/dvpdf/hand), pinned to this PDF by its sha256
                 ip.ocr, ip.hand = not layer, True
